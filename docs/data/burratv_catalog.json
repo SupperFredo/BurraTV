@@ -1,7 +1,7 @@
 {
   "app": "BurraTV",
-  "version": "8.1.0",
-  "updated_at": "2026-12-23T10:44:55Z",
+  "version": "8.2.0",
+  "updated_at": "2026-12-23T10:54:11Z",
   "epg_url": "https://www.tdtchannels.com/epg/TV.xml.gz",
   "epg_urls": {
     "ES": "https://www.tdtchannels.com/epg/TV.xml.gz",
@@ -309,6 +309,48 @@
   ],
   "replay_videos": [
     {
+      "id": "rv_GkOZhztJ0lg",
+      "video_id": "GkOZhztJ0lg",
+      "stream_url": "",
+      "title": "VEZENKOV DELIVERS WITH 18 POINTS! | Sasha Vezenkov Highlights vs FC Bayern Munich",
+      "category": "NBA",
+      "source_id": "rs_eurob",
+      "source_name": "EuroLeague Basket",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=euroleaguebasketball.net",
+      "thumbnail": "https://i.ytimg.com/vi/GkOZhztJ0lg/hqdefault.jpg",
+      "published_at": "2026-12-23 10:45",
+      "watch_url": "https://www.youtube.com/watch?v=GkOZhztJ0lg",
+      "embed_url": "https://www.youtube.com/embed/GkOZhztJ0lg?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_VRFAGWC3U5w",
+      "video_id": "VRFAGWC3U5w",
+      "stream_url": "",
+      "title": "Clint Eastwood : les deux visages d'une légende du cinéma",
+      "category": "FR",
+      "source_id": "rs_francetv",
+      "source_name": "france.tv (F2 · F3 · F5)",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-2-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/VRFAGWC3U5w/hqdefault.jpg",
+      "published_at": "2026-12-23 10:37",
+      "watch_url": "https://www.youtube.com/watch?v=VRFAGWC3U5w",
+      "embed_url": "https://www.youtube.com/embed/VRFAGWC3U5w?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_bBYz___0A3Q",
+      "video_id": "bBYz___0A3Q",
+      "stream_url": "",
+      "title": "re:MICE循環會展聯盟正式成立 承諾2030年有形物料循環率達70%【CNEWS】",
+      "category": "FR",
+      "source_id": "rs_cnews",
+      "source_name": "CNEWS",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/cnews-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/bBYz___0A3Q/hqdefault.jpg",
+      "published_at": "2026-12-23 10:35",
+      "watch_url": "https://www.youtube.com/watch?v=bBYz___0A3Q",
+      "embed_url": "https://www.youtube.com/embed/bBYz___0A3Q?autoplay=1&playsinline=1"
+    },
+    {
       "id": "rv_j-chzKH4be8",
       "video_id": "j-chzKH4be8",
       "stream_url": "",
@@ -321,6 +363,20 @@
       "published_at": "2026-12-23 10:33",
       "watch_url": "https://www.youtube.com/watch?v=j-chzKH4be8",
       "embed_url": "https://www.youtube.com/embed/j-chzKH4be8?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_VQgFCmuRiKY",
+      "video_id": "VQgFCmuRiKY",
+      "stream_url": "",
+      "title": "藍營內鬥拖垮2028？張啓楷籲鄭麗文「不能再拖」！黃光芹直言：沒有大破大立怎麼贏【CNEWS】",
+      "category": "FR",
+      "source_id": "rs_cnews",
+      "source_name": "CNEWS",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/cnews-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/VQgFCmuRiKY/hqdefault.jpg",
+      "published_at": "2026-12-23 10:27",
+      "watch_url": "https://www.youtube.com/watch?v=VQgFCmuRiKY",
+      "embed_url": "https://www.youtube.com/embed/VQgFCmuRiKY?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_AIcPPLt71Z4",
@@ -365,20 +421,6 @@
       "embed_url": "https://www.youtube.com/embed/NSi8ZnimqjA?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_Qw766zhnVd8",
-      "video_id": "Qw766zhnVd8",
-      "stream_url": "",
-      "title": "Andalucía Directo| Sorteo de la Lotería de Navidad 2026",
-      "category": "ES",
-      "source_id": "rs_and",
-      "source_name": "Canal Sur Andalucía",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-sur-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/Qw766zhnVd8/hqdefault.jpg",
-      "published_at": "2026-12-23 10:09",
-      "watch_url": "https://www.youtube.com/watch?v=Qw766zhnVd8",
-      "embed_url": "https://www.youtube.com/embed/Qw766zhnVd8?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_7CU0lyI-MgQ",
       "video_id": "7CU0lyI-MgQ",
       "stream_url": "",
@@ -393,18 +435,18 @@
       "embed_url": "https://www.youtube.com/embed/7CU0lyI-MgQ?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_Vh8j7M9tjio",
-      "video_id": "Vh8j7M9tjio",
+      "id": "rv_Qw766zhnVd8",
+      "video_id": "Qw766zhnVd8",
       "stream_url": "",
-      "title": "Clint Eastwood, un amoureux de la France",
-      "category": "FR",
-      "source_id": "rs_finfo",
-      "source_name": "franceinfo",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/franceinfo-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/Vh8j7M9tjio/hqdefault.jpg",
-      "published_at": "2026-12-23 10:00",
-      "watch_url": "https://www.youtube.com/watch?v=Vh8j7M9tjio",
-      "embed_url": "https://www.youtube.com/embed/Vh8j7M9tjio?autoplay=1&playsinline=1"
+      "title": "Andalucía Directo| Sorteo de la Lotería de Navidad 2026",
+      "category": "ES",
+      "source_id": "rs_and",
+      "source_name": "Canal Sur Andalucía",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-sur-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/Qw766zhnVd8/hqdefault.jpg",
+      "published_at": "2026-12-23 10:09",
+      "watch_url": "https://www.youtube.com/watch?v=Qw766zhnVd8",
+      "embed_url": "https://www.youtube.com/embed/Qw766zhnVd8?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_CXvwcP054M8",
@@ -419,6 +461,20 @@
       "published_at": "2026-12-23 10:00",
       "watch_url": "https://www.youtube.com/watch?v=CXvwcP054M8",
       "embed_url": "https://www.youtube.com/embed/CXvwcP054M8?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_Vh8j7M9tjio",
+      "video_id": "Vh8j7M9tjio",
+      "stream_url": "",
+      "title": "Clint Eastwood, un amoureux de la France",
+      "category": "FR",
+      "source_id": "rs_finfo",
+      "source_name": "franceinfo",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/franceinfo-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/Vh8j7M9tjio/hqdefault.jpg",
+      "published_at": "2026-12-23 10:00",
+      "watch_url": "https://www.youtube.com/watch?v=Vh8j7M9tjio",
+      "embed_url": "https://www.youtube.com/embed/Vh8j7M9tjio?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_lOdhGOUN8KA",
@@ -561,20 +617,6 @@
       "embed_url": "https://www.youtube.com/embed/-x72aEKmOV4?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_pycTNK7Alhg",
-      "video_id": "pycTNK7Alhg",
-      "stream_url": "",
-      "title": "立法院司法委員會全體委員會議 審查總預算案司法院部分【CNEWS】20261224",
-      "category": "FR",
-      "source_id": "rs_cnews",
-      "source_name": "CNEWS",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/cnews-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/pycTNK7Alhg/hqdefault.jpg",
-      "published_at": "2026-12-23 09:46",
-      "watch_url": "https://www.youtube.com/watch?v=pycTNK7Alhg",
-      "embed_url": "https://www.youtube.com/embed/pycTNK7Alhg?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_9BDviV3tp18",
       "video_id": "9BDviV3tp18",
       "stream_url": "",
@@ -587,20 +629,6 @@
       "published_at": "2026-12-23 09:45",
       "watch_url": "https://www.youtube.com/watch?v=9BDviV3tp18",
       "embed_url": "https://www.youtube.com/embed/9BDviV3tp18?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_2Hn0d2d6j1A",
-      "video_id": "2Hn0d2d6j1A",
-      "stream_url": "",
-      "title": "立法院經濟委員會全體委員會議 審查總預算案公平會部分【CNEWS】20261224",
-      "category": "FR",
-      "source_id": "rs_cnews",
-      "source_name": "CNEWS",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/cnews-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/2Hn0d2d6j1A/hqdefault.jpg",
-      "published_at": "2026-12-23 09:45",
-      "watch_url": "https://www.youtube.com/watch?v=2Hn0d2d6j1A",
-      "embed_url": "https://www.youtube.com/embed/2Hn0d2d6j1A?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_TrjHgwHMj-0",
@@ -1023,18 +1051,18 @@
       "embed_url": "https://www.youtube.com/embed/YEkHupPN1cI?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_OhXNNWZQe94",
-      "video_id": "OhXNNWZQe94",
+      "id": "rv_V1v2E29fhss",
+      "video_id": "V1v2E29fhss",
       "stream_url": "",
-      "title": "反廢死綠營回防？張啓楷嗆「先廢黨綱」 拋藍白共推「她」選立委【CNEWS】中午來開匯",
+      "title": "Travaux d'intérêt général : travailler pour réparer｜TF1 INFO",
       "category": "FR",
-      "source_id": "rs_cnews",
-      "source_name": "CNEWS",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/cnews-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/OhXNNWZQe94/hqdefault.jpg",
-      "published_at": "2026-12-23 08:03",
-      "watch_url": "https://www.youtube.com/watch?v=OhXNNWZQe94",
-      "embed_url": "https://www.youtube.com/embed/OhXNNWZQe94?autoplay=1&playsinline=1"
+      "source_id": "rs_tf1info",
+      "source_name": "TF1 INFO / LCI",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=tf1info.fr",
+      "thumbnail": "https://i.ytimg.com/vi/V1v2E29fhss/hqdefault.jpg",
+      "published_at": "2026-12-23 08:00",
+      "watch_url": "https://www.youtube.com/watch?v=V1v2E29fhss",
+      "embed_url": "https://www.youtube.com/embed/V1v2E29fhss?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_ITgWyYpl-eQ",
@@ -1091,20 +1119,6 @@
       "published_at": "2026-12-23 08:00",
       "watch_url": "https://www.youtube.com/watch?v=H1MYdmjUdrU",
       "embed_url": "https://www.youtube.com/embed/H1MYdmjUdrU?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_V1v2E29fhss",
-      "video_id": "V1v2E29fhss",
-      "stream_url": "",
-      "title": "Travaux d'intérêt général : travailler pour réparer｜TF1 INFO",
-      "category": "FR",
-      "source_id": "rs_tf1info",
-      "source_name": "TF1 INFO / LCI",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=tf1info.fr",
-      "thumbnail": "https://i.ytimg.com/vi/V1v2E29fhss/hqdefault.jpg",
-      "published_at": "2026-12-23 08:00",
-      "watch_url": "https://www.youtube.com/watch?v=V1v2E29fhss",
-      "embed_url": "https://www.youtube.com/embed/V1v2E29fhss?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_gpK-B2y25OE",
@@ -2073,20 +2087,6 @@
       "embed_url": "https://www.youtube.com/embed/laKQWn5GIPk?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_IWknuir9gSw",
-      "video_id": "IWknuir9gSw",
-      "stream_url": "",
-      "title": "FC Bayern Munich - Olympiacos | R19 Basketball Highlights 2026-27",
-      "category": "NBA",
-      "source_id": "rs_eurob",
-      "source_name": "EuroLeague Basket",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=euroleaguebasketball.net",
-      "thumbnail": "https://i.ytimg.com/vi/IWknuir9gSw/hqdefault.jpg",
-      "published_at": "2026-12-22 21:27",
-      "watch_url": "https://www.youtube.com/watch?v=IWknuir9gSw",
-      "embed_url": "https://www.youtube.com/embed/IWknuir9gSw?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_WUhh2Q-2rjI",
       "video_id": "WUhh2Q-2rjI",
       "stream_url": "",
@@ -2454,7 +2454,7 @@
       "id": "rv_v0F1t-A4wCs",
       "video_id": "v0F1t-A4wCs",
       "stream_url": "",
-      "title": "Grand Prix Electric 2026 ft. (@charlie_haid, @zoelegavrian, @nansducuing et @sachavalleau)",
+      "title": "Grand Prix Electric 2026 ft. (@CharlieHaid, @ZoéLeGavrian,   @nansducuing et @sachavalleau)",
       "category": "FOOT",
       "source_id": "rs_cplus",
       "source_name": "Canal+ Sport (LDC FR)",
@@ -2493,20 +2493,6 @@
       "embed_url": "https://www.youtube.com/embed/qR5CyUigTVM?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_Mvz1xQy8YZs",
-      "video_id": "Mvz1xQy8YZs",
-      "stream_url": "",
-      "title": "Grosse voix, petits testicules 🐒 #Singe #Nature #Guyana",
-      "category": "FR",
-      "source_id": "rs_arte",
-      "source_name": "ARTE Français",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/arte-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/Mvz1xQy8YZs/hqdefault.jpg",
-      "published_at": "2026-12-22 17:00",
-      "watch_url": "https://www.youtube.com/watch?v=Mvz1xQy8YZs",
-      "embed_url": "https://www.youtube.com/embed/Mvz1xQy8YZs?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_K4Zm4wPLmdM",
       "video_id": "K4Zm4wPLmdM",
       "stream_url": "",
@@ -2519,6 +2505,20 @@
       "published_at": "2026-12-22 17:00",
       "watch_url": "https://www.youtube.com/watch?v=K4Zm4wPLmdM",
       "embed_url": "https://www.youtube.com/embed/K4Zm4wPLmdM?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_Mvz1xQy8YZs",
+      "video_id": "Mvz1xQy8YZs",
+      "stream_url": "",
+      "title": "Grosse voix, petits testicules 🐒 #Singe #Nature #Guyana",
+      "category": "FR",
+      "source_id": "rs_arte",
+      "source_name": "ARTE Français",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/arte-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/Mvz1xQy8YZs/hqdefault.jpg",
+      "published_at": "2026-12-22 17:00",
+      "watch_url": "https://www.youtube.com/watch?v=Mvz1xQy8YZs",
+      "embed_url": "https://www.youtube.com/embed/Mvz1xQy8YZs?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_chFXilPtWU4",
@@ -2619,20 +2619,6 @@
       "embed_url": "https://www.youtube.com/embed/I8Qin88I2wk?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_dC_g3kJFhZQ",
-      "video_id": "dC_g3kJFhZQ",
-      "stream_url": "",
-      "title": "Alistair Overeem and Errol Zimmerman face-off 🔥 #PaulDoumbe",
-      "category": "COMBAT",
-      "source_id": "rs_daznb",
-      "source_name": "DAZN Boxing",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=dazn.com",
-      "thumbnail": "https://i.ytimg.com/vi/dC_g3kJFhZQ/hqdefault.jpg",
-      "published_at": "2026-12-22 17:00",
-      "watch_url": "https://www.youtube.com/watch?v=dC_g3kJFhZQ",
-      "embed_url": "https://www.youtube.com/embed/dC_g3kJFhZQ?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_JmVTD7Ac97k",
       "video_id": "JmVTD7Ac97k",
       "stream_url": "",
@@ -2659,6 +2645,20 @@
       "published_at": "2026-12-22 17:00",
       "watch_url": "https://www.youtube.com/watch?v=YAvQ40nNKeU",
       "embed_url": "https://www.youtube.com/embed/YAvQ40nNKeU?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_dC_g3kJFhZQ",
+      "video_id": "dC_g3kJFhZQ",
+      "stream_url": "",
+      "title": "Alistair Overeem and Errol Zimmerman face-off 🔥 #PaulDoumbe",
+      "category": "COMBAT",
+      "source_id": "rs_daznb",
+      "source_name": "DAZN Boxing",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=dazn.com",
+      "thumbnail": "https://i.ytimg.com/vi/dC_g3kJFhZQ/hqdefault.jpg",
+      "published_at": "2026-12-22 17:00",
+      "watch_url": "https://www.youtube.com/watch?v=dC_g3kJFhZQ",
+      "embed_url": "https://www.youtube.com/embed/dC_g3kJFhZQ?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_Sf0NJR3FaLM",
@@ -3289,6 +3289,20 @@
       "published_at": "2026-12-22 10:58",
       "watch_url": "https://www.youtube.com/watch?v=Bng4uqqcJiA",
       "embed_url": "https://www.youtube.com/embed/Bng4uqqcJiA?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_I_7M6oGYAlk",
+      "video_id": "I_7M6oGYAlk",
+      "stream_url": "",
+      "title": "立法院衛環委員會全體委員會議 繼續審查總預算案衛福部部分【CNEWS】202612223",
+      "category": "FR",
+      "source_id": "rs_cnews",
+      "source_name": "CNEWS",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/cnews-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/I_7M6oGYAlk/hqdefault.jpg",
+      "published_at": "2026-12-22 10:41",
+      "watch_url": "https://www.youtube.com/watch?v=I_7M6oGYAlk",
+      "embed_url": "https://www.youtube.com/embed/I_7M6oGYAlk?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_cb1kNkP458U",
@@ -4173,20 +4187,6 @@
       "embed_url": "https://www.youtube.com/embed/YOSG8wC_Ptg?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_NcYoYKb_rWo",
-      "video_id": "NcYoYKb_rWo",
-      "stream_url": "",
-      "title": "Neuroatypie : elle voit le temps comme une carte",
-      "category": "FR",
-      "source_id": "rs_francetv",
-      "source_name": "france.tv (F2 · F3 · F5)",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-2-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/NcYoYKb_rWo/hqdefault.jpg",
-      "published_at": "2026-12-19 19:00",
-      "watch_url": "https://www.youtube.com/watch?v=NcYoYKb_rWo",
-      "embed_url": "https://www.youtube.com/embed/NcYoYKb_rWo?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_Z31BHwUlnVg",
       "video_id": "Z31BHwUlnVg",
       "stream_url": "",
@@ -5037,6 +5037,12 @@
           "verified": true
         },
         {
+          "url": "https://cdn-canalextremadura.watchity.net/fast1/master.m3u8",
+          "format": "hls",
+          "source": "TDTChannels",
+          "verified": true
+        },
+        {
           "url": "https://cdn-canalextremadura.watchity.net/fast2/master.m3u8",
           "format": "hls",
           "source": "TDTChannels",
@@ -5044,12 +5050,6 @@
         },
         {
           "url": "https://cdn-canalextremadura.watchity.net/fast3/master.m3u8",
-          "format": "hls",
-          "source": "TDTChannels",
-          "verified": true
-        },
-        {
-          "url": "https://cdn-canalextremadura.watchity.net/fast1/master.m3u8",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
@@ -5172,15 +5172,15 @@
           "verified": false
         },
         {
-          "url": "https://d4oe4cnrgi9c9.cloudfront.net/master.m3u8",
-          "format": "hls",
-          "source": "Free-TV-ES",
-          "verified": false
-        },
-        {
           "url": "https://canalsur-live.flumotion.com/canalsur/live/playlist.m3u8",
           "format": "hls",
           "source": "BurraTV-Fallback",
+          "verified": false
+        },
+        {
+          "url": "https://d4oe4cnrgi9c9.cloudfront.net/master.m3u8",
+          "format": "hls",
+          "source": "Free-TV-ES",
           "verified": false
         }
       ],
@@ -5484,12 +5484,6 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-PT",
-          "verified": false
-        },
-        {
           "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtp2HD.smil/playlist.m3u8",
           "format": "hls",
           "source": "BurraTV-Fallback",
@@ -5499,6 +5493,12 @@
           "url": "https://streaming-live.rtp.pt/liverepeater/rtpClean2HD.smil/manifest.mpd",
           "format": "dash",
           "source": "M3UPT",
+          "verified": false
+        },
+        {
+          "url": "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-PT",
           "verified": false
         }
       ],
@@ -5528,9 +5528,9 @@
           "verified": true
         },
         {
-          "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpnHD.smil/playlist.m3u8",
+          "url": "https://streaming-live.rtp.pt/livetvhlsDVR/rtpndvr.smil/playlist.m3u8",
           "format": "hls",
-          "source": "Free-TV-PT",
+          "source": "IPTV-org-PT",
           "verified": true
         },
         {
@@ -5540,9 +5540,9 @@
           "verified": true
         },
         {
-          "url": "https://streaming-live.rtp.pt/livetvhlsDVR/rtpndvr.smil/playlist.m3u8",
+          "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpnHD.smil/playlist.m3u8",
           "format": "hls",
-          "source": "IPTV-org-PT",
+          "source": "Free-TV-PT",
           "verified": true
         },
         {
@@ -5596,15 +5596,15 @@
           "verified": false
         },
         {
-          "url": "https://sic.live.impresa.pt/sic.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-PT",
-          "verified": false
-        },
-        {
           "url": "https://sic.live.impresa.pt/sic1080p.m3u8",
           "format": "hls",
           "source": "M3UPT",
+          "verified": false
+        },
+        {
+          "url": "https://sic.live.impresa.pt/sic.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-PT",
           "verified": false
         },
         {
@@ -5646,15 +5646,15 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://sicnot.live.impresa.pt/sicnot.m3u8",
-          "format": "hls",
-          "source": "M3UPT",
-          "verified": false
-        },
-        {
           "url": "https://d277k9d1h9dro4.cloudfront.net/out/v1/293e7c3464824cbd8818ab8e49dc5fe9/index.m3u8",
           "format": "hls",
           "source": "BurraTV-Fallback",
+          "verified": false
+        },
+        {
+          "url": "https://sicnot.live.impresa.pt/sicnot.m3u8",
+          "format": "hls",
+          "source": "M3UPT",
           "verified": false
         },
         {
@@ -5696,13 +5696,13 @@
           "verified": true
         },
         {
-          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI_Internacional.m3u8",
+          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI.m3u8",
           "format": "hls",
           "source": "M3UPT",
           "verified": true
         },
         {
-          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI.m3u8",
+          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI_Internacional.m3u8",
           "format": "hls",
           "source": "M3UPT",
           "verified": true
@@ -5840,15 +5840,15 @@
           "verified": true
         },
         {
-          "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpacoresHD.smil/playlist.m3u8",
-          "format": "hls",
-          "source": "Free-TV-PT",
-          "verified": true
-        },
-        {
           "url": "https://streaming-live.rtp.pt/liverepeater/rtpacoresHD.smil/manifest.mpd",
           "format": "dash",
           "source": "M3UPT",
+          "verified": true
+        },
+        {
+          "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpacoresHD.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "Free-TV-PT",
           "verified": true
         }
       ],
@@ -5872,15 +5872,15 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://streaming-live.rtp.pt/liverepeater/rtpmadeira.smil/manifest.mpd",
-          "format": "dash",
-          "source": "M3UPT",
-          "verified": true
-        },
-        {
           "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpmadeira.smil/playlist.m3u8",
           "format": "hls",
           "source": "Free-TV-PT",
+          "verified": true
+        },
+        {
+          "url": "https://streaming-live.rtp.pt/liverepeater/rtpmadeira.smil/manifest.mpd",
+          "format": "dash",
+          "source": "M3UPT",
           "verified": true
         }
       ],
@@ -6035,15 +6035,15 @@
           "verified": false
         },
         {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "BurraTV-Fallback",
-          "verified": false
-        },
-        {
           "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?end=END&start=LIVE",
           "format": "hls",
           "source": "Free-TV-FR",
+          "verified": false
+        },
+        {
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "BurraTV-Fallback",
           "verified": false
         }
       ],
@@ -6292,7 +6292,7 @@
           "url": "https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
+          "verified": false
         },
         {
           "url": "https://www.youtube.com/@RTSSport/live",
@@ -27368,7 +27368,7 @@
           "url": "https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422",
           "format": "hls",
           "source": "IPTV-org-FR",
-          "verified": true
+          "verified": false
         }
       ],
       "youtube": null,
