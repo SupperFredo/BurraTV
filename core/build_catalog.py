@@ -547,7 +547,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "3.0.0",
+        "version": "5.0.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
@@ -565,8 +565,38 @@ def build() -> None:
         fb["channels"] = [c for c in final_channels if c["is_priority"]][:70]
         ANDROID_FALLBACK.write_text(json.dumps(fb, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # Fusionner aussi les chaînes personnalisées de docs/data/user_sync.json dans le M3U (TiviMate / Kodi)
+    sync_file = DATA_DIR / "user_sync.json"
+    m3u_channels = list(final_channels)
+    if sync_file.exists():
+        try:
+            sync_data = json.loads(sync_file.read_text(encoding="utf-8"))
+            hidden = set(sync_data.get("hidden_ids", []))
+            overrides = sync_data.get("channel_overrides", {})
+            custom_list = sync_data.get("custom_channels", [])
+            merged_m3u = []
+            for ch in m3u_channels:
+                if ch["id"] in hidden:
+                    continue
+                ov = overrides.get(ch["id"])
+                if ov:
+                    ch = dict(ch)
+                    for k in ("name", "logo", "epg_id", "country", "region", "web_player", "replay_url", "required_vpn"):
+                        if ov.get(k):
+                            ch[k] = ov[k]
+                    if ov.get("streams"):
+                        ch["streams"] = ov["streams"]
+                merged_m3u.append(ch)
+            existing_ids = {c["id"] for c in merged_m3u}
+            for cc in custom_list:
+                if cc.get("id") and cc["id"] not in existing_ids:
+                    merged_m3u.insert(0, cc)
+            m3u_channels = merged_m3u
+        except Exception as e:
+            print(f"[Sync] Ignore user_sync.json error: {e}")
+
     m3u_lines = [f'#EXTM3U x-tvg-url="{EPG_URLS["ES"]},{EPG_URLS["PT"]},{EPG_URLS["FR"]}"']
-    for ch in final_channels:
+    for ch in m3u_channels:
         hls_best = next((s["url"] for s in ch["streams"] if s["format"] in ("hls", "dash")), None)
         if not hls_best:
             continue

@@ -4,76 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080C" />
-  <title>BurraTV — Mode Tesla 15"</title>
+  <title>BurraTV v6.0 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <script src="./burra_sync.js"></script>
   <style>
-    :root {
-      --bg: #08080C; --panel: #111119; --card: #181823; --card-hover: #222232;
-      --red: #E50914; --red-glow: #FF2636; --text: #F6F6FA; --muted: #9898AE;
-      --green: #00E676; --amber: #FFB300; --border: #252536;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .app { display: grid; grid-template-columns: 360px 1fr; height: 100vh; width: 100vw; }
-    .app.theater { grid-template-columns: 0px 1fr; }
-    .sidebar {
-      background: var(--panel); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; overflow: hidden; transition: width 0.2s;
-    }
-    .side-head {
-      padding: 14px 16px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.35rem; }
-    .brand img { width: 38px; height: 38px; border-radius: 10px; }
-    .brand span { color: var(--red); }
-    .search-box { padding: 10px 14px; border-bottom: 1px solid var(--border); }
-    .search-box input {
-      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      padding: 11px 14px; border-radius: 12px; font-size: 1rem; outline: none;
-    }
-    .search-box input:focus { border-color: var(--red); }
-    .pills { display: flex; gap: 7px; padding: 10px 14px; overflow-x: auto; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .pill {
-      background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      padding: 9px 13px; border-radius: 10px; font-size: 0.9rem; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-    .pill.active { background: var(--red); border-color: var(--red); color: #fff; }
-    .list { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
-    .ch-item {
-      display: flex; align-items: center; gap: 12px; padding: 11px 12px;
-      background: var(--card); border: 2px solid transparent; border-radius: 13px; cursor: pointer;
-    }
-    .ch-item:hover { background: var(--card-hover); }
-    .ch-item.active { border-color: var(--red); background: #261217; }
-    .logo {
-      width: 48px; height: 48px; border-radius: 10px; background: #F2F4F8; color: #09090D;
-      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; flex-shrink: 0; padding: 4px; overflow: hidden;
-    }
-    .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .ch-info { min-width: 0; flex: 1; }
-    .ch-name { font-weight: 800; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ch-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-    .stage-col { display: flex; flex-direction: column; background: #000; position: relative; min-width: 0; }
-    .video-wrap { flex: 1; position: relative; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    video, iframe { width: 100%; height: 100%; border: 0; background: #000; }
-    .topbar {
-      background: var(--panel); border-top: 1px solid var(--border);
-      padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .now-title { font-weight: 900; font-size: 1.15rem; }
-    .now-sub { color: var(--muted); font-size: 0.85rem; }
-    .btn {
-      background: var(--card); border: 1px solid var(--border); color: #fff;
-      padding: 10px 15px; border-radius: 11px; font-weight: 800; font-size: 0.9rem; cursor: pointer; text-decoration: none;
-    }
-    .btn.red { background: var(--red); border-color: var(--red); }
-    .float-toggle {
-      position: absolute; top: 14px; left: 14px; z-index: 20;
-      background: rgba(8,8,12,0.78); border: 1px solid var(--border); color: #fff;
-      padding: 9px 14px; border-radius: 10px; font-weight: 800; cursor: pointer;
-    }
+    :root { --bg:#08080C; --panel:#111119; --card:#181823; --hover:#222232; --red:#E50914; --text:#F6F6FA; --muted:#9898AE; --border:#252536; }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html, body { height:100%; overflow:hidden; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    .app { display:grid; grid-template-columns:365px 1fr; height:100vh; width:100vw; }
+    .app.theater { grid-template-columns:0px 1fr; }
+    .sidebar { background:var(--panel); border-right:1px solid var(--border); display:flex; flex-direction:column; overflow:hidden; }
+    .side-head { padding:12px 14px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:5px; }
+    .brand { display:flex; align-items:center; gap:9px; font-weight:900; font-size:1.2rem; }
+    .brand img { width:34px; height:34px; border-radius:9px; }
+    .brand span { color:var(--red); }
+    .search-box { padding:9px 12px; border-bottom:1px solid var(--border); display:flex; gap:6px; }
+    .search-box input { flex:1; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:9px 12px; border-radius:10px; font-size:0.95rem; outline:none; }
+    .pills { display:flex; gap:6px; padding:8px 12px; overflow-x:auto; border-bottom:1px solid var(--border); flex-shrink:0; }
+    .pill { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:8px 11px; border-radius:9px; font-size:0.86rem; font-weight:800; cursor:pointer; white-space:nowrap; }
+    .pill.active { background:var(--red); border-color:var(--red); color:#fff; }
+    .list { flex:1; overflow-y:auto; padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+    .ch-item { display:flex; align-items:center; gap:10px; padding:9px 10px; background:var(--card); border:2px solid transparent; border-radius:12px; cursor:pointer; }
+    .ch-item:hover { background:var(--hover); }
+    .ch-item.active { border-color:var(--red); background:#261217; }
+    .num-pill { background:var(--red); color:#fff; font-weight:900; font-size:0.76rem; padding:3px 7px; border-radius:6px; min-width:25px; text-align:center; }
+    .logo { width:42px; height:42px; border-radius:9px; background:#F2F4F8; color:#09090D; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:0.8rem; flex-shrink:0; padding:3px; overflow:hidden; }
+    .logo img { max-width:100%; max-height:100%; object-fit:contain; }
+    .ch-info { min-width:0; flex:1; }
+    .ch-name { font-weight:800; font-size:0.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ch-meta { font-size:0.76rem; color:var(--muted); margin-top:2px; }
+    .stage-col { display:flex; flex-direction:column; background:#000; position:relative; min-width:0; }
+    .video-wrap { flex:1; position:relative; background:#000; display:grid; grid-template-columns:1fr; gap:2px; overflow:hidden; }
+    .video-wrap.dual { grid-template-columns:1fr 1fr; }
+    .slot { position:relative; width:100%; height:100%; background:#000; overflow:hidden; border:2px solid transparent; }
+    .slot.audio-on { border-color:var(--red); }
+    .slot-badge { position:absolute; bottom:10px; left:10px; z-index:15; background:rgba(8,8,12,0.82); padding:5px 10px; border-radius:8px; font-size:0.8rem; font-weight:800; pointer-events:none; }
+    video, iframe { width:100%; height:100%; border:0; background:#000; }
+    .topbar { background:var(--panel); border-top:1px solid var(--border); padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+    .now-title { font-weight:900; font-size:1.05rem; }
+    .now-sub { color:var(--muted); font-size:0.82rem; }
+    .btn { background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 12px; border-radius:10px; font-weight:800; font-size:0.85rem; cursor:pointer; text-decoration:none; }
+    .btn.red { background:var(--red); border-color:var(--red); }
+    .float-toggle { position:absolute; top:12px; left:12px; z-index:20; background:rgba(8,8,12,0.8); border:1px solid var(--border); color:#fff; padding:8px 13px; border-radius:10px; font-weight:800; cursor:pointer; }
+    .clock-pill { position:absolute; top:12px; right:12px; z-index:20; background:rgba(8,8,12,0.75); border:1px solid var(--border); color:#fff; padding:7px 11px; border-radius:10px; font-weight:900; font-size:0.92rem; }
+    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.82); display:none; align-items:center; justify-content:center; z-index:80; padding:14px; }
+    .modal-bg.open { display:flex; }
+    .modal { background:var(--panel); border:1px solid var(--border); border-radius:16px; width:100%; max-width:450px; padding:18px; display:flex; flex-direction:column; gap:10px; }
+    .modal input, .modal select { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:10px; border-radius:10px; font-size:0.94rem; }
+    .toast { position:fixed; bottom:20px; right:20px; background:var(--red); color:#fff; padding:10px 16px; border-radius:10px; font-weight:800; opacity:0; transition:0.25s; pointer-events:none; z-index:99; }
+    .toast.show { opacity:1; }
   </style>
 </head>
 <body>
@@ -81,133 +61,274 @@
     <aside class="sidebar">
       <div class="side-head">
         <div class="brand"><img src="./icon.svg" alt="BurraTV" />BURRA<span>TV</span></div>
-        <button class="btn" id="frBtn" style="padding:7px 11px;font-size:0.82rem;">🇫🇷 FR OK</button>
+        <div style="display:flex;gap:4px;">
+          <button class="btn" id="voiceBtn" style="padding:7px 9px;">🎙️</button>
+          <button class="btn" id="syncBtn" style="padding:7px 9px;">☁️</button>
+          <button class="btn" id="frBtn" style="padding:7px 9px;font-size:0.78rem;">🇫🇷 FR</button>
+          <button class="btn" id="langBtn" style="padding:7px 9px;">🇫🇷</button>
+        </div>
       </div>
       <div class="search-box">
-        <input id="searchEl" type="search" placeholder="Extremadura, TVG, RTP, Foot, NHL..." />
+        <input id="searchEl" type="search" />
+        <button class="btn red" id="addBtn" style="padding:8px 11px;">➕</button>
       </div>
       <div class="pills" id="pillsEl"></div>
       <div class="list" id="listEl"></div>
     </aside>
 
     <section class="stage-col">
-      <div class="video-wrap">
+      <div class="video-wrap" id="videoWrap">
         <button class="float-toggle" id="theaterBtn">⛶ Plein écran</button>
-        <video id="vid" controls playsinline autoplay></video>
-        <iframe id="yt" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+        <div class="clock-pill" id="clockPill">--:--</div>
+
+        <div class="slot audio-on" id="slotA" onclick="focusSlot(0)">
+          <video id="vidA" controls playsinline autoplay></video>
+          <iframe id="ytA" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+          <div class="slot-badge" id="badgeA">Écran A</div>
+        </div>
+
+        <div class="slot" id="slotB" style="display:none;" onclick="focusSlot(1)">
+          <video id="vidB" controls playsinline autoplay muted></video>
+          <iframe id="ytB" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+          <div class="slot-badge" id="badgeB">Écran B (clique une chaîne)</div>
+        </div>
       </div>
+
       <div class="topbar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV — Mode Tesla 15"</div>
-          <div class="now-sub" id="nowSub">Sélectionne une chaîne à gauche · Supercharge &amp; Parking</div>
+          <div class="now-title" id="nowTitle">BurraTV v6.0 — Tesla 15"</div>
+          <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="srcBtns"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>
       </div>
     </section>
   </div>
 
+  <div class="modal-bg" id="addModal">
+    <div class="modal">
+      <h3>➕ Ajouter une chaîne (Sync TV / Mobile / Tesla)</h3>
+      <input id="tName" placeholder="Nom de la chaîne *" />
+      <select id="tCountry"><option value="ES">🇪🇸 ES</option><option value="PT">🇵🇹 PT</option><option value="FR">🇫🇷 FR</option><option value="FOOT">⚽ FOOT</option><option value="NHL">🏒 NHL</option></select>
+      <input id="tHls" placeholder="URL Flux HLS (.m3u8)" />
+      <input id="tYt" placeholder="URL YouTube Live (optionnel)" />
+      <input id="tLogo" placeholder="URL Logo (auto si vide)" />
+      <div style="display:flex;gap:8px;">
+        <button class="btn" onclick="document.getElementById('addModal').classList.remove('open')" style="flex:1;">Fermer</button>
+        <button class="btn red" id="tSaveBtn" style="flex:1;">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="syncModal">
+    <div class="modal">
+      <h3>☁️ Sync GitHub (SupperFredo/BurraTV)</h3>
+      <input id="tsToken" type="password" placeholder="Token GitHub PAT (pour envoyer depuis Tesla)" />
+      <div style="display:flex;gap:8px;">
+        <button class="btn red" id="tsSave" style="flex:1;">Enregistrer</button>
+        <button class="btn" id="tsPull" style="flex:1;">⬇️ Sync</button>
+        <button class="btn" onclick="document.getElementById('syncModal').classList.remove('open')">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
     const RAW_URL = "https://raw.githubusercontent.com/SupperFredo/BurraTV/main/docs/data/burratv_catalog.json";
-    const LOCAL_URL = "./data/burratv_catalog.json";
-    const TABS = [
-      { id: "ALL", label: "🔥 Tout" },
-      { id: "ES", label: "🇪🇸 ES" },
-      { id: "PT", label: "🇵🇹 PT" },
-      { id: "FR", label: "🇫🇷 FR" },
-      { id: "FOOT", label: "⚽ Foot" },
-      { id: "NHL", label: "🏒 NHL" },
-      { id: "REPLAY", label: "🎬 Replay" }
-    ];
+    let rawCatalog = { channels: [], replays: [] };
+    let userSync = BurraStore.getLocalSync();
+    let channels = [];
+    let tab = "ALL", frOnly = true, query = "", currentA = null, currentB = null;
+    let dualMode = false, activeSlot = 0;
+    const hlsInst = [null, null];
 
-    let catalog = { channels: [], replays: [] };
-    let tab = "ALL", frOnly = true, query = "", current = null, hls = null;
-
-    const vid = document.getElementById("vid"), yt = document.getElementById("yt");
+    const vids = [document.getElementById("vidA"), document.getElementById("vidB")];
+    const yts = [document.getElementById("ytA"), document.getElementById("ytB")];
+    const slots = [document.getElementById("slotA"), document.getElementById("slotB")];
+    const badges = [document.getElementById("badgeA"), document.getElementById("badgeB")];
     const appRoot = document.getElementById("appRoot"), theaterBtn = document.getElementById("theaterBtn");
+    const videoWrap = document.getElementById("videoWrap");
 
-    theaterBtn.onclick = () => {
-      const isT = appRoot.classList.toggle("theater");
-      theaterBtn.textContent = isT ? "☰ Chaînes" : "⛶ Plein écran";
-    };
+    function showToast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); }
+    setInterval(() => { document.getElementById("clockPill").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }, 1000);
 
-    document.getElementById("frBtn").onclick = (e) => {
-      frOnly = !frOnly;
-      e.target.textContent = frOnly ? "🇫🇷 FR OK" : "🌍 + VPN";
-      e.target.classList.toggle("red", !frOnly);
-      renderList();
+    function focusSlot(idx) {
+      if (!dualMode) return;
+      activeSlot = idx;
+      slots[0].classList.toggle("audio-on", idx === 0);
+      slots[1].classList.toggle("audio-on", idx === 1);
+      vids[0].muted = (idx !== 0);
+      vids[1].muted = (idx !== 1);
+      showToast(idx === 0 ? "🔊 Son sur Écran A" : "🔊 Son sur Écran B");
+    }
+
+    function toggleDualMode() {
+      dualMode = !dualMode;
+      videoWrap.classList.toggle("dual", dualMode);
+      slots[1].style.display = dualMode ? "block" : "none";
+      if (!dualMode) {
+        stopSlot(1);
+        activeSlot = 0;
+        vids[0].muted = false;
+        slots[0].classList.add("audio-on");
+      } else {
+        activeSlot = 1;
+        focusSlot(1);
+        showToast("📺 Mode 2 Flux activé — clique une 2ᵉ chaîne !");
+      }
+      renderSourceBar();
+    }
+
+    function applyLang() {
+      const tr = BurraStore.t();
+      document.getElementById("langBtn").textContent = tr.flag;
+      document.getElementById("searchEl").placeholder = tr.search;
+      document.getElementById("frBtn").textContent = frOnly ? "🇫🇷 FR" : "🌍 VPN";
+      theaterBtn.textContent = appRoot.classList.contains("theater") ? tr.showList : tr.theater;
+      renderPills(); renderList();
+    }
+
+    document.getElementById("langBtn").onclick = () => {
+      const order = ["fr", "pt", "es"];
+      BurraStore.setLang(order[(order.indexOf(BurraStore.getLang()) + 1) % order.length]);
+      applyLang(); showToast(`${BurraStore.t().flag} ${BurraStore.t().name}`);
     };
+    theaterBtn.onclick = () => { appRoot.classList.toggle("theater"); applyLang(); };
+    document.getElementById("frBtn").onclick = () => { frOnly = !frOnly; applyLang(); };
     document.getElementById("searchEl").oninput = (e) => { query = e.target.value; renderList(); };
+    document.getElementById("addBtn").onclick = () => document.getElementById("addModal").classList.add("open");
+    document.getElementById("syncBtn").onclick = () => {
+      document.getElementById("tsToken").value = BurraStore.getSyncCfg().token;
+      document.getElementById("syncModal").classList.add("open");
+    };
+    document.getElementById("tsSave").onclick = () => {
+      const c = BurraStore.getSyncCfg(); c.token = document.getElementById("tsToken").value; BurraStore.saveSyncCfg(c); showToast("Token sauvegardé !");
+    };
+    document.getElementById("tsPull").onclick = async () => {
+      userSync = await BurraStore.pullSyncFromGitHub();
+      channels = BurraStore.mergeCatalog(rawCatalog, userSync);
+      renderList(); showToast("☁️ Synchronisé !");
+    };
+    document.getElementById("tSaveBtn").onclick = async () => {
+      const name = document.getElementById("tName").value.trim(); if (!name) return;
+      const country = document.getElementById("tCountry").value;
+      const hlsU = document.getElementById("tHls").value.trim();
+      const ytU = document.getElementById("tYt").value.trim();
+      const sug = BurraStore.autoSuggestMeta(name, country, hlsU, channels);
+      const logo = document.getElementById("tLogo").value.trim() || sug.logo;
+      const id = "custom_" + Date.now();
+      const streams = [];
+      if (hlsU) streams.push({ url: hlsU, format: "hls", source: "Tesla", verified: true });
+      let ytObj = null;
+      if (ytU) {
+        const m = ytU.match(/[?&]v=([a-zA-Z0-9_-]{11})/) || ytU.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+        const vidId = m ? m[1] : null;
+        ytObj = { video_id: vidId, watch_url: ytU, embed_url: vidId ? `https://www.youtube.com/embed/${vidId}?autoplay=1&playsinline=1` : ytU, is_live: true };
+        streams.push({ url: ytU, format: "youtube", source: "Tesla-YT", verified: true });
+      }
+      userSync.custom_channels = [{ id, rank: 1, country, name, short_code: name.slice(0, 4).toUpperCase(), category: `➕ Perso (${country})`, region: country, epg_id: sug.epg, logo, works_in_france: true, streams, youtube: ytObj, is_priority: true, is_custom: true }, ...(userSync.custom_channels || [])];
+      userSync.custom_order = [id, ...(userSync.custom_order || [])];
+      document.getElementById("addModal").classList.remove("open");
+      channels = BurraStore.mergeCatalog(rawCatalog, userSync);
+      renderList();
+      const r = await BurraStore.pushSyncToGitHub(userSync);
+      showToast(r.msg);
+    };
 
-    function stopAll() {
-      if (hls) { hls.destroy(); hls = null; }
-      vid.pause(); vid.removeAttribute("src"); vid.load();
-      yt.src = "about:blank";
-      vid.style.display = "none"; yt.style.display = "none";
+    document.getElementById("voiceBtn").onclick = () => {
+      BurraStore.startVoice((spoken) => {
+        const s = spoken.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        const num = s.match(/\b(\d{1,3})\b/);
+        let target = num ? channels.find(c => c._num === parseInt(num[1], 10)) : null;
+        if (!target) {
+          const clean = s.replace(/\b(mets|met|lance|chaine|poe|canal|pon)\b/g, "").trim();
+          target = channels.find(c => c.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(clean));
+        }
+        if (target) { openChannel(target); showToast(`🎙️ ${target.name}`); }
+        else showToast(`🎙️ ? "${spoken}"`);
+      }, showToast);
+    };
+
+    function stopSlot(idx) {
+      if (hlsInst[idx]) { hlsInst[idx].destroy(); hlsInst[idx] = null; }
+      vids[idx].pause(); vids[idx].removeAttribute("src"); vids[idx].load();
+      yts[idx].src = "about:blank";
+      vids[idx].style.display = "none"; yts[idx].style.display = "none";
     }
-
-    function playHls(url, onFail) {
-      stopAll(); vid.style.display = "block";
+    function playHlsSlot(idx, url, onFail) {
+      stopSlot(idx); vids[idx].style.display = "block";
+      vids[idx].muted = dualMode && (idx !== activeSlot);
       if (window.Hls && Hls.isSupported()) {
-        hls = new Hls({ lowLatencyMode: true });
-        hls.loadSource(url); hls.attachMedia(vid);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => vid.play().catch(() => {}));
-        hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal && onFail) onFail(); });
-      } else if (vid.canPlayType("application/vnd.apple.mpegurl")) {
-        vid.src = url; vid.play().catch(() => {});
-      } else if (onFail) onFail();
+        hlsInst[idx] = new Hls({ lowLatencyMode: true }); hlsInst[idx].loadSource(url); hlsInst[idx].attachMedia(vids[idx]);
+        hlsInst[idx].on(Hls.Events.MANIFEST_PARSED, () => vids[idx].play().catch(() => {}));
+        hlsInst[idx].on(Hls.Events.ERROR, (e, d) => { if (d.fatal && onFail) onFail(); });
+      } else if (vids[idx].canPlayType("application/vnd.apple.mpegurl")) { vids[idx].src = url; vids[idx].play().catch(() => {}); }
+      else if (onFail) onFail();
     }
-
-    function playYt(embed) {
-      stopAll(); yt.style.display = "block"; yt.src = embed;
-    }
+    function playYtSlot(idx, embed) { stopSlot(idx); yts[idx].style.display = "block"; yts[idx].src = embed; }
 
     function openChannel(ch) {
-      current = ch;
-      document.getElementById("nowTitle").textContent = ch.name;
-      document.getElementById("nowSub").textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 Direct FR" : "🛡️ VPN " + (ch.required_vpn || ch.country)}`;
-      const bar = document.getElementById("srcBtns");
-      bar.innerHTML = "";
-      const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
-      hlsList.forEach((s, i) => {
-        const b = document.createElement("button"); b.className = "btn"; b.textContent = `HLS #${i+1}`;
-        b.onclick = () => playHls(s.url); bar.appendChild(b);
-      });
-      if (ch.youtube && ch.youtube.embed_url) {
-        const b = document.createElement("button"); b.className = "btn red"; b.textContent = "▶ YouTube Live";
-        b.onclick = () => playYt(ch.youtube.embed_url); bar.appendChild(b);
-      }
-      if (ch.web_player) {
-        const a = document.createElement("a"); a.className = "btn"; a.href = ch.web_player; a.target = "_blank"; a.textContent = "🌐 Web";
-        bar.appendChild(a);
-      }
-      if (ch.replay_url) {
-        const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.textContent = "🎬 Replay";
-        bar.appendChild(a);
-      }
-      // Bouton Plein écran Tesla Theater via YouTube Redirect
-      const fs = document.createElement("a");
-      fs.className = "btn";
-      fs.href = "https://www.youtube.com/redirect?q=" + encodeURIComponent(window.location.href);
-      fs.textContent = "🚗 Theater Fullscreen";
-      bar.appendChild(fs);
+      const slot = dualMode ? activeSlot : 0;
+      if (slot === 0) currentA = ch; else currentB = ch;
+      badges[slot].textContent = `${slot === 0 ? "A" : "B"} · #${ch._num} ${ch.name}`;
+      document.getElementById("nowTitle").textContent = dualMode && currentA && currentB
+        ? `A: ${currentA.name}  |  B: ${currentB.name}`
+        : `#${ch._num} · ${ch.name}`;
+      document.getElementById("nowSub").textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 FR OK" : "🛡️ VPN " + (ch.required_vpn || ch.country)}`;
 
-      let idx = 0;
+      const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
+      let i = 0;
       const tryNext = () => {
-        if (idx < hlsList.length) playHls(hlsList[idx++].url, tryNext);
-        else if (ch.youtube && ch.youtube.embed_url) playYt(ch.youtube.embed_url);
+        if (i < hlsList.length) playHlsSlot(slot, hlsList[i++].url, tryNext);
+        else if (ch.youtube && ch.youtube.embed_url) playYtSlot(slot, ch.youtube.embed_url);
       };
       tryNext();
+      renderSourceBar();
       renderList();
+    }
+
+    function renderSourceBar() {
+      const ch = (dualMode && activeSlot === 1 ? currentB : currentA) || currentA;
+      const bar = document.getElementById("srcBtns"); bar.innerHTML = "";
+      const mv = document.createElement("button");
+      mv.className = "btn" + (dualMode ? " red" : "");
+      mv.textContent = dualMode ? "📺 2 Flux ON" : "📺 2 Flux";
+      mv.onclick = toggleDualMode;
+      bar.appendChild(mv);
+
+      if (dualMode) {
+        const sw = document.createElement("button"); sw.className = "btn"; sw.textContent = activeSlot === 0 ? "🔊 Son A" : "🔊 Son B";
+        sw.onclick = () => focusSlot(activeSlot === 0 ? 1 : 0); bar.appendChild(sw);
+      }
+
+      if (ch) {
+        const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
+        hlsList.slice(0, 2).forEach((s, i) => {
+          const b = document.createElement("button"); b.className = "btn"; b.textContent = `HLS #${i+1}`;
+          b.onclick = () => playHlsSlot(dualMode ? activeSlot : 0, s.url); bar.appendChild(b);
+        });
+        if (ch.youtube && ch.youtube.embed_url) {
+          const b = document.createElement("button"); b.className = "btn red"; b.textContent = "▶ YT";
+          b.onclick = () => playYtSlot(dualMode ? activeSlot : 0, ch.youtube.embed_url); bar.appendChild(b);
+        }
+        if (ch.replay_url) {
+          const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.textContent = "🎬 Replay"; bar.appendChild(a);
+        }
+      }
+      const fs = document.createElement("a"); fs.className = "btn"; fs.href = "https://www.youtube.com/redirect?q=" + encodeURIComponent(window.location.href); fs.textContent = "🚗 Theater"; bar.appendChild(fs);
     }
 
     function renderPills() {
+      const tr = BurraStore.t();
+      const TABS = [
+        { id: "ALL", label: tr.all }, { id: "ES", label: tr.es }, { id: "PT", label: tr.pt },
+        { id: "FR", label: tr.fr }, { id: "FOOT", label: tr.foot }, { id: "NHL", label: tr.nhl },
+        { id: "CUSTOM", label: tr.custom }, { id: "REPLAY", label: tr.replay }
+      ];
       const el = document.getElementById("pillsEl"); el.innerHTML = "";
       TABS.forEach(t => {
-        const b = document.createElement("button");
-        b.className = "pill" + (tab === t.id ? " active" : "");
-        b.textContent = t.label;
-        b.onclick = () => { tab = t.id; renderPills(); renderList(); };
-        el.appendChild(b);
+        const b = document.createElement("button"); b.className = "pill" + (tab === t.id ? " active" : ""); b.textContent = t.label;
+        b.onclick = () => { tab = t.id; renderPills(); renderList(); }; el.appendChild(b);
       });
     }
 
@@ -220,31 +341,37 @@
       const el = document.getElementById("listEl"); el.innerHTML = "";
       const q = query.trim().toLowerCase();
       if (tab === "REPLAY") {
-        (catalog.replays || []).filter(r => !q || r.name.toLowerCase().includes(q)).forEach(r => {
+        (rawCatalog.replays || []).filter(r => !q || r.name.toLowerCase().includes(q)).forEach(r => {
           const a = document.createElement("a"); a.className = "ch-item"; a.href = r.url; a.target = "_blank"; a.style.textDecoration = "none"; a.style.color = "inherit";
           a.innerHTML = `<div class="logo">${logoHtml(r.logo, r.short_code)}</div><div class="ch-info"><div class="ch-name">${r.name}</div><div class="ch-meta">🎬 ${r.subtitle}</div></div>`;
           el.appendChild(a);
         });
         return;
       }
-      const list = (catalog.channels || []).filter(c => {
-        if (frOnly && !c.works_in_france) return false;
-        if (tab !== "ALL" && c.country !== tab) return false;
-        if (q && !(c.name.toLowerCase().includes(q) || (c.region || "").toLowerCase().includes(q))) return false;
+      channels.filter(c => {
+        if (frOnly && !c.works_in_france && !c.is_custom) return false;
+        if (tab === "CUSTOM" && !c.is_custom) return false;
+        else if (tab !== "ALL" && tab !== "CUSTOM" && c.country !== tab) return false;
+        if (q && !(c.name.toLowerCase().includes(q) || String(c._num) === q)) return false;
         return true;
-      });
-      list.forEach(ch => {
-        const d = document.createElement("div");
-        d.className = "ch-item" + (current && current.id === ch.id ? " active" : "");
+      }).forEach(ch => {
+        const isPlaying = (currentA && currentA.id === ch.id) || (dualMode && currentB && currentB.id === ch.id);
+        const d = document.createElement("div"); d.className = "ch-item" + (isPlaying ? " active" : "");
         d.onclick = () => openChannel(ch);
-        d.innerHTML = `<div class="logo">${logoHtml(ch.logo, ch.short_code)}</div><div class="ch-info"><div class="ch-name">${ch.is_priority ? "★ " : ""}${ch.name}</div><div class="ch-meta">${ch.region || ch.country}${ch.required_vpn ? " · 🛡️ VPN " + ch.required_vpn : ""}</div></div>`;
+        d.innerHTML = `<div class="num-pill">${ch._num}</div><div class="logo">${logoHtml(ch.logo, ch.short_code)}</div><div class="ch-info"><div class="ch-name">${ch.name}</div><div class="ch-meta">${ch.region || ch.country}</div></div>`;
         el.appendChild(d);
       });
     }
 
-    renderPills();
-    fetch(LOCAL_URL + "?t=" + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).catch(() => fetch(RAW_URL).then(r => r.json()))
-      .then(d => { catalog = d; renderList(); if (d.channels && d.channels.length) openChannel(d.channels[0]); });
+    Promise.all([
+      fetch("./data/burratv_catalog.json?t=" + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).catch(() => fetch(RAW_URL).then(r => r.json())),
+      BurraStore.pullSyncFromGitHub()
+    ]).then(([cat, sync]) => {
+      rawCatalog = cat; userSync = sync;
+      channels = BurraStore.mergeCatalog(rawCatalog, userSync);
+      applyLang();
+      if (channels.length) openChannel(channels[0]);
+    });
   </script>
 </body>
 </html>

@@ -4,93 +4,75 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#E50914" />
-  <title>BurraTV v3.0 — Direct ES · PT · FR · Foot EU · NHL &amp; Replay</title>
+  <title>BurraTV v5.0 — Direct ES · PT · FR · Foot EU · NHL · Sync &amp; Replay</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" async></script>
+  <script src="./burra_sync.js"></script>
   <style>
-    :root {
-      --bg: #08080C; --surface: #12121A; --surface-2: #1C1C29;
-      --red: #E50914; --red-bright: #FF2636; --text: #F5F5FA; --muted: #9898AE;
-      --green: #00E676; --amber: #FFB300; --blue: #4C9AFF; --border: #252536;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(8,8,12,0.94); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border); padding: 12px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.3rem; }
-    .brand img { width: 36px; height: 36px; border-radius: 10px; }
-    .brand span { color: var(--red); }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input[type="search"] {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 8px 14px; border-radius: 10px; width: 225px; outline: none;
-    }
-    input[type="search"]:focus { border-color: var(--red); }
-    .btn {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 8px 13px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.84rem;
-      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
-    }
-    .btn:hover { border-color: var(--red); background: var(--surface-2); }
-    .btn.active, .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
-    .cast-btn { width: 38px; height: 38px; padding: 6px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; }
-    main { max-width: 1440px; margin: 0 auto; padding: 16px 18px 60px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .player-section { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
-    .player-stage { position: relative; width: 100%; aspect-ratio: 16/9; max-height: 65vh; background: #000; display: flex; align-items: center; justify-content: center; }
-    video, iframe { width: 100%; height: 100%; border: 0; background: #000; }
-    .status-pill { position: absolute; top: 12px; left: 12px; background: rgba(8,8,12,0.85); border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; }
-    .player-bar { padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); }
-    .now-title { font-size: 1.08rem; font-weight: 900; }
-    .now-sub { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
-    .sources-row { display: flex; flex-wrap: wrap; gap: 7px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px; }
-    .card {
-      background: var(--surface); border: 2px solid var(--border); border-radius: 14px; padding: 12px;
-      cursor: pointer; transition: 0.14s; display: flex; flex-direction: column; gap: 9px; text-decoration: none; color: inherit;
-    }
-    .card:hover { border-color: var(--red-bright); background: var(--surface-2); transform: translateY(-2px); }
-    .card.playing { border-color: var(--red); }
-    .card-top { display: flex; align-items: center; gap: 11px; }
-    .logo-box {
-      width: 50px; height: 50px; border-radius: 11px; background: #F2F4F8;
-      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; padding: 5px;
-      color: #09090D; font-weight: 900; font-size: 0.85rem;
-    }
-    .logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .ch-name { font-weight: 800; font-size: 0.93rem; line-height: 1.25; }
-    .ch-region { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
-    .badge { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
-    .b-fr { background: rgba(0,230,118,0.14); color: var(--green); border: 1px solid rgba(0,230,118,0.35); }
-    .b-vpn { background: rgba(255,179,0,0.14); color: var(--amber); border: 1px solid rgba(255,179,0,0.35); }
-    .b-yt { background: rgba(229,9,20,0.18); color: #ff606a; border: 1px solid rgba(229,9,20,0.45); }
-    .b-rep { background: rgba(76,154,255,0.16); color: #7bb4ff; border: 1px solid rgba(76,154,255,0.4); }
-    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--red); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 800; opacity: 0; transition: 0.25s; pointer-events: none; z-index: 99; }
-    .toast.show { opacity: 1; }
+    :root { --bg:#08080C; --surface:#12121A; --surface-2:#1C1C29; --red:#E50914; --red-b:#FF2636; --text:#F5F5FA; --muted:#9898AE; --green:#00E676; --amber:#FFB300; --blue:#4C9AFF; --border:#252536; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; min-height:100vh; }
+    header { position:sticky; top:0; z-index:40; background:rgba(8,8,12,0.95); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); padding:11px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:9px; font-weight:900; font-size:1.25rem; }
+    .brand img { width:34px; height:34px; border-radius:9px; }
+    .brand span { color:var(--red); }
+    .controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    input, select, textarea { background:var(--bg); border:1px solid var(--border); color:var(--text); padding:8px 11px; border-radius:10px; outline:none; font-family:inherit; }
+    input:focus, textarea:focus { border-color:var(--red); }
+    .btn { background:var(--surface); border:1px solid var(--border); color:var(--text); padding:7px 11px; border-radius:10px; cursor:pointer; font-weight:700; font-size:0.82rem; display:inline-flex; align-items:center; gap:5px; text-decoration:none; }
+    .btn:hover { border-color:var(--red); background:var(--surface-2); }
+    .btn.active, .btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+    .cast-btn { width:36px; height:36px; padding:5px; border-radius:10px; background:var(--surface); border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; }
+    main { max-width:1440px; margin:0 auto; padding:14px 16px 60px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px; }
+    .player-section { background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; margin-bottom:18px; }
+    .player-stage { position:relative; width:100%; aspect-ratio:16/9; max-height:64vh; background:#000; display:flex; align-items:center; justify-content:center; }
+    video, iframe { width:100%; height:100%; border:0; background:#000; }
+    .status-pill { position:absolute; top:12px; left:12px; background:rgba(8,8,12,0.85); border:1px solid var(--border); padding:5px 10px; border-radius:8px; font-size:0.78rem; font-weight:800; }
+    .player-bar { padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--border); }
+    .now-title { font-size:1.05rem; font-weight:900; }
+    .now-sub { color:var(--muted); font-size:0.82rem; margin-top:2px; }
+    .sources-row { display:flex; flex-wrap:wrap; gap:6px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:11px; }
+    .card { background:var(--surface); border:2px solid var(--border); border-radius:14px; padding:11px; cursor:pointer; transition:0.14s; display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; }
+    .card:hover { border-color:var(--red-b); background:var(--surface-2); transform:translateY(-2px); }
+    .card.playing { border-color:var(--red); }
+    .card-top { display:flex; align-items:center; gap:10px; }
+    .logo-box { width:48px; height:48px; border-radius:10px; background:#F2F4F8; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; padding:4px; color:#09090D; font-weight:900; font-size:0.82rem; }
+    .logo-box img { max-width:100%; max-height:100%; object-fit:contain; }
+    .ch-name { font-weight:800; font-size:0.92rem; line-height:1.25; }
+    .ch-region { font-size:0.76rem; color:var(--muted); margin-top:2px; }
+    .badges { display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:space-between; margin-top:auto; }
+    .badge { font-size:0.68rem; font-weight:800; padding:2px 6px; border-radius:5px; }
+    .b-num { background:var(--red); color:#fff; }
+    .b-fr { background:rgba(0,230,118,0.14); color:var(--green); }
+    .b-vpn { background:rgba(255,179,0,0.14); color:var(--amber); }
+    .b-rep { background:rgba(76,154,255,0.16); color:#7bb4ff; }
+    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.78); display:none; align-items:center; justify-content:center; z-index:80; padding:14px; }
+    .modal-bg.open { display:flex; }
+    .modal { background:var(--surface); border:1px solid var(--border); border-radius:16px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:10px; }
+    .modal h3 { font-weight:900; font-size:1.1rem; }
+    .modal label { font-size:0.78rem; color:var(--muted); font-weight:700; display:block; margin-bottom:3px; }
+    .modal input, .modal select { width:100%; }
+    .toast { position:fixed; bottom:20px; right:20px; background:var(--red); color:#fff; padding:10px 16px; border-radius:10px; font-weight:800; opacity:0; transition:0.25s; pointer-events:none; z-index:99; }
+    .toast.show { opacity:1; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <img src="./icon.svg" alt="BurraTV" />
-      BURRA<span>TV</span>
-    </div>
+    <div class="brand"><img src="./icon.svg" alt="BurraTV" />BURRA<span>TV</span></div>
     <div class="controls">
-      <input id="searchInput" type="search" placeholder="Extremadura, TVG, RTP, Foot, NHL..." />
+      <input id="searchInput" type="search" style="width:210px;" />
+      <button id="voiceBtn" class="btn" title="Commande vocale">🎙️</button>
+      <button id="addChBtn" class="btn primary">➕</button>
       <button id="franceToggle" class="btn active">🇫🇷 FR OK</button>
-      <a href="./tesla.html" class="btn">🚗 Mode Tesla 15"</a>
-      <button id="copyM3uBtn" class="btn">📋 M3U</button>
-      <a href="./burratv.m3u" download class="btn">⬇️ M3U8</a>
-      <button class="cast-btn" title="Chromecast">
-        <google-cast-launcher style="width:24px;height:24px;--connected-color:#E50914;--disconnected-color:#FFFFFF;"></google-cast-launcher>
-      </button>
+      <a href="./tesla.html" class="btn">🚗 Tesla 15"</a>
+      <button id="syncModalBtn" class="btn">☁️ Sync</button>
+      <a href="./burratv.m3u" download class="btn">⬇️ M3U</a>
+      <button class="cast-btn" title="Chromecast"><google-cast-launcher style="width:22px;height:22px;--connected-color:#E50914;--disconnected-color:#FFFFFF;"></google-cast-launcher></button>
+      <button id="langBtn" class="btn" title="Langue / Idioma">🇫🇷</button>
     </div>
   </header>
 
@@ -100,18 +82,62 @@
       <div class="player-stage">
         <video id="hlsVideo" controls playsinline autoplay></video>
         <iframe id="ytFrame" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-        <div class="status-pill" id="statusPill">BurraTV v3.0 — Prêt</div>
+        <div class="status-pill" id="statusPill">BurraTV v5.0</div>
       </div>
       <div class="player-bar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v3.0</div>
-          <div class="now-sub" id="nowSub">🇪🇸 Espagne · 🇵🇹 Portugal · 🇫🇷 France · ⚽ Foot Européen · 🏒 NHL · 🎬 Replays</div>
+          <div class="now-title" id="nowTitle">BurraTV v5.0</div>
+          <div class="now-sub" id="nowSub">🇪🇸 ES · 🇵🇹 PT · 🇫🇷 FR · ⚽ Foot EU · 🏒 NHL</div>
         </div>
         <div class="sources-row" id="sourcesRow"></div>
       </div>
     </section>
     <div class="grid" id="mainGrid"></div>
   </main>
+
+  <!-- Modal Ajouter / Modifier chaîne -->
+  <div class="modal-bg" id="editorModal">
+    <div class="modal">
+      <h3 id="edTitle">Ajouter une chaîne</h3>
+      <div><label>Nom *</label><input id="edName" /></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div><label>Pays / Catégorie</label><select id="edCountry"><option value="ES">🇪🇸 ES</option><option value="PT">🇵🇹 PT</option><option value="FR">🇫🇷 FR</option><option value="FOOT">⚽ FOOT</option><option value="NHL">🏒 NHL</option></select></div>
+        <div><label>Auto-VPN</label><select id="edVpn"><option value="">FR OK</option><option value="ES">🛡️ ES</option><option value="PT">🛡️ PT</option><option value="CH">🛡️ CH</option><option value="BE">🛡️ BE</option><option value="UK">🛡️ UK</option><option value="DE">🛡️ DE</option></select></div>
+      </div>
+      <button class="btn" id="autoMetaBtn" style="background:#1E3A5F;justify-content:center;">✨ Auto Logo &amp; Guide EPG</button>
+      <div><label>Flux HLS (.m3u8) / DASH (.mpd)</label><input id="edHls" placeholder="https://.../playlist.m3u8" /></div>
+      <div><label>YouTube Live URL</label><input id="edYt" placeholder="https://www.youtube.com/watch?v=..." /></div>
+      <div><label>Direct Web Officiel</label><input id="edWeb" /></div>
+      <div><label>URL Replay</label><input id="edReplay" /></div>
+      <div><label>URL Logo</label><input id="edLogo" /></div>
+      <div><label>Guide EPG ID</label><input id="edEpg" placeholder="ex: RTP1.pt / La1.es" /></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
+        <button class="btn" id="edDelBtn" style="background:#3A1A1E;display:none;">Suppr.</button>
+        <button class="btn" onclick="closeModals()">Fermer</button>
+        <button class="btn primary" id="edSaveBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sync GitHub -->
+  <div class="modal-bg" id="syncModal">
+    <div class="modal">
+      <h3>☁️ Sync GitHub (TV ↔ Mobile ↔ Web ↔ Tesla)</h3>
+      <p style="font-size:0.8rem;color:var(--muted);">Les chaînes ajoutées ou modifiées sont enregistrées dans <code>docs/data/user_sync.json</code> sur ton dépôt et partagées sur tous tes appareils.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div><label>Owner</label><input id="syOwner" /></div>
+        <div><label>Repo</label><input id="syRepo" /></div>
+      </div>
+      <div><label>GitHub Token (PAT — Contents: Read &amp; Write)</label><input id="syToken" type="password" placeholder="ghp_... ou github_pat_..." /></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn primary" id="sySaveBtn" style="flex:1;justify-content:center;">Enregistrer</button>
+        <button class="btn" id="syPullBtn" style="flex:1;justify-content:center;">⬇️ Pull</button>
+        <button class="btn" id="syPushBtn" style="flex:1;justify-content:center;">⬆️ Push</button>
+      </div>
+      <button class="btn" onclick="closeModals()" style="justify-content:center;">Fermer</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -120,18 +146,10 @@
     }
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-    let catalog = { channels: [], replays: [] };
-    let activeTab = "ALL", franceOnly = true, searchQuery = "", currentChannel = null, hlsInstance = null;
-
-    const TABS = [
-      { id: "ALL", label: "🔥 Tout" },
-      { id: "ES", label: "🇪🇸 Espagne" },
-      { id: "PT", label: "🇵🇹 Portugal" },
-      { id: "FR", label: "🇫🇷 France" },
-      { id: "FOOT", label: "⚽ Foot Européen" },
-      { id: "NHL", label: "🏒 NHL" },
-      { id: "REPLAY", label: "🎬 Replays" }
-    ];
+    let rawCatalog = { channels: [], replays: [] };
+    let userSync = BurraStore.getLocalSync();
+    let channels = [];
+    let activeTab = "ALL", franceOnly = true, searchQuery = "", currentChannel = null, hlsInstance = null, editingId = null;
 
     const videoEl = document.getElementById("hlsVideo"), ytFrame = document.getElementById("ytFrame");
     const statusPill = document.getElementById("statusPill"), nowTitle = document.getElementById("nowTitle");
@@ -139,19 +157,32 @@
     const tabsEl = document.getElementById("countryTabs"), grid = document.getElementById("mainGrid");
     const playerSection = document.getElementById("playerSection");
 
-    function showToast(m) {
-      const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
+    function showToast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2800); }
+    function closeModals() { document.getElementById("editorModal").classList.remove("open"); document.getElementById("syncModal").classList.remove("open"); }
+
+    function applyLangUI() {
+      const tr = BurraStore.t();
+      document.getElementById("langBtn").textContent = tr.flag;
+      document.getElementById("searchInput").placeholder = tr.search;
+      document.getElementById("addChBtn").textContent = tr.addCh;
+      document.getElementById("syncModalBtn").textContent = tr.syncBtn;
+      document.getElementById("franceToggle").textContent = franceOnly ? tr.frOk : tr.withVpn;
+      renderTabs();
+      renderGrid();
     }
 
-    window["__onGCastApiAvailable"] = function(ok) {
-      if (ok && window.cast && window.chrome && window.chrome.cast) {
-        cast.framework.CastContext.getInstance().setOptions({
-          receiverApplicationId: chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APPLICATION_ID,
-          autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
-        });
-      }
+    document.getElementById("langBtn").onclick = () => {
+      const order = ["fr", "pt", "es"];
+      const next = order[(order.indexOf(BurraStore.getLang()) + 1) % order.length];
+      BurraStore.setLang(next);
+      applyLangUI();
+      showToast(`${BurraStore.t().flag} ${BurraStore.t().name}`);
     };
+
+    function rebuildMerged() {
+      channels = BurraStore.mergeCatalog(rawCatalog, userSync);
+      renderGrid();
+    }
 
     function stopPlayers() {
       if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
@@ -174,37 +205,37 @@
     function playYt(ch) {
       stopPlayers();
       const emb = ch.youtube && ch.youtube.embed_url;
-      if (!emb) { statusPill.textContent = "Ouvre Direct Web ou Replay"; return; }
+      if (!emb) { statusPill.textContent = "Direct Web / Replay"; return; }
       ytFrame.style.display = "block"; ytFrame.src = emb; statusPill.textContent = "LIVE · YOUTUBE";
     }
 
     function selectChannel(ch) {
       currentChannel = ch;
-      nowTitle.textContent = ch.name;
-      nowSub.textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 Direct France" : "🛡️ Auto-VPN " + (ch.required_vpn || ch.country)}`;
+      nowTitle.textContent = `#${ch._num} · ${ch.name}`;
+      nowSub.textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 FR OK" : "🛡️ VPN " + (ch.required_vpn || ch.country)}`;
       sourcesRow.innerHTML = "";
       const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
       hlsList.forEach((s, i) => {
-        const b = document.createElement("button"); b.className = "btn"; b.textContent = `📡 HLS #${i+1}`;
+        const b = document.createElement("button"); b.className = "btn"; b.textContent = `HLS #${i+1}`;
         b.onclick = () => playHls(s.url); sourcesRow.appendChild(b);
       });
       if (ch.youtube && ch.youtube.embed_url) {
-        const b = document.createElement("button"); b.className = "btn primary"; b.textContent = "▶️ YouTube Live";
+        const b = document.createElement("button"); b.className = "btn primary"; b.textContent = "▶ YouTube";
         b.onclick = () => playYt(ch); sourcesRow.appendChild(b);
       }
       if (ch.web_player) {
-        const a = document.createElement("a"); a.className = "btn"; a.href = ch.web_player; a.target = "_blank"; a.textContent = "🌐 Direct Web";
-        sourcesRow.appendChild(a);
+        const a = document.createElement("a"); a.className = "btn"; a.href = ch.web_player; a.target = "_blank"; a.textContent = "🌐 Web"; sourcesRow.appendChild(a);
       }
       if (ch.replay_url) {
-        const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.textContent = "🎬 Replay";
-        sourcesRow.appendChild(a);
+        const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.textContent = "🎬 Replay"; sourcesRow.appendChild(a);
       }
+      const ed = document.createElement("button"); ed.className = "btn"; ed.textContent = "✏️"; ed.onclick = () => openEditor(ch);
+      sourcesRow.appendChild(ed);
+
       let idx = 0;
       const tryNext = () => {
         if (idx < hlsList.length) playHls(hlsList[idx++].url, tryNext);
         else if (ch.youtube && ch.youtube.embed_url) playYt(ch);
-        else statusPill.textContent = "Utilise Direct Web ou Replay ci-dessous";
       };
       tryNext();
       renderGrid();
@@ -212,6 +243,12 @@
     }
 
     function renderTabs() {
+      const tr = BurraStore.t();
+      const TABS = [
+        { id: "ALL", label: tr.all }, { id: "ES", label: tr.es }, { id: "PT", label: tr.pt },
+        { id: "FR", label: tr.fr }, { id: "FOOT", label: tr.foot }, { id: "NHL", label: tr.nhl },
+        { id: "CUSTOM", label: tr.custom }, { id: "REPLAY", label: tr.replay }
+      ];
       tabsEl.innerHTML = "";
       TABS.forEach(t => {
         const b = document.createElement("button");
@@ -232,43 +269,160 @@
       grid.innerHTML = "";
       if (activeTab === "REPLAY") {
         playerSection.style.display = "none";
-        (catalog.replays || []).filter(r => !q || r.name.toLowerCase().includes(q) || r.subtitle.toLowerCase().includes(q)).forEach(r => {
-          const a = document.createElement("a"); a.className = "card"; a.href = r.url; a.target = "_blank"; a.rel = "noopener";
-          a.innerHTML = `<div class="card-top"><div class="logo-box">${logoMarkup(r.logo, r.short_code)}</div><div><div class="ch-name">${r.name}</div><div class="ch-region">${r.subtitle}</div></div></div><div class="badges"><span class="badge b-rep">🎬 REPLAY ${r.country}</span></div>`;
+        (rawCatalog.replays || []).filter(r => !q || r.name.toLowerCase().includes(q)).forEach(r => {
+          const a = document.createElement("a"); a.className = "card"; a.href = r.url; a.target = "_blank";
+          a.innerHTML = `<div class="card-top"><div class="logo-box">${logoMarkup(r.logo, r.short_code)}</div><div><div class="ch-name">${r.name}</div><div class="ch-region">${r.subtitle}</div></div></div><div class="badges"><span class="badge b-rep">🎬 ${r.country}</span></div>`;
           grid.appendChild(a);
         });
         return;
       }
       playerSection.style.display = "block";
-      (catalog.channels || []).filter(c => {
-        if (franceOnly && !c.works_in_france) return false;
-        if (activeTab !== "ALL" && c.country !== activeTab) return false;
-        if (q && !(c.name.toLowerCase().includes(q) || (c.region || "").toLowerCase().includes(q))) return false;
+      channels.filter(c => {
+        if (franceOnly && !c.works_in_france && !c.is_custom) return false;
+        if (activeTab === "CUSTOM" && !c.is_custom && !(userSync.channel_overrides || {})[c.id]) return false;
+        else if (activeTab !== "ALL" && activeTab !== "CUSTOM" && c.country !== activeTab) return false;
+        if (q && !(c.name.toLowerCase().includes(q) || String(c._num) === q || (c.region || "").toLowerCase().includes(q))) return false;
         return true;
       }).forEach(ch => {
         const card = document.createElement("div");
         card.className = "card" + (currentChannel && currentChannel.id === ch.id ? " playing" : "");
         card.onclick = () => selectChannel(ch);
-        card.innerHTML = `<div class="card-top"><div class="logo-box">${logoMarkup(ch.logo, ch.short_code)}</div><div><div class="ch-name">${ch.is_priority ? "★ " : ""}${ch.name}</div><div class="ch-region">${ch.region || ch.country}</div></div></div><div class="badges"><span class="badge ${ch.works_in_france ? "b-fr" : "b-vpn"}">${ch.works_in_france ? "FR OK" : "VPN " + (ch.required_vpn || ch.country)}</span>${ch.youtube ? '<span class="badge b-yt">YT</span>' : ""}${ch.replay_url ? '<span class="badge b-rep">REPLAY</span>' : ""}</div>`;
+        card.innerHTML = `
+          <div class="card-top"><div class="logo-box">${logoMarkup(ch.logo, ch.short_code)}</div><div><div class="ch-name">${ch.name}</div><div class="ch-region">${ch.region || ch.country}</div></div></div>
+          <div class="badges">
+            <div style="display:flex;gap:4px;">
+              <span class="badge b-num">${ch._num}</span>
+              <span class="badge ${ch.works_in_france ? "b-fr" : "b-vpn"}">${ch.works_in_france ? "FR" : "🛡️" + (ch.required_vpn || ch.country)}</span>
+            </div>
+            <button class="btn" style="padding:2px 7px;font-size:0.72rem;" onclick="event.stopPropagation();openEditorById('${ch.id}')">✏️</button>
+          </div>`;
         grid.appendChild(card);
       });
     }
 
-    document.getElementById("franceToggle").onclick = (e) => {
-      franceOnly = !franceOnly;
-      e.target.classList.toggle("active", franceOnly);
-      e.target.textContent = franceOnly ? "🇫🇷 FR OK" : "🌍 + VPN";
-      renderGrid();
-    };
-    document.getElementById("searchInput").oninput = (e) => { searchQuery = e.target.value; renderGrid(); };
-    document.getElementById("copyM3uBtn").onclick = () => {
-      const u = "https://SupperFredo.github.io/BurraTV/burratv.m3u";
-      navigator.clipboard.writeText(u).then(() => showToast("Lien M3U copié !"), () => showToast(u));
+    function openEditorById(id) {
+      const ch = channels.find(c => c.id === id);
+      if (ch) openEditor(ch);
+    }
+
+    function openEditor(ch) {
+      const tr = BurraStore.t();
+      editingId = ch ? ch.id : null;
+      document.getElementById("edTitle").textContent = ch ? tr.editorEdit : tr.editorAdd;
+      document.getElementById("edName").value = ch ? ch.name : "";
+      document.getElementById("edCountry").value = ch ? ch.country : "ES";
+      document.getElementById("edVpn").value = (ch && !ch.works_in_france) ? (ch.required_vpn || ch.country) : "";
+      document.getElementById("edHls").value = ch ? ((ch.streams || []).find(s => s.format === "hls" || s.format === "dash")?.url || "") : "";
+      document.getElementById("edYt").value = ch && ch.youtube ? (ch.youtube.watch_url || "") : "";
+      document.getElementById("edWeb").value = ch ? (ch.web_player || "") : "";
+      document.getElementById("edReplay").value = ch ? (ch.replay_url || "") : "";
+      document.getElementById("edLogo").value = ch ? (ch.logo || "") : "";
+      document.getElementById("edEpg").value = ch ? (ch.epg_id || "") : "";
+      document.getElementById("edDelBtn").style.display = ch ? "inline-flex" : "none";
+      document.getElementById("editorModal").classList.add("open");
+    }
+
+    document.getElementById("addChBtn").onclick = () => openEditor(null);
+    document.getElementById("autoMetaBtn").onclick = () => {
+      const sug = BurraStore.autoSuggestMeta(
+        document.getElementById("edName").value,
+        document.getElementById("edCountry").value,
+        document.getElementById("edWeb").value || document.getElementById("edHls").value,
+        channels
+      );
+      if (sug.logo) document.getElementById("edLogo").value = sug.logo;
+      if (sug.epg) document.getElementById("edEpg").value = sug.epg;
+      showToast("✨ Logo & EPG détectés !");
     };
 
-    renderTabs();
-    fetch("./data/burratv_catalog.json?t=" + Date.now()).then(r => r.json()).then(d => {
-      catalog = d; renderGrid(); if (d.channels && d.channels.length) selectChannel(d.channels[0]);
+    document.getElementById("edSaveBtn").onclick = async () => {
+      const name = document.getElementById("edName").value.trim();
+      if (!name) return;
+      const country = document.getElementById("edCountry").value;
+      const vpn = document.getElementById("edVpn").value || null;
+      const hls = document.getElementById("edHls").value.trim();
+      const yt = document.getElementById("edYt").value.trim();
+      const web = document.getElementById("edWeb").value.trim();
+      const rep = document.getElementById("edReplay").value.trim();
+      const logo = document.getElementById("edLogo").value.trim();
+      const epg = document.getElementById("edEpg").value.trim();
+
+      const streams = [];
+      if (hls) streams.push({ url: hls, format: hls.includes(".mpd") ? "dash" : "hls", source: "Custom", verified: true });
+      let ytObj = null;
+      if (yt) {
+        const m = yt.match(/[?&]v=([a-zA-Z0-9_-]{11})/) || yt.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+        const vid = m ? m[1] : null;
+        ytObj = { video_id: vid, watch_url: yt, embed_url: vid ? `https://www.youtube.com/embed/${vid}?autoplay=1&playsinline=1` : yt, is_live: true };
+        streams.push({ url: yt, format: "youtube", source: "Custom-YT", verified: true });
+      }
+
+      const existing = editingId ? channels.find(c => c.id === editingId) : null;
+      if (!existing || existing.is_custom) {
+        const id = existing ? existing.id : ("custom_" + Date.now());
+        const obj = { id, rank: 1, country, required_vpn: vpn, name, short_code: name.slice(0, 4).toUpperCase(), category: `➕ Perso (${country})`, region: country, epg_id: epg, logo, web_player: web, replay_url: rep, works_in_france: !vpn, geo_es: !!vpn, streams, youtube: ytObj, is_priority: true, is_custom: true };
+        userSync.custom_channels = [obj, ...(userSync.custom_channels || []).filter(c => c.id !== id)];
+        if (!existing) userSync.custom_order = [id, ...(userSync.custom_order || []).filter(x => x !== id)];
+      } else {
+        userSync.channel_overrides = userSync.channel_overrides || {};
+        userSync.channel_overrides[existing.id] = { name, country, logo, epg_id: epg, web_player: web, replay_url: rep, required_vpn: vpn, works_in_france: !vpn, streams: streams.length ? streams : existing.streams, youtube: ytObj || existing.youtube };
+      }
+      closeModals();
+      rebuildMerged();
+      const r = await BurraStore.pushSyncToGitHub(userSync);
+      showToast(r.msg);
+    };
+
+    document.getElementById("edDelBtn").onclick = async () => {
+      if (!editingId) return;
+      const existing = channels.find(c => c.id === editingId);
+      if (existing && existing.is_custom) userSync.custom_channels = (userSync.custom_channels || []).filter(c => c.id !== editingId);
+      else userSync.hidden_ids = [...new Set([...(userSync.hidden_ids || []), editingId])];
+      closeModals();
+      rebuildMerged();
+      const r = await BurraStore.pushSyncToGitHub(userSync);
+      showToast(r.msg);
+    };
+
+    document.getElementById("syncModalBtn").onclick = () => {
+      const cfg = BurraStore.getSyncCfg();
+      document.getElementById("syOwner").value = cfg.owner;
+      document.getElementById("syRepo").value = cfg.repo;
+      document.getElementById("syToken").value = cfg.token;
+      document.getElementById("syncModal").classList.add("open");
+    };
+    document.getElementById("sySaveBtn").onclick = () => {
+      BurraStore.saveSyncCfg({ owner: document.getElementById("syOwner").value, repo: document.getElementById("syRepo").value, branch: "main", token: document.getElementById("syToken").value });
+      showToast("Config Sync enregistrée !");
+    };
+    document.getElementById("syPullBtn").onclick = async () => { userSync = await BurraStore.pullSyncFromGitHub(); rebuildMerged(); showToast("☁️ Synchronisé !"); };
+    document.getElementById("syPushBtn").onclick = async () => { const r = await BurraStore.pushSyncToGitHub(userSync); showToast(r.msg); };
+
+    document.getElementById("voiceBtn").onclick = () => {
+      BurraStore.startVoice((spoken) => {
+        const s = spoken.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        const num = s.match(/\b(\d{1,3})\b/);
+        let target = num ? channels.find(c => c._num === parseInt(num[1], 10)) : null;
+        if (!target) {
+          const clean = s.replace(/\b(mets|met|lance|chaine|poe|canal|pon)\b/g, "").trim();
+          target = channels.find(c => c.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(clean));
+        }
+        if (target) { selectChannel(target); showToast(`🎙️ ${target.name}`); }
+        else showToast(`🎙️ ? "${spoken}"`);
+      }, showToast);
+    };
+
+    document.getElementById("franceToggle").onclick = () => { franceOnly = !franceOnly; applyLangUI(); };
+    document.getElementById("searchInput").oninput = (e) => { searchQuery = e.target.value; renderGrid(); };
+
+    Promise.all([
+      fetch("./data/burratv_catalog.json?t=" + Date.now()).then(r => r.json()),
+      BurraStore.pullSyncFromGitHub()
+    ]).then(([cat, sync]) => {
+      rawCatalog = cat; userSync = sync;
+      applyLangUI();
+      rebuildMerged();
+      if (channels.length) selectChannel(channels[0]);
     });
   </script>
 </body>
