@@ -1,4 +1,4 @@
-name: BurraTV v3.0 — Direct Release APK, Auto-VPN & Auto-Update (SupperFredo)
+name: BurraTV v8.3 — Auto-Release APK (Traduction Audio IA Directe Gemini 3.8 · Panneau Réglages Trad)
 
 on:
   schedule:
@@ -14,9 +14,9 @@ on:
           - apk_only
           - catalog_only
       version_name:
-        description: "Numéro de version APK (ex: 3.0.0)"
+        description: "Numéro de version APK (ex: 8.3.0)"
         required: false
-        default: "3.0.0"
+        default: "8.3.0"
   push:
     branches: [main, master]
     paths:
@@ -24,6 +24,7 @@ on:
       - "debug.keystore"
       - "debug_keystore.zip"
       - "core/**"
+      - "docs/data/user_sync.json"
       - ".github/workflows/**"
 
 concurrency:
@@ -35,7 +36,7 @@ permissions:
 
 jobs:
   update-catalog:
-    name: 1. Auto-Update ES · PT · FR · Foot EU · NHL · Replays & Tesla
+    name: 1. Auto-Update Chaînes + 67 Sources Replays + ARTE VOD + M3U + Tesla
     if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'apk_only'
     runs-on: ubuntu-latest
     steps:
@@ -45,13 +46,17 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
 
-      - name: Extraire core/ et docs/ depuis latest.zip
+      - name: Extraire core/ et docs/ (en préservant user_sync.json)
         run: |
           if [ -f "latest.zip" ]; then
-            echo "Extraction de core/ et docs/ depuis latest.zip..."
+            if [ -f "docs/data/user_sync.json" ]; then
+              cp docs/data/user_sync.json /tmp/user_sync_backup.json
+            fi
             unzip -oq latest.zip "core/*" "docs/*" -d .
+            if [ -f "/tmp/user_sync_backup.json" ]; then
+              cp /tmp/user_sync_backup.json docs/data/user_sync.json
+            fi
           fi
-          ls -la core/ docs/
 
       - name: Setup Python 3.11
         uses: actions/setup-python@v5
@@ -64,13 +69,13 @@ jobs:
       - name: Générer burratv_catalog.json & burratv.m3u
         run: python core/build_catalog.py
 
-      - name: Publier docs/ (Web PWA + Tesla 15" + M3U + JSON)
+      - name: Publier docs/ et core/ sur GitHub
         run: |
           git config user.name "BurraTV Bot"
           git config user.email "bot@burratv.local"
           git add docs/ core/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update BurraTV v3.0 catalog (ES, PT, FR, Foot EU, NHL, Replays)"
+            git commit -m "chore: update BurraTV v8.3 catalog, 67 replay sources & M3U"
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
@@ -78,16 +83,17 @@ jobs:
           fi
 
   build-apk:
-    name: 2. Build APK Universel v3.0 (Auto-VPN FastestVPN) & Direct Release
+    name: 2. Build APK Universel v8.3 & Auto-Release (gh release create)
     needs: [update-catalog]
     if: |
       always() &&
       (needs.update-catalog.result == 'success' || needs.update-catalog.result == 'skipped') &&
       github.event_name != 'schedule' &&
+      !contains(github.event.head_commit.message, 'sync:') &&
       (github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'catalog_only')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (dernière version)
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
@@ -115,7 +121,7 @@ jobs:
             exit 1
           fi
 
-      - name: Synchroniser le catalogue frais (prioritaires + replays) dans l'APK
+      - name: Synchroniser le catalogue frais (prioritaires + 150 replays natifs) dans l'APK
         run: |
           if [ -f "docs/data/burratv_catalog.json" ]; then
             python3 - <<'PY'
@@ -124,10 +130,10 @@ jobs:
           data = json.loads(Path("docs/data/burratv_catalog.json").read_text(encoding="utf-8"))
           prios = [c for c in data.get("channels", []) if c.get("is_priority")]
           data["channels"] = prios[:70] if prios else data.get("channels", [])[:70]
+          data["replay_videos"] = data.get("replay_videos", [])[:150]
           out = Path("_build/android/app/src/main/assets/burratv_fallback.json")
           out.parent.mkdir(parents=True, exist_ok=True)
           out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-          print("Fallback embarqué synchronisé :", len(data["channels"]), "chaînes +", len(data.get("replays", [])), "replays")
           PY
           fi
 
@@ -166,13 +172,13 @@ jobs:
             exit 1
           fi
 
-      - name: Compiler l'APK Universel BurraTV v3.0 (Sony armv7 + Mobile arm64 + WireGuard)
+      - name: Compiler l'APK Universel BurraTV v8.3
         working-directory: _build/android
         env:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
           BRANCH: ${{ github.ref_name }}
-          VER: ${{ github.event.inputs.version_name || '3.0.0' }}
+          VER: ${{ github.event.inputs.version_name || '8.3.0' }}
         run: |
           PAGES_URL="https://${OWNER}.github.io/${REPO}/data/burratv_catalog.json"
           RAW_URL="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/docs/data/burratv_catalog.json"
@@ -185,12 +191,12 @@ jobs:
             -PBURRA_KEY_PASS="${KEY_PASS}" \
             --no-daemon --stacktrace
 
-      - name: Direct Release via gh release create (0 Mo quota Artifacts)
+      - name: Auto-Release via gh release create (0 Mo quota Artifacts)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
-          VER: ${{ github.event.inputs.version_name || '3.0.0' }}
+          VER: ${{ github.event.inputs.version_name || '8.3.0' }}
         run: |
           mkdir -p dist
           cp _build/android/app/build/outputs/apk/debug/app-debug.apk "dist/BurraTV-latest.apk"
@@ -200,20 +206,23 @@ jobs:
           if [ -f "docs/burratv.m3u" ]; then FILES+=("docs/burratv.m3u"); elif [ -f "_build/docs/burratv.m3u" ]; then FILES+=("_build/docs/burratv.m3u"); fi
 
           cat <<EOF > release_notes.md
-          ## 🫏📺 BurraTV v${VER} — Auto-VPN FastestVPN · Foot Européen · NHL · Tesla 15"
+          ## 🫏📺 BurraTV v${VER} — Traduction Audio IA Directe (ExoPlayer PCM → Gemini 3.8 Flash) & Panneau Réglages Traduction
 
-          - **🛡️ Auto-VPN FastestVPN intégré (WireGuard natif + Proxy SOCKS5)** : se connecte automatiquement sur le bon pays (CH, BE, ES, UK, PT, DE, IE, IT) et **se désactive tout seul** sur les chaînes Direct FR ou en quittant le lecteur.
-          - **⚽ Tout le Foot Européen + 🏒 NHL** : Ligue des Champions, Europa League, Conference League, Liga Portugal, Premier League / FA Cup, LaLiga, Serie A, Bundesliga & NHL.
-          - **📅 Guide TV EPG auto-actualisé (toutes les 2h)** + **🎬 28 portails Replays officiels**.
-          - **🚗 Mode Tesla 15"** : https://${OWNER}.github.io/${REPO}/tesla.html
-          - **🌐 BurraTV Web / PWA** : https://${OWNER}.github.io/${REPO}/
-          - **📋 Playlist M3U8** : https://${OWNER}.github.io/${REPO}/burratv.m3u
+          - **🎙️ Vraie Traduction Audio IA en direct (marche sur FIFA+ et TOUS les flux sans sous-titres !)** :
+            - Nouveau **`LiveAudioTapProcessor`** branché directement dans le pipeline audio ExoPlayer (capture numérique PCM 16 kHz WAV **sans micro et sans bruit ambiant**, compatible écouteurs & Sony Bravia TV) → envoi direct à **Gemini 3.8 Flash** avec auto-guérison anti-404.
+          - **⚙️ Panneau Complet de Réglages Traduction** en appuyant sur **`🤖 Trad ⚙`** dans le lecteur :
+            - ON/OFF global + **Forcer sur cette chaîne**
+            - Choix du mode (`✨ Auto Audio IA + CC`, `🎙️ Audio IA`, `💬 Sous-titres CC`)
+            - Choix de la langue cible (`Auto`, `🇫🇷 FR`, `🇵🇹 PT`, `🇪🇸 ES`, `🇬🇧 EN`)
+            - Langues exclues de la trad auto (`🇪🇸 ES`, `🇵🇹 PT`, `🇫🇷 FR` cochées par défaut)
+            - Cadence Audio IA (`4s` / `6s` / `10s`), Taille police (`S` / `M` / `L`) & diagnostic temps réel !
+          - **📐 Barre haute du lecteur portrait réparée** : le nom de chaîne, la qualité et l'horloge restent toujours visibles.
           EOF
 
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest 2>/dev/null || true
 
           gh release create latest "${FILES[@]}" \
-            --title "BurraTV v${VER} — Auto-VPN FastestVPN · Foot EU · NHL · Tesla" \
+            --title "BurraTV v${VER} — Traduction Audio IA Directe Gemini 3.8 · Panneau Traduction" \
             --notes-file release_notes.md \
             --latest
