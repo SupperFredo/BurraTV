@@ -702,16 +702,13 @@ def build() -> None:
                 p.get("youtube_handle"),
                 p.get("youtube_exclude_keywords")
             )
-            # RÈGLE STRICTE : n'ajouter YouTube Live QUE si un vrai direct actif (video_id 11 car.) existe !
-            if yt_info and yt_info.get("is_live") and yt_info.get("video_id"):
+            if yt_info and yt_info.get("watch_url"):
                 yt_streams.append({
                     "url": yt_info["watch_url"],
                     "format": "youtube",
                     "source": "YouTube-Official",
-                    "verified": True,
+                    "verified": bool(yt_info.get("is_live")),
                 })
-            else:
-                yt_info = None
 
         hls_candidates = dedupe_streams(
             [s for s in (live_discovered + fallback_streams) if s["format"] in ("hls", "dash")]
@@ -757,8 +754,6 @@ def build() -> None:
             "streams": ordered_streams,
             "youtube": yt_info,
             "is_priority": True,
-            "requires_account": bool(p.get("requires_account", False)),
-            "account_group_id": p.get("account_group_id") or "",
         })
 
     for key, item in merged_map.items():
@@ -808,7 +803,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "8.5.0",
+        "version": "8.1.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
