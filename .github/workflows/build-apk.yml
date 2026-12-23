@@ -1,4 +1,4 @@
-name: BurraTV v8.3 — Auto-Release APK (Traduction Audio IA Directe Gemini 3.8 · Panneau Réglages Trad)
+name: BurraTV v9.0 — Auto-Release APK (Doublage Vocal IA · Replays par Groupe · 24 Comptes Sport · Guide 48h)
 
 on:
   schedule:
@@ -14,9 +14,9 @@ on:
           - apk_only
           - catalog_only
       version_name:
-        description: "Numéro de version APK (ex: 8.3.0)"
+        description: "Numéro de version APK (ex: 9.0.0)"
         required: false
-        default: "8.3.0"
+        default: "9.0.0"
   push:
     branches: [main, master]
     paths:
@@ -75,7 +75,7 @@ jobs:
           git config user.email "bot@burratv.local"
           git add docs/ core/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update BurraTV v8.3 catalog, 67 replay sources & M3U"
+            git commit -m "chore: update BurraTV v9.0 catalog, replays & M3U"
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
@@ -83,7 +83,7 @@ jobs:
           fi
 
   build-apk:
-    name: 2. Build APK Universel v8.3 & Auto-Release (gh release create)
+    name: 2. Build APK Universel v9.0 & Auto-Release (gh release create)
     needs: [update-catalog]
     if: |
       always() &&
@@ -172,13 +172,13 @@ jobs:
             exit 1
           fi
 
-      - name: Compiler l'APK Universel BurraTV v8.3
+      - name: Compiler l'APK Universel BurraTV v9.0
         working-directory: _build/android
         env:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
           BRANCH: ${{ github.ref_name }}
-          VER: ${{ github.event.inputs.version_name || '8.3.0' }}
+          VER: ${{ github.event.inputs.version_name || '9.0.0' }}
         run: |
           PAGES_URL="https://${OWNER}.github.io/${REPO}/data/burratv_catalog.json"
           RAW_URL="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/docs/data/burratv_catalog.json"
@@ -196,7 +196,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
-          VER: ${{ github.event.inputs.version_name || '8.3.0' }}
+          VER: ${{ github.event.inputs.version_name || '9.0.0' }}
         run: |
           mkdir -p dist
           cp _build/android/app/build/outputs/apk/debug/app-debug.apk "dist/BurraTV-latest.apk"
@@ -206,23 +206,20 @@ jobs:
           if [ -f "docs/burratv.m3u" ]; then FILES+=("docs/burratv.m3u"); elif [ -f "_build/docs/burratv.m3u" ]; then FILES+=("_build/docs/burratv.m3u"); fi
 
           cat <<EOF > release_notes.md
-          ## 🫏📺 BurraTV v${VER} — Traduction Audio IA Directe (ExoPlayer PCM → Gemini 3.8 Flash) & Panneau Réglages Traduction
+          ## 🫏📺 BurraTV v${VER} — Doublage Vocal IA · Replays par Groupe (TF1+, M6+, france.tv) · 24 Comptes Sport · Guide 48h Réparé
 
-          - **🎙️ Vraie Traduction Audio IA en direct (marche sur FIFA+ et TOUS les flux sans sous-titres !)** :
-            - Nouveau **`LiveAudioTapProcessor`** branché directement dans le pipeline audio ExoPlayer (capture numérique PCM 16 kHz WAV **sans micro et sans bruit ambiant**, compatible écouteurs & Sony Bravia TV) → envoi direct à **Gemini 3.8 Flash** avec auto-guérison anti-404.
-          - **⚙️ Panneau Complet de Réglages Traduction** en appuyant sur **`🤖 Trad ⚙`** dans le lecteur :
-            - ON/OFF global + **Forcer sur cette chaîne**
-            - Choix du mode (`✨ Auto Audio IA + CC`, `🎙️ Audio IA`, `💬 Sous-titres CC`)
-            - Choix de la langue cible (`Auto`, `🇫🇷 FR`, `🇵🇹 PT`, `🇪🇸 ES`, `🇬🇧 EN`)
-            - Langues exclues de la trad auto (`🇪🇸 ES`, `🇵🇹 PT`, `🇫🇷 FR` cochées par défaut)
-            - Cadence Audio IA (`4s` / `6s` / `10s`), Taille police (`S` / `M` / `L`) & diagnostic temps réel !
-          - **📐 Barre haute du lecteur portrait réparée** : le nom de chaîne, la qualité et l'horloge restent toujours visibles.
+          - **🔊 Traduction Vocale (Doublage TTS) + Audio IA Réparé** :
+            - Fix PCM16/PCM_FLOAT dans ExoPlayer + suppression du faux blocage « Direct FR » sur les chaînes sportives étrangères (FIFA+, UEFA, Red Bull, BBC, ZDF, NHL...).
+            - Nouveau **`LiveVoiceDubber`** (TextToSpeech) qui **parle la traduction en direct** en baissant automatiquement le volume TV à 22 % pendant la phrase, avec bouton **`🔊 Tester voix`** et réglage de vitesse dans **`🤖 Trad ⚙`**.
+          - **🎬 Replays repensés PAR GROUPE DE CHAÎNES** : fini le mélange ! Choisis **TF1+**, **M6+**, **france.tv** (logo réparé !), **ARTE.tv**, **Extremadura**, **TVG**, **Canal Sur**, **RTVE**, **Atresplayer**, **Mitele**, **RTP**, **SIC**, **TVI**, **Foot EU**, **NHL**, **F1** → ouvre tout le catalogue complet (DRM + Auto-Login `🔑`) ou les vidéos directes du groupe.
+          - **🔐 24 Comptes Diffuseurs & Sport** : ajout de **beIN SPORTS France**, **Sport TV Portugal**, **Canal+ / myCANAL**, **DAZN**, **RMC Sport**, **Eurosport / Max**, **RTS Play (CH)**, **RTBF Auvio (BE)**, **RTL Play (BE)**, **Movistar Plus+**, **Prime Video**, **NHL.tv** !
+          - **📅 Guide TV 48h corrigé** : `Ce soir (20h+)` et `Demain` ne restent plus bloqués sur les cartes LIVE (avec bouton 1-clic pour voir toute la soirée FR/ES/PT + nouvelle source `xmltvfr.fr`).
           EOF
 
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest 2>/dev/null || true
 
           gh release create latest "${FILES[@]}" \
-            --title "BurraTV v${VER} — Traduction Audio IA Directe Gemini 3.8 · Panneau Traduction" \
+            --title "BurraTV v${VER} — Doublage Vocal IA · Replays par Groupe · 24 Comptes Sport" \
             --notes-file release_notes.md \
             --latest
