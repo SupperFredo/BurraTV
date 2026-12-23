@@ -352,10 +352,57 @@ def dedupe_streams(streams: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
+from urllib.parse import urlparse
+
+_LOGO_CHECK_CACHE: Dict[str, bool] = {}
+
+def check_logo_alive(url: str) -> bool:
+    if not url or not url.startswith("http"):
+        return False
+    if url in _LOGO_CHECK_CACHE:
+        return _LOGO_CHECK_CACHE[url]
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=5, stream=True, allow_redirects=True)
+        ctype = (r.headers.get("Content-Type") or "").lower()
+        ok = r.status_code == 200 and ("image" in ctype or url.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".svg")))
+        r.close()
+        _LOGO_CHECK_CACHE[url] = ok
+        return ok
+    except Exception:
+        _LOGO_CHECK_CACHE[url] = False
+        return False
+
+def favicon_for_url(web_url: str) -> str:
+    if not web_url or not web_url.startswith("http"):
+        return ""
+    try:
+        host = urlparse(web_url).netloc
+        if host:
+            return f"https://www.google.com/s2/favicons?sz=128&domain={host}"
+    except Exception:
+        pass
+    return ""
+
+def pick_best_verified_logo(candidates: List[str], web_url: str = "") -> str:
+    clean = []
+    seen = set()
+    for c in candidates:
+        u = (c or "").strip()
+        if u.startswith("http") and u not in seen and "tdtchannels.com/images/tv/" not in u:
+            seen.add(u)
+            clean.append(u)
+    for u in clean:
+        if check_logo_alive(u):
+            return u
+    fav = favicon_for_url(web_url)
+    if fav:
+        return fav
+    return clean[0] if clean else ""
+
 def prefer_logo(current: str, candidate: str) -> str:
-    if not candidate or not candidate.startswith("http"):
+    if not candidate or not candidate.startswith("http") or "tdtchannels.com/images/tv/" in candidate:
         return current
-    if not current:
+    if not current or "tdtchannels.com/images/tv/" in current:
         return candidate
     if "wikimedia.org" in current and "wikimedia.org" not in candidate:
         return candidate
@@ -453,6 +500,8 @@ def build() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     priorities = json.loads(PRIORITY_FILE.read_text(encoding="utf-8"))
     replays = json.loads(REPLAYS_FILE.read_text(encoding="utf-8"))
+    for rp in replays:
+        rp["logo"] = pick_best_verified_logo([rp.get("logo", "")], rp.get("url", ""))
 
     all_raw: List[Dict[str, Any]] = []
     all_raw.extend(fetch_tdt_spain())
@@ -519,7 +568,9 @@ def build() -> None:
     for p in priorities:
         country = p["country"]
         live_discovered: List[Dict[str, Any]] = []
-        found_logo = p.get("logo", "")
+        logo_candidates: List[str] = []
+        if p.get("logo"):
+            logo_candidates.append(p["logo"])
         found_epg = p.get("epg_id", "")
 
         for kw in p.get("match_keywords", []):
@@ -532,9 +583,12 @@ def build() -> None:
                     live_discovered.extend(item["streams"])
                     if not found_epg and item["epg_id"]:
                         found_epg = item["epg_id"]
-                    found_logo = prefer_logo(found_logo, item["logo"])
+                    if item.get("logo"):
+                        logo_candidates.insert(0, item["logo"])
                     if nkw == item_nname and item_country == country:
                         consumed_keys.add(key)
+
+        found_logo = pick_best_verified_logo(logo_candidates, p.get("web_player", ""))
 
         fallback_streams = [
             {"url": fb, "format": "hls", "source": "BurraTV-Fallback"}
@@ -641,7 +695,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "6.5.0",
+        "version": "7.0.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
