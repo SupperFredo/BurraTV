@@ -412,39 +412,71 @@ def prefer_logo(current: str, candidate: str) -> str:
 
 REPLAY_SOURCES_FILE = ROOT / "core" / "replay_sources.json"
 
+YT_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "fr-FR,fr;q=0.9,es-ES;q=0.8,pt-PT;q=0.8,en;q=0.7",
+    "Cookie": "CONSENT=PENDING+987; SOCS=CAESHAgBEhJnd3NfMjAyMzA4MTAtMF9SQzIaAmZyIAEaBgiAo_CmBg",
+}
+
 
 def resolve_yt_channel_id(handle: Optional[str]) -> Optional[str]:
+    """Résout de façon fiable un @handle YouTube en ID UC... (contourne l'écran de consentement EU)."""
     if not handle:
         return None
-    try:
-        r = requests.get(f"https://www.youtube.com/{handle}", headers=HEADERS, timeout=10)
-        if r.status_code != 200:
-            return None
-        m = re.search(r'"externalId":"(UC[a-zA-Z0-9_-]{22})"', r.text)
-        if not m:
-            m = re.search(r'"browseId":"(UC[a-zA-Z0-9_-]{22})"', r.text)
-        return m.group(1) if m else None
-    except Exception:
-        return None
+    clean_handle = handle.strip()
+    if not clean_handle.startswith("@"):
+        clean_handle = "@" + clean_handle
+
+    urls = [
+        f"https://www.youtube.com/{clean_handle}?ucbcb=1",
+        f"https://www.youtube.com/{clean_handle}/videos?ucbcb=1",
+    ]
+    patterns = [
+        r'"externalId":"(UC[a-zA-Z0-9_-]{22})"',
+        r'"channelId":"(UC[a-zA-Z0-9_-]{22})"',
+        r'<meta\s+itemprop="identifier"\s+content="(UC[a-zA-Z0-9_-]{22})"',
+        r'https://www\.youtube\.com/channel/(UC[a-zA-Z0-9_-]{22})',
+        r'"browseId":"(UC[a-zA-Z0-9_-]{22})"',
+    ]
+    for url in urls:
+        try:
+            r = requests.get(url, headers=YT_HEADERS, timeout=12, allow_redirects=True)
+            if r.status_code != 200:
+                continue
+            html = r.text
+            for pat in patterns:
+                m = re.search(pat, html)
+                if m:
+                    return m.group(1)
+        except Exception:
+            continue
+    return None
 
 
-def fetch_single_replay_feed(src: Dict[str, Any]) -> List[Dict[str, Any]]:
+def fetch_single_replay_feed(src: Dict[str, Any]) -> Dict[str, Any]:
     cid = src.get("channel_id") or resolve_yt_channel_id(src.get("handle"))
     if not cid:
-        return []
+        print(f"[ReplayRSS] Handle non résolu : {src.get('source_name')} ({src.get('handle')})")
+        return {"channel_id": None, "items": []}
+
     rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
     items: List[Dict[str, Any]] = []
     try:
-        r = requests.get(rss_url, headers=HEADERS, timeout=10)
+        r = requests.get(rss_url, headers=YT_HEADERS, timeout=12)
         if r.status_code != 200:
-            return []
+            return {"channel_id": cid, "items": []}
         root = ET.fromstring(r.content)
         ns = {
             "atom": "http://www.w3.org/2005/Atom",
             "yt": "http://www.youtube.com/xml/schemas/2015",
             "media": "http://search.yahoo.com/mrss/",
         }
-        max_n = int(src.get("max_items", 5))
+        max_n = int(src.get("max_items", 6))
+        verified_logo = pick_best_verified_logo([src.get("logo", "")])
         for entry in root.findall("atom:entry", ns)[:max_n]:
             vid_el = entry.find("yt:videoId", ns)
             title_el = entry.find("atom:title", ns)
@@ -459,10 +491,12 @@ def fetch_single_replay_feed(src: Dict[str, Any]) -> List[Dict[str, Any]]:
             items.append({
                 "id": f"rv_{vid}",
                 "video_id": vid,
+                "stream_url": "",
                 "title": title,
                 "category": src["category"],
+                "source_id": src.get("id", ""),
                 "source_name": src["source_name"],
-                "source_logo": src.get("logo", ""),
+                "source_logo": verified_logo or src.get("logo", ""),
                 "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
                 "published_at": pub_raw,
                 "watch_url": f"https://www.youtube.com/watch?v={vid}",
@@ -470,30 +504,42 @@ def fetch_single_replay_feed(src: Dict[str, Any]) -> List[Dict[str, Any]]:
             })
     except Exception as e:
         print(f"[ReplayRSS] {src.get('source_name')}: {e}")
-    return items
+    return {"channel_id": cid, "items": items}
 
 
-def fetch_all_native_replays() -> List[Dict[str, Any]]:
+def fetch_all_native_replays() -> Dict[str, Any]:
     if not REPLAY_SOURCES_FILE.exists():
-        return []
+        return {"videos": [], "resolved_sources": []}
     sources = json.loads(REPLAY_SOURCES_FILE.read_text(encoding="utf-8"))
     all_vids: List[Dict[str, Any]] = []
+    resolved_sources: List[Dict[str, Any]] = []
+
     with ThreadPoolExecutor(max_workers=10) as pool:
         futures = {pool.submit(fetch_single_replay_feed, s): s for s in sources}
         for fut in as_completed(futures):
+            src = futures[fut]
             try:
-                all_vids.extend(fut.result())
+                res = fut.result()
+                all_vids.extend(res.get("items", []))
+                if res.get("channel_id"):
+                    resolved_sources.append({
+                        "id": src.get("id", ""),
+                        "category": src["category"],
+                        "source_name": src["source_name"],
+                        "channel_id": res["channel_id"],
+                        "logo": src.get("logo", ""),
+                    })
             except Exception:
                 pass
-    # Trier du plus récent au plus ancien et dédoublonner par video_id
+
     seen = set()
     unique = []
     for v in sorted(all_vids, key=lambda x: x.get("published_at", ""), reverse=True):
         if v["video_id"] not in seen:
             seen.add(v["video_id"])
             unique.append(v)
-    print(f"[ReplayRSS] {len(unique)} vidéos Replay natives chargées (TV + Tous Sports)")
-    return unique
+    print(f"[ReplayRSS] {len(unique)} vidéos Replay 100% natives chargées depuis {len(resolved_sources)}/{len(sources)} sources")
+    return {"videos": unique, "resolved_sources": resolved_sources}
 
 
 def build() -> None:
@@ -687,15 +733,24 @@ def build() -> None:
         "nhl": sum(1 for c in final_channels if c["country"] == "NHL"),
     }
 
-    replay_videos = fetch_all_native_replays()
+    replay_bundle = fetch_all_native_replays()
+    replay_videos = replay_bundle["videos"]
     (DATA_DIR / "replays_feed.json").write_text(
-        json.dumps({"updated_at": now_iso, "videos": replay_videos}, ensure_ascii=False, indent=2),
-        encoding="utf-8"
+        json.dumps(
+            {
+                "updated_at": now_iso,
+                "videos": replay_videos,
+                "sources": replay_bundle["resolved_sources"],
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
     )
 
     catalog = {
         "app": "BurraTV",
-        "version": "7.0.0",
+        "version": "7.5.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
