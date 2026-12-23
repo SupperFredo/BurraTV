@@ -729,8 +729,12 @@ def build() -> None:
                         s["verified"] = False
                         unverified_hls.append(s)
 
+        is_drm_pref = bool(p.get("drm_web_preferred", False))
         if verified_hls:
-            ordered_streams = verified_hls + all_yt + unverified_hls
+            ordered_streams = verified_hls + all_yt + ([] if is_drm_pref else unverified_hls)
+        elif is_drm_pref:
+            # Ne JAMAIS mettre un lien HLS mort/403 sur TF1/M6/FranceTV DRM : bascule directe sur Chrome DRM / Web Officiel !
+            ordered_streams = [s for s in all_yt if s.get("verified")]
         else:
             live_yt = [s for s in all_yt if s.get("verified")]
             other_yt = [s for s in all_yt if not s.get("verified")]
@@ -754,6 +758,7 @@ def build() -> None:
             "streams": ordered_streams,
             "youtube": yt_info,
             "is_priority": True,
+            "drm_web_preferred": is_drm_pref,
         })
 
     for key, item in merged_map.items():
@@ -803,7 +808,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "9.0.0",
+        "version": "10.0.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

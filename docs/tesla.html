@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080C" />
-  <title>BurraTV v9.0 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
+  <title>BurraTV v10.0 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./burra_sync.js"></script>
@@ -62,6 +62,7 @@
       <div class="side-head">
         <div class="brand"><img src="./icon.svg" alt="BurraTV" />BURRA<span>TV</span></div>
         <div style="display:flex;gap:4px;">
+          <a class="btn red" href="https://www.youtube.com/tv" target="_blank" style="padding:7px 9px;font-size:0.78rem;">▶️ YT</a>
           <button class="btn" id="voiceBtn" style="padding:7px 9px;">🎙️</button>
           <button class="btn" id="syncBtn" style="padding:7px 9px;">☁️</button>
           <button class="btn" id="frBtn" style="padding:7px 9px;font-size:0.78rem;">🇫🇷 FR</button>
@@ -96,7 +97,7 @@
 
       <div class="topbar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v9.0 — Tesla 15"</div>
+          <div class="now-title" id="nowTitle">BurraTV v10.0 — Tesla 15"</div>
           <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>
@@ -281,6 +282,10 @@
       const tryNext = () => {
         if (i < hlsList.length) playHlsSlot(slot, hlsList[i++].url, tryNext);
         else if (ch.youtube && ch.youtube.embed_url) playYtSlot(slot, ch.youtube.embed_url);
+        else if (ch.web_player) {
+          badges[slot].textContent = `🔒 ${ch.name} — Clique "🌐 Direct" en bas`;
+          showToast(`🔒 ${ch.name} est protégé DRM : appuie sur 🌐 Direct en bas`);
+        }
       };
       tryNext();
       renderSourceBar();
@@ -311,6 +316,7 @@
           const b = document.createElement("button"); b.className = "btn red"; b.textContent = "▶ YT";
           b.onclick = () => playYtSlot(dualMode ? activeSlot : 0, ch.youtube.embed_url); bar.appendChild(b);
         }
+        if (ch.web_player) { const w = document.createElement("a"); w.className = "btn red"; w.href = ch.web_player; w.target = "_blank"; w.textContent = "🌐 Direct"; bar.appendChild(w); }
         if (ch.replay_url) {
           const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.textContent = "🎬 Replay"; bar.appendChild(a);
         }
