@@ -1,10 +1,8 @@
-name: BurraTV — Build APK (gh release create) & Auto-Update Chaînes
+name: BurraTV v3.0 — Direct Release APK, Auto-VPN & Auto-Update (SupperFredo)
 
 on:
-  # 1x par jour à 5h UTC (ultra léger : ~30 sec/jour)
   schedule:
     - cron: "0 5 * * *"
-  # Déclenchement manuel depuis l'onglet GitHub Actions
   workflow_dispatch:
     inputs:
       mode:
@@ -16,10 +14,9 @@ on:
           - apk_only
           - catalog_only
       version_name:
-        description: "Numéro de version APK (ex: 1.0.0)"
+        description: "Numéro de version APK (ex: 3.0.0)"
         required: false
-        default: "1.0.0"
-  # Déclenchement automatique quand tu mets à jour latest.zip ou le workflow
+        default: "3.0.0"
   push:
     branches: [main, master]
     paths:
@@ -29,7 +26,6 @@ on:
       - "core/**"
       - ".github/workflows/**"
 
-# Annule automatiquement un ancien build si tu repousses un fichier
 concurrency:
   group: burratv-${{ github.ref }}
   cancel-in-progress: true
@@ -38,11 +34,8 @@ permissions:
   contents: write
 
 jobs:
-  # ----------------------------------------------------------------------------
-  # JOB 1 : Décompression core/ & docs/ + Mise à jour des chaînes espagnoles & M3U
-  # ----------------------------------------------------------------------------
   update-catalog:
-    name: 1. Mise à jour Chaînes ES, YouTube Live & M3U
+    name: 1. Auto-Update ES · PT · FR · Foot EU · NHL · Replays & Tesla
     if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'apk_only'
     runs-on: ubuntu-latest
     steps:
@@ -52,7 +45,7 @@ jobs:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
 
-      - name: Extraire core/ et docs/ depuis latest.zip si présent
+      - name: Extraire core/ et docs/ depuis latest.zip
         run: |
           if [ -f "latest.zip" ]; then
             echo "Extraction de core/ et docs/ depuis latest.zip..."
@@ -68,27 +61,24 @@ jobs:
       - name: Installer requests
         run: pip install --quiet requests
 
-      - name: Générer burratv_catalog.json (HLS + YouTube Live) et burratv.m3u
+      - name: Générer burratv_catalog.json & burratv.m3u
         run: python core/build_catalog.py
 
-      - name: Publier docs/ (Web PWA + M3U + JSON) sur GitHub Pages
+      - name: Publier docs/ (Web PWA + Tesla 15" + M3U + JSON)
         run: |
           git config user.name "BurraTV Bot"
           git config user.email "bot@burratv.local"
           git add docs/ core/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update BurraTV Spanish channels & M3U"
+            git commit -m "chore: update BurraTV v3.0 catalog (ES, PT, FR, Foot EU, NHL, Replays)"
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
             echo "Aucun changement à publier."
           fi
 
-  # ----------------------------------------------------------------------------
-  # JOB 2 : Compilation APK Universel + Publication via gh release create (0 Artifact)
-  # ----------------------------------------------------------------------------
   build-apk:
-    name: 2. Build APK Universel & gh release create
+    name: 2. Build APK Universel v3.0 (Auto-VPN FastestVPN) & Direct Release
     needs: [update-catalog]
     if: |
       always() &&
@@ -97,7 +87,7 @@ jobs:
       (github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'catalog_only')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (dernière version avec catalogue à jour)
+      - name: Checkout repository (dernière version)
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
@@ -121,140 +111,109 @@ jobs:
           elif [ -d "android" ]; then
             cp -r android _build/android
           else
-            echo "ERREUR : latest.zip introuvable à la racine du dépôt !"
+            echo "ERREUR : latest.zip introuvable !"
             exit 1
           fi
-          ls -la _build/android
 
-      - name: Synchroniser le catalogue frais (top 40) dans les assets APK
+      - name: Synchroniser le catalogue frais (prioritaires + replays) dans l'APK
         run: |
           if [ -f "docs/data/burratv_catalog.json" ]; then
             python3 - <<'PY'
           import json
           from pathlib import Path
           data = json.loads(Path("docs/data/burratv_catalog.json").read_text(encoding="utf-8"))
-          data["channels"] = data.get("channels", [])[:40]
+          prios = [c for c in data.get("channels", []) if c.get("is_priority")]
+          data["channels"] = prios[:70] if prios else data.get("channels", [])[:70]
           out = Path("_build/android/app/src/main/assets/burratv_fallback.json")
           out.parent.mkdir(parents=True, exist_ok=True)
           out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-          print("Fallback embarqué synchronisé :", len(data["channels"]), "chaînes")
+          print("Fallback embarqué synchronisé :", len(data["channels"]), "chaînes +", len(data.get("replays", [])), "replays")
           PY
           fi
 
-      - name: Préparer le debug.keystore séparé (détection automatique)
+      - name: Préparer le debug.keystore séparé
         run: |
           mkdir -p _build/android/keystore
           FOUND_KS=""
           for candidate in "debug.keystore" "keystore/debug.keystore" "android/keystore/debug.keystore"; do
-            if [ -f "$candidate" ]; then
-              FOUND_KS="$candidate"
-              break
-            fi
+            if [ -f "$candidate" ]; then FOUND_KS="$candidate"; break; fi
           done
-
           if [ -z "$FOUND_KS" ] && [ -f "debug_keystore.zip" ]; then
-            echo "Extraction de debug.keystore depuis debug_keystore.zip..."
             unzip -oq debug_keystore.zip -d _build/android/keystore
             FOUND_KS="_build/android/keystore/debug.keystore"
           fi
-
           if [ -n "$FOUND_KS" ]; then
-            echo "Keystore trouvé : $FOUND_KS"
             if [ "$FOUND_KS" != "_build/android/keystore/debug.keystore" ]; then
               cp "$FOUND_KS" _build/android/keystore/debug.keystore
             fi
           else
-            echo "Génération automatique d'un debug.keystore standard..."
-            keytool -genkeypair -v \
-              -keystore _build/android/keystore/debug.keystore \
-              -storetype PKCS12 \
-              -alias androiddebugkey \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass android -keypass android \
-              -dname "CN=BurraTV Debug, OU=BurraTV, O=BurraTV, L=France, ST=France, C=FR"
-            cp _build/android/keystore/debug.keystore ./debug.keystore
-            git config user.name "BurraTV Bot"
-            git config user.email "bot@burratv.local"
-            git add debug.keystore
-            if ! git diff --staged --quiet; then
-              git commit -m "chore: save persistent debug.keystore"
-              git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
-              git push origin "HEAD:${GITHUB_REF_NAME}" || true
-            fi
+            keytool -genkeypair -v -keystore _build/android/keystore/debug.keystore -storetype PKCS12 \
+              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass android -keypass android -dname "CN=BurraTV Debug, OU=BurraTV, O=BurraTV, C=FR"
           fi
 
           if keytool -list -keystore _build/android/keystore/debug.keystore -storepass android >/dev/null 2>&1; then
             echo "KS_PASS=android" >> "$GITHUB_ENV"
             echo "KEY_PASS=android" >> "$GITHUB_ENV"
-            if keytool -list -keystore _build/android/keystore/debug.keystore -storepass android | grep -qi "androiddebugkey"; then
-              echo "KS_ALIAS=androiddebugkey" >> "$GITHUB_ENV"
-            else
-              ALIAS=$(keytool -list -keystore _build/android/keystore/debug.keystore -storepass android | awk -F',' '/PrivateKeyEntry|keyEntry/{print $1; exit}')
-              echo "KS_ALIAS=${ALIAS:-androiddebugkey}" >> "$GITHUB_ENV"
-            fi
+            ALIAS=$(keytool -list -keystore _build/android/keystore/debug.keystore -storepass android | awk -F',' '/PrivateKeyEntry|keyEntry/{print $1; exit}')
+            echo "KS_ALIAS=${ALIAS:-androiddebugkey}" >> "$GITHUB_ENV"
           elif keytool -list -keystore _build/android/keystore/debug.keystore -storepass burratv123 >/dev/null 2>&1; then
             echo "KS_PASS=burratv123" >> "$GITHUB_ENV"
             echo "KEY_PASS=burratv123" >> "$GITHUB_ENV"
             echo "KS_ALIAS=burratvdebug" >> "$GITHUB_ENV"
           else
-            echo "ERREUR : mot de passe du debug.keystore inconnu (attendu : android ou burratv123)"
+            echo "ERREUR : mot de passe keystore inconnu"
             exit 1
           fi
 
-      - name: Compiler l'APK Universel BurraTV (Sony armv7 + Mobile arm64)
+      - name: Compiler l'APK Universel BurraTV v3.0 (Sony armv7 + Mobile arm64 + WireGuard)
         working-directory: _build/android
         env:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
-          VER: ${{ github.event.inputs.version_name || '1.0.0' }}
+          BRANCH: ${{ github.ref_name }}
+          VER: ${{ github.event.inputs.version_name || '3.0.0' }}
         run: |
-          CATALOG_URL="https://${OWNER}.github.io/${REPO}/data/burratv_catalog.json"
-          echo "URL Catalogue injectée : ${CATALOG_URL}"
+          PAGES_URL="https://${OWNER}.github.io/${REPO}/data/burratv_catalog.json"
+          RAW_URL="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/docs/data/burratv_catalog.json"
           gradle assembleDebug \
-            -PBURRA_CATALOG_URL="${CATALOG_URL}" \
+            -PBURRA_CATALOG_URL="${PAGES_URL}" \
+            -PBURRA_RAW_CATALOG_URL="${RAW_URL}" \
             -PBURRA_VERSION_NAME="${VER}" \
             -PBURRA_KS_ALIAS="${KS_ALIAS}" \
             -PBURRA_KS_PASS="${KS_PASS}" \
             -PBURRA_KEY_PASS="${KEY_PASS}" \
             --no-daemon --stacktrace
 
-      - name: Publier directement via gh release create (0 Mo de quota Artifacts)
+      - name: Direct Release via gh release create (0 Mo quota Artifacts)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
-          VER: ${{ github.event.inputs.version_name || '1.0.0' }}
+          VER: ${{ github.event.inputs.version_name || '3.0.0' }}
         run: |
           mkdir -p dist
           cp _build/android/app/build/outputs/apk/debug/app-debug.apk "dist/BurraTV-latest.apk"
           cp _build/android/app/build/outputs/apk/debug/app-debug.apk "dist/BurraTV-v${VER}-universal.apk"
 
-          FILES=(
-            "dist/BurraTV-latest.apk"
-            "dist/BurraTV-v${VER}-universal.apk"
-          )
-          if [ -f "docs/burratv.m3u" ]; then
-            FILES+=("docs/burratv.m3u")
-          elif [ -f "_build/docs/burratv.m3u" ]; then
-            FILES+=("_build/docs/burratv.m3u")
-          fi
+          FILES=("dist/BurraTV-latest.apk" "dist/BurraTV-v${VER}-universal.apk")
+          if [ -f "docs/burratv.m3u" ]; then FILES+=("docs/burratv.m3u"); elif [ -f "_build/docs/burratv.m3u" ]; then FILES+=("_build/docs/burratv.m3u"); fi
 
           cat <<EOF > release_notes.md
-          ## 📺 BurraTV v${VER} — APK Universel (Sony Android TV + Mobile + Chromecast)
+          ## 🫏📺 BurraTV v${VER} — Auto-VPN FastestVPN · Foot Européen · NHL · Tesla 15"
 
-          - **Sony Bravia KD-70XF8305** (\`armeabi-v7a\` 32-bit, \`minSdk 24\`) & **Smartphones Android** (\`arm64-v8a\`)
-          - **Prioritaires #1, #2, #3** : **Extremadura TV**, **TV Galicia (HLS + YouTube Live)**, **Andalucía TV**
-          - **Chromecast intégré** pour diffuser depuis le smartphone vers la TV
-          - **BurraTV Web / PWA** : https://${OWNER}.github.io/${REPO}/
-          - **Playlist M3U8 (TiviMate / Kodi)** : https://${OWNER}.github.io/${REPO}/burratv.m3u
+          - **🛡️ Auto-VPN FastestVPN intégré (WireGuard natif + Proxy SOCKS5)** : se connecte automatiquement sur le bon pays (CH, BE, ES, UK, PT, DE, IE, IT) et **se désactive tout seul** sur les chaînes Direct FR ou en quittant le lecteur.
+          - **⚽ Tout le Foot Européen + 🏒 NHL** : Ligue des Champions, Europa League, Conference League, Liga Portugal, Premier League / FA Cup, LaLiga, Serie A, Bundesliga & NHL.
+          - **📅 Guide TV EPG auto-actualisé (toutes les 2h)** + **🎬 28 portails Replays officiels**.
+          - **🚗 Mode Tesla 15"** : https://${OWNER}.github.io/${REPO}/tesla.html
+          - **🌐 BurraTV Web / PWA** : https://${OWNER}.github.io/${REPO}/
+          - **📋 Playlist M3U8** : https://${OWNER}.github.io/${REPO}/burratv.m3u
           EOF
 
-          # Supprime proprement l'ancienne release "latest" + son tag pour garder un lien permanent propre
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest 2>/dev/null || true
 
-          # Création de la Release via GitHub CLI (hors quota Artifacts 500 Mo)
           gh release create latest "${FILES[@]}" \
-            --title "BurraTV v${VER} (Sony Android TV + Mobile + Chromecast)" \
+            --title "BurraTV v${VER} — Auto-VPN FastestVPN · Foot EU · NHL · Tesla" \
             --notes-file release_notes.md \
             --latest
