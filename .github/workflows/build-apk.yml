@@ -1,7 +1,7 @@
 name: BurraTV — Build APK (gh release create) & Auto-Update Chaînes
 
 on:
-  # 1x par jour à 5h UTC (ultra léger : ~30 sec/jour, économise le quota Actions)
+  # 1x par jour à 5h UTC (ultra léger : ~30 sec/jour)
   schedule:
     - cron: "0 5 * * *"
   # Déclenchement manuel depuis l'onglet GitHub Actions
@@ -29,7 +29,7 @@ on:
       - "core/**"
       - ".github/workflows/**"
 
-# Annule automatiquement un ancien build si tu repousses un fichier (économise les minutes)
+# Annule automatiquement un ancien build si tu repousses un fichier
 concurrency:
   group: burratv-${{ github.ref }}
   cancel-in-progress: true
@@ -48,6 +48,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
 
       - name: Extraire core/ et docs/ depuis latest.zip si présent
         run: |
@@ -73,8 +76,13 @@ jobs:
           git config user.name "BurraTV Bot"
           git config user.email "bot@burratv.local"
           git add docs/ core/
-          git diff --staged --quiet || git commit -m "chore: update BurraTV Spanish channels & M3U"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update BurraTV Spanish channels & M3U"
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "Aucun changement à publier."
+          fi
 
   # ----------------------------------------------------------------------------
   # JOB 2 : Compilation APK Universel + Publication via gh release create (0 Artifact)
@@ -89,8 +97,10 @@ jobs:
       (github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'catalog_only')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (dernière version)
+      - name: Checkout repository (dernière version avec catalogue à jour)
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Setup JDK 17
         uses: actions/setup-java@v4
@@ -119,7 +129,7 @@ jobs:
       - name: Synchroniser le catalogue frais (top 40) dans les assets APK
         run: |
           if [ -f "docs/data/burratv_catalog.json" ]; then
-            python3 -c '
+            python3 - <<'PY'
           import json
           from pathlib import Path
           data = json.loads(Path("docs/data/burratv_catalog.json").read_text(encoding="utf-8"))
@@ -128,7 +138,7 @@ jobs:
           out.parent.mkdir(parents=True, exist_ok=True)
           out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
           print("Fallback embarqué synchronisé :", len(data["channels"]), "chaînes")
-          '
+          PY
           fi
 
       - name: Préparer le debug.keystore séparé (détection automatique)
@@ -166,7 +176,11 @@ jobs:
             git config user.name "BurraTV Bot"
             git config user.email "bot@burratv.local"
             git add debug.keystore
-            git diff --staged --quiet || (git commit -m "chore: save persistent debug.keystore" && git push) || true
+            if ! git diff --staged --quiet; then
+              git commit -m "chore: save persistent debug.keystore"
+              git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+              git push origin "HEAD:${GITHUB_REF_NAME}" || true
+            fi
           fi
 
           if keytool -list -keystore _build/android/keystore/debug.keystore -storepass android >/dev/null 2>&1; then
@@ -235,7 +249,7 @@ jobs:
           - **Playlist M3U8 (TiviMate / Kodi)** : https://${OWNER}.github.io/${REPO}/burratv.m3u
           EOF
 
-          # Supprime proprement l'ancienne release "latest" + son tag pour recréer un lien permanent propre
+          # Supprime proprement l'ancienne release "latest" + son tag pour garder un lien permanent propre
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest 2>/dev/null || true
 
