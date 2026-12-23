@@ -1,7 +1,7 @@
 {
   "app": "BurraTV",
   "version": "9.0.0",
-  "updated_at": "2026-12-23T11:25:14Z",
+  "updated_at": "2026-12-23T11:30:56Z",
   "epg_url": "https://www.tdtchannels.com/epg/TV.xml.gz",
   "epg_urls": {
     "ES": "https://www.tdtchannels.com/epg/TV.xml.gz",
@@ -309,18 +309,60 @@
   ],
   "replay_videos": [
     {
-      "id": "rv_HVC6Yv2Zwx0",
-      "video_id": "HVC6Yv2Zwx0",
+      "id": "rv_HXWGGlhECVY",
+      "video_id": "HXWGGlhECVY",
       "stream_url": "",
-      "title": "En el CEE Nuestra Señora de la Luz, la Navidad cobra vida gracias a sus protagonistas y a una ilusió",
+      "title": "\"Un très mauvais budget\"",
+      "category": "FR",
+      "source_id": "rs_finfo",
+      "source_name": "franceinfo",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/franceinfo-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/HXWGGlhECVY/hqdefault.jpg",
+      "published_at": "2026-12-23 11:17",
+      "watch_url": "https://www.youtube.com/watch?v=HXWGGlhECVY",
+      "embed_url": "https://www.youtube.com/embed/HXWGGlhECVY?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_muTX9GXIKuM",
+      "video_id": "muTX9GXIKuM",
+      "stream_url": "",
+      "title": "EN DIRECTO 🔴 Radio Galega",
       "category": "ES",
-      "source_id": "rs_ext",
-      "source_name": "Canal Extremadura",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/HVC6Yv2Zwx0/hqdefault.jpg",
-      "published_at": "2026-12-23 11:05",
-      "watch_url": "https://www.youtube.com/watch?v=HVC6Yv2Zwx0",
-      "embed_url": "https://www.youtube.com/embed/HVC6Yv2Zwx0?autoplay=1&playsinline=1"
+      "source_id": "rs_tvg",
+      "source_name": "TV Galicia (TVG)",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/muTX9GXIKuM/hqdefault.jpg",
+      "published_at": "2026-12-23 11:17",
+      "watch_url": "https://www.youtube.com/watch?v=muTX9GXIKuM",
+      "embed_url": "https://www.youtube.com/embed/muTX9GXIKuM?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_Uk_MG36EcW0",
+      "video_id": "Uk_MG36EcW0",
+      "stream_url": "",
+      "title": "IA, menace sur l’emploi : \"Vous transformez un salaire en un revenu pour les États-Unis\"",
+      "category": "FR",
+      "source_id": "rs_finfo",
+      "source_name": "franceinfo",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/franceinfo-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/Uk_MG36EcW0/hqdefault.jpg",
+      "published_at": "2026-12-23 11:15",
+      "watch_url": "https://www.youtube.com/watch?v=Uk_MG36EcW0",
+      "embed_url": "https://www.youtube.com/embed/Uk_MG36EcW0?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_8oCffc9u1Rs",
+      "video_id": "8oCffc9u1Rs",
+      "stream_url": "",
+      "title": "Aitor ten xa instalados varios casetos onde poderían vivir os morcegos",
+      "category": "ES",
+      "source_id": "rs_tvg",
+      "source_name": "TV Galicia (TVG)",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/8oCffc9u1Rs/hqdefault.jpg",
+      "published_at": "2026-12-23 11:15",
+      "watch_url": "https://www.youtube.com/watch?v=8oCffc9u1Rs",
+      "embed_url": "https://www.youtube.com/embed/8oCffc9u1Rs?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_hlQsD3q_Ezc",
@@ -337,6 +379,20 @@
       "embed_url": "https://www.youtube.com/embed/hlQsD3q_Ezc?autoplay=1&playsinline=1"
     },
     {
+      "id": "rv_HVC6Yv2Zwx0",
+      "video_id": "HVC6Yv2Zwx0",
+      "stream_url": "",
+      "title": "En el CEE Nuestra Señora de la Luz, la Navidad cobra vida gracias a sus protagonistas y a una ilusió",
+      "category": "ES",
+      "source_id": "rs_ext",
+      "source_name": "Canal Extremadura",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/HVC6Yv2Zwx0/hqdefault.jpg",
+      "published_at": "2026-12-23 11:05",
+      "watch_url": "https://www.youtube.com/watch?v=HVC6Yv2Zwx0",
+      "embed_url": "https://www.youtube.com/embed/HVC6Yv2Zwx0?autoplay=1&playsinline=1"
+    },
+    {
       "id": "rv_U7h_cOj1oIg",
       "video_id": "U7h_cOj1oIg",
       "stream_url": "",
@@ -349,6 +405,20 @@
       "published_at": "2026-12-23 11:03",
       "watch_url": "https://www.youtube.com/watch?v=U7h_cOj1oIg",
       "embed_url": "https://www.youtube.com/embed/U7h_cOj1oIg?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_atMlKxX_YZE",
+      "video_id": "atMlKxX_YZE",
+      "stream_url": "",
+      "title": "Espagne : le Parlement nouvellement élu se réunit pour la première fois depuis les élections",
+      "category": "FR",
+      "source_id": "rs_f24",
+      "source_name": "France 24 FR",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-24-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/atMlKxX_YZE/hqdefault.jpg",
+      "published_at": "2026-12-23 11:00",
+      "watch_url": "https://www.youtube.com/watch?v=atMlKxX_YZE",
+      "embed_url": "https://www.youtube.com/embed/atMlKxX_YZE?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_IdWn-rP8RFY",
@@ -393,18 +463,18 @@
       "embed_url": "https://www.youtube.com/embed/5sFtUJ1gqOA?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_atMlKxX_YZE",
-      "video_id": "atMlKxX_YZE",
+      "id": "rv_npY2d_CFTJA",
+      "video_id": "npY2d_CFTJA",
       "stream_url": "",
-      "title": "Espagne : le Parlement nouvellement élu se réunit pour la première fois depuis les élections",
-      "category": "FR",
-      "source_id": "rs_f24",
-      "source_name": "France 24 FR",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-24-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/atMlKxX_YZE/hqdefault.jpg",
+      "title": "Devagar se vai ao longe 🙏 #sporttvportugal #dakar",
+      "category": "PT",
+      "source_id": "rs_sporttv",
+      "source_name": "Sport TV Portugal",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-1-pt.png",
+      "thumbnail": "https://i.ytimg.com/vi/npY2d_CFTJA/hqdefault.jpg",
       "published_at": "2026-12-23 11:00",
-      "watch_url": "https://www.youtube.com/watch?v=atMlKxX_YZE",
-      "embed_url": "https://www.youtube.com/embed/atMlKxX_YZE?autoplay=1&playsinline=1"
+      "watch_url": "https://www.youtube.com/watch?v=npY2d_CFTJA",
+      "embed_url": "https://www.youtube.com/embed/npY2d_CFTJA?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_ualkyAbxwI8",
@@ -419,20 +489,6 @@
       "published_at": "2026-12-23 11:00",
       "watch_url": "https://www.youtube.com/watch?v=ualkyAbxwI8",
       "embed_url": "https://www.youtube.com/embed/ualkyAbxwI8?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_npY2d_CFTJA",
-      "video_id": "npY2d_CFTJA",
-      "stream_url": "",
-      "title": "Devagar se vai ao longe 🙏 #sporttvportugal #dakar",
-      "category": "PT",
-      "source_id": "rs_sporttv",
-      "source_name": "Sport TV Portugal",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-1-pt.png",
-      "thumbnail": "https://i.ytimg.com/vi/npY2d_CFTJA/hqdefault.jpg",
-      "published_at": "2026-12-23 11:00",
-      "watch_url": "https://www.youtube.com/watch?v=npY2d_CFTJA",
-      "embed_url": "https://www.youtube.com/embed/npY2d_CFTJA?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_UGPlr-Uana0",
@@ -578,7 +634,7 @@
       "id": "rv_VRFAGWC3U5w",
       "video_id": "VRFAGWC3U5w",
       "stream_url": "",
-      "title": "Clint Eastwood : les deux visages d'une légende du cinéma",
+      "title": "Clint Eastwood : les deux visages de la légende d'Hollywood",
       "category": "FR",
       "source_id": "rs_francetv",
       "source_name": "france.tv (F2 · F3 · F5)",
@@ -687,20 +743,6 @@
       "embed_url": "https://www.youtube.com/embed/NSi8ZnimqjA?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_Qw766zhnVd8",
-      "video_id": "Qw766zhnVd8",
-      "stream_url": "",
-      "title": "Andalucía Directo| Sorteo de la Lotería de Navidad 2026",
-      "category": "ES",
-      "source_id": "rs_and",
-      "source_name": "Canal Sur Andalucía",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-sur-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/Qw766zhnVd8/hqdefault.jpg",
-      "published_at": "2026-12-23 10:09",
-      "watch_url": "https://www.youtube.com/watch?v=Qw766zhnVd8",
-      "embed_url": "https://www.youtube.com/embed/Qw766zhnVd8?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_7CU0lyI-MgQ",
       "video_id": "7CU0lyI-MgQ",
       "stream_url": "",
@@ -713,6 +755,20 @@
       "published_at": "2026-12-23 10:09",
       "watch_url": "https://www.youtube.com/watch?v=7CU0lyI-MgQ",
       "embed_url": "https://www.youtube.com/embed/7CU0lyI-MgQ?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_Qw766zhnVd8",
+      "video_id": "Qw766zhnVd8",
+      "stream_url": "",
+      "title": "Andalucía Directo| Sorteo de la Lotería de Navidad 2026",
+      "category": "ES",
+      "source_id": "rs_and",
+      "source_name": "Canal Sur Andalucía",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-sur-es.png",
+      "thumbnail": "https://i.ytimg.com/vi/Qw766zhnVd8/hqdefault.jpg",
+      "published_at": "2026-12-23 10:09",
+      "watch_url": "https://www.youtube.com/watch?v=Qw766zhnVd8",
+      "embed_url": "https://www.youtube.com/embed/Qw766zhnVd8?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_Vh8j7M9tjio",
@@ -869,20 +925,6 @@
       "embed_url": "https://www.youtube.com/embed/-x72aEKmOV4?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_9BDviV3tp18",
-      "video_id": "9BDviV3tp18",
-      "stream_url": "",
-      "title": "\"Il y a eu un renforcement des forces spéciales à Guantánamo\" : Donald Trump menace Cuba",
-      "category": "FR",
-      "source_id": "rs_finfo",
-      "source_name": "franceinfo",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/franceinfo-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/9BDviV3tp18/hqdefault.jpg",
-      "published_at": "2026-12-23 09:45",
-      "watch_url": "https://www.youtube.com/watch?v=9BDviV3tp18",
-      "embed_url": "https://www.youtube.com/embed/9BDviV3tp18?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_TrjHgwHMj-0",
       "video_id": "TrjHgwHMj-0",
       "stream_url": "",
@@ -951,20 +993,6 @@
       "published_at": "2026-12-23 09:30",
       "watch_url": "https://www.youtube.com/watch?v=g4JupeuzWJI",
       "embed_url": "https://www.youtube.com/embed/g4JupeuzWJI?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_JV-kQYTlVLk",
-      "video_id": "JV-kQYTlVLk",
-      "stream_url": "",
-      "title": "Puces Nvidia retrouvées dans des drones iraniens : Le début d'un nouveau scandale ?",
-      "category": "FR",
-      "source_id": "rs_finfo",
-      "source_name": "franceinfo",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/franceinfo-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/JV-kQYTlVLk/hqdefault.jpg",
-      "published_at": "2026-12-23 09:30",
-      "watch_url": "https://www.youtube.com/watch?v=JV-kQYTlVLk",
-      "embed_url": "https://www.youtube.com/embed/JV-kQYTlVLk?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_IiUHk8QWStk",
@@ -1863,34 +1891,6 @@
       "embed_url": "https://www.youtube.com/embed/G6tXFn0gVcw?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_aaxMgKWwaUk",
-      "video_id": "aaxMgKWwaUk",
-      "stream_url": "",
-      "title": "David quere RECUPERAR a CASA dos AVÓS, pero a súa muller non o ten tan claro | ESTA CASA TEN FLOW",
-      "category": "ES",
-      "source_id": "rs_tvg",
-      "source_name": "TV Galicia (TVG)",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/aaxMgKWwaUk/hqdefault.jpg",
-      "published_at": "2026-12-23 00:00",
-      "watch_url": "https://www.youtube.com/watch?v=aaxMgKWwaUk",
-      "embed_url": "https://www.youtube.com/embed/aaxMgKWwaUk?autoplay=1&playsinline=1"
-    },
-    {
-      "id": "rv_xJLNMv9UIzQ",
-      "video_id": "xJLNMv9UIzQ",
-      "stream_url": "",
-      "title": "Contrarreloxo en Ponteareas: o equipo LOITA PARA REMATAR | ESTA CASA TEN FLOW",
-      "category": "ES",
-      "source_id": "rs_tvg",
-      "source_name": "TV Galicia (TVG)",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png",
-      "thumbnail": "https://i.ytimg.com/vi/xJLNMv9UIzQ/hqdefault.jpg",
-      "published_at": "2026-12-23 00:00",
-      "watch_url": "https://www.youtube.com/watch?v=xJLNMv9UIzQ",
-      "embed_url": "https://www.youtube.com/embed/xJLNMv9UIzQ?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_iwIaWIBWB0c",
       "video_id": "iwIaWIBWB0c",
       "stream_url": "",
@@ -2577,20 +2577,6 @@
       "embed_url": "https://www.youtube.com/embed/qR5CyUigTVM?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_Mvz1xQy8YZs",
-      "video_id": "Mvz1xQy8YZs",
-      "stream_url": "",
-      "title": "Grosse voix, petits testicules 🐒 #Singe #Nature #Guyana",
-      "category": "FR",
-      "source_id": "rs_arte",
-      "source_name": "ARTE Français",
-      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/arte-fr.png",
-      "thumbnail": "https://i.ytimg.com/vi/Mvz1xQy8YZs/hqdefault.jpg",
-      "published_at": "2026-12-22 17:00",
-      "watch_url": "https://www.youtube.com/watch?v=Mvz1xQy8YZs",
-      "embed_url": "https://www.youtube.com/embed/Mvz1xQy8YZs?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_K4Zm4wPLmdM",
       "video_id": "K4Zm4wPLmdM",
       "stream_url": "",
@@ -2603,6 +2589,20 @@
       "published_at": "2026-12-22 17:00",
       "watch_url": "https://www.youtube.com/watch?v=K4Zm4wPLmdM",
       "embed_url": "https://www.youtube.com/embed/K4Zm4wPLmdM?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_Mvz1xQy8YZs",
+      "video_id": "Mvz1xQy8YZs",
+      "stream_url": "",
+      "title": "Grosse voix, petits testicules 🐒 #Singe #Nature #Guyana",
+      "category": "FR",
+      "source_id": "rs_arte",
+      "source_name": "ARTE Français",
+      "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/arte-fr.png",
+      "thumbnail": "https://i.ytimg.com/vi/Mvz1xQy8YZs/hqdefault.jpg",
+      "published_at": "2026-12-22 17:00",
+      "watch_url": "https://www.youtube.com/watch?v=Mvz1xQy8YZs",
+      "embed_url": "https://www.youtube.com/embed/Mvz1xQy8YZs?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_chFXilPtWU4",
@@ -3263,20 +3263,6 @@
       "embed_url": "https://www.youtube.com/embed/p-GwHk_JVvA?autoplay=1&playsinline=1"
     },
     {
-      "id": "rv_xFg_8TtXPr4",
-      "video_id": "xFg_8TtXPr4",
-      "stream_url": "",
-      "title": "Is there a better way to warm up for a game than this? 😍🎼",
-      "category": "FOOT",
-      "source_id": "rs_bundes",
-      "source_name": "Bundesliga",
-      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=bundesliga.com",
-      "thumbnail": "https://i.ytimg.com/vi/xFg_8TtXPr4/hqdefault.jpg",
-      "published_at": "2026-12-22 11:00",
-      "watch_url": "https://www.youtube.com/watch?v=xFg_8TtXPr4",
-      "embed_url": "https://www.youtube.com/embed/xFg_8TtXPr4?autoplay=1&playsinline=1"
-    },
-    {
       "id": "rv_lMZk4Clv6RU",
       "video_id": "lMZk4Clv6RU",
       "stream_url": "",
@@ -3289,6 +3275,20 @@
       "published_at": "2026-12-22 11:00",
       "watch_url": "https://www.youtube.com/watch?v=lMZk4Clv6RU",
       "embed_url": "https://www.youtube.com/embed/lMZk4Clv6RU?autoplay=1&playsinline=1"
+    },
+    {
+      "id": "rv_xFg_8TtXPr4",
+      "video_id": "xFg_8TtXPr4",
+      "stream_url": "",
+      "title": "Is there a better way to warm up for a game than this? 😍🎼",
+      "category": "FOOT",
+      "source_id": "rs_bundes",
+      "source_name": "Bundesliga",
+      "source_logo": "https://www.google.com/s2/favicons?sz=128&domain=bundesliga.com",
+      "thumbnail": "https://i.ytimg.com/vi/xFg_8TtXPr4/hqdefault.jpg",
+      "published_at": "2026-12-22 11:00",
+      "watch_url": "https://www.youtube.com/watch?v=xFg_8TtXPr4",
+      "embed_url": "https://www.youtube.com/embed/xFg_8TtXPr4?autoplay=1&playsinline=1"
     },
     {
       "id": "rv_Bng4uqqcJiA",
@@ -5037,13 +5037,13 @@
           "verified": true
         },
         {
-          "url": "https://cdn-canalextremadura.watchity.net/fast3/master.m3u8",
+          "url": "https://cdn-canalextremadura.watchity.net/fast1/master.m3u8",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
         },
         {
-          "url": "https://cdn-canalextremadura.watchity.net/fast1/master.m3u8",
+          "url": "https://cdn-canalextremadura.watchity.net/fast3/master.m3u8",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
@@ -5093,15 +5093,15 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://crtvg-europa.flumotion.cloud/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-ES",
-          "verified": true
-        },
-        {
           "url": "https://crtvg-europa.flumotion.cloud/playlist_dvr.m3u8",
           "format": "hls",
           "source": "TDTChannels",
+          "verified": true
+        },
+        {
+          "url": "https://crtvg-europa.flumotion.cloud/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-ES",
           "verified": true
         },
         {
@@ -5154,13 +5154,13 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://live-24-canalsur.interactvty.pro/9bb0f4edcb8946e79f5017ddca6c02b0/74cdbd1b401a7598ab8f3e9b5652c9909daa60dd4f6f96f28396a3f1cfd926f2.m3u8",
+          "url": "https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
         },
         {
-          "url": "https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8",
+          "url": "https://live-24-canalsur.interactvty.pro/9bb0f4edcb8946e79f5017ddca6c02b0/74cdbd1b401a7598ab8f3e9b5652c9909daa60dd4f6f96f28396a3f1cfd926f2.m3u8",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
@@ -5172,15 +5172,15 @@
           "verified": false
         },
         {
-          "url": "https://d4oe4cnrgi9c9.cloudfront.net/master.m3u8",
-          "format": "hls",
-          "source": "Free-TV-ES",
-          "verified": false
-        },
-        {
           "url": "https://canalsur-live.flumotion.com/canalsur/live/playlist.m3u8",
           "format": "hls",
           "source": "BurraTV-Fallback",
+          "verified": false
+        },
+        {
+          "url": "https://d4oe4cnrgi9c9.cloudfront.net/master.m3u8",
+          "format": "hls",
+          "source": "Free-TV-ES",
           "verified": false
         }
       ],
@@ -5484,9 +5484,9 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-PT",
+          "url": "https://streaming-live.rtp.pt/liverepeater/rtpClean2HD.smil/manifest.mpd",
+          "format": "dash",
+          "source": "M3UPT",
           "verified": false
         },
         {
@@ -5496,9 +5496,9 @@
           "verified": false
         },
         {
-          "url": "https://streaming-live.rtp.pt/liverepeater/rtpClean2HD.smil/manifest.mpd",
-          "format": "dash",
-          "source": "M3UPT",
+          "url": "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-PT",
           "verified": false
         }
       ],
@@ -5522,9 +5522,9 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8",
+          "url": "https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8?DVR=",
           "format": "hls",
-          "source": "IPTV-org-PT",
+          "source": "Free-TV-PT",
           "verified": true
         },
         {
@@ -5534,15 +5534,15 @@
           "verified": true
         },
         {
-          "url": "https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/manifest.mpd",
-          "format": "dash",
-          "source": "M3UPT",
+          "url": "https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-PT",
           "verified": true
         },
         {
-          "url": "https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8?DVR=",
-          "format": "hls",
-          "source": "Free-TV-PT",
+          "url": "https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/manifest.mpd",
+          "format": "dash",
+          "source": "M3UPT",
           "verified": true
         },
         {
@@ -5596,15 +5596,15 @@
           "verified": false
         },
         {
-          "url": "https://sic.live.impresa.pt/sic1080p.m3u8",
-          "format": "hls",
-          "source": "M3UPT",
-          "verified": false
-        },
-        {
           "url": "https://sic.live.impresa.pt/sic.m3u8",
           "format": "hls",
           "source": "IPTV-org-PT",
+          "verified": false
+        },
+        {
+          "url": "https://sic.live.impresa.pt/sic1080p.m3u8",
+          "format": "hls",
+          "source": "M3UPT",
           "verified": false
         },
         {
@@ -5646,15 +5646,15 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://d277k9d1h9dro4.cloudfront.net/out/v1/293e7c3464824cbd8818ab8e49dc5fe9/index.m3u8",
-          "format": "hls",
-          "source": "BurraTV-Fallback",
-          "verified": false
-        },
-        {
           "url": "https://sicnot.live.impresa.pt/sicnot.m3u8",
           "format": "hls",
           "source": "M3UPT",
+          "verified": false
+        },
+        {
+          "url": "https://d277k9d1h9dro4.cloudfront.net/out/v1/293e7c3464824cbd8818ab8e49dc5fe9/index.m3u8",
+          "format": "hls",
+          "source": "BurraTV-Fallback",
           "verified": false
         },
         {
@@ -5696,15 +5696,15 @@
           "verified": true
         },
         {
-          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI_Internacional.m3u8",
-          "format": "hls",
-          "source": "M3UPT",
-          "verified": true
-        },
-        {
           "url": "https://raw.githubusercontent.com/thomraider12/canaistvpt/main/m3u8s/tvi.m3u8",
           "format": "hls",
           "source": "Free-TV-PT",
+          "verified": true
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI_Internacional.m3u8",
+          "format": "hls",
+          "source": "M3UPT",
           "verified": true
         },
         {
@@ -5834,9 +5834,9 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://streaming-live.rtp.pt/liverepeater/rtpacoresHD.smil/manifest.mpd",
-          "format": "dash",
-          "source": "M3UPT",
+          "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpacores.smil/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-PT",
           "verified": true
         },
         {
@@ -5846,9 +5846,9 @@
           "verified": true
         },
         {
-          "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpacores.smil/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-PT",
+          "url": "https://streaming-live.rtp.pt/liverepeater/rtpacoresHD.smil/manifest.mpd",
+          "format": "dash",
+          "source": "M3UPT",
           "verified": true
         }
       ],
@@ -5872,15 +5872,15 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://streaming-live.rtp.pt/liverepeater/rtpmadeira.smil/manifest.mpd",
-          "format": "dash",
-          "source": "M3UPT",
-          "verified": true
-        },
-        {
           "url": "https://streaming-live.rtp.pt/liverepeater/smil:rtpmadeira.smil/playlist.m3u8",
           "format": "hls",
           "source": "Free-TV-PT",
+          "verified": true
+        },
+        {
+          "url": "https://streaming-live.rtp.pt/liverepeater/rtpmadeira.smil/manifest.mpd",
+          "format": "dash",
+          "source": "M3UPT",
           "verified": true
         }
       ],
@@ -6029,21 +6029,21 @@
           "verified": true
         },
         {
-          "url": "https://www.youtube.com/@BFMTV/live",
-          "format": "youtube",
-          "source": "YouTube-Official",
-          "verified": false
+          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?start=LIVE&end=END",
+          "format": "hls",
+          "source": "BurraTV-Fallback",
+          "verified": true
         },
         {
           "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?end=END&start=LIVE",
           "format": "hls",
           "source": "Free-TV-FR",
-          "verified": false
+          "verified": true
         },
         {
-          "url": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?start=LIVE&end=END",
-          "format": "hls",
-          "source": "BurraTV-Fallback",
+          "url": "https://www.youtube.com/@BFMTV/live",
+          "format": "youtube",
+          "source": "YouTube-Official",
           "verified": false
         }
       ],
@@ -6073,13 +6073,13 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-prime-dm.m3u8",
+          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-dm.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
           "verified": true
         },
         {
-          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-dm.m3u8",
+          "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-prime-dm.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
           "verified": true
@@ -6428,15 +6428,15 @@
           "verified": false
         },
         {
-          "url": "https://production-fast-sic.content.okast.tv/fa2e8c4385712f9aa54bbe52b1bd9b6b/channels/d9070446-8448-455e-8075-773b1ba12562/fc831b20-f252-4e7d-8cc5-2d05f4d43c1c/media_.m3u8",
-          "format": "hls",
-          "source": "Free-TV-PT",
-          "verified": false
-        },
-        {
           "url": "https://d1zx6l1dn8vaj5.cloudfront.net/out/v1/b89cc37caa6d418eb423cf092a2ef970/index.m3u8",
           "format": "hls",
           "source": "BurraTV-Fallback",
+          "verified": false
+        },
+        {
+          "url": "https://production-fast-sic.content.okast.tv/fa2e8c4385712f9aa54bbe52b1bd9b6b/channels/d9070446-8448-455e-8075-773b1ba12562/fc831b20-f252-4e7d-8cc5-2d05f4d43c1c/media_.m3u8",
+          "format": "hls",
+          "source": "Free-TV-PT",
           "verified": false
         },
         {
@@ -6568,13 +6568,13 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8",
+          "url": "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
         },
         {
-          "url": "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8",
+          "url": "https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
@@ -6618,13 +6618,13 @@
       "geo_es": true,
       "streams": [
         {
-          "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=15601&avod=1&coppa=0&td=6&is_lat=[LMT]&dnt=[DNS]&us_privacy=[US_PRIVACY]&did=[DEVICE_ID]&ip=[IP]&ua=[UA]&ifa_type=[IFA_TYPE]&app_bundle=[APP_BUNDLE]",
+          "url": "https://rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
         },
         {
-          "url": "https://rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8",
+          "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=15601&avod=1&coppa=0&td=6&is_lat=[LMT]&dnt=[DNS]&us_privacy=[US_PRIVACY]&did=[DEVICE_ID]&ip=[IP]&ua=[UA]&ifa_type=[IFA_TYPE]&app_bundle=[APP_BUNDLE]",
           "format": "hls",
           "source": "TDTChannels",
           "verified": true
@@ -6783,12 +6783,6 @@
       "geo_es": false,
       "streams": [
         {
-          "url": "https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8",
-          "format": "hls",
-          "source": "IPTV-org-PT",
-          "verified": true
-        },
-        {
           "url": "https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-ES",
@@ -6798,6 +6792,12 @@
           "url": "https://37b4c228.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX0ZJRkFQbHVzRnJlbmNoX0hMUw/playlist.m3u8",
           "format": "hls",
           "source": "IPTV-org-FR",
+          "verified": true
+        },
+        {
+          "url": "https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8",
+          "format": "hls",
+          "source": "IPTV-org-PT",
           "verified": true
         },
         {
