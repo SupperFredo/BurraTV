@@ -1,15 +1,9 @@
 {
-  "name": "BurraTV — TV Espagnole en Direct",
+  "name": "BurraTV — Direct ES · PT · FR · Foot EU · NHL & Replay",
   "short_name": "BurraTV",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#09090D",
+  "background_color": "#08080C",
   "theme_color": "#E50914",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
-  ]
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

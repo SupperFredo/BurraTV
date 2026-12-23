@@ -4,199 +4,148 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#E50914" />
-  <title>BurraTV — Chaînes Espagnoles en Direct (France)</title>
+  <title>BurraTV v3.0 — Direct ES · PT · FR · Foot EU · NHL &amp; Replay</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" async></script>
   <style>
     :root {
-      --bg: #09090D;
-      --surface: #14141C;
-      --surface-2: #1D1D29;
-      --red: #E50914;
-      --red-bright: #FF2233;
-      --text: #F4F4F8;
-      --muted: #9898AD;
-      --green: #00E676;
-      --amber: #FFB300;
-      --border: #262636;
+      --bg: #08080C; --surface: #12121A; --surface-2: #1C1C29;
+      --red: #E50914; --red-bright: #FF2636; --text: #F5F5FA; --muted: #9898AE;
+      --green: #00E676; --amber: #FFB300; --blue: #4C9AFF; --border: #252536;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      min-height: 100vh;
-    }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(9, 9, 13, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;
+      background: rgba(8,8,12,0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.35rem; letter-spacing: 0.5px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.3rem; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
     .brand span { color: var(--red); }
-    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; justify-content: flex-end; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     input[type="search"] {
       background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 8px 14px; border-radius: 10px; width: 220px; outline: none;
+      padding: 8px 14px; border-radius: 10px; width: 225px; outline: none;
     }
     input[type="search"]:focus { border-color: var(--red); }
     .btn {
       background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 8px 13px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
-      display: inline-flex; align-items: center; gap: 6px; transition: 0.15s; text-decoration: none;
+      padding: 8px 13px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.84rem;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
     }
-    .btn:hover, .btn:focus { border-color: var(--red); background: var(--surface-2); outline: none; }
+    .btn:hover { border-color: var(--red); background: var(--surface-2); }
     .btn.active, .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
-    .cast-btn { width: 38px; height: 38px; padding: 6px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    main { max-width: 1440px; margin: 0 auto; padding: 18px 20px 60px; }
-
-    /* Player Box */
-    .player-section {
-      display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-    }
-    .player-stage {
-      position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 68vh; background: #000;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .cast-btn { width: 38px; height: 38px; padding: 6px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; }
+    main { max-width: 1440px; margin: 0 auto; padding: 16px 18px 60px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .player-section { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+    .player-stage { position: relative; width: 100%; aspect-ratio: 16/9; max-height: 65vh; background: #000; display: flex; align-items: center; justify-content: center; }
     video, iframe { width: 100%; height: 100%; border: 0; background: #000; }
-    .player-bar {
-      padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .now-title { font-size: 1.1rem; font-weight: 800; }
-    .now-sub { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
-    .sources-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .status-pill {
-      position: absolute; top: 12px; left: 12px; background: rgba(9,9,13,0.82); border: 1px solid var(--border);
-      padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; pointer-events: none;
-    }
-
-    /* Categories */
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; scrollbar-width: thin; }
-    .cat-chip {
-      white-space: nowrap; background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
-    }
-    .cat-chip.active { background: var(--red); border-color: var(--red); color: #fff; }
-
-    /* Grid */
-    .section-title { font-size: 1.05rem; font-weight: 800; margin: 14px 0 12px; display: flex; align-items: center; gap: 8px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .status-pill { position: absolute; top: 12px; left: 12px; background: rgba(8,8,12,0.85); border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; }
+    .player-bar { padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); }
+    .now-title { font-size: 1.08rem; font-weight: 900; }
+    .now-sub { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
+    .sources-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px; }
     .card {
       background: var(--surface); border: 2px solid var(--border); border-radius: 14px; padding: 12px;
-      cursor: pointer; transition: transform 0.14s, border-color 0.14s, background 0.14s;
-      display: flex; flex-direction: column; gap: 8px; position: relative;
+      cursor: pointer; transition: 0.14s; display: flex; flex-direction: column; gap: 9px; text-decoration: none; color: inherit;
     }
-    .card:hover, .card:focus { border-color: var(--red-bright); background: var(--surface-2); transform: translateY(-2px); outline: none; }
-    .card.playing { border-color: var(--red); box-shadow: 0 0 0 2px rgba(229,9,20,0.35); }
-    .card-top { display: flex; align-items: center; gap: 10px; }
+    .card:hover { border-color: var(--red-bright); background: var(--surface-2); transform: translateY(-2px); }
+    .card.playing { border-color: var(--red); }
+    .card-top { display: flex; align-items: center; gap: 11px; }
     .logo-box {
-      width: 52px; height: 52px; border-radius: 10px; background: #0e0e14; border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; padding: 4px;
+      width: 50px; height: 50px; border-radius: 11px; background: #F2F4F8;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; padding: 5px;
+      color: #09090D; font-weight: 900; font-size: 0.85rem;
     }
     .logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .ch-name { font-weight: 700; font-size: 0.94rem; line-height: 1.2; }
-    .ch-region { font-size: 0.78rem; color: var(--muted); }
+    .ch-name { font-weight: 800; font-size: 0.93rem; line-height: 1.25; }
+    .ch-region { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
-    .badge { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; letter-spacing: 0.3px; }
+    .badge { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
     .b-fr { background: rgba(0,230,118,0.14); color: var(--green); border: 1px solid rgba(0,230,118,0.35); }
-    .b-es { background: rgba(255,179,0,0.14); color: var(--amber); border: 1px solid rgba(255,179,0,0.35); }
-    .b-yt { background: rgba(229,9,20,0.16); color: #ff5c66; border: 1px solid rgba(229,9,20,0.4); }
-    .b-hls { background: rgba(255,255,255,0.08); color: #ddd; }
-    .toast {
-      position: fixed; bottom: 20px; right: 20px; background: var(--red); color: #fff;
-      padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 99;
-    }
+    .b-vpn { background: rgba(255,179,0,0.14); color: var(--amber); border: 1px solid rgba(255,179,0,0.35); }
+    .b-yt { background: rgba(229,9,20,0.18); color: #ff606a; border: 1px solid rgba(229,9,20,0.45); }
+    .b-rep { background: rgba(76,154,255,0.16); color: #7bb4ff; border: 1px solid rgba(76,154,255,0.4); }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--red); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 800; opacity: 0; transition: 0.25s; pointer-events: none; z-index: 99; }
     .toast.show { opacity: 1; }
-    @media (max-width: 640px) {
-      input[type="search"] { width: 100%; }
-      .grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); }
-    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <div class="brand-dot"></div>
+      <img src="./icon.svg" alt="BurraTV" />
       BURRA<span>TV</span>
     </div>
     <div class="controls">
-      <input id="searchInput" type="search" placeholder="Rechercher (Extremadura, TVG, Sur...)" />
-      <button id="franceToggle" class="btn active" title="Afficher uniquement les chaînes fonctionnant en France">🇫🇷 Direct France</button>
-      <button id="copyM3uBtn" class="btn">📋 Copier M3U</button>
+      <input id="searchInput" type="search" placeholder="Extremadura, TVG, RTP, Foot, NHL..." />
+      <button id="franceToggle" class="btn active">🇫🇷 FR OK</button>
+      <a href="./tesla.html" class="btn">🚗 Mode Tesla 15"</a>
+      <button id="copyM3uBtn" class="btn">📋 M3U</button>
       <a href="./burratv.m3u" download class="btn">⬇️ M3U8</a>
-      <button class="cast-btn" title="Caster sur Sony TV / Chromecast">
+      <button class="cast-btn" title="Chromecast">
         <google-cast-launcher style="width:24px;height:24px;--connected-color:#E50914;--disconnected-color:#FFFFFF;"></google-cast-launcher>
       </button>
     </div>
   </header>
 
   <main>
-    <section class="player-section">
-      <div class="player-stage" id="playerStage">
+    <div class="tabs" id="countryTabs"></div>
+    <section class="player-section" id="playerSection">
+      <div class="player-stage">
         <video id="hlsVideo" controls playsinline autoplay></video>
-        <iframe id="ytFrame" style="display:none;" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        <div class="status-pill" id="statusPill">Sélectionne une chaîne espagnole</div>
+        <iframe id="ytFrame" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+        <div class="status-pill" id="statusPill">BurraTV v3.0 — Prêt</div>
       </div>
       <div class="player-bar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV — Prêt</div>
-          <div class="now-sub" id="nowSub">Extremadura TV · TV Galicia · Andalucía TV &amp; TDT Espagne</div>
+          <div class="now-title" id="nowTitle">BurraTV v3.0</div>
+          <div class="now-sub" id="nowSub">🇪🇸 Espagne · 🇵🇹 Portugal · 🇫🇷 France · ⚽ Foot Européen · 🏒 NHL · 🎬 Replays</div>
         </div>
         <div class="sources-row" id="sourcesRow"></div>
       </div>
     </section>
-
-    <div class="cats" id="catsBar"></div>
-    <div class="section-title" id="gridTitle">Chaînes en direct</div>
-    <div class="grid" id="channelsGrid"></div>
+    <div class="grid" id="mainGrid"></div>
   </main>
-
   <div class="toast" id="toast"></div>
 
   <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    if (/Tesla/i.test(navigator.userAgent) && !window.location.search.includes("stay=1")) {
+      window.location.replace("./tesla.html");
     }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-    let catalog = { channels: [] };
-    let franceOnly = true;
-    let selectedCategory = "ALL";
-    let searchQuery = "";
-    let currentChannel = null;
-    let currentStreamUrl = null;
-    let hlsInstance = null;
+    let catalog = { channels: [], replays: [] };
+    let activeTab = "ALL", franceOnly = true, searchQuery = "", currentChannel = null, hlsInstance = null;
 
-    const videoEl = document.getElementById("hlsVideo");
-    const ytFrame = document.getElementById("ytFrame");
-    const statusPill = document.getElementById("statusPill");
-    const nowTitle = document.getElementById("nowTitle");
-    const nowSub = document.getElementById("nowSub");
-    const sourcesRow = document.getElementById("sourcesRow");
-    const catsBar = document.getElementById("catsBar");
-    const grid = document.getElementById("channelsGrid");
-    const gridTitle = document.getElementById("gridTitle");
-    const franceBtn = document.getElementById("franceToggle");
-    const searchInput = document.getElementById("searchInput");
+    const TABS = [
+      { id: "ALL", label: "🔥 Tout" },
+      { id: "ES", label: "🇪🇸 Espagne" },
+      { id: "PT", label: "🇵🇹 Portugal" },
+      { id: "FR", label: "🇫🇷 France" },
+      { id: "FOOT", label: "⚽ Foot Européen" },
+      { id: "NHL", label: "🏒 NHL" },
+      { id: "REPLAY", label: "🎬 Replays" }
+    ];
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
+    const videoEl = document.getElementById("hlsVideo"), ytFrame = document.getElementById("ytFrame");
+    const statusPill = document.getElementById("statusPill"), nowTitle = document.getElementById("nowTitle");
+    const nowSub = document.getElementById("nowSub"), sourcesRow = document.getElementById("sourcesRow");
+    const tabsEl = document.getElementById("countryTabs"), grid = document.getElementById("mainGrid");
+    const playerSection = document.getElementById("playerSection");
+
+    function showToast(m) {
+      const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    // Chromecast Web Sender init
-    window["__onGCastApiAvailable"] = function(isAvailable) {
-      if (isAvailable && window.cast && window.chrome && window.chrome.cast) {
+    window["__onGCastApiAvailable"] = function(ok) {
+      if (ok && window.cast && window.chrome && window.chrome.cast) {
         cast.framework.CastContext.getInstance().setOptions({
           receiverApplicationId: chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APPLICATION_ID,
           autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
@@ -204,226 +153,123 @@
       }
     };
 
-    function castCurrentHls(channel, url) {
-      try {
-        const session = cast.framework.CastContext.getInstance().getCurrentSession();
-        if (!session) {
-          showToast("Clique d'abord sur l'icône Cast en haut à droite");
-          return;
-        }
-        const mediaInfo = new chrome.cast.media.MediaInfo(url, "application/x-mpegurl");
-        mediaInfo.streamType = chrome.cast.media.StreamType.LIVE;
-        mediaInfo.metadata = new chrome.cast.media.GenericMediaMetadata();
-        mediaInfo.metadata.title = channel.name;
-        mediaInfo.metadata.subtitle = "BurraTV · " + (channel.region || "España");
-        if (channel.logo) {
-          mediaInfo.metadata.images = [new chrome.cast.Image(channel.logo)];
-        }
-        const req = new chrome.cast.media.LoadRequest(mediaInfo);
-        session.loadMedia(req).then(
-          () => showToast("Diffusé sur Chromecast : " + channel.name),
-          (err) => showToast("Erreur Cast : " + err)
-        );
-      } catch (e) {
-        showToast("Chromecast disponible sur Google Chrome / Android");
-      }
-    }
-
     function stopPlayers() {
       if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
-      videoEl.pause();
-      videoEl.removeAttribute("src");
-      videoEl.load();
-      ytFrame.src = "about:blank";
-      videoEl.style.display = "none";
-      ytFrame.style.display = "none";
+      videoEl.pause(); videoEl.removeAttribute("src"); videoEl.load();
+      ytFrame.src = "about:blank"; videoEl.style.display = "none"; ytFrame.style.display = "none";
     }
 
-    function playHls(channel, url, onFail) {
-      stopPlayers();
-      videoEl.style.display = "block";
-      currentStreamUrl = url;
-      statusPill.textContent = "LIVE · HLS";
-
+    function playHls(url, onFail) {
+      stopPlayers(); videoEl.style.display = "block"; statusPill.textContent = "LIVE · HLS";
       if (window.Hls && Hls.isSupported()) {
-        hlsInstance = new Hls({ lowLatencyMode: true, enableWorker: true });
-        hlsInstance.loadSource(url);
-        hlsInstance.attachMedia(videoEl);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-          videoEl.play().catch(() => {});
-        });
-        hlsInstance.on(Hls.Events.ERROR, (ev, data) => {
-          if (data.fatal) {
-            statusPill.textContent = "Flux HLS indisponible — Bascule...";
-            if (onFail) onFail();
-          }
-        });
+        hlsInstance = new Hls({ lowLatencyMode: true });
+        hlsInstance.loadSource(url); hlsInstance.attachMedia(videoEl);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => videoEl.play().catch(() => {}));
+        hlsInstance.on(Hls.Events.ERROR, (e, d) => { if (d.fatal && onFail) onFail(); });
       } else if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
-        videoEl.src = url;
-        videoEl.play().catch(() => {});
-      } else {
-        statusPill.textContent = "HLS non supporté par ce navigateur";
-        if (onFail) onFail();
-      }
+        videoEl.src = url; videoEl.play().catch(() => {});
+      } else if (onFail) onFail();
     }
 
-    function playYoutube(channel) {
+    function playYt(ch) {
       stopPlayers();
-      const embedUrl = channel.youtube && channel.youtube.embed_url
-        ? channel.youtube.embed_url
-        : null;
-      if (!embedUrl) {
-        statusPill.textContent = "Pas de direct YouTube configuré";
-        return;
-      }
-      ytFrame.style.display = "block";
-      ytFrame.src = embedUrl;
-      statusPill.textContent = "LIVE · YOUTUBE";
+      const emb = ch.youtube && ch.youtube.embed_url;
+      if (!emb) { statusPill.textContent = "Ouvre Direct Web ou Replay"; return; }
+      ytFrame.style.display = "block"; ytFrame.src = emb; statusPill.textContent = "LIVE · YOUTUBE";
     }
 
-    function selectChannel(channel) {
-      currentChannel = channel;
-      nowTitle.textContent = channel.name;
-      nowSub.textContent = `${channel.region || "España"} · ${channel.works_in_france ? "🇫🇷 Direct France" : "🇪🇸 IP Espagnole requise"}`;
-      renderSources(channel);
-      renderGrid();
-
-      const hlsStreams = (channel.streams || []).filter(s => s.format === "hls" || s.format === "dash");
+    function selectChannel(ch) {
+      currentChannel = ch;
+      nowTitle.textContent = ch.name;
+      nowSub.textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 Direct France" : "🛡️ Auto-VPN " + (ch.required_vpn || ch.country)}`;
+      sourcesRow.innerHTML = "";
+      const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
+      hlsList.forEach((s, i) => {
+        const b = document.createElement("button"); b.className = "btn"; b.textContent = `📡 HLS #${i+1}`;
+        b.onclick = () => playHls(s.url); sourcesRow.appendChild(b);
+      });
+      if (ch.youtube && ch.youtube.embed_url) {
+        const b = document.createElement("button"); b.className = "btn primary"; b.textContent = "▶️ YouTube Live";
+        b.onclick = () => playYt(ch); sourcesRow.appendChild(b);
+      }
+      if (ch.web_player) {
+        const a = document.createElement("a"); a.className = "btn"; a.href = ch.web_player; a.target = "_blank"; a.textContent = "🌐 Direct Web";
+        sourcesRow.appendChild(a);
+      }
+      if (ch.replay_url) {
+        const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.textContent = "🎬 Replay";
+        sourcesRow.appendChild(a);
+      }
       let idx = 0;
-
       const tryNext = () => {
-        if (idx < hlsStreams.length) {
-          const s = hlsStreams[idx++];
-          playHls(channel, s.url, tryNext);
-        } else if (channel.youtube && channel.youtube.embed_url) {
-          playYoutube(channel);
-        } else {
-          statusPill.textContent = "Ouvre le lecteur Web Officiel ci-dessous";
-        }
+        if (idx < hlsList.length) playHls(hlsList[idx++].url, tryNext);
+        else if (ch.youtube && ch.youtube.embed_url) playYt(ch);
+        else statusPill.textContent = "Utilise Direct Web ou Replay ci-dessous";
       };
       tryNext();
+      renderGrid();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderSources(ch) {
-      sourcesRow.innerHTML = "";
-      const hlsStreams = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
-      hlsStreams.forEach((s, i) => {
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      TABS.forEach(t => {
         const b = document.createElement("button");
-        b.className = "btn";
-        b.textContent = `📡 HLS #${i + 1}`;
-        b.onclick = () => playHls(ch, s.url);
-        sourcesRow.appendChild(b);
+        b.className = "btn" + (activeTab === t.id ? " active" : "");
+        b.textContent = t.label;
+        b.onclick = () => { activeTab = t.id; renderTabs(); renderGrid(); };
+        tabsEl.appendChild(b);
       });
-      if (ch.youtube && ch.youtube.embed_url) {
-        const b = document.createElement("button");
-        b.className = "btn primary";
-        b.textContent = "▶️ YouTube Live";
-        b.onclick = () => playYoutube(ch);
-        sourcesRow.appendChild(b);
-      }
-      if (hlsStreams.length > 0) {
-        const castBtn = document.createElement("button");
-        castBtn.className = "btn";
-        castBtn.textContent = "📺 Caster TV";
-        castBtn.onclick = () => castCurrentHls(ch, currentStreamUrl || hlsStreams[0].url);
-        sourcesRow.appendChild(castBtn);
-      }
-      if (ch.web_player) {
-        const a = document.createElement("a");
-        a.className = "btn";
-        a.href = ch.web_player;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = "🌐 Site Officiel";
-        sourcesRow.appendChild(a);
-      }
     }
 
-    function renderCategories() {
-      const cats = ["ALL", ...new Set(catalog.channels.map(c => c.category))];
-      catsBar.innerHTML = "";
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "cat-chip" + (selectedCategory === cat ? " active" : "");
-        btn.textContent = cat === "ALL" ? "🔥 Toutes" : cat;
-        btn.onclick = () => { selectedCategory = cat; renderCategories(); renderGrid(); };
-        catsBar.appendChild(btn);
-      });
+    function logoMarkup(logo, code) {
+      if (!logo) return `<span>${code || "TV"}</span>`;
+      return `<img src="${logo}" alt="${code}" loading="lazy" onerror="this.parentElement.innerHTML='<span>${code || "TV"}</span>'">`;
     }
 
     function renderGrid() {
       const q = searchQuery.trim().toLowerCase();
-      const filtered = catalog.channels.filter(c => {
+      grid.innerHTML = "";
+      if (activeTab === "REPLAY") {
+        playerSection.style.display = "none";
+        (catalog.replays || []).filter(r => !q || r.name.toLowerCase().includes(q) || r.subtitle.toLowerCase().includes(q)).forEach(r => {
+          const a = document.createElement("a"); a.className = "card"; a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+          a.innerHTML = `<div class="card-top"><div class="logo-box">${logoMarkup(r.logo, r.short_code)}</div><div><div class="ch-name">${r.name}</div><div class="ch-region">${r.subtitle}</div></div></div><div class="badges"><span class="badge b-rep">🎬 REPLAY ${r.country}</span></div>`;
+          grid.appendChild(a);
+        });
+        return;
+      }
+      playerSection.style.display = "block";
+      (catalog.channels || []).filter(c => {
         if (franceOnly && !c.works_in_france) return false;
-        if (selectedCategory !== "ALL" && c.category !== selectedCategory) return false;
+        if (activeTab !== "ALL" && c.country !== activeTab) return false;
         if (q && !(c.name.toLowerCase().includes(q) || (c.region || "").toLowerCase().includes(q))) return false;
         return true;
-      });
-      gridTitle.textContent = `Chaînes affichées (${filtered.length})`;
-      grid.innerHTML = "";
-      filtered.forEach((ch, idx) => {
+      }).forEach(ch => {
         const card = document.createElement("div");
         card.className = "card" + (currentChannel && currentChannel.id === ch.id ? " playing" : "");
-        card.tabIndex = 0;
         card.onclick = () => selectChannel(ch);
-        card.onkeydown = (e) => { if (e.key === "Enter") selectChannel(ch); };
-
-        const hasYt = !!(ch.youtube && ch.youtube.embed_url);
-        const hasHls = (ch.streams || []).some(s => s.format === "hls");
-        const logoHtml = ch.logo
-          ? `<img src="${ch.logo}" alt="${ch.name}" loading="lazy" onerror="this.style.display='none'">`
-          : `<span style="font-weight:900;color:#E50914;">TV</span>`;
-
-        card.innerHTML = `
-          <div class="card-top">
-            <div class="logo-box">${logoHtml}</div>
-            <div>
-              <div class="ch-name">${ch.is_priority ? "★ " : ""}${ch.name}</div>
-              <div class="ch-region">${ch.region || "España"}</div>
-            </div>
-          </div>
-          <div class="badges">
-            <span class="badge ${ch.works_in_france ? "b-fr" : "b-es"}">${ch.works_in_france ? "FR OK" : "IP ES"}</span>
-            ${hasHls ? `<span class="badge b-hls">HLS</span>` : ""}
-            ${hasYt ? `<span class="badge b-yt">YT LIVE</span>` : ""}
-          </div>
-        `;
+        card.innerHTML = `<div class="card-top"><div class="logo-box">${logoMarkup(ch.logo, ch.short_code)}</div><div><div class="ch-name">${ch.is_priority ? "★ " : ""}${ch.name}</div><div class="ch-region">${ch.region || ch.country}</div></div></div><div class="badges"><span class="badge ${ch.works_in_france ? "b-fr" : "b-vpn"}">${ch.works_in_france ? "FR OK" : "VPN " + (ch.required_vpn || ch.country)}</span>${ch.youtube ? '<span class="badge b-yt">YT</span>' : ""}${ch.replay_url ? '<span class="badge b-rep">REPLAY</span>' : ""}</div>`;
         grid.appendChild(card);
       });
     }
 
-    franceBtn.onclick = () => {
+    document.getElementById("franceToggle").onclick = (e) => {
       franceOnly = !franceOnly;
-      franceBtn.classList.toggle("active", franceOnly);
-      franceBtn.textContent = franceOnly ? "🇫🇷 Direct France" : "🇪🇸 Toutes (avec IP ES)";
+      e.target.classList.toggle("active", franceOnly);
+      e.target.textContent = franceOnly ? "🇫🇷 FR OK" : "🌍 + VPN";
       renderGrid();
     };
-
-    searchInput.oninput = (e) => { searchQuery = e.target.value; renderGrid(); };
-
+    document.getElementById("searchInput").oninput = (e) => { searchQuery = e.target.value; renderGrid(); };
     document.getElementById("copyM3uBtn").onclick = () => {
-      const m3uUrl = new URL("./burratv.m3u", window.location.href).href;
-      navigator.clipboard.writeText(m3uUrl).then(
-        () => showToast("Lien M3U copié pour TiviMate / Kodi !"),
-        () => showToast(m3uUrl)
-      );
+      const u = "https://SupperFredo.github.io/BurraTV/burratv.m3u";
+      navigator.clipboard.writeText(u).then(() => showToast("Lien M3U copié !"), () => showToast(u));
     };
 
-    fetch("./data/burratv_catalog.json?t=" + Date.now())
-      .then(r => r.json())
-      .then(data => {
-        catalog = data;
-        renderCategories();
-        renderGrid();
-        if (catalog.channels && catalog.channels.length > 0) {
-          selectChannel(catalog.channels[0]);
-        }
-      })
-      .catch(err => {
-        statusPill.textContent = "Erreur chargement catalogue (lance l'action GitHub)";
-        console.error(err);
-      });
+    renderTabs();
+    fetch("./data/burratv_catalog.json?t=" + Date.now()).then(r => r.json()).then(d => {
+      catalog = d; renderGrid(); if (d.channels && d.channels.length) selectChannel(d.channels[0]);
+    });
   </script>
 </body>
 </html>

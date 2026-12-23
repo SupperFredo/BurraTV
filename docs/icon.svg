@@ -1,9 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1A26"/>
+      <stop offset="100%" stop-color="#09090D"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF2233"/>
+      <stop offset="100%" stop-color="#C80710"/>
+    </linearGradient>
+  </defs>
   <rect width="512" height="512" rx="112" fill="#09090D"/>
-  <rect x="28" y="28" width="456" height="456" rx="90" fill="#14141C" stroke="#E50914" stroke-width="20"/>
-  <circle cx="256" cy="236" r="120" fill="#E50914"/>
-  <polygon points="220,180 220,292 316,236" fill="#FFFFFF"/>
-  <rect x="136" y="392" width="240" height="12" fill="#E50914"/>
-  <rect x="136" y="404" width="240" height="14" fill="#FFCC00"/>
-  <rect x="136" y="418" width="240" height="12" fill="#E50914"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="url(#bgGrad)" stroke="#E50914" stroke-width="18"/>
+  <circle cx="256" cy="272" r="158" fill="url(#redGrad)"/>
+  <circle cx="256" cy="272" r="142" fill="#14141C"/>
+  <path d="M214 205 C186 146 146 82 126 62 C116 52 106 60 112 78 C124 116 144 176 174 222 Z" fill="#FFFFFF"/>
+  <path d="M202 194 C180 148 150 102 134 86 C140 118 158 166 178 206 Z" fill="#E50914"/>
+  <path d="M298 205 C326 146 366 82 386 62 C396 52 406 60 400 78 C388 116 368 176 338 222 Z" fill="#FFFFFF"/>
+  <path d="M310 194 C332 148 362 102 378 86 C372 118 354 166 334 206 Z" fill="#E50914"/>
+  <path d="M226 196 L246 154 L256 184 L274 156 L286 196 Z" fill="#E50914"/>
+  <path d="M180 226 C180 184 214 174 256 174 C298 174 332 184 332 226 C332 262 318 294 316 334 C314 374 290 402 256 402 C222 402 198 374 196 334 C194 294 180 262 180 226 Z" fill="#FFFFFF"/>
+  <path d="M198 318 C216 306 296 306 314 318 C316 366 292 402 256 402 C220 402 196 366 198 318 Z" fill="#DCE0EA"/>
+  <ellipse cx="218" cy="256" rx="15" ry="18" fill="#09090D"/>
+  <circle cx="223" cy="250" r="5" fill="#FFFFFF"/>
+  <ellipse cx="294" cy="256" rx="15" ry="18" fill="#09090D"/>
+  <circle cx="299" cy="250" r="5" fill="#FFFFFF"/>
+  <path d="M244 218 L272 232 L244 246 Z" fill="#E50914"/>
+  <ellipse cx="232" cy="346" rx="10" ry="7" transform="rotate(-18 232 346)" fill="#09090D"/>
+  <ellipse cx="280" cy="346" rx="10" ry="7" transform="rotate(18 280 346)" fill="#09090D"/>
+  <path d="M230 374 Q256 390 282 374" stroke="#E50914" stroke-width="8" stroke-linecap="round" fill="none"/>
 </svg>

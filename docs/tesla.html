@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#08080C" />
+  <title>BurraTV — Mode Tesla 15"</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <style>
+    :root {
+      --bg: #08080C; --panel: #111119; --card: #181823; --card-hover: #222232;
+      --red: #E50914; --red-glow: #FF2636; --text: #F6F6FA; --muted: #9898AE;
+      --green: #00E676; --amber: #FFB300; --border: #252536;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .app { display: grid; grid-template-columns: 360px 1fr; height: 100vh; width: 100vw; }
+    .app.theater { grid-template-columns: 0px 1fr; }
+    .sidebar {
+      background: var(--panel); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden; transition: width 0.2s;
+    }
+    .side-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.35rem; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .brand span { color: var(--red); }
+    .search-box { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .search-box input {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 11px 14px; border-radius: 12px; font-size: 1rem; outline: none;
+    }
+    .search-box input:focus { border-color: var(--red); }
+    .pills { display: flex; gap: 7px; padding: 10px 14px; overflow-x: auto; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .pill {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 9px 13px; border-radius: 10px; font-size: 0.9rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .pill.active { background: var(--red); border-color: var(--red); color: #fff; }
+    .list { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .ch-item {
+      display: flex; align-items: center; gap: 12px; padding: 11px 12px;
+      background: var(--card); border: 2px solid transparent; border-radius: 13px; cursor: pointer;
+    }
+    .ch-item:hover { background: var(--card-hover); }
+    .ch-item.active { border-color: var(--red); background: #261217; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 10px; background: #F2F4F8; color: #09090D;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; flex-shrink: 0; padding: 4px; overflow: hidden;
+    }
+    .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .ch-info { min-width: 0; flex: 1; }
+    .ch-name { font-weight: 800; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .stage-col { display: flex; flex-direction: column; background: #000; position: relative; min-width: 0; }
+    .video-wrap { flex: 1; position: relative; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    video, iframe { width: 100%; height: 100%; border: 0; background: #000; }
+    .topbar {
+      background: var(--panel); border-top: 1px solid var(--border);
+      padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .now-title { font-weight: 900; font-size: 1.15rem; }
+    .now-sub { color: var(--muted); font-size: 0.85rem; }
+    .btn {
+      background: var(--card); border: 1px solid var(--border); color: #fff;
+      padding: 10px 15px; border-radius: 11px; font-weight: 800; font-size: 0.9rem; cursor: pointer; text-decoration: none;
+    }
+    .btn.red { background: var(--red); border-color: var(--red); }
+    .float-toggle {
+      position: absolute; top: 14px; left: 14px; z-index: 20;
+      background: rgba(8,8,12,0.78); border: 1px solid var(--border); color: #fff;
+      padding: 9px 14px; border-radius: 10px; font-weight: 800; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <aside class="sidebar">
+      <div class="side-head">
+        <div class="brand"><img src="./icon.svg" alt="BurraTV" />BURRA<span>TV</span></div>
+        <button class="btn" id="frBtn" style="padding:7px 11px;font-size:0.82rem;">🇫🇷 FR OK</button>
+      </div>
+      <div class="search-box">
+        <input id="searchEl" type="search" placeholder="Extremadura, TVG, RTP, Foot, NHL..." />
+      </div>
+      <div class="pills" id="pillsEl"></div>
+      <div class="list" id="listEl"></div>
+    </aside>
+
+    <section class="stage-col">
+      <div class="video-wrap">
+        <button class="float-toggle" id="theaterBtn">⛶ Plein écran</button>
+        <video id="vid" controls playsinline autoplay></video>
+        <iframe id="yt" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div class="topbar">
+        <div>
+          <div class="now-title" id="nowTitle">BurraTV — Mode Tesla 15"</div>
+          <div class="now-sub" id="nowSub">Sélectionne une chaîne à gauche · Supercharge &amp; Parking</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="srcBtns"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const RAW_URL = "https://raw.githubusercontent.com/SupperFredo/BurraTV/main/docs/data/burratv_catalog.json";
+    const LOCAL_URL = "./data/burratv_catalog.json";
+    const TABS = [
+      { id: "ALL", label: "🔥 Tout" },
+      { id: "ES", label: "🇪🇸 ES" },
+      { id: "PT", label: "🇵🇹 PT" },
+      { id: "FR", label: "🇫🇷 FR" },
+      { id: "FOOT", label: "⚽ Foot" },
+      { id: "NHL", label: "🏒 NHL" },
+      { id: "REPLAY", label: "🎬 Replay" }
+    ];
+
+    let catalog = { channels: [], replays: [] };
+    let tab = "ALL", frOnly = true, query = "", current = null, hls = null;
+
+    const vid = document.getElementById("vid"), yt = document.getElementById("yt");
+    const appRoot = document.getElementById("appRoot"), theaterBtn = document.getElementById("theaterBtn");
+
+    theaterBtn.onclick = () => {
+      const isT = appRoot.classList.toggle("theater");
+      theaterBtn.textContent = isT ? "☰ Chaînes" : "⛶ Plein écran";
+    };
+
+    document.getElementById("frBtn").onclick = (e) => {
+      frOnly = !frOnly;
+      e.target.textContent = frOnly ? "🇫🇷 FR OK" : "🌍 + VPN";
+      e.target.classList.toggle("red", !frOnly);
+      renderList();
+    };
+    document.getElementById("searchEl").oninput = (e) => { query = e.target.value; renderList(); };
+
+    function stopAll() {
+      if (hls) { hls.destroy(); hls = null; }
+      vid.pause(); vid.removeAttribute("src"); vid.load();
+      yt.src = "about:blank";
+      vid.style.display = "none"; yt.style.display = "none";
+    }
+
+    function playHls(url, onFail) {
+      stopAll(); vid.style.display = "block";
+      if (window.Hls && Hls.isSupported()) {
+        hls = new Hls({ lowLatencyMode: true });
+        hls.loadSource(url); hls.attachMedia(vid);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => vid.play().catch(() => {}));
+        hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal && onFail) onFail(); });
+      } else if (vid.canPlayType("application/vnd.apple.mpegurl")) {
+        vid.src = url; vid.play().catch(() => {});
+      } else if (onFail) onFail();
+    }
+
+    function playYt(embed) {
+      stopAll(); yt.style.display = "block"; yt.src = embed;
+    }
+
+    function openChannel(ch) {
+      current = ch;
+      document.getElementById("nowTitle").textContent = ch.name;
+      document.getElementById("nowSub").textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 Direct FR" : "🛡️ VPN " + (ch.required_vpn || ch.country)}`;
+      const bar = document.getElementById("srcBtns");
+      bar.innerHTML = "";
+      const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
+      hlsList.forEach((s, i) => {
+        const b = document.createElement("button"); b.className = "btn"; b.textContent = `HLS #${i+1}`;
+        b.onclick = () => playHls(s.url); bar.appendChild(b);
+      });
+      if (ch.youtube && ch.youtube.embed_url) {
+        const b = document.createElement("button"); b.className = "btn red"; b.textContent = "▶ YouTube Live";
+        b.onclick = () => playYt(ch.youtube.embed_url); bar.appendChild(b);
+      }
+      if (ch.web_player) {
+        const a = document.createElement("a"); a.className = "btn"; a.href = ch.web_player; a.target = "_blank"; a.textContent = "🌐 Web";
+        bar.appendChild(a);
+      }
+      if (ch.replay_url) {
+        const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.textContent = "🎬 Replay";
+        bar.appendChild(a);
+      }
+      // Bouton Plein écran Tesla Theater via YouTube Redirect
+      const fs = document.createElement("a");
+      fs.className = "btn";
+      fs.href = "https://www.youtube.com/redirect?q=" + encodeURIComponent(window.location.href);
+      fs.textContent = "🚗 Theater Fullscreen";
+      bar.appendChild(fs);
+
+      let idx = 0;
+      const tryNext = () => {
+        if (idx < hlsList.length) playHls(hlsList[idx++].url, tryNext);
+        else if (ch.youtube && ch.youtube.embed_url) playYt(ch.youtube.embed_url);
+      };
+      tryNext();
+      renderList();
+    }
+
+    function renderPills() {
+      const el = document.getElementById("pillsEl"); el.innerHTML = "";
+      TABS.forEach(t => {
+        const b = document.createElement("button");
+        b.className = "pill" + (tab === t.id ? " active" : "");
+        b.textContent = t.label;
+        b.onclick = () => { tab = t.id; renderPills(); renderList(); };
+        el.appendChild(b);
+      });
+    }
+
+    function logoHtml(logo, code) {
+      if (!logo) return `<span>${code || "TV"}</span>`;
+      return `<img src="${logo}" alt="${code}" loading="lazy" onerror="this.parentElement.innerHTML='<span>${code || "TV"}</span>'">`;
+    }
+
+    function renderList() {
+      const el = document.getElementById("listEl"); el.innerHTML = "";
+      const q = query.trim().toLowerCase();
+      if (tab === "REPLAY") {
+        (catalog.replays || []).filter(r => !q || r.name.toLowerCase().includes(q)).forEach(r => {
+          const a = document.createElement("a"); a.className = "ch-item"; a.href = r.url; a.target = "_blank"; a.style.textDecoration = "none"; a.style.color = "inherit";
+          a.innerHTML = `<div class="logo">${logoHtml(r.logo, r.short_code)}</div><div class="ch-info"><div class="ch-name">${r.name}</div><div class="ch-meta">🎬 ${r.subtitle}</div></div>`;
+          el.appendChild(a);
+        });
+        return;
+      }
+      const list = (catalog.channels || []).filter(c => {
+        if (frOnly && !c.works_in_france) return false;
+        if (tab !== "ALL" && c.country !== tab) return false;
+        if (q && !(c.name.toLowerCase().includes(q) || (c.region || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+      list.forEach(ch => {
+        const d = document.createElement("div");
+        d.className = "ch-item" + (current && current.id === ch.id ? " active" : "");
+        d.onclick = () => openChannel(ch);
+        d.innerHTML = `<div class="logo">${logoHtml(ch.logo, ch.short_code)}</div><div class="ch-info"><div class="ch-name">${ch.is_priority ? "★ " : ""}${ch.name}</div><div class="ch-meta">${ch.region || ch.country}${ch.required_vpn ? " · 🛡️ VPN " + ch.required_vpn : ""}</div></div>`;
+        el.appendChild(d);
+      });
+    }
+
+    renderPills();
+    fetch(LOCAL_URL + "?t=" + Date.now()).then(r => r.ok ? r.json() : Promise.reject()).catch(() => fetch(RAW_URL).then(r => r.json()))
+      .then(d => { catalog = d; renderList(); if (d.channels && d.channels.length) openChannel(d.channels[0]); });
+  </script>
+</body>
+</html>

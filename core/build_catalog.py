@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 """
-BurraTV Catalog Builder v1.0
-Fusionne :
-  1. TDTChannels (tv.json + secours tv.m3u8)
-  2. IPTV-org Espagne (es.m3u)
-  3. Free-TV/IPTV Espagne (playlist_spain.m3u8)
-  4. Chaînes prioritaires BurraTV (Extremadura TV, TV Galicia, Andalucía TV...)
-  5. Résolution automatique YouTube Live 24/7 (sans clé API)
-
-Génère automatiquement :
-  - docs/data/burratv_catalog.json
-  - docs/burratv.m3u
-  - android/app/src/main/assets/burratv_fallback.json
+BurraTV v3.0 Multi-Country & European Football Catalog Builder
+Agrège et vérifie :
+  - 🇪🇸 Espagne : TDTChannels + Free-TV ES + IPTV-org ES
+  - 🇵🇹 Portugal : LITUATUI/M3UPT + Free-TV PT + IPTV-org PT
+  - 🇫🇷 France : Free-TV FR + IPTV-org FR
+  - ⚽ Foot Européen : UCL, Europa League, Conference, Liga Portugal, Premier League/FA Cup, LaLiga, Serie A, Bundesliga
+  - 🏒 NHL : DAZN gratuit, TVA Sports, RDS, NHL Officiel, ran NHL
+  - 🛡️ Tags Auto-VPN par pays (ES, PT, CH, BE, UK, DE, IE, IT) pour FastestVPN intégré
+  - 📅 EPG multi-pays auto-actualisé (ES, PT, FR)
 """
 
 import json
@@ -25,35 +22,51 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 PRIORITY_FILE = ROOT / "core" / "priority_channels.json"
+REPLAYS_FILE = ROOT / "core" / "replays.json"
 DOCS_DIR = ROOT / "docs"
 DATA_DIR = DOCS_DIR / "data"
 ANDROID_FALLBACK = ROOT / "android" / "app" / "src" / "main" / "assets" / "burratv_fallback.json"
 
 TDT_JSON_URL = "https://www.tdtchannels.com/lists/tv.json"
 TDT_M3U_URL = "https://www.tdtchannels.com/lists/tv.m3u8"
-IPTV_ORG_ES_URL = "https://iptv-org.github.io/iptv/countries/es.m3u"
 FREE_TV_ES_URL = "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_spain.m3u8"
-EPG_URL = "https://www.tdtchannels.com/epg/TV.xml.gz"
+IPTV_ORG_ES_URL = "https://iptv-org.github.io/iptv/countries/es.m3u"
+
+M3UPT_URL = "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/M3UPT.m3u"
+FREE_TV_PT_URL = "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_portugal.m3u8"
+IPTV_ORG_PT_URL = "https://iptv-org.github.io/iptv/countries/pt.m3u"
+
+FREE_TV_FR_URL = "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_france.m3u8"
+IPTV_ORG_FR_URL = "https://iptv-org.github.io/iptv/countries/fr.m3u"
+
+IPTV_ORG_SPORTS_URL = "https://iptv-org.github.io/iptv/categories/sports.m3u"
+
+EPG_URLS = {
+    "ES": "https://www.tdtchannels.com/epg/TV.xml.gz",
+    "PT": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/EPG/epg-meo-pt.xml.gz",
+    "FR": "https://epg.lat/files/fr.xml.gz",
+}
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/130.0.0.0 Safari/537.36"
+        "Chrome/131.0.0.0 Safari/537.36"
     ),
-    "Accept-Language": "es-ES,es;q=0.9,fr;q=0.8",
+    "Accept-Language": "fr-FR,fr;q=0.9,es-ES;q=0.8,pt-PT;q=0.8",
 }
 
-KNOWN_GEO_ES_KEYWORDS = [
+KNOWN_GEO_ES = [
     "la 1", "la 2", "tdp", "teledeporte", "clan",
     "antena 3", "lasexta", "la sexta", "neox", "nova", "mega", "atreseries",
     "telecinco", "cuatro", "fdf", "energy", "divinity", "boing", "be mad",
-    "dmax", "dkiss", "paramount", "gol play", "ten", "real madrid tv"
+    "dmax", "dkiss", "paramount", "gol play", "ten"
 ]
 
 OPEN_INT_KEYWORDS = [
     "sat", "int", "internacional", "europa", "global", "exterior",
-    "cat", "net", "24h", "24 horas", "youtube", "parlamento", "negocios"
+    "cat", "net", "24h", "24 horas", "youtube", "parlamento", "negocios",
+    "rtpi", "france 24", "tv5", "euronews", "arte", "red bull", "fifa", "real madrid tv"
 ]
 
 
@@ -69,16 +82,44 @@ def slugify(text: str) -> str:
     return s or "channel"
 
 
-def is_likely_geo_blocked(name: str, explicit_geo: bool = False) -> bool:
+def make_short_code(name: str) -> str:
+    words = [w for w in re.split(r"[^A-Za-z0-9]+", name or "") if w]
+    if not words:
+        return "TV"
+    if len(words) == 1:
+        return words[0][:4].upper()
+    return "".join(w[0] for w in words[:3]).upper()[:4]
+
+
+def is_likely_geo_blocked(name: str, country: str, explicit_geo: bool = False) -> bool:
     n = normalize(name)
     if any(k in n for k in OPEN_INT_KEYWORDS):
         return False
+    if country == "FR":
+        return False
     if explicit_geo:
         return True
-    for kw in KNOWN_GEO_ES_KEYWORDS:
-        if n == kw or n.startswith(kw + " "):
-            return True
+    if country == "ES":
+        for kw in KNOWN_GEO_ES:
+            if n == kw or n.startswith(kw + " "):
+                return True
     return False
+
+
+def check_hls_alive(url: str) -> bool:
+    if not url or not url.startswith("http"):
+        return False
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=7, stream=True, allow_redirects=True)
+        if r.status_code not in (200, 206):
+            r.close()
+            return False
+        chunk = next(r.iter_content(chunk_size=1024), b"")
+        r.close()
+        text = chunk.decode("utf-8", errors="ignore").lstrip()
+        return ("#EXTM3U" in text) or ("<MPD" in text) or ("#EXT-X-" in text)
+    except Exception:
+        return False
 
 
 def resolve_youtube_live(
@@ -86,7 +127,6 @@ def resolve_youtube_live(
     handle: Optional[str] = None,
     exclude_keywords: Optional[List[str]] = None
 ) -> Dict[str, Any]:
-    """Résout le direct YouTube 24/7 actif sans clé API, en filtrant les flux radio."""
     exclude = [normalize(k) for k in (exclude_keywords or [])]
     embed_permanent = (
         f"https://www.youtube.com/embed/live_stream?channel={channel_id}&autoplay=1&playsinline=1"
@@ -104,7 +144,6 @@ def resolve_youtube_live(
         "is_live": False,
     }
 
-    # 1. Inspecter la page /streams pour sélectionner le bon flux TV (ex: exclure Radio Galega sur @TVG)
     streams_urls = []
     if handle:
         streams_urls.append(f"https://www.youtube.com/{handle}/streams")
@@ -113,18 +152,17 @@ def resolve_youtube_live(
 
     for url in streams_urls:
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=12)
+            resp = requests.get(url, headers=HEADERS, timeout=10)
             if resp.status_code != 200:
                 continue
             html = resp.text
-            # Détecter l'ID de chaîne réel si absent
             if not result["channel_id"]:
                 cid_m = re.search(r'"externalId":"(UC[a-zA-Z0-9_-]{22})"', html)
                 if cid_m:
                     result["channel_id"] = cid_m.group(1)
-                    result["embed_url"] = f"https://www.youtube.com/embed/live_stream?channel={result['channel_id']}&autoplay=1&playsinline=1"
-
-            # Chercher les vidéos actuellement en direct (BADGE_STYLE_TYPE_LIVE_NOW ou style":"LIVE")
+                    result["embed_url"] = (
+                        f"https://www.youtube.com/embed/live_stream?channel={result['channel_id']}&autoplay=1&playsinline=1"
+                    )
             candidates = re.findall(
                 r'"videoId":"([a-zA-Z0-9_-]{11})".{0,1200}?"title":\{"runs":\[\{"text":"([^"]{1,180})".{0,1500}?"LIVE"',
                 html
@@ -138,10 +176,9 @@ def resolve_youtube_live(
                 result["embed_url"] = f"https://www.youtube.com/embed/{vid}?autoplay=1&playsinline=1"
                 result["is_live"] = True
                 return result
-        except Exception as e:
-            print(f"[YT] Erreur /streams {url}: {e}")
+        except Exception:
+            pass
 
-    # 2. Secours via /live direct
     live_urls = []
     if channel_id:
         live_urls.append(f"https://www.youtube.com/channel/{channel_id}/live")
@@ -150,7 +187,7 @@ def resolve_youtube_live(
 
     for url in live_urls:
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=10)
+            resp = requests.get(url, headers=HEADERS, timeout=9)
             if resp.status_code == 200:
                 html = resp.text
                 is_live = '"isLive":true' in html or '"isLiveNow":true' in html
@@ -164,25 +201,13 @@ def resolve_youtube_live(
                     result["embed_url"] = f"https://www.youtube.com/embed/{vid}?autoplay=1&playsinline=1"
                     result["is_live"] = True
                     return result
-        except Exception as e:
-            print(f"[YT] Erreur /live {url}: {e}")
+        except Exception:
+            pass
 
     return result
 
 
-def check_hls_alive(url: str) -> bool:
-    if not url or not url.startswith("http"):
-        return False
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=7, stream=True, allow_redirects=True)
-        ok = r.status_code in (200, 206)
-        r.close()
-        return ok
-    except Exception:
-        return False
-
-
-def parse_m3u(content: str, source_name: str) -> List[Dict[str, Any]]:
+def parse_m3u(content: str, country: str, source_name: str, skip_radio: bool = True) -> List[Dict[str, Any]]:
     channels = []
     lines = [line.strip() for line in content.splitlines() if line.strip()]
     current_meta: Optional[Dict[str, Any]] = None
@@ -192,38 +217,50 @@ def parse_m3u(content: str, source_name: str) -> List[Dict[str, Any]]:
             tvg_id = re.search(r'tvg-id="([^"]*)"', line)
             tvg_logo = re.search(r'tvg-logo="([^"]*)"', line)
             group = re.search(r'group-title="([^"]*)"', line)
-            name = line.split(",")[-1].strip()
-            # Nettoyer les tags type (720p) [Geo-blocked]
-            clean_name = re.sub(r"\s*\([^)]*p\)", "", name).strip()
-            geo_hint = "geo-blocked" in name.lower()
-            clean_name = re.sub(r"\s*\[[^\]]*\]", "", clean_name).strip()
+            raw_name = line.split(",")[-1].strip()
+            group_str = group.group(1) if group else country
+
+            if skip_radio and ("radio" in normalize(group_str) or "rádio" in normalize(group_str)):
+                current_meta = None
+                continue
+
+            geo_hint = "geo-blocked" in raw_name.lower() or "drm" in raw_name.lower()
+            clean_name = re.sub(r"\s*\([^)]*p\)", "", raw_name)
+            clean_name = re.sub(r"\s*\[[^\]]*\]", "", clean_name)
+            clean_name = re.sub(r"\s*\(DRM\)", "", clean_name, flags=re.IGNORECASE).strip()
+
             current_meta = {
-                "name": clean_name or name,
+                "country": country,
+                "name": clean_name or raw_name,
                 "epg_id": tvg_id.group(1) if tvg_id else "",
                 "logo": tvg_logo.group(1) if tvg_logo else "",
-                "region": group.group(1) if group else "España",
+                "region": group_str,
                 "web": "",
+                "replay_url": "",
                 "geo_hint": geo_hint,
                 "source": source_name,
             }
         elif not line.startswith("#") and current_meta:
-            url = line
+            url = line.split("|")[0].strip()
+            if not url.startswith("http"):
+                current_meta = None
+                continue
             fmt = "youtube" if ("youtube.com" in url or "youtu.be" in url) else ("dash" if ".mpd" in url else "hls")
             current_meta["streams"] = [{"url": url, "format": fmt, "source": source_name}]
-            current_meta["geo_es"] = is_likely_geo_blocked(current_meta["name"], current_meta.pop("geo_hint", False))
+            geo = is_likely_geo_blocked(current_meta["name"], country, current_meta.pop("geo_hint", False))
+            current_meta["geo_es"] = geo
+            current_meta["required_vpn"] = country if (geo and country in ("ES", "PT", "UK", "CH", "BE", "DE", "IE", "IT")) else None
             channels.append(current_meta)
             current_meta = None
     return channels
 
 
-def fetch_tdt_channels() -> List[Dict[str, Any]]:
+def fetch_tdt_spain() -> List[Dict[str, Any]]:
     channels: List[Dict[str, Any]] = []
     try:
-        print("[TDT] Téléchargement tv.json...")
         r = requests.get(TDT_JSON_URL, headers=HEADERS, timeout=20)
         r.raise_for_status()
         data = r.json()
-
         for country in data.get("countries", []):
             if normalize(country.get("name", "")) not in ("spain", "espana", "es"):
                 continue
@@ -249,68 +286,63 @@ def fetch_tdt_channels() -> List[Dict[str, Any]]:
                         else:
                             fmt = "hls"
                         streams.append({"url": url, "format": fmt, "source": "TDTChannels"})
-
                     if streams or ch.get("web"):
+                        geo = is_likely_geo_blocked(name, "ES", geo_flag)
                         channels.append({
+                            "country": "ES",
                             "name": name,
                             "epg_id": ch.get("epg_id") or "",
                             "logo": ch.get("logo") or "",
                             "region": ambit_name,
                             "web": ch.get("web") or "",
-                            "geo_es": is_likely_geo_blocked(name, geo_flag),
+                            "replay_url": ch.get("web") or "",
+                            "geo_es": geo,
+                            "required_vpn": "ES" if geo else None,
                             "streams": streams,
                             "source": "TDTChannels",
                         })
-        print(f"[TDT] {len(channels)} chaînes espagnoles chargées depuis tv.json")
         if channels:
             return channels
     except Exception as e:
-        print(f"[TDT] Erreur tv.json ({e}), secours tv.m3u8...")
+        print(f"[ES/TDT] Erreur tv.json: {e}")
 
     try:
         r = requests.get(TDT_M3U_URL, headers=HEADERS, timeout=20)
         r.raise_for_status()
-        parsed = parse_m3u(r.text, "TDTChannels-M3U")
-        print(f"[TDT] {len(parsed)} chaînes chargées depuis tv.m3u8")
-        return parsed
-    except Exception as e:
-        print(f"[TDT] Erreur secours tv.m3u8: {e}")
+        return parse_m3u(r.text, "ES", "TDTChannels-M3U")
+    except Exception:
         return []
 
 
-def fetch_m3u_source(url: str, name: str) -> List[Dict[str, Any]]:
+def fetch_m3u_source(url: str, country: str, name: str, limit: int = 220) -> List[Dict[str, Any]]:
     try:
-        print(f"[{name}] Téléchargement {url}...")
         r = requests.get(url, headers=HEADERS, timeout=20)
         r.raise_for_status()
-        parsed = parse_m3u(r.text, name)
-        print(f"[{name}] {len(parsed)} chaînes chargées")
-        return parsed
+        return parse_m3u(r.text, country, name)[:limit]
     except Exception as e:
-        print(f"[{name}] Erreur: {e}")
+        print(f"[{country}/{name}] Erreur: {e}")
         return []
 
 
-def map_category(region: str, geo_es: bool) -> str:
+def map_category(country: str, region: str, geo_blocked: bool) -> str:
+    if country == "PT":
+        return "🇵🇹 Portugal — Direct FR" if not geo_blocked else "🇵🇹 Portugal (Auto-VPN PT)"
+    if country == "FR":
+        return "🇫🇷 France — TNT & Infos"
+    if country == "FOOT":
+        return "⚽ Foot Européen"
+    if country == "NHL":
+        return "🏒 NHL — Hockey"
     r = normalize(region)
     if "general" in r or "nacional" in r or "estatal" in r:
-        return "🇪🇸 Nationales (IP ES)" if geo_es else "🇪🇸 Nationales (Direct France)"
-    if any(k in r for k in ["informativ", "news", "noticias"]):
-        return "📰 Infos & Actualités"
+        return "🇪🇸 Espagne (Auto-VPN ES)" if geo_blocked else "🇪🇸 Espagne — Direct FR"
     if any(k in r for k in ["deport", "sport"]):
-        return "⚽ Sports"
-    if any(k in r for k in ["infantil", "kids"]):
-        return "🧸 Jeunesse"
-    if any(k in r for k in ["music", "radio"]):
-        return "🎵 Musique & Culture"
-    if r in ("", "undefined", "spain", "espana"):
-        return "🇪🇸 Nationales (IP ES)" if geo_es else "📺 Autres chaînes ES"
-    return f"📍 {region}"
+        return "⚽ Sport ES"
+    return f"📍 {region}" if region and normalize(region) not in ("undefined", "spain", "espana", "es") else "🇪🇸 Espagne — Direct FR"
 
 
 def dedupe_streams(streams: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    seen = set()
-    out = []
+    seen, out = set(), []
     for s in streams:
         u = (s.get("url") or "").strip()
         if u and u not in seen:
@@ -319,30 +351,65 @@ def dedupe_streams(streams: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
+def prefer_logo(current: str, candidate: str) -> str:
+    if not candidate or not candidate.startswith("http"):
+        return current
+    if not current:
+        return candidate
+    if "wikimedia.org" in current and "wikimedia.org" not in candidate:
+        return candidate
+    return current
+
+
 def build() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     priorities = json.loads(PRIORITY_FILE.read_text(encoding="utf-8"))
+    replays = json.loads(REPLAYS_FILE.read_text(encoding="utf-8"))
 
-    tdt_list = fetch_tdt_channels()
-    free_tv_list = fetch_m3u_source(FREE_TV_ES_URL, "Free-TV")
-    iptv_list = fetch_m3u_source(IPTV_ORG_ES_URL, "IPTV-org")
-    all_raw = tdt_list + free_tv_list + iptv_list
+    all_raw: List[Dict[str, Any]] = []
+    all_raw.extend(fetch_tdt_spain())
+    all_raw.extend(fetch_m3u_source(FREE_TV_ES_URL, "ES", "Free-TV-ES", limit=120))
+    all_raw.extend(fetch_m3u_source(IPTV_ORG_ES_URL, "ES", "IPTV-org-ES", limit=160))
+
+    all_raw.extend(fetch_m3u_source(M3UPT_URL, "PT", "M3UPT", limit=140))
+    all_raw.extend(fetch_m3u_source(FREE_TV_PT_URL, "PT", "Free-TV-PT", limit=60))
+    all_raw.extend(fetch_m3u_source(IPTV_ORG_PT_URL, "PT", "IPTV-org-PT", limit=80))
+
+    all_raw.extend(fetch_m3u_source(FREE_TV_FR_URL, "FR", "Free-TV-FR", limit=100))
+    all_raw.extend(fetch_m3u_source(IPTV_ORG_FR_URL, "FR", "IPTV-org-FR", limit=140))
+
+    sports_raw = fetch_m3u_source(IPTV_ORG_SPORTS_URL, "FOOT", "IPTV-org-Sport", limit=120)
+    foot_kw = ["football", "fifa", "uefa", "real madrid", "barca", "betis", "sevilla", "porto", "benfica", "sporting", "equipe", "sport en france", "canal 11", "premier"]
+    nhl_kw = ["hockey", "nhl", "red bull", "winter"]
+    for sp in sports_raw:
+        nm = normalize(sp["name"])
+        if any(k in nm for k in nhl_kw):
+            sp["country"] = "NHL"
+            all_raw.append(sp)
+        elif any(k in nm for k in foot_kw):
+            sp["country"] = "FOOT"
+            all_raw.append(sp)
 
     merged_map: Dict[str, Dict[str, Any]] = {}
     for ch in all_raw:
-        key = normalize(ch["name"])
-        if not key:
+        c = ch["country"]
+        key = f"{c}:{normalize(ch['name'])}"
+        if not normalize(ch["name"]):
             continue
         if key not in merged_map:
             merged_map[key] = {
-                "id": slugify(ch["name"]),
+                "id": f"{c.lower()}_{slugify(ch['name'])}",
                 "rank": 999,
+                "country": c,
+                "required_vpn": ch.get("required_vpn"),
                 "name": ch["name"],
-                "category": map_category(ch.get("region", ""), ch.get("geo_es", False)),
-                "region": ch.get("region", "España"),
+                "short_code": make_short_code(ch["name"]),
+                "category": map_category(c, ch.get("region", ""), ch.get("geo_es", False)),
+                "region": ch.get("region", c),
                 "epg_id": ch.get("epg_id", ""),
                 "logo": ch.get("logo", ""),
                 "web_player": ch.get("web", ""),
+                "replay_url": ch.get("replay_url", ""),
                 "works_in_france": not ch.get("geo_es", False),
                 "geo_es": ch.get("geo_es", False),
                 "streams": list(ch.get("streams", [])),
@@ -350,39 +417,44 @@ def build() -> None:
                 "is_priority": False,
             }
         else:
-            existing = merged_map[key]
-            existing["streams"].extend(ch.get("streams", []))
-            if not existing["logo"] and ch.get("logo"):
-                existing["logo"] = ch["logo"]
-            if not existing["epg_id"] and ch.get("epg_id"):
-                existing["epg_id"] = ch["epg_id"]
-            if not existing["web_player"] and ch.get("web"):
-                existing["web_player"] = ch["web"]
+            ex = merged_map[key]
+            ex["streams"].extend(ch.get("streams", []))
+            ex["logo"] = prefer_logo(ex["logo"], ch.get("logo", ""))
+            if not ex["epg_id"] and ch.get("epg_id"):
+                ex["epg_id"] = ch["epg_id"]
+            if not ex["web_player"] and ch.get("web"):
+                ex["web_player"] = ch["web"]
 
     final_channels: List[Dict[str, Any]] = []
     consumed_keys = set()
 
     for p in priorities:
-        collected_streams: List[Dict[str, Any]] = []
+        country = p["country"]
+        live_discovered: List[Dict[str, Any]] = []
         found_logo = p.get("logo", "")
         found_epg = p.get("epg_id", "")
 
         for kw in p.get("match_keywords", []):
             nkw = normalize(kw)
             for key, item in merged_map.items():
-                if nkw == key or (len(nkw) >= 5 and nkw in key):
-                    collected_streams.extend(item["streams"])
+                item_country, item_nname = key.split(":", 1)
+                if item_country != country and country not in ("FOOT", "NHL"):
+                    continue
+                if nkw == item_nname or (len(nkw) >= 5 and nkw in item_nname):
+                    live_discovered.extend(item["streams"])
                     if not found_epg and item["epg_id"]:
                         found_epg = item["epg_id"]
-                    if not found_logo and item["logo"]:
-                        found_logo = item["logo"]
-                    if nkw == key:
+                    found_logo = prefer_logo(found_logo, item["logo"])
+                    if nkw == item_nname and item_country == country:
                         consumed_keys.add(key)
 
-        for fb in p.get("fallback_hls", []):
-            collected_streams.append({"url": fb, "format": "hls", "source": "BurraTV-Fallback"})
+        fallback_streams = [
+            {"url": fb, "format": "hls", "source": "BurraTV-Fallback"}
+            for fb in p.get("fallback_hls", [])
+        ]
 
         yt_info = None
+        yt_streams: List[Dict[str, Any]] = []
         if p.get("youtube_channel_id") or p.get("youtube_handle"):
             yt_info = resolve_youtube_live(
                 p.get("youtube_channel_id"),
@@ -390,21 +462,23 @@ def build() -> None:
                 p.get("youtube_exclude_keywords")
             )
             if yt_info and yt_info.get("watch_url"):
-                collected_streams.append({
+                yt_streams.append({
                     "url": yt_info["watch_url"],
                     "format": "youtube",
                     "source": "YouTube-Official",
                     "verified": bool(yt_info.get("is_live")),
                 })
 
-        streams_clean = dedupe_streams(collected_streams)
-        hls_streams = [s for s in streams_clean if s["format"] in ("hls", "dash")]
-        other_streams = [s for s in streams_clean if s["format"] not in ("hls", "dash")]
+        hls_candidates = dedupe_streams(
+            [s for s in (live_discovered + fallback_streams) if s["format"] in ("hls", "dash")]
+        )
+        yt_discovered = [s for s in live_discovered if s["format"] == "youtube"]
+        all_yt = dedupe_streams(yt_streams + yt_discovered)
 
-        verified_hls, dead_hls = [], []
-        if hls_streams:
+        verified_hls, unverified_hls = [], []
+        if hls_candidates:
             with ThreadPoolExecutor(max_workers=6) as pool:
-                futures = {pool.submit(check_hls_alive, s["url"]): s for s in hls_streams}
+                futures = {pool.submit(check_hls_alive, s["url"]): s for s in hls_candidates}
                 for fut in as_completed(futures):
                     s = futures[fut]
                     if fut.result():
@@ -412,19 +486,28 @@ def build() -> None:
                         verified_hls.append(s)
                     else:
                         s["verified"] = False
-                        dead_hls.append(s)
+                        unverified_hls.append(s)
 
-        ordered_streams = verified_hls + other_streams + dead_hls
+        if verified_hls:
+            ordered_streams = verified_hls + all_yt + unverified_hls
+        else:
+            live_yt = [s for s in all_yt if s.get("verified")]
+            other_yt = [s for s in all_yt if not s.get("verified")]
+            ordered_streams = live_yt + unverified_hls + other_yt
 
         final_channels.append({
             "id": p["id"],
             "rank": p["rank"],
+            "country": country,
+            "required_vpn": p.get("required_vpn"),
             "name": p["name"],
+            "short_code": p.get("short_code") or make_short_code(p["name"]),
             "category": p["category"],
             "region": p["region"],
             "epg_id": found_epg,
             "logo": found_logo,
             "web_player": p.get("web_player", ""),
+            "replay_url": p.get("replay_url", ""),
             "works_in_france": p.get("works_in_france", True),
             "geo_es": not p.get("works_in_france", True),
             "streams": ordered_streams,
@@ -440,50 +523,56 @@ def build() -> None:
             continue
         final_channels.append(item)
 
+    country_order = {"ES": 0, "PT": 1, "FR": 2, "FOOT": 3, "NHL": 4}
     final_channels.sort(
         key=lambda c: (
             0 if c["is_priority"] else 1,
             c["rank"],
+            country_order.get(c["country"], 9),
             0 if c["works_in_france"] else 1,
             normalize(c["name"]),
         )
     )
 
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    france_count = sum(1 for c in final_channels if c["works_in_france"])
+    counts = {
+        "total_channels": len(final_channels),
+        "works_in_france": sum(1 for c in final_channels if c["works_in_france"]),
+        "es": sum(1 for c in final_channels if c["country"] == "ES"),
+        "pt": sum(1 for c in final_channels if c["country"] == "PT"),
+        "fr": sum(1 for c in final_channels if c["country"] == "FR"),
+        "foot": sum(1 for c in final_channels if c["country"] == "FOOT"),
+        "nhl": sum(1 for c in final_channels if c["country"] == "NHL"),
+    }
 
     catalog = {
         "app": "BurraTV",
-        "version": "1.0.0",
+        "version": "3.0.0",
         "updated_at": now_iso,
-        "epg_url": EPG_URL,
-        "stats": {
-            "total_channels": len(final_channels),
-            "works_in_france": france_count,
-            "geo_es": len(final_channels) - france_count,
-        },
+        "epg_url": EPG_URLS["ES"],
+        "epg_urls": EPG_URLS,
+        "stats": counts,
+        "replays": replays,
         "channels": final_channels,
     }
 
     catalog_text = json.dumps(catalog, ensure_ascii=False, indent=2)
     (DATA_DIR / "burratv_catalog.json").write_text(catalog_text, encoding="utf-8")
 
-    # Synchroniser aussi un fallback léger (top 40 chaînes) dans les assets Android si le dossier existe
     if (ROOT / "android" / "app" / "src" / "main").exists():
         ANDROID_FALLBACK.parent.mkdir(parents=True, exist_ok=True)
-        fallback_catalog = dict(catalog)
-        fallback_catalog["channels"] = final_channels[:40]
-        ANDROID_FALLBACK.write_text(json.dumps(fallback_catalog, ensure_ascii=False, indent=2), encoding="utf-8")
+        fb = dict(catalog)
+        fb["channels"] = [c for c in final_channels if c["is_priority"]][:70]
+        ANDROID_FALLBACK.write_text(json.dumps(fb, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Générer la playlist M3U universelle (TiviMate, Kodi, Televizo, VLC)
-    m3u_lines = [f'#EXTM3U x-tvg-url="{EPG_URL}"']
+    m3u_lines = [f'#EXTM3U x-tvg-url="{EPG_URLS["ES"]},{EPG_URLS["PT"]},{EPG_URLS["FR"]}"']
     for ch in final_channels:
         hls_best = next((s["url"] for s in ch["streams"] if s["format"] in ("hls", "dash")), None)
         if not hls_best:
             continue
-        badge = "" if ch["works_in_france"] else " [IP ES]"
+        vpn_tag = f" [VPN {ch['required_vpn']}]" if ch.get("required_vpn") else ""
         group = ch["category"].replace('"', "")
-        name_clean = (ch["name"] + badge).replace(",", " ")
+        name_clean = (ch["name"] + vpn_tag).replace(",", " ")
         m3u_lines.append(
             f'#EXTINF:-1 tvg-id="{ch["epg_id"]}" tvg-name="{name_clean}" '
             f'tvg-logo="{ch["logo"]}" group-title="{group}",{name_clean}'
@@ -491,7 +580,7 @@ def build() -> None:
         m3u_lines.append(hls_best)
 
     (DOCS_DIR / "burratv.m3u").write_text("\n".join(m3u_lines) + "\n", encoding="utf-8")
-    print(f"[OK] BurraTV généré : {len(final_channels)} chaînes ({france_count} Direct France)")
+    print(f"[OK] BurraTV v3.0 généré : {counts}")
 
 
 if __name__ == "__main__":

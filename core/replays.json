@@ -1,0 +1,254 @@
+[
+  {
+    "id": "rep_ext",
+    "country": "ES",
+    "name": "Canal Extremadura A la Carta",
+    "short_code": "EXT",
+    "subtitle": "Replays TV & Infos Estrémadure",
+    "url": "https://www.canalextremadura.es/a-la-carta/tv",
+    "logo": "https://www.tdtchannels.com/images/tv/canal_extremadura_sat.png"
+  },
+  {
+    "id": "rep_tvg",
+    "country": "ES",
+    "name": "AGalega (TV Galicia Replay)",
+    "short_code": "TVG",
+    "subtitle": "Séries, journaux & émissions TVG",
+    "url": "https://www.agalega.gal/",
+    "logo": "https://www.tdtchannels.com/images/tv/tvg_europa.png"
+  },
+  {
+    "id": "rep_and",
+    "country": "ES",
+    "name": "Canal Sur Más (Andalucía)",
+    "short_code": "AND",
+    "subtitle": "Directs & replays d'Andalousie",
+    "url": "https://www.canalsurmas.es/",
+    "logo": "https://www.tdtchannels.com/images/tv/canal_sur_andalucia.png"
+  },
+  {
+    "id": "rep_rtve",
+    "country": "ES",
+    "name": "RTVE Play",
+    "short_code": "RTVE",
+    "subtitle": "La 1, La 2, 24h, Teledeporte & Copa del Rey",
+    "url": "https://www.rtve.es/play/",
+    "logo": "https://www.tdtchannels.com/images/tv/24h.png"
+  },
+  {
+    "id": "rep_3cat",
+    "country": "ES",
+    "name": "3Cat (TV3 Catalogne)",
+    "short_code": "3CAT",
+    "subtitle": "Directs & replays TV3 / Esport3",
+    "url": "https://www.3cat.cat/3cat/",
+    "logo": "https://www.tdtchannels.com/images/tv/tv3cat.png"
+  },
+  {
+    "id": "rep_atres",
+    "country": "ES",
+    "name": "Atresplayer",
+    "short_code": "A3",
+    "subtitle": "Antena 3, laSexta, Neox, Nova, Mega",
+    "url": "https://www.atresplayer.com/",
+    "logo": ""
+  },
+  {
+    "id": "rep_mitele",
+    "country": "ES",
+    "name": "Mitele (Mediaset España)",
+    "short_code": "T5",
+    "subtitle": "Telecinco, Cuatro, FDF, Energy",
+    "url": "https://www.mitele.es/",
+    "logo": ""
+  },
+  {
+    "id": "rep_rtp",
+    "country": "PT",
+    "name": "RTP Play",
+    "short_code": "RTP",
+    "subtitle": "RTP 1, 2, 3, Açores, Madeira & Seleção",
+    "url": "https://www.rtp.pt/play/",
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTP1.pt.png"
+  },
+  {
+    "id": "rep_opto",
+    "country": "PT",
+    "name": "SIC / OPTO",
+    "short_code": "SIC",
+    "subtitle": "Replays SIC, SIC Notícias & Europa League",
+    "url": "https://opto.sic.pt/",
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/SIC.pt.png"
+  },
+  {
+    "id": "rep_tvi",
+    "country": "PT",
+    "name": "TVI Player & CNN Portugal",
+    "short_code": "TVI",
+    "subtitle": "Directs & replays TVI / CNN PT",
+    "url": "https://tviplayer.iol.pt/",
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVI.pt.png"
+  },
+  {
+    "id": "rep_ligapt",
+    "country": "PT",
+    "name": "Liga Portugal (Résumés HD)",
+    "short_code": "LPT",
+    "subtitle": "Tous les buts & résumés Liga Portugal Betclic",
+    "url": "https://www.youtube.com/@ligaportugal/videos",
+    "logo": ""
+  },
+  {
+    "id": "rep_porto",
+    "country": "PT",
+    "name": "Porto Canal Replay",
+    "short_code": "FCP",
+    "subtitle": "Émissions & sport FC Porto",
+    "url": "https://portocanal.sapo.pt/programas",
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/PortoCanal.pt.png"
+  },
+  {
+    "id": "rep_ftv",
+    "country": "FR",
+    "name": "france.tv",
+    "short_code": "FTV",
+    "subtitle": "France 2, 3, 4, 5, franceinfo & Coupe de France",
+    "url": "https://www.france.tv/",
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/France2.fr.png"
+  },
+  {
+    "id": "rep_arte",
+    "country": "FR",
+    "name": "ARTE.tv",
+    "short_code": "ARTE",
+    "subtitle": "Documentaires, cinéma & concerts gratuits",
+    "url": "https://www.arte.tv/fr/",
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Arte.png"
+  },
+  {
+    "id": "rep_tf1",
+    "country": "FR",
+    "name": "TF1+",
+    "short_code": "TF1+",
+    "subtitle": "TF1, TMC, TFX, LCI & Bleus",
+    "url": "https://www.tf1.fr/",
+    "logo": ""
+  },
+  {
+    "id": "rep_m6",
+    "country": "FR",
+    "name": "M6+",
+    "short_code": "M6+",
+    "subtitle": "M6, W9, 6ter, Finale LDC & Europa",
+    "url": "https://www.m6plus.fr/",
+    "logo": ""
+  },
+  {
+    "id": "rep_lequipe",
+    "country": "FR",
+    "name": "L'Équipe Replay",
+    "short_code": "EQP",
+    "subtitle": "Émissions, foot européen & sports gratuits",
+    "url": "https://www.lequipe.fr/tv/replay/",
+    "logo": ""
+  },
+  {
+    "id": "rep_uefa",
+    "country": "FOOT",
+    "name": "UEFA.tv (UCL · UEL · UECL)",
+    "short_code": "UEFA",
+    "subtitle": "Résumés, matchs classiques & Youth League",
+    "url": "https://www.uefa.tv/competition/UCL",
+    "logo": ""
+  },
+  {
+    "id": "rep_pl",
+    "country": "FOOT",
+    "name": "Premier League & Sky Sports",
+    "short_code": "PL",
+    "subtitle": "Résumés gratuits de chaque journée anglaise",
+    "url": "https://www.youtube.com/@SkySportsPremierLeague/videos",
+    "logo": ""
+  },
+  {
+    "id": "rep_bbc",
+    "country": "FOOT",
+    "name": "BBC Sport Football (FA Cup)",
+    "short_code": "BBC",
+    "subtitle": "Match of the Day & FA Cup (Auto-VPN UK)",
+    "url": "https://www.bbc.co.uk/sport/football",
+    "logo": ""
+  },
+  {
+    "id": "rep_laliga",
+    "country": "FOOT",
+    "name": "LaLiga & Serie A (YouTube HD)",
+    "short_code": "LIGA",
+    "subtitle": "Tous les résumés Espagne & Italie",
+    "url": "https://www.youtube.com/@LaLiga/videos",
+    "logo": ""
+  },
+  {
+    "id": "rep_rts_sport",
+    "country": "FOOT",
+    "name": "RTS Sport (Suisse FR)",
+    "short_code": "RTS",
+    "subtitle": "Ligue des Champions & Europa en français",
+    "url": "https://www.rts.ch/sport/football/",
+    "logo": ""
+  },
+  {
+    "id": "rep_rtbf_sport",
+    "country": "FOOT",
+    "name": "RTBF Auvio Sport (Belgique FR)",
+    "short_code": "RTBF",
+    "subtitle": "Coupes d'Europe & Diables Rouges en français",
+    "url": "https://auvio.rtbf.be/categorie/sport-9",
+    "logo": ""
+  },
+  {
+    "id": "rep_fifa",
+    "country": "FOOT",
+    "name": "FIFA+ Replays",
+    "short_code": "FIFA",
+    "subtitle": "Matchs complets & documentaires foot gratuits",
+    "url": "https://www.plus.fifa.com/fr/",
+    "logo": ""
+  },
+  {
+    "id": "rep_nhl",
+    "country": "NHL",
+    "name": "NHL.com Video & Replays",
+    "short_code": "NHL",
+    "subtitle": "Résumés complets gratuits de chaque match NHL",
+    "url": "https://www.nhl.com/video/",
+    "logo": ""
+  },
+  {
+    "id": "rep_nhl_yt",
+    "country": "NHL",
+    "name": "NHL YouTube Officiel",
+    "short_code": "YTH",
+    "subtitle": "Extended Highlights & Top Saves 2026-27",
+    "url": "https://www.youtube.com/@NHL/videos",
+    "logo": ""
+  },
+  {
+    "id": "rep_tvas",
+    "country": "NHL",
+    "name": "TVA Sports & RDS (LNH FR)",
+    "short_code": "LNH",
+    "subtitle": "Analyses et résumés NHL en français",
+    "url": "https://www.youtube.com/@TVASports/videos",
+    "logo": ""
+  },
+  {
+    "id": "rep_redbull",
+    "country": "NHL",
+    "name": "Red Bull TV Replays",
+    "short_code": "RBTV",
+    "subtitle": "Sports extrêmes, hockey, F1 & moto gratuits",
+    "url": "https://www.redbull.com/fr-fr/discover",
+    "logo": ""
+  }
+]
