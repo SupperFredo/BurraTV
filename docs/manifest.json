@@ -1,0 +1,15 @@
+{
+  "name": "BurraTV — TV Espagnole en Direct",
+  "short_name": "BurraTV",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090D",
+  "theme_color": "#E50914",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

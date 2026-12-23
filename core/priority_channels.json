@@ -1,0 +1,245 @@
+[
+  {
+    "id": "extremadura_tv",
+    "rank": 1,
+    "name": "Extremadura TV (SAT)",
+    "category": "⭐ Favoris BurraTV",
+    "region": "Extremadura",
+    "epg_id": "CanalExtremadura.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Canal_Extremadura_logo.svg/512px-Canal_Extremadura_logo.svg.png",
+    "match_keywords": [
+      "canal extremadura sat",
+      "extremadura sat",
+      "canal extremadura"
+    ],
+    "fallback_hls": [
+      "https://cdnlive.shooowit.net/canalextremaduralive/smil:channel1.smil/playlist.m3u8",
+      "https://hlstv.canalextremadura.es/livetv/smil:multistream.smil/playlist.m3u8"
+    ],
+    "youtube_channel_id": "UC7kKUci4lTpIim4LHki10vA",
+    "youtube_handle": "@CanalExtremadura",
+    "youtube_exclude_keywords": [
+      "radio"
+    ],
+    "web_player": "https://www.canalextremadura.es/directo-tv",
+    "works_in_france": true
+  },
+  {
+    "id": "tv_galicia",
+    "rank": 2,
+    "name": "TV Galicia (TVG Europa)",
+    "category": "⭐ Favoris BurraTV",
+    "region": "Galicia",
+    "epg_id": "TVGEuropa.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/TVG_logo_2006.svg/512px-TVG_logo_2006.svg.png",
+    "match_keywords": [
+      "tvg europa",
+      "galicia tv europa",
+      "tv galicia europa",
+      "tvg"
+    ],
+    "fallback_hls": [
+      "https://europa-crtvg.flumotion.com/crtvg/europa_high/playlist.m3u8",
+      "https://crtvg-europa-hls.flumotion.cloud/playlist.m3u8"
+    ],
+    "youtube_channel_id": "UCz46p3cffUXUSGUtcnw_Ouw",
+    "youtube_handle": "@TVG",
+    "youtube_exclude_keywords": [
+      "radio galega",
+      "rg "
+    ],
+    "web_player": "https://www.agalega.gal/videos/directos",
+    "works_in_france": true
+  },
+  {
+    "id": "andalucia_tv",
+    "rank": 3,
+    "name": "Andalucía TV (Canal Sur)",
+    "category": "⭐ Favoris BurraTV",
+    "region": "Andalucía",
+    "epg_id": "CanalSurAndalucia.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Canal_Sur_Andaluc%C3%ADa.svg/512px-Canal_Sur_Andaluc%C3%ADa.svg.png",
+    "match_keywords": [
+      "canal sur andalucia",
+      "canal sur andalucía",
+      "andalucia tv",
+      "andalucía tv"
+    ],
+    "fallback_hls": [
+      "https://cdnlive.shooowit.net/rtvalive/smil:channel1.smil/playlist.m3u8",
+      "https://canalsur.streamseguro.com/hls/canalsur-master.m3u8"
+    ],
+    "youtube_channel_id": "UChtLgH7ZJLqLGWJpBnzy9Lg",
+    "youtube_handle": "@canalsur",
+    "youtube_exclude_keywords": [
+      "radio"
+    ],
+    "web_player": "https://www.canalsur.es/tv_directo-1193.html",
+    "works_in_france": true
+  },
+  {
+    "id": "tve_24h",
+    "rank": 4,
+    "name": "Canal 24 Horas (RTVE)",
+    "category": "🇪🇸 Nationales (Direct France)",
+    "region": "España",
+    "epg_id": "24h.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Logo_TVE-24h.svg/512px-Logo_TVE-24h.svg.png",
+    "match_keywords": [
+      "24h",
+      "canal 24 horas",
+      "tve 24h"
+    ],
+    "fallback_hls": [
+      "https://ztnr.rtve.es/ztnr/1694255.m3u8"
+    ],
+    "youtube_channel_id": "UC7QZIf0dta-XPXsp9Hv4dTw",
+    "youtube_handle": "@RTVENoticias",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.rtve.es/play/videos/directo/canales-lineales/24h/",
+    "works_in_france": true
+  },
+  {
+    "id": "telemadrid_int",
+    "rank": 5,
+    "name": "Telemadrid INT",
+    "category": "🌍 Régionales (Direct France)",
+    "region": "Madrid",
+    "epg_id": "TelemadridINT.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Telemadrid_logo_2017.svg/512px-Telemadrid_logo_2017.svg.png",
+    "match_keywords": [
+      "telemadrid int",
+      "telemadrid internacional"
+    ],
+    "fallback_hls": [
+      "https://telemadridhls2-live-hls.secure2.footprint.net/egress/chandler/telemadrid/telemadrid_int/index.m3u8"
+    ],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.telemadrid.es/emision-en-directo/",
+    "works_in_france": true
+  },
+  {
+    "id": "aragon_tv_int",
+    "rank": 6,
+    "name": "Aragón TV INT",
+    "category": "🌍 Régionales (Direct France)",
+    "region": "Aragón",
+    "epg_id": "AragonTVINT.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Arag%C3%B3n_TV_logo.svg/512px-Arag%C3%B3n_TV_logo.svg.png",
+    "match_keywords": [
+      "aragon tv int",
+      "aragón tv int",
+      "aragon tv internacional"
+    ],
+    "fallback_hls": [
+      "https://cartv.streaming.aranova.es/hls/live/aragontv_canal1.m3u8"
+    ],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.cartv.es/aragonnoticias/directo",
+    "works_in_france": true
+  },
+  {
+    "id": "tv3_cat",
+    "rank": 7,
+    "name": "TV3 CAT (Internacional)",
+    "category": "🌍 Régionales (Direct France)",
+    "region": "Cataluña",
+    "epg_id": "TV3CAT.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/TV3_logo_2005.svg/512px-TV3_logo_2005.svg.png",
+    "match_keywords": [
+      "tv3cat",
+      "tv3 cat"
+    ],
+    "fallback_hls": [
+      "https://directes-tv-int.ccma.cat/live-origin/tvi-hls/master.m3u8"
+    ],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.3cat.cat/3cat/directes/tv3/",
+    "works_in_france": true
+  },
+  {
+    "id": "etb_basque",
+    "rank": 8,
+    "name": "ETB Basque (SAT)",
+    "category": "🌍 Régionales (Direct France)",
+    "region": "País Vasco",
+    "epg_id": "ETBSat.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/ETB_Basque_logo.svg/512px-ETB_Basque_logo.svg.png",
+    "match_keywords": [
+      "etb basque",
+      "etb sat"
+    ],
+    "fallback_hls": [
+      "https://multimedia.eitb.eus/live-content/etbbasque-hls/master.m3u8"
+    ],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.eitb.eus/es/television/etb-sat/",
+    "works_in_france": true
+  },
+  {
+    "id": "tv_canaria_net",
+    "rank": 9,
+    "name": "TV Canaria NET",
+    "category": "🌍 Régionales (Direct France)",
+    "region": "Canarias",
+    "epg_id": "TVCanaria.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Televisi%C3%B3n_Canaria_2018.svg/512px-Televisi%C3%B3n_Canaria_2018.svg.png",
+    "match_keywords": [
+      "tv canaria net",
+      "television canaria",
+      "tv canaria"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://rtvc.es/en-directo/",
+    "works_in_france": true
+  },
+  {
+    "id": "ib3_global",
+    "rank": 10,
+    "name": "IB3 Global (Baleares)",
+    "category": "🌍 Régionales (Direct France)",
+    "region": "Baleares",
+    "epg_id": "IB3Global.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/IB3_logo.svg/512px-IB3_logo.svg.png",
+    "match_keywords": [
+      "ib3 global",
+      "ib3 sat"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://ib3.org/directe",
+    "works_in_france": true
+  },
+  {
+    "id": "apunt_global",
+    "rank": 11,
+    "name": "À Punt Global (Valencia)",
+    "category": "🌍 Régionales (Direct France)",
+    "region": "Comunidad Valenciana",
+    "epg_id": "APunt.es",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/%C3%80_Punt_logo.svg/512px-%C3%80_Punt_logo.svg.png",
+    "match_keywords": [
+      "a punt",
+      "à punt"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.apuntmedia.es/directe/",
+    "works_in_france": true
+  }
+]
