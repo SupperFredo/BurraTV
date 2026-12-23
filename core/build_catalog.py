@@ -803,7 +803,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "8.2.0",
+        "version": "8.3.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
