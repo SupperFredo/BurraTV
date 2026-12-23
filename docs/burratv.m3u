@@ -6,23 +6,23 @@ https://crtvg-europa.flumotion.cloud/playlist_dvr.m3u8
 #EXTINF:-1 tvg-id="CanalSurAndalucia.es" tvg-name="Andalucía TV (Canal Sur)" tvg-logo="https://graph.facebook.com/canalsurradioytv/picture?width=200&height=200" group-title="⭐ Favoris BurraTV",Andalucía TV (Canal Sur)
 https://live-24-canalsur.interactvty.pro/9bb0f4edcb8946e79f5017ddca6c02b0/74cdbd1b401a7598ab8f3e9b5652c9909daa60dd4f6f96f28396a3f1cfd926f2.m3u8
 #EXTINF:-1 tvg-id="24h.es" tvg-name="Canal 24 Horas (RTVE)" tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="🇪🇸 Espagne — Direct FR",Canal 24 Horas (RTVE)
-https://ztnr.rtve.es/ztnr/1694255.m3u8
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=15621
 #EXTINF:-1 tvg-id="TelemadridINT.es" tvg-name="Telemadrid INT" tvg-logo="https://www.google.com/s2/favicons?sz=128&domain=www.telemadrid.es" group-title="🇪🇸 Espagne — Direct FR",Telemadrid INT
 https://telemadridhls2-live-hls.secure2.footprint.net/egress/chandler/telemadrid/telemadrid_int/index.m3u8
-#EXTINF:-1 tvg-id="AragonTVINT.es" tvg-name="Aragón TV INT" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/aragon-tv-es.png" group-title="🇪🇸 Espagne — Direct FR",Aragón TV INT
+#EXTINF:-1 tvg-id="AragonTVINT.es" tvg-name="Aragón TV INT" tvg-logo="https://i.imgur.com/8H3Q07b.png" group-title="🇪🇸 Espagne — Direct FR",Aragón TV INT
 https://cartv.streaming.aranova.es/hls/live/aragontv_canal1.m3u8
 #EXTINF:-1 tvg-id="TV3CAT.es" tvg-name="TV3 CAT (Internacional)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/TV3CAT.svg/500px-TV3CAT.svg.png" group-title="🇪🇸 Espagne — Direct FR",TV3 CAT (Internacional)
 https://directes3-tv-int.3catdirectes.cat/live-content/tvi-hls/master.m3u8
 #EXTINF:-1 tvg-id="ETBSat.es" tvg-name="ETB Basque (SAT)" tvg-logo="https://www.google.com/s2/favicons?sz=128&domain=www.eitb.eus" group-title="🇪🇸 Espagne — Direct FR",ETB Basque (SAT)
 https://multimedia.eitb.eus/live-content/etbbasque-hls/master.m3u8
 #EXTINF:-1 tvg-id="La1.es" tvg-name="La 1 (RTVE · Copa del Rey) [VPN ES]" tvg-logo="https://graph.facebook.com/la1detve/picture?width=200&height=200" group-title="🇪🇸 Espagne (Auto-VPN ES)",La 1 (RTVE · Copa del Rey) [VPN ES]
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=15619&avod=1&coppa=0&td=6&is_lat=[LMT]&dnt=[DNS]&us_privacy=[US_PRIVACY]&did=[DEVICE_ID]&ip=[IP]&ua=[UA]&ifa_type=[IFA_TYPE]&app_bundle=[APP_BUNDLE]
+https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8
 #EXTINF:-1 tvg-id="RTPInternacional.pt" tvg-name="RTP Internacional" tvg-logo="https://www.google.com/s2/favicons?sz=128&domain=www.rtp.pt" group-title="🇵🇹 Portugal — Direct FR",RTP Internacional
 https://streaming-live.rtp.pt/liverepeater/smil:rtpi.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="RTP1.pt" tvg-name="RTP 1 (Seleção & Taça PT)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/RTP1_-_Logo_2016.svg/500px-RTP1_-_Logo_2016.svg.png" group-title="🇵🇹 Portugal — Direct FR",RTP 1 (Seleção & Taça PT)
-https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/manifest.mpd
+https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="RTP2.pt" tvg-name="RTP 2" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTP2.pt.png" group-title="🇵🇹 Portugal — Direct FR",RTP 2
-https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8
+https://streaming-live.rtp.pt/liverepeater/rtpClean2HD.smil/manifest.mpd
 #EXTINF:-1 tvg-id="RTP3.pt" tvg-name="RTP 3 (Notícias)" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpnoticias_2026.png" group-title="🇵🇹 Portugal — Direct FR",RTP 3 (Notícias)
 https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="SIC.pt" tvg-name="SIC (Europa League PT)" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/SIC.pt.png" group-title="🇵🇹 Portugal — Direct FR",SIC (Europa League PT)
@@ -30,7 +30,7 @@ https://production-fast-sic.content.okast.tv/fa2e8c4385712f9aa54bbe52b1bd9b6b/ch
 #EXTINF:-1 tvg-id="SICNoticias.pt" tvg-name="SIC Notícias" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/SICNoticias.pt.png" group-title="🇵🇹 Portugal — Direct FR",SIC Notícias
 https://sicnot.live.impresa.pt/sicnot.m3u8
 #EXTINF:-1 tvg-id="TVI.pt" tvg-name="TVI (LDC & Foot PT)" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVIInternacional.pt.png" group-title="🇵🇹 Portugal — Direct FR",TVI (LDC & Foot PT)
-https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI_Internacional.m3u8
+https://raw.githubusercontent.com/thomraider12/canaistvpt/main/m3u8s/tvi.m3u8
 #EXTINF:-1 tvg-id="CNNPortugal.pt" tvg-name="CNN Portugal" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/CNNPortugal.pt.png" group-title="🇵🇹 Portugal — Direct FR",CNN Portugal
 https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/CNN_Portugal.m3u8
 #EXTINF:-1 tvg-id="PortoCanal.pt" tvg-name="Porto Canal (FC Porto)" tvg-logo="https://i.imgur.com/wsyvP2H.png" group-title="🇵🇹 Portugal — Direct FR",Porto Canal (FC Porto)
@@ -51,10 +51,6 @@ https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/bfm_tv/live.livx/playlist.m
 https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/cnews-dm.m3u8
 #EXTINF:-1 tvg-id="France24French.fr" tvg-name="France 24 Français" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-24-fr.png" group-title="🇫🇷 France — TNT & Infos",France 24 Français
 https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8
-#EXTINF:-1 tvg-id="TF1.fr" tvg-name="TF1 (Équipe de France · TF1+)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Logo_TF1_2013.svg/500px-Logo_TF1_2013.svg.png" group-title="🇫🇷 France — TNT & Infos",TF1 (Équipe de France · TF1+)
-http://151.80.18.177:86/TF1_HD/index.m3u8
-#EXTINF:-1 tvg-id="M6.fr" tvg-name="M6 & W9 (Finale LDC · Europa)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Logo_M6_%282020%2C_fond_clair%29.svg/40px-Logo_M6_%282020%2C_fond_clair%29.svg.png" group-title="🇫🇷 France — TNT & Infos",M6 & W9 (Finale LDC · Europa)
-http://99.27.51.147:8080/M6/index.m3u8
 #EXTINF:-1 tvg-id="LEquipe.fr" tvg-name="La chaîne L'Équipe (Direct FR)" tvg-logo="https://i.imgur.com/t35zhM9.png" group-title="⚽ Foot Européen — Direct FR",La chaîne L'Équipe (Direct FR)
 https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8
 #EXTINF:-1 tvg-id="RTS2.ch" tvg-name="RTS 2 Suisse (LDC & Europa FR) [VPN CH]" tvg-logo="https://i.imgur.com/vUJZSvs.png" group-title="🏆 Ligue des Champions & Europa",RTS 2 Suisse (LDC & Europa FR) [VPN CH]
@@ -62,15 +58,15 @@ https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=941422
 #EXTINF:-1 tvg-id="Canal11.pt" tvg-name="Canal 11 & Liga Portugal (FPF)" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Canal11.pt.png" group-title="🇵🇹 Foot Portugais (Liga PT)",Canal 11 & Liga Portugal (FPF)
 https://dy4isoelz3s0x.cloudfront.net/0_hd.m3u8
 #EXTINF:-1 tvg-id="SIC.pt" tvg-name="SIC / TVI Portugal (Europa & LDC) [VPN PT]" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/SIC.pt.png" group-title="🇵🇹 Foot Portugais (Liga PT)",SIC / TVI Portugal (Europa & LDC) [VPN PT]
-https://sic.live.impresa.pt/sic.m3u8
+https://sic.live.impresa.pt/sic1080p.m3u8
 #EXTINF:-1 tvg-id="RealMadridTV.es" tvg-name="Real Madrid TV (HD Direct FR)" tvg-logo="https://graph.facebook.com/RealMadrid/picture?width=200&height=200" group-title="🇪🇸 Foot Espagnol (LaLiga & Copa)",Real Madrid TV (HD Direct FR)
 https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8
 #EXTINF:-1 tvg-id="GolPlay.es" tvg-name="Gol Play & Teledeporte (LaLiga / Copa) [VPN ES]" tvg-logo="https://graph.facebook.com/teledeporteRTVE/picture?width=200&height=200" group-title="🇪🇸 Foot Espagnol (LaLiga & Copa)",Gol Play & Teledeporte (LaLiga / Copa) [VPN ES]
-https://rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=15601&avod=1&coppa=0&td=6&is_lat=[LMT]&dnt=[DNS]&us_privacy=[US_PRIVACY]&did=[DEVICE_ID]&ip=[IP]&ua=[UA]&ifa_type=[IFA_TYPE]&app_bundle=[APP_BUNDLE]
 #EXTINF:-1 tvg-id="ZDF.de" tvg-name="ZDF / RTL Sport (LDC & Europa DE) [VPN DE]" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/zdf-de.png" group-title="🇮🇹🇩🇪 Italie & Allemagne (Serie A / UEL)",ZDF / RTL Sport (LDC & Europa DE) [VPN DE]
 https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8
 #EXTINF:-1 tvg-id="FIFAPlus.uk@Spain" tvg-name="FIFA+ (Football Direct Gratuit)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png" group-title="⚽ Foot Européen — Direct FR",FIFA+ (Football Direct Gratuit)
-https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8
+https://37b4c228.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX0ZJRkFQbHVzRnJlbmNoX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="SportEnFrance.fr" tvg-name="Sport en France (Hockey & Multisport)" tvg-logo="https://www.google.com/s2/favicons?sz=128&domain=sportenfrance.com" group-title="🏒 NHL — Hockey Gratuit",Sport en France (Hockey & Multisport)
 https://sp1564435593.mytvchain.info/live/sp1564435593/index.m3u8
 #EXTINF:-1 tvg-id="RedBullTV.us" tvg-name="Red Bull TV (Sport HD 24/7)" tvg-logo="https://www.google.com/s2/favicons?sz=128&domain=redbull.com" group-title="🏒 NHL — Hockey Gratuit",Red Bull TV (Sport HD 24/7)
@@ -307,8 +303,6 @@ http://canal2000.berkano-systems.net/streaming/streams/canal2000.m3u8
 https://laxarxames.cat/player/8031
 #EXTINF:-1 tvg-id="" tvg-name="Canal 25 Barbastro TV" tvg-logo="https://graph.facebook.com/tvbarbastro/picture?width=200&height=200" group-title="📍 Aragón",Canal 25 Barbastro TV
 https://player.twitch.tv/?channel=tvbarbastro&parent=play.tdtchannels.com
-#EXTINF:-1 tvg-id="Canal25TVBarbastro.es@SD" tvg-name="Canal 25 TV Barbastro" tvg-logo="https://i.imgur.com/p6YA5k0.png" group-title="🇪🇸 Espagne — Direct FR",Canal 25 TV Barbastro
-https://limited49.todostreaming.es/live/tvbarbastro-livestream.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Canal 3 Biar" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_nQt5rluj5KRX0HGcMvHLxSUJuhjZe4Y1GfuA0NjpHf5Q=s200" group-title="📍 C. Valenciana",Canal 3 Biar
 https://avantstreaming.es/hls/canal3hd.m3u8
 #EXTINF:-1 tvg-id="Canal3TVBiar.es@SD" tvg-name="Canal 3 TV Biar" tvg-logo="https://i.imgur.com/cnKCZkK.png" group-title="🇪🇸 Espagne — Direct FR",Canal 3 TV Biar
@@ -429,7 +423,7 @@ https://congresodirecto.akamaized.net/hls/live/2038278/canal5/master.m3u8
 https://crmlive.redctnet.es/liveedge/ConsejoGob/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Cortes de Castilla y León" tvg-logo="https://graph.facebook.com/cortesdecastillayleon/picture?width=200&height=200" group-title="📍 Castilla y León",Cortes de Castilla y León
 https://directo.ccyl.es/Hemiciclo/smil:Hemiciclo.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="CortsValencianes.es@SD" tvg-name="Corts Valencianes" tvg-logo="https://graph.facebook.com/cortsval/picture?width=200&height=200" group-title="📍 C. Valenciana",Corts Valencianes
+#EXTINF:-1 tvg-id="" tvg-name="Corts Valencianes" tvg-logo="https://graph.facebook.com/cortsval/picture?width=200&height=200" group-title="📍 C. Valenciana",Corts Valencianes
 https://streamserver3.seneca.tv/cval_live/cdn_enc_3/master.m3u8
 #EXTINF:-1 tvg-id="CostaNO.TV" tvg-name="Costa Noroeste TV" tvg-logo="https://graph.facebook.com/Costanoroestetv/picture?width=200&height=200" group-title="📍 Andalucía",Costa Noroeste TV
 https://limited31.todostreaming.es/live/noroestetv-livestream.m3u8
@@ -606,6 +600,8 @@ https://player.twitch.tv/?channel=ibai&parent=play.tdtchannels.com
 #EXTINF:-1 tvg-id="" tvg-name="IlloJuan" tvg-logo="https://yt3.ggpht.com/WjoCU8JYUqibZEkKfyyqqcJQuu_OVeabYAdg-DHoVoIKeHNF7_6yMuavIV4m3bqHS5fWPUMBsGc=s200" group-title="📍 Streaming",IlloJuan
 https://player.twitch.tv/?channel=Illojuan&parent=play.tdtchannels.com
 #EXTINF:-1 tvg-id="Imas.TV" tvg-name="Imás TV" tvg-logo="https://graph.facebook.com/television.imas/picture?width=200&height=200" group-title="📍 Castilla-La Mancha",Imás TV
+https://secure3.todostreaming.es/live/imastv-livestream.m3u8
+#EXTINF:-1 tvg-id="ImasTVCiudadReal.es@SD" tvg-name="Imas TV Ciudad Real" tvg-logo="https://i.imgur.com/a9hgTmM.png" group-title="🇪🇸 Espagne — Direct FR",Imas TV Ciudad Real
 https://secure3.todostreaming.es/live/imastv-livestream.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Infantil (Canal Extremadura)" tvg-logo="https://graph.facebook.com/CanalExtremadura/picture?width=200&height=200" group-title="📍 Infantiles",Infantil (Canal Extremadura)
 https://cdn-canalextremadura.watchity.net/fast2/master.m3u8
@@ -1569,6 +1565,8 @@ https://jmp2.uk/plu-5f8edb6df1ebb800072edf10.m3u8
 https://live.creacast.com/littoralfm-ch1/stream/playlist.m3u8
 #EXTINF:-1 tvg-id="LouisLaBrocante.us@France" tvg-name="Louis La Brocante" tvg-logo="https://i.imgur.com/I1w7rFb.png" group-title="🇫🇷 France — TNT & Infos",Louis La Brocante
 https://jmp2.uk/plu-5f8ed6d569d2d4000864a976.m3u8
+#EXTINF:-1 tvg-id="M6.fr" tvg-name="M6" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Logo_M6_%282020%2C_fond_clair%29.svg/40px-Logo_M6_%282020%2C_fond_clair%29.svg.png" group-title="🇫🇷 France — TNT & Infos",M6
+http://99.27.51.147:8080/M6/index.m3u8
 #EXTINF:-1 tvg-id="M6.fr@HD" tvg-name="M6 HD" tvg-logo="https://i.imgur.com/7GVp3fW.png" group-title="🇫🇷 France — TNT & Infos",M6 HD
 http://99.27.51.147:8080/M6/index.m3u8
 #EXTINF:-1 tvg-id="M6Music.fr@SD" tvg-name="M6 Music" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/6/68/M6music-95cde0867d.svg/revision/latest?cb=20200412210630" group-title="🇫🇷 France — TNT & Infos",M6 Music
@@ -1625,6 +1623,8 @@ https://vdo2.pro-fhi.net:3207/stream/play.m3u8
 https://www.publicsenat.fr/direct
 #EXTINF:-1 tvg-id="RMCLife.fr" tvg-name="RMC Life (ex-Chérie 25)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Ch%C3%A9rie_25_2015_logo.svg/500px-Ch%C3%A9rie_25_2015_logo.svg.png" group-title="🇫🇷 France — TNT & Infos",RMC Life (ex-Chérie 25)
 http://145.239.5.177/333/index.m3u8
+#EXTINF:-1 tvg-id="TF1.fr" tvg-name="TF1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Logo_TF1_2013.svg/500px-Logo_TF1_2013.svg.png" group-title="🇫🇷 France — TNT & Infos",TF1
+http://151.80.18.177:86/TF1_HD/index.m3u8
 #EXTINF:-1 tvg-id="TFX.fr" tvg-name="TFX" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/thumb/8/83/TFX_logo_2018.svg/500px-TFX_logo_2018.svg.png" group-title="🇫🇷 France — TNT & Infos",TFX
 http://145.239.5.177/315/index.m3u8
 #EXTINF:-1 tvg-id="TMC.fr" tvg-name="TMC" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/thumb/a/a8/TMC_logo_2016.svg/500px-TMC_logo_2016.svg.png" group-title="🇫🇷 France — TNT & Infos",TMC

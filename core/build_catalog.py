@@ -111,13 +111,23 @@ def check_hls_alive(url: str) -> bool:
     if not url or not url.startswith("http"):
         return False
     try:
-        r = requests.get(url, headers=HEADERS, timeout=7, stream=True, allow_redirects=True)
+        req_headers = dict(HEADERS)
+        low_u = url.lower()
+        if "rtp.pt" in low_u:
+            req_headers["Origin"] = "https://www.rtp.pt"
+            req_headers["Referer"] = "https://www.rtp.pt/play/"
+        elif "cartv.es" in low_u or "aranova.es" in low_u or "aragontv" in low_u:
+            req_headers["Origin"] = "https://www.cartv.es"
+            req_headers["Referer"] = "https://www.cartv.es/"
+        r = requests.get(url, headers=req_headers, timeout=7, stream=True, allow_redirects=True)
         if r.status_code not in (200, 206):
             r.close()
             return False
         chunk = next(r.iter_content(chunk_size=1024), b"")
         r.close()
         text = chunk.decode("utf-8", errors="ignore").lstrip()
+        if "SAMPLE-AES" in text.upper() or "WIDEVINE" in text.upper():
+            return False
         return ("#EXTM3U" in text) or ("<MPD" in text) or ("#EXT-X-" in text)
     except Exception:
         return False
@@ -847,7 +857,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "10.0.0",
+        "version": "10.2.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

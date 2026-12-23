@@ -154,7 +154,9 @@
     "match_keywords": [
       "aragon tv int",
       "aragón tv int",
-      "aragon tv internacional"
+      "aragon tv internacional",
+      "aragon tv",
+      "aragón tv"
     ],
     "fallback_hls": [
       "https://cartv.streaming.aranova.es/hls/live/aragontv_canal1.m3u8"
@@ -285,7 +287,8 @@
       "rtp1"
     ],
     "fallback_hls": [
-      "https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8"
+      "https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/liverepeater/rtp1HD.smil/playlist.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": null,
@@ -310,7 +313,8 @@
       "rtp2"
     ],
     "fallback_hls": [
-      "https://streaming-live.rtp.pt/liverepeater/smil:rtp2HD.smil/playlist.m3u8"
+      "https://streaming-live.rtp.pt/liverepeater/smil:rtp2HD.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": null,
@@ -336,7 +340,8 @@
       "rtp noticias"
     ],
     "fallback_hls": [
-      "https://streaming-live.rtp.pt/liverepeater/smil:rtp3HD.smil/playlist.m3u8"
+      "https://streaming-live.rtp.pt/liverepeater/smil:rtp3HD.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/liverepeater/rtpnHD.smil/playlist.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": "@RTPNoticias",
@@ -676,9 +681,7 @@
     "region": "France",
     "epg_id": "TF1.fr",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tf1-fr.png",
-    "match_keywords": [
-      "tf1"
-    ],
+    "match_keywords": [],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": null,
@@ -698,9 +701,7 @@
     "region": "France",
     "epg_id": "M6.fr",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/m6-fr.png",
-    "match_keywords": [
-      "m6"
-    ],
+    "match_keywords": [],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": null,
