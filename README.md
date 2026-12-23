@@ -1,6 +1,6 @@
-# 🫏📺 BurraTV v8.3 — Suite TV Ultime (Traduction Audio IA Directe Gemini 3.8 · Panneau Traduction · Guide 48h · Comptes DRM · Tesla 15")
+# 🫏📺 BurraTV v9.0 — Suite TV Ultime (Doublage Vocal IA · Replays par Groupe · 24 Comptes Sport & TV · Guide 48h · Auto-VPN · Tesla 15")
 
-**BurraTV v8.3** intègre une **vraie traduction audio en direct sans micro** (capture directe du flux audio numérique dans ExoPlayer → **Gemini 3.8 Flash**), un **panneau complet de réglages de traduction**, le **Guide TV 48h + Rappels**, **15 groupes de Comptes Diffuseurs avec DRM Widevine**, **67 sources Replays Natifs**, **Bloqueur de pubs**, **Replays Hors Ligne**, **Multi-Vue 2 Flux**, **Auto-VPN 4-en-1** et **Mode Tesla 15"**.
+**BurraTV v9.0** est une suite TV moderne et épurée pour **Sony Bravia Android TV KD-70XF8305 (70")**, **Smartphone Android (Chromecast & PiP)**, **Web PWA**, **Playlist M3U8** et **Écran 15" Tesla**.
 
 ---
 
@@ -9,7 +9,7 @@
 | Usage | Lien permanent direct |
 | :--- | :--- |
 | **📥 APK Universel (Sony TV + Smartphone)** | `https://github.com/SupperFredo/BurraTV/releases/latest/download/BurraTV-latest.apk` |
-| **🚗 Mode Tesla 15" (Multi-Vue + Replays Natifs)** | `https://SupperFredo.github.io/BurraTV/tesla.html` |
+| **🚗 Mode Tesla 15" (Multi-Vue + Replays)** | `https://SupperFredo.github.io/BurraTV/tesla.html` |
 | **🚗 Tesla Plein Écran (Theater)** | `https://www.youtube.com/redirect?q=https://SupperFredo.github.io/BurraTV/tesla.html` |
 | **🌐 BurraTV Web / PWA** | `https://SupperFredo.github.io/BurraTV/` |
 | **📋 Playlist M3U8 (TiviMate, Kodi, VLC)** | `https://SupperFredo.github.io/BurraTV/burratv.m3u` |
@@ -19,10 +19,10 @@
 
 ## 📑 Table des matières
 
-1. [Nouveautés v8.3 : Traduction Audio IA Directe (Sans Micro) & Panneau de Réglages](#1-nouveautés-v83--traduction-audio-ia-directe-sans-micro--panneau-de-réglages)
-2. [Guide TV complet sur 48h (Ce soir, Demain, Grille déroulable & 🔔 Rappels)](#2-guide-tv-complet-sur-48h-ce-soir-demain-grille-déroulable---rappels)
-3. [Gestionnaire de Comptes Diffuseurs (`🔐 Comptes`) & DRM Widevine](#3-gestionnaire-de-comptes-diffuseurs--comptes--drm-widevine)
-4. [67 Sources Replays 100 % Intégrés In-App (TV FR/ES/PT + ARTE VOD + Tous Sports)](#4-67-sources-replays-100--intégrés-in-app-tv-frespt--arte-vod--tous-sports)
+1. [Traduction Vocale IA en Direct (Doublage TTS + Audio ExoPlayer → Gemini 3.8)](#1-traduction-vocale-ia-en-direct-doublage-tts--audio-exoplayer--gemini-38)
+2. [Replays Simples par Groupe de Chaînes (TF1+, M6+, france.tv, ES, PT, Sport)](#2-replays-simples-par-groupe-de-chaînes-tf1-m6-francetv-es-pt-sport)
+3. [24 Comptes Diffuseurs & Sport (`🔐 Comptes` — beIN, Sport TV PT, Canal+, RTS, RTBF, TF1+, M6+…)](#3-24-comptes-diffuseurs--sport--comptes--bein-sport-tv-pt-canal-rts-rtbf-tf1-m6)
+4. [Guide TV 48h Réparé (`🔴 En cours` · `🌙 Ce soir 20h+` · `📅 Demain` + 🔔 Rappels)](#4-guide-tv-48h-réparé--en-cours---ce-soir-20h---demain---rappels)
 5. [Bloqueur de pubs auto, Replays Hors Ligne, Multi-Vue 2 Flux & Mode Éco 720p](#5-bloqueur-de-pubs-auto-replays-hors-ligne-multi-vue-2-flux--mode-éco-720p)
 6. [Token GitHub (PAT) & Clé gratuite Gemini](#6-token-github-pat--clé-gratuite-gemini)
 7. [Auto-VPN 4-en-1 : OpenVPN (FastestVPN), WireGuard, VPN Gratuit & Proxy](#7-auto-vpn-4-en-1--openvpn-fastestvpn-wireguard-vpn-gratuit--proxy)
@@ -30,38 +30,39 @@
 
 ---
 
-## 1. Nouveautés v8.3 : Traduction Audio IA Directe (Sans Micro) & Panneau de Réglages
+## 1. Traduction Vocale IA en Direct (Doublage TTS + Audio ExoPlayer → Gemini 3.8)
 
-### Pourquoi la traduction ne s'affichait pas sur FIFA+ avant la v8.3
-95 % des chaînes sportives en direct (dont **FIFA+**) ne contiennent **aucune piste de sous-titres (CC)** dans le flux HLS. L'ancien traducteur attendait des sous-titres qui n'existaient pas.
-
-### La solution v8.3 (`LiveAudioTapProcessor.kt` + `Gemini 3.8 Flash`)
-* **Capture audio numérique directe dans ExoPlayer :** BurraTV intercepte directement le flux PCM décodé (16 kHz mono WAV, **zéro permission micro**, zéro bruit ambiant, fonctionne avec écouteurs Bluetooth et sur ta Sony Bravia 70"), filtre les silences et envoie les commentaires en direct à **Gemini 3.8 Flash** (avec auto-guérison anti-404) pour afficher la traduction en sous-titres au bas de l'écran.
-* **Panneau de réglages en appuyant sur `🤖 Trad ⚙` dans le lecteur :**
-  * **Diagnostic temps réel** (affiche `🔊 Audio direct (48 kHz) → Gemini 3.8 Flash`, ou t'indique immédiatement si la clé API Gemini manque).
-  * **ON / OFF global** + **Forcer sur cette chaîne**.
-  * **Mode :** `✨ Auto (Audio IA + CC)` · `🎙️ Audio IA (Gemini)` · `💬 Sous-titres (CC)`.
-  * **Langue cible :** `Auto` · `🇫🇷 FR` · `🇵🇹 PT` · `🇪🇸 ES` · `🇬🇧 EN`.
-  * **Exclusions auto :** `🇪🇸 Espagnol`, `🇵🇹 Portugais`, `🇫🇷 Français` (toutes 3 exclues par défaut).
-  * **Cadence Audio IA :** `4s` / `6s` / `10s` + **Taille des sous-titres** (`S` / `M` / `L`).
+* **Vraie traduction vocale (`LiveVoiceDubber.kt`) :** BurraTV capte l'audio numérique du match directement dans ExoPlayer (`PCM 16-bit` & `PCM Float`, sans micro), le traduit via **Gemini 3.8 Flash** (avec auto-guérison anti-404) et **lit la traduction à voix haute** en baissant automatiquement le volume TV à 22 % pendant la phrase !
+* **Bug sportif corrigé :** les mentions « Direct FR / Direct France » ne bloquent plus la traduction auto sur **FIFA+**, **UEFA.tv**, **Red Bull TV**, **BBC**, **ITV**, **ZDF**, **NHL** — tout en continuant à exclure les chaînes réellement francophones, espagnoles et portugaises.
+* **Panneau complet `🤖 Trad ⚙` dans le lecteur :** active/coupe la **`🔊 Traduction Vocale (Doublage)`**, les **`💬 Sous-titres traduits`**, teste la voix (**`🔊 Tester voix`**), règle la vitesse (`0.95x / 1.1x / 1.3x`), force la traduction sur la chaîne en cours, ou change la langue cible (`FR / PT / ES / EN`).
 
 ---
 
-## 2. Guide TV complet sur 48h (Ce soir, Demain, Grille déroulable & 🔔 Rappels)
+## 2. Replays Simples par Groupe de Chaînes (TF1+, M6+, france.tv, ES, PT, Sport)
 
-3 créneaux (`🔴 En cours`, `🌙 Ce soir 20h+`, `📅 Demain`), jusqu'à **30 émissions à venir** par chaîne avec descriptions et bouton **`🔔`** pour déclencher une alerte **`▶ Voir`** à l'heure exacte.
+L'onglet **`🎬 Replay`** fonctionne désormais **par groupe de chaînes** (simple et épuré, 22 groupes) :
+1. Choisis un univers (`🔥 Tous` · `🇫🇷 France` · `🇪🇸 Espagne` · `🇵🇹 Portugal` · `⚽ Sport` · `💾 Hors ligne`).
+2. Clique sur le groupe voulu (**TF1+**, **M6+**, **france.tv** avec son vrai logo réparé, **ARTE.tv**, **Canal Extremadura**, **TV Galicia**, **Canal Sur**, **RTVE Play**, **Atresplayer**, **Mitele**, **RTP Play**, **SIC/OPTO**, **TVI Player**, **Sport TV/Canal 11**, **Foot Européen**, **NHL**, **F1/MotoGP**, **NBA/Tennis**, **UFC/Rugby/Cyclisme**).
+3. À l'intérieur du groupe :
+   * **Bouton rouge principal :** ouvre tout le catalogue officiel complet de ce groupe (épisodes complets TF1+, M6+, france.tv…) **directement dans BurraTV** avec Widevine DRM, bloqueur de pubs auto et remplissage automatique de ton compte (`🔑`).
+   * **Grille vidéo propre :** uniquement les vidéos directes de CE groupe, sans mélange.
 
 ---
 
-## 3. Gestionnaire de Comptes Diffuseurs (`🔐 Comptes`) & DRM Widevine
+## 3. 24 Comptes Diffuseurs & Sport (`🔐 Comptes` — beIN, Sport TV PT, Canal+, RTS, RTBF, TF1+, M6+…)
 
-Enregistre en local tes identifiants pour **15 groupes** (**TF1+, M6+, france.tv, Canal+, RTVE Play, Atresplayer, Mitele, Régionales ES, RTP Play, OPTO/SIC, TVI Player, DAZN, UEFA.tv, RTBF/RTS, BBC/ITV**) : **Auto-Remplissage (`🔑`)**, cookies persistants et **DRM Widevine EME** activés dans l'app.
+Tous stockés **100 % en local sur ton appareil** (jamais sur GitHub public), avec **Auto-Remplissage (`🔑`)**, cookies persistants et **DRM Widevine** :
+* **⚽ Sport (14 comptes) :** **beIN SPORTS France**, **Canal+ / myCANAL**, **Sport TV Portugal**, **DAZN (FR / PT / NHL)**, **RMC Sport**, **Eurosport / Max Sport**, **RTS Play (Suisse FR)**, **RTBF Auvio (Belgique FR)**, **RTL Play (Belgique FR)**, **Movistar Plus+ (ES)**, **Amazon Prime Video**, **UEFA.tv**, **BBC iPlayer / ITVX**, **NHL.com / NHL.tv**.
+* **🇫🇷 France :** **TF1+**, **M6+**, **france.tv** (+ Canal+, beIN, RMC, Eurosport).
+* **🇪🇸 Espagne :** **RTVE Play**, **Atresplayer**, **Mitele**, **Régionales ES (Sur/TVG/3Cat)** (+ Movistar+).
+* **🇵🇹 Portugal :** **RTP Play**, **OPTO / SIC**, **TVI Player** (+ Sport TV Portugal, DAZN PT).
 
 ---
 
-## 4. 67 Sources Replays 100 % Intégrés In-App (TV FR/ES/PT + ARTE VOD + Tous Sports)
+## 4. Guide TV 48h Réparé (`🔴 En cours` · `🌙 Ce soir 20h+` · `📅 Demain` + 🔔 Rappels)
 
-18 sources **France** (+ ARTE.tv VOD complets MP4/HLS), 13 **Espagne**, 10 **Portugal** et 26 **Tous Sports** (LDC, Europa, Liga Portugal, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, NHL, F1, MotoGP, NBA, Tennis, UFC, Rugby, Cyclisme).
+* Ajout de **`xmltvfr.fr`** + nettoyage des titres entre parenthèses pour associer beaucoup plus de chaînes au Guide 48h.
+* Fini l'écran qui reste figé sur les mêmes cartes `LIVE` en cliquant sur **`🌙 Ce soir`** ou **`📅 Demain`** : si le filtre actuel (ex. `⚽ Foot`) n'a pas de grille XMLTV future, un écran clair avec un bouton **`📺 Voir tout le programme Ce soir / Demain (FR · ES · PT)`** bascule en 1 clic vers tous les programmes disponibles.
 
 ---
 
@@ -74,7 +75,7 @@ Bloqueur de pubs désactivable en 1 clic (`🚫 Pubs ON/OFF`), sauvegarde hors l
 ## 6. Token GitHub (PAT) & Clé gratuite Gemini
 
 * **PAT GitHub (Sync Cloud)** : *github.com → Settings → Developer settings → Fine-grained tokens* → **`SupperFredo/BurraTV`** → **Contents : Read and write** → colle dans `⚙️ → ☁️ Sync GitHub`.
-* **Clé Gemini (requise pour la Traduction Audio IA)** : *aistudio.google.com/apikey* → colle dans `⚙️ Réglages → Clé API Gemini` puis clique **`🧪 Tester IA`**.
+* **Clé Gemini (requise pour la Traduction Vocale IA)** : *aistudio.google.com/apikey* → colle dans `⚙️ Réglages → Clé API Gemini` puis clique **`🧪 Tester IA`**.
 
 ---
 
