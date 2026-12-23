@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#E50914" />
-  <title>BurraTV v7.5 — Direct ES · PT · FR · Foot EU · NHL · Sync &amp; Replay</title>
+  <title>BurraTV v8.0 — Direct ES · PT · FR · Foot EU · NHL · Sync &amp; Replay</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
@@ -82,11 +82,11 @@
       <div class="player-stage">
         <video id="hlsVideo" controls playsinline autoplay></video>
         <iframe id="ytFrame" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-        <div class="status-pill" id="statusPill">BurraTV v7.5</div>
+        <div class="status-pill" id="statusPill">BurraTV v8.0</div>
       </div>
       <div class="player-bar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v7.5</div>
+          <div class="now-title" id="nowTitle">BurraTV v8.0</div>
           <div class="now-sub" id="nowSub">🇪🇸 ES · 🇵🇹 PT · 🇫🇷 FR · ⚽ Foot EU · 🏒 NHL</div>
         </div>
         <div class="sources-row" id="sourcesRow"></div>
@@ -298,10 +298,15 @@
         vids.slice(0, 90).forEach(v => {
           const card = document.createElement("div"); card.className = "card";
           card.onclick = () => {
-            stopPlayers();
-            ytFrame.style.display = "block";
-            ytFrame.src = v.embed_url || `https://www.youtube.com/embed/${v.video_id}?autoplay=1&playsinline=1`;
-            statusPill.textContent = `REPLAY 100% INTÉGRÉ · ${v.category}`;
+            if (v.stream_url && v.stream_url.startsWith("http")) {
+              playHls(v.stream_url);
+              statusPill.textContent = `REPLAY COMPLET HD · ${v.category}`;
+            } else {
+              stopPlayers();
+              ytFrame.style.display = "block";
+              ytFrame.src = v.embed_url || `https://www.youtube.com/embed/${v.video_id}?autoplay=1&playsinline=1`;
+              statusPill.textContent = `REPLAY 100% INTÉGRÉ · ${v.category}`;
+            }
             nowTitle.textContent = v.title;
             nowSub.textContent = `${v.source_name} · ${v.published_at || ""}`;
             sourcesRow.innerHTML = "";

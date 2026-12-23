@@ -507,6 +507,57 @@ def fetch_single_replay_feed(src: Dict[str, Any]) -> Dict[str, Any]:
     return {"channel_id": cid, "items": items}
 
 
+
+def fetch_arte_native_replays() -> List[Dict[str, Any]]:
+    """Récupère de vrais replays complets ARTE.tv (MP4/HLS directs jouables nativement dans ExoPlayer + hors ligne !)."""
+    out: List[Dict[str, Any]] = []
+    try:
+        r = requests.get("https://api.arte.tv/api/emac/v4/fr/web/zones/MOST_VIEWED/content?limit=15", headers=HEADERS, timeout=12)
+        if r.status_code != 200:
+            return out
+        data = r.json()
+        for item in (data.get("value", {}).get("data") or [])[:12]:
+            pid = item.get("programId")
+            title = (item.get("title") or "").strip()
+            if not pid or not title:
+                continue
+            thumb = ""
+            imgs = item.get("mainImage", {}).get("url") or ""
+            if imgs:
+                thumb = imgs.replace("__SIZE__", "620x350")
+            # Résoudre le vrai flux HLS/MP4 via l'API publique ARTE player v2
+            stream_url = ""
+            try:
+                pr = requests.get(f"https://api.arte.tv/api/player/v2/config/fr/{pid}", headers=HEADERS, timeout=8)
+                if pr.status_code == 200:
+                    streams = pr.json().get("data", {}).get("attributes", {}).get("streams") or []
+                    for st in streams:
+                        u = st.get("url") or ""
+                        if u.startswith("http") and (".m3u8" in u or ".mp4" in u):
+                            stream_url = u
+                            break
+            except Exception:
+                pass
+            if stream_url:
+                out.append({
+                    "id": f"arte_{pid}",
+                    "video_id": "",
+                    "stream_url": stream_url,
+                    "title": f"[Complet] {title}",
+                    "category": "FR",
+                    "source_id": "arte_vod",
+                    "source_name": "ARTE.tv Replay Complet",
+                    "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/arte-fr.png",
+                    "thumbnail": thumb,
+                    "published_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
+                    "watch_url": f"https://www.arte.tv/fr/videos/{pid}/",
+                    "embed_url": "",
+                })
+    except Exception as e:
+        print(f"[ARTE VOD] {e}")
+    print(f"[ARTE VOD] {len(out)} replays complets MP4/HLS natifs ajoutés")
+    return out
+
 def fetch_all_native_replays() -> Dict[str, Any]:
     if not REPLAY_SOURCES_FILE.exists():
         return {"videos": [], "resolved_sources": []}
@@ -532,11 +583,13 @@ def fetch_all_native_replays() -> Dict[str, Any]:
             except Exception:
                 pass
 
+    all_vids.extend(fetch_arte_native_replays())
     seen = set()
     unique = []
     for v in sorted(all_vids, key=lambda x: x.get("published_at", ""), reverse=True):
-        if v["video_id"] not in seen:
-            seen.add(v["video_id"])
+        dedup_k = v.get("video_id") or v.get("id")
+        if dedup_k and dedup_k not in seen:
+            seen.add(dedup_k)
             unique.append(v)
     print(f"[ReplayRSS] {len(unique)} vidéos Replay 100% natives chargées depuis {len(resolved_sources)}/{len(sources)} sources")
     return {"videos": unique, "resolved_sources": resolved_sources}
@@ -649,13 +702,16 @@ def build() -> None:
                 p.get("youtube_handle"),
                 p.get("youtube_exclude_keywords")
             )
-            if yt_info and yt_info.get("watch_url"):
+            # RÈGLE STRICTE : n'ajouter YouTube Live QUE si un vrai direct actif (video_id 11 car.) existe !
+            if yt_info and yt_info.get("is_live") and yt_info.get("video_id"):
                 yt_streams.append({
                     "url": yt_info["watch_url"],
                     "format": "youtube",
                     "source": "YouTube-Official",
-                    "verified": bool(yt_info.get("is_live")),
+                    "verified": True,
                 })
+            else:
+                yt_info = None
 
         hls_candidates = dedupe_streams(
             [s for s in (live_discovered + fallback_streams) if s["format"] in ("hls", "dash")]
@@ -701,6 +757,8 @@ def build() -> None:
             "streams": ordered_streams,
             "youtube": yt_info,
             "is_priority": True,
+            "requires_account": bool(p.get("requires_account", False)),
+            "account_group_id": p.get("account_group_id") or "",
         })
 
     for key, item in merged_map.items():
@@ -750,7 +808,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "7.5.0",
+        "version": "8.5.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
