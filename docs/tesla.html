@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080C" />
-  <title>BurraTV v7.0 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
+  <title>BurraTV v6.5 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./burra_sync.js"></script>
@@ -96,7 +96,7 @@
 
       <div class="topbar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v7.0 — Tesla 15"</div>
+          <div class="now-title" id="nowTitle">BurraTV v6.5 — Tesla 15"</div>
           <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>
@@ -311,9 +311,6 @@
           const b = document.createElement("button"); b.className = "btn red"; b.textContent = "▶ YT";
           b.onclick = () => playYtSlot(dualMode ? activeSlot : 0, ch.youtube.embed_url); bar.appendChild(b);
         }
-        if (ch.web_player) {
-          const w = document.createElement("a"); w.className = "btn"; w.href = ch.web_player; w.target = "_blank"; w.textContent = "🌐 Direct"; bar.appendChild(w);
-        }
         if (ch.replay_url) {
           const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.textContent = "🎬 Replay"; bar.appendChild(a);
         }
@@ -344,9 +341,22 @@
       const el = document.getElementById("listEl"); el.innerHTML = "";
       const q = query.trim().toLowerCase();
       if (tab === "REPLAY") {
+        const vids = (rawCatalog.replay_videos || []).filter(v => !q || v.title.toLowerCase().includes(q) || (v.source_name || "").toLowerCase().includes(q) || (v.category || "").toLowerCase().includes(q));
+        vids.slice(0, 70).forEach(v => {
+          const d = document.createElement("div"); d.className = "ch-item";
+          d.onclick = () => {
+            const slot = dualMode ? activeSlot : 0;
+            playYtSlot(slot, v.embed_url || `https://www.youtube.com/embed/${v.video_id}?autoplay=1&playsinline=1`);
+            badges[slot].textContent = `🎬 ${v.category} · ${v.source_name}`;
+            document.getElementById("nowTitle").textContent = v.title;
+            document.getElementById("nowSub").textContent = `${v.source_name} · Lecture intégrée Tesla`;
+          };
+          d.innerHTML = `<div class="logo" style="width:64px;height:40px;padding:0;background:#000;"><img src="${v.thumbnail}" style="width:100%;height:100%;object-fit:cover;"></div><div class="ch-info"><div class="ch-name">${v.title}</div><div class="ch-meta">${v.category} · ${v.source_name}</div></div>`;
+          el.appendChild(d);
+        });
         (rawCatalog.replays || []).filter(r => !q || r.name.toLowerCase().includes(q)).forEach(r => {
           const a = document.createElement("a"); a.className = "ch-item"; a.href = r.url; a.target = "_blank"; a.style.textDecoration = "none"; a.style.color = "inherit";
-          a.innerHTML = `<div class="logo">${logoHtml(r.logo, r.short_code)}</div><div class="ch-info"><div class="ch-name">${r.name}</div><div class="ch-meta">🎬 ${r.subtitle}</div></div>`;
+          a.innerHTML = `<div class="logo">${logoHtml(r.logo, r.short_code)}</div><div class="ch-info"><div class="ch-name">${r.name}</div><div class="ch-meta">🌐 ${r.subtitle}</div></div>`;
           el.appendChild(a);
         });
         return;

@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+import xml.etree.ElementTree as ET
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -106,66 +107,6 @@ def is_likely_geo_blocked(name: str, country: str, explicit_geo: bool = False) -
     return False
 
 
-DIRECT_LIVE_WEB_URLS = {
-    "tf1": "https://www.tf1.fr/tf1/direct",
-    "tmc": "https://www.tf1.fr/tmc/direct",
-    "tfx": "https://www.tf1.fr/tfx/direct",
-    "tf1 series films": "https://www.tf1.fr/tf1-series-films/direct",
-    "lci": "https://www.tf1.fr/lci/direct",
-    "m6": "https://www.m6plus.fr/m6/direct",
-    "w9": "https://www.m6plus.fr/w9/direct",
-    "6ter": "https://www.m6plus.fr/6ter/direct",
-    "gulli": "https://www.m6plus.fr/gulli/direct",
-    "france 2": "https://www.france.tv/france-2/direct.html",
-    "france 3": "https://www.france.tv/france-3/direct.html",
-    "france 4": "https://www.france.tv/france-4/direct.html",
-    "france 5": "https://www.france.tv/france-5/direct.html",
-    "franceinfo": "https://www.francetvinfo.fr/en-direct/tv.html",
-    "arte": "https://www.arte.tv/fr/direct/",
-    "bfm tv": "https://www.bfmtv.com/en-direct/",
-    "cnews": "https://www.cnews.fr/le-direct",
-    "rmc decouverte": "https://www.rmcbfmplay.com/direct-tv/rmc-decouverte",
-    "rmc story": "https://www.rmcbfmplay.com/direct-tv/rmc-story",
-    "la 1": "https://www.rtve.es/play/videos/directo/canales-lineales/la-1/",
-    "la 2": "https://www.rtve.es/play/videos/directo/canales-lineales/la-2/",
-    "24h": "https://www.rtve.es/play/videos/directo/canales-lineales/24h/",
-    "teledeporte": "https://www.rtve.es/play/videos/directo/canales-lineales/tdp/",
-    "tdp": "https://www.rtve.es/play/videos/directo/canales-lineales/tdp/",
-    "antena 3": "https://www.atresplayer.com/directos/antena3/",
-    "lasexta": "https://www.atresplayer.com/directos/lasexta/",
-    "neox": "https://www.atresplayer.com/directos/neox/",
-    "nova": "https://www.atresplayer.com/directos/nova/",
-    "mega": "https://www.atresplayer.com/directos/mega/",
-    "atreseries": "https://www.atresplayer.com/directos/atreseries/",
-    "telecinco": "https://www.mitele.es/directo/telecinco/",
-    "cuatro": "https://www.mitele.es/directo/cuatro/",
-    "fdf": "https://www.mitele.es/directo/fdf/",
-    "energy": "https://www.mitele.es/directo/energy/",
-    "divinity": "https://www.mitele.es/directo/divinity/",
-    "boing": "https://www.mitele.es/directo/boing/",
-    "be mad": "https://www.mitele.es/directo/bemad/",
-    "sic": "https://sic.pt/direto/",
-    "sic noticias": "https://sicnoticias.pt/direto/",
-    "tvi": "https://tviplayer.iol.pt/direto/TVI",
-    "cnn portugal": "https://tviplayer.iol.pt/direto/CNN",
-    "rtp 1": "https://www.rtp.pt/play/direto/rtp1",
-    "rtp 2": "https://www.rtp.pt/play/direto/rtp2",
-    "rtp 3": "https://www.rtp.pt/play/direto/rtp3",
-    "rtp internacional": "https://www.rtp.pt/play/direto/rtpinternacional",
-    "canal extremadura": "https://www.canalextremadura.es/directo-tv",
-    "tvg": "https://www.agalega.gal/videos/directos",
-    "canal sur": "https://www.canalsurmas.es/videos/category/1-directos",
-}
-
-def resolve_direct_live_web(name: str, existing_web: str) -> str:
-    n = normalize(name)
-    if n in DIRECT_LIVE_WEB_URLS:
-        return DIRECT_LIVE_WEB_URLS[n]
-    for k, v in DIRECT_LIVE_WEB_URLS.items():
-        if len(k) >= 4 and (n.startswith(k + " ") or n == k):
-            return v
-    return existing_web or ""
-
 def check_hls_alive(url: str) -> bool:
     if not url or not url.startswith("http"):
         return False
@@ -174,12 +115,9 @@ def check_hls_alive(url: str) -> bool:
         if r.status_code not in (200, 206):
             r.close()
             return False
-        chunk = next(r.iter_content(chunk_size=2048), b"")
+        chunk = next(r.iter_content(chunk_size=1024), b"")
         r.close()
         text = chunk.decode("utf-8", errors="ignore").lstrip()
-        # Rejeter les flux DRM Widevine/SAMPLE-AES qui renvoient un écran noir dans ExoPlayer sans clé
-        if "SAMPLE-AES" in text.upper() or "WIDEVINE" in text.upper():
-            return False
         return ("#EXTM3U" in text) or ("<MPD" in text) or ("#EXT-X-" in text)
     except Exception:
         return False
@@ -424,6 +362,93 @@ def prefer_logo(current: str, candidate: str) -> str:
     return current
 
 
+
+REPLAY_SOURCES_FILE = ROOT / "core" / "replay_sources.json"
+
+
+def resolve_yt_channel_id(handle: Optional[str]) -> Optional[str]:
+    if not handle:
+        return None
+    try:
+        r = requests.get(f"https://www.youtube.com/{handle}", headers=HEADERS, timeout=10)
+        if r.status_code != 200:
+            return None
+        m = re.search(r'"externalId":"(UC[a-zA-Z0-9_-]{22})"', r.text)
+        if not m:
+            m = re.search(r'"browseId":"(UC[a-zA-Z0-9_-]{22})"', r.text)
+        return m.group(1) if m else None
+    except Exception:
+        return None
+
+
+def fetch_single_replay_feed(src: Dict[str, Any]) -> List[Dict[str, Any]]:
+    cid = src.get("channel_id") or resolve_yt_channel_id(src.get("handle"))
+    if not cid:
+        return []
+    rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
+    items: List[Dict[str, Any]] = []
+    try:
+        r = requests.get(rss_url, headers=HEADERS, timeout=10)
+        if r.status_code != 200:
+            return []
+        root = ET.fromstring(r.content)
+        ns = {
+            "atom": "http://www.w3.org/2005/Atom",
+            "yt": "http://www.youtube.com/xml/schemas/2015",
+            "media": "http://search.yahoo.com/mrss/",
+        }
+        max_n = int(src.get("max_items", 5))
+        for entry in root.findall("atom:entry", ns)[:max_n]:
+            vid_el = entry.find("yt:videoId", ns)
+            title_el = entry.find("atom:title", ns)
+            pub_el = entry.find("atom:published", ns)
+            if vid_el is None or title_el is None:
+                continue
+            vid = (vid_el.text or "").strip()
+            title = (title_el.text or "").strip()
+            if not vid or not title:
+                continue
+            pub_raw = (pub_el.text or "")[:16].replace("T", " ") if pub_el is not None else ""
+            items.append({
+                "id": f"rv_{vid}",
+                "video_id": vid,
+                "title": title,
+                "category": src["category"],
+                "source_name": src["source_name"],
+                "source_logo": src.get("logo", ""),
+                "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                "published_at": pub_raw,
+                "watch_url": f"https://www.youtube.com/watch?v={vid}",
+                "embed_url": f"https://www.youtube.com/embed/{vid}?autoplay=1&playsinline=1",
+            })
+    except Exception as e:
+        print(f"[ReplayRSS] {src.get('source_name')}: {e}")
+    return items
+
+
+def fetch_all_native_replays() -> List[Dict[str, Any]]:
+    if not REPLAY_SOURCES_FILE.exists():
+        return []
+    sources = json.loads(REPLAY_SOURCES_FILE.read_text(encoding="utf-8"))
+    all_vids: List[Dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        futures = {pool.submit(fetch_single_replay_feed, s): s for s in sources}
+        for fut in as_completed(futures):
+            try:
+                all_vids.extend(fut.result())
+            except Exception:
+                pass
+    # Trier du plus récent au plus ancien et dédoublonner par video_id
+    seen = set()
+    unique = []
+    for v in sorted(all_vids, key=lambda x: x.get("published_at", ""), reverse=True):
+        if v["video_id"] not in seen:
+            seen.add(v["video_id"])
+            unique.append(v)
+    print(f"[ReplayRSS] {len(unique)} vidéos Replay natives chargées (TV + Tous Sports)")
+    return unique
+
+
 def build() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     priorities = json.loads(PRIORITY_FILE.read_text(encoding="utf-8"))
@@ -471,7 +496,7 @@ def build() -> None:
                 "region": ch.get("region", c),
                 "epg_id": ch.get("epg_id", ""),
                 "logo": ch.get("logo", ""),
-                "web_player": resolve_direct_live_web(ch["name"], ch.get("web", "")),
+                "web_player": ch.get("web", ""),
                 "replay_url": ch.get("replay_url", ""),
                 "works_in_france": not ch.get("geo_es", False),
                 "geo_es": ch.get("geo_es", False),
@@ -553,10 +578,6 @@ def build() -> None:
 
         if verified_hls:
             ordered_streams = verified_hls + all_yt + unverified_hls
-        elif p.get("prefer_web_if_no_verified_hls") and p.get("web_player"):
-            # Évite un HLS mort/DRM en #1 sur TF1, M6, SIC, TVI, RTS, BBC... -> ouvre directement le lecteur Live officiel !
-            live_yt = [s for s in all_yt if s.get("verified")]
-            ordered_streams = live_yt
         else:
             live_yt = [s for s in all_yt if s.get("verified")]
             other_yt = [s for s in all_yt if not s.get("verified")]
@@ -612,14 +633,21 @@ def build() -> None:
         "nhl": sum(1 for c in final_channels if c["country"] == "NHL"),
     }
 
+    replay_videos = fetch_all_native_replays()
+    (DATA_DIR / "replays_feed.json").write_text(
+        json.dumps({"updated_at": now_iso, "videos": replay_videos}, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+
     catalog = {
         "app": "BurraTV",
-        "version": "7.0.0",
+        "version": "6.5.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
         "stats": counts,
         "replays": replays,
+        "replay_videos": replay_videos,
         "channels": final_channels,
     }
 

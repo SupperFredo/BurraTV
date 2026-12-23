@@ -1,0 +1,353 @@
+[
+  {
+    "id": "rs_ext",
+    "category": "ES",
+    "source_name": "Canal Extremadura",
+    "handle": "@CanalExtremadura",
+    "channel_id": "UC7kKUci4lTpIim4LHki10vA",
+    "logo": "https://www.tdtchannels.com/images/tv/canal_extremadura_sat.png",
+    "max_items": 6
+  },
+  {
+    "id": "rs_tvg",
+    "category": "ES",
+    "source_name": "TV Galicia (TVG)",
+    "handle": "@TVG",
+    "channel_id": "UCz46p3cffUXUSGUtcnw_Ouw",
+    "logo": "https://www.tdtchannels.com/images/tv/tvg_europa.png",
+    "max_items": 6
+  },
+  {
+    "id": "rs_and",
+    "category": "ES",
+    "source_name": "Canal Sur Andalucía",
+    "handle": "@canalsur",
+    "channel_id": "UChtLgH7ZJLqLGWJpBnzy9Lg",
+    "logo": "https://www.tdtchannels.com/images/tv/canal_sur_andalucia.png",
+    "max_items": 6
+  },
+  {
+    "id": "rs_rtve",
+    "category": "ES",
+    "source_name": "RTVE Play / 24h",
+    "handle": "@RTVENoticias",
+    "channel_id": "UC7QZIf0dta-XPXsp9Hv4dTw",
+    "logo": "https://www.tdtchannels.com/images/tv/24h.png",
+    "max_items": 5
+  },
+  {
+    "id": "rs_tv3",
+    "category": "ES",
+    "source_name": "3Cat / TV3",
+    "handle": "@3Cat",
+    "channel_id": null,
+    "logo": "https://www.tdtchannels.com/images/tv/tv3cat.png",
+    "max_items": 4
+  },
+  {
+    "id": "rs_rtp",
+    "category": "PT",
+    "source_name": "RTP Portugal",
+    "handle": "@RTP",
+    "channel_id": null,
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTP1.pt.png",
+    "max_items": 6
+  },
+  {
+    "id": "rs_rtpn",
+    "category": "PT",
+    "source_name": "RTP Notícias",
+    "handle": "@RTPNoticias",
+    "channel_id": null,
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTP3.pt.png",
+    "max_items": 5
+  },
+  {
+    "id": "rs_sic",
+    "category": "PT",
+    "source_name": "SIC / SIC Notícias",
+    "handle": "@SICNoticias",
+    "channel_id": null,
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/SICNoticias.pt.png",
+    "max_items": 5
+  },
+  {
+    "id": "rs_tvi",
+    "category": "PT",
+    "source_name": "TVI / CNN Portugal",
+    "handle": "@CNNPortugal",
+    "channel_id": null,
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/CNNPortugal.pt.png",
+    "max_items": 5
+  },
+  {
+    "id": "rs_porto",
+    "category": "PT",
+    "source_name": "Porto Canal",
+    "handle": "@PortoCanalOficial",
+    "channel_id": null,
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/PortoCanal.pt.png",
+    "max_items": 4
+  },
+  {
+    "id": "rs_arte",
+    "category": "FR",
+    "source_name": "ARTE Français",
+    "handle": "@arte",
+    "channel_id": null,
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Arte.png",
+    "max_items": 6
+  },
+  {
+    "id": "rs_f24",
+    "category": "FR",
+    "source_name": "France 24 FR",
+    "handle": "@FRANCE24",
+    "channel_id": null,
+    "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/France-24.png",
+    "max_items": 5
+  },
+  {
+    "id": "rs_bfm",
+    "category": "FR",
+    "source_name": "BFM TV",
+    "handle": "@BFMTV",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=bfmtv.com",
+    "max_items": 5
+  },
+  {
+    "id": "rs_finfo",
+    "category": "FR",
+    "source_name": "franceinfo",
+    "handle": "@franceinfo",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=francetvinfo.fr",
+    "max_items": 4
+  },
+  {
+    "id": "rs_eqp",
+    "category": "FR",
+    "source_name": "L'Équipe TV",
+    "handle": "@lequipe",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=lequipe.fr",
+    "max_items": 5
+  },
+  {
+    "id": "rs_cplus",
+    "category": "FOOT",
+    "source_name": "Canal+ Sport (LDC FR)",
+    "handle": "@CANALPLUSSport",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=canalplus.com",
+    "max_items": 6
+  },
+  {
+    "id": "rs_uefa",
+    "category": "FOOT",
+    "source_name": "UEFA Champions League",
+    "handle": "@UEFA",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=uefa.com",
+    "max_items": 6
+  },
+  {
+    "id": "rs_ligapt",
+    "category": "FOOT",
+    "source_name": "Liga Portugal",
+    "handle": "@ligaportugal",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=ligaportugal.pt",
+    "max_items": 6
+  },
+  {
+    "id": "rs_pl",
+    "category": "FOOT",
+    "source_name": "Premier League",
+    "handle": "@premierleague",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=premierleague.com",
+    "max_items": 6
+  },
+  {
+    "id": "rs_laliga",
+    "category": "FOOT",
+    "source_name": "LaLiga EA Sports",
+    "handle": "@LaLiga",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=laliga.com",
+    "max_items": 5
+  },
+  {
+    "id": "rs_seriea",
+    "category": "FOOT",
+    "source_name": "Serie A Italia",
+    "handle": "@seriea",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=legaseriea.it",
+    "max_items": 5
+  },
+  {
+    "id": "rs_bundes",
+    "category": "FOOT",
+    "source_name": "Bundesliga",
+    "handle": "@bundesliga",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=bundesliga.com",
+    "max_items": 5
+  },
+  {
+    "id": "rs_ligue1",
+    "category": "FOOT",
+    "source_name": "Ligue 1 McDonald's",
+    "handle": "@Ligue1",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=ligue1.fr",
+    "max_items": 5
+  },
+  {
+    "id": "rs_nhl",
+    "category": "NHL",
+    "source_name": "NHL Officiel",
+    "handle": "@NHL",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=nhl.com",
+    "max_items": 7
+  },
+  {
+    "id": "rs_tvas",
+    "category": "NHL",
+    "source_name": "TVA Sports (LNH FR)",
+    "handle": "@TVASports",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvasports.ca",
+    "max_items": 5
+  },
+  {
+    "id": "rs_rds",
+    "category": "NHL",
+    "source_name": "RDS Hockey (LNH FR)",
+    "handle": "@RDS",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=rds.ca",
+    "max_items": 5
+  },
+  {
+    "id": "rs_f1",
+    "category": "F1",
+    "source_name": "Formula 1",
+    "handle": "@Formula1",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=formula1.com",
+    "max_items": 6
+  },
+  {
+    "id": "rs_motogp",
+    "category": "F1",
+    "source_name": "MotoGP",
+    "handle": "@motogp",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=motogp.com",
+    "max_items": 6
+  },
+  {
+    "id": "rs_wrc",
+    "category": "F1",
+    "source_name": "WRC Rally & Red Bull",
+    "handle": "@redbull",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=redbull.com",
+    "max_items": 4
+  },
+  {
+    "id": "rs_nba",
+    "category": "NBA",
+    "source_name": "NBA Officiel",
+    "handle": "@NBA",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=nba.com",
+    "max_items": 6
+  },
+  {
+    "id": "rs_eurob",
+    "category": "NBA",
+    "source_name": "EuroLeague Basket",
+    "handle": "@euroleague",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=euroleaguebasketball.net",
+    "max_items": 5
+  },
+  {
+    "id": "rs_atp",
+    "category": "TENNIS",
+    "source_name": "ATP Tour Tennis",
+    "handle": "@ATPTour",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=atptour.com",
+    "max_items": 6
+  },
+  {
+    "id": "rs_rg",
+    "category": "TENNIS",
+    "source_name": "Roland-Garros",
+    "handle": "@rolandgarros",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=rolandgarros.com",
+    "max_items": 5
+  },
+  {
+    "id": "rs_ufc",
+    "category": "COMBAT",
+    "source_name": "UFC Officiel",
+    "handle": "@ufc",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=ufc.com",
+    "max_items": 6
+  },
+  {
+    "id": "rs_daznb",
+    "category": "COMBAT",
+    "source_name": "DAZN Boxing",
+    "handle": "@DAZNBoxing",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=dazn.com",
+    "max_items": 5
+  },
+  {
+    "id": "rs_top14",
+    "category": "RUGBY",
+    "source_name": "Top 14 Rugby",
+    "handle": "@Top14Officiel",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=lnr.fr",
+    "max_items": 6
+  },
+  {
+    "id": "rs_6nat",
+    "category": "RUGBY",
+    "source_name": "Six Nations Rugby",
+    "handle": "@SixNationsRugby",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=sixnationsrugby.com",
+    "max_items": 5
+  },
+  {
+    "id": "rs_tdf",
+    "category": "CYCLISME",
+    "source_name": "Tour de France",
+    "handle": "@LeTourDeFrance",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=letour.fr",
+    "max_items": 6
+  },
+  {
+    "id": "rs_eurosp",
+    "category": "CYCLISME",
+    "source_name": "Eurosport France",
+    "handle": "@EurosportFrance",
+    "channel_id": null,
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=eurosport.fr",
+    "max_items": 5
+  }
+]

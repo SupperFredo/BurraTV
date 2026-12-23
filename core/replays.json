@@ -11,7 +11,7 @@
   {
     "id": "rep_tvg",
     "country": "ES",
-    "name": "AGalega (TV Galicia Replay)",
+    "name": "AGalega (TV Galicia)",
     "short_code": "TVG",
     "subtitle": "Séries, journaux & émissions TVG",
     "url": "https://www.agalega.gal/",
@@ -31,7 +31,7 @@
     "country": "ES",
     "name": "RTVE Play",
     "short_code": "RTVE",
-    "subtitle": "La 1, La 2, 24h, Teledeporte & Copa del Rey",
+    "subtitle": "La 1, La 2, 24h, Teledeporte & Copa",
     "url": "https://www.rtve.es/play/",
     "logo": "https://www.tdtchannels.com/images/tv/24h.png"
   },
@@ -49,18 +49,27 @@
     "country": "ES",
     "name": "Atresplayer",
     "short_code": "A3",
-    "subtitle": "Antena 3, laSexta, Neox, Nova, Mega",
+    "subtitle": "Antena 3, laSexta, Neox, Nova",
     "url": "https://www.atresplayer.com/",
-    "logo": ""
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=atresplayer.com"
   },
   {
     "id": "rep_mitele",
     "country": "ES",
-    "name": "Mitele (Mediaset España)",
+    "name": "Mitele (Mediaset ES)",
     "short_code": "T5",
     "subtitle": "Telecinco, Cuatro, FDF, Energy",
     "url": "https://www.mitele.es/",
-    "logo": ""
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=mitele.es"
+  },
+  {
+    "id": "rep_eitb",
+    "country": "ES",
+    "name": "EITB Nahieran",
+    "short_code": "ETB",
+    "subtitle": "Replays País Vasco",
+    "url": "https://www.eitb.tv/es/",
+    "logo": "https://www.tdtchannels.com/images/tv/etb_basque.png"
   },
   {
     "id": "rep_rtp",
@@ -76,27 +85,18 @@
     "country": "PT",
     "name": "SIC / OPTO",
     "short_code": "SIC",
-    "subtitle": "Replays SIC, SIC Notícias & Europa League",
+    "subtitle": "Replays SIC, Notícias & Europa League",
     "url": "https://opto.sic.pt/",
     "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/SIC.pt.png"
   },
   {
     "id": "rep_tvi",
     "country": "PT",
-    "name": "TVI Player & CNN Portugal",
+    "name": "TVI Player & CNN PT",
     "short_code": "TVI",
-    "subtitle": "Directs & replays TVI / CNN PT",
+    "subtitle": "Directs & replays TVI / CNN Portugal",
     "url": "https://tviplayer.iol.pt/",
     "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVI.pt.png"
-  },
-  {
-    "id": "rep_ligapt",
-    "country": "PT",
-    "name": "Liga Portugal (Résumés HD)",
-    "short_code": "LPT",
-    "subtitle": "Tous les buts & résumés Liga Portugal Betclic",
-    "url": "https://www.youtube.com/@ligaportugal/videos",
-    "logo": ""
   },
   {
     "id": "rep_porto",
@@ -112,7 +112,7 @@
     "country": "FR",
     "name": "france.tv",
     "short_code": "FTV",
-    "subtitle": "France 2, 3, 4, 5, franceinfo & Coupe de France",
+    "subtitle": "France 2, 3, 5, franceinfo & Sport",
     "url": "https://www.france.tv/",
     "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/France2.fr.png"
   },
@@ -121,7 +121,7 @@
     "country": "FR",
     "name": "ARTE.tv",
     "short_code": "ARTE",
-    "subtitle": "Documentaires, cinéma & concerts gratuits",
+    "subtitle": "Documentaires, cinéma & concerts",
     "url": "https://www.arte.tv/fr/",
     "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Arte.png"
   },
@@ -132,7 +132,7 @@
     "short_code": "TF1+",
     "subtitle": "TF1, TMC, TFX, LCI & Bleus",
     "url": "https://www.tf1.fr/",
-    "logo": ""
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=tf1.fr"
   },
   {
     "id": "rep_m6",
@@ -141,114 +141,150 @@
     "short_code": "M6+",
     "subtitle": "M6, W9, 6ter, Finale LDC & Europa",
     "url": "https://www.m6plus.fr/",
-    "logo": ""
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=m6plus.fr"
+  },
+  {
+    "id": "rep_tv5",
+    "country": "FR",
+    "name": "TV5MONDEplus",
+    "short_code": "TV5",
+    "subtitle": "Films & séries francophones gratuits",
+    "url": "https://www.tv5mondeplus.com/fr",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=tv5mondeplus.com"
   },
   {
     "id": "rep_lequipe",
     "country": "FR",
     "name": "L'Équipe Replay",
     "short_code": "EQP",
-    "subtitle": "Émissions, foot européen & sports gratuits",
+    "subtitle": "Émissions, foot & tous les sports",
     "url": "https://www.lequipe.fr/tv/replay/",
-    "logo": ""
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=lequipe.fr"
   },
   {
     "id": "rep_uefa",
     "country": "FOOT",
-    "name": "UEFA.tv (UCL · UEL · UECL)",
+    "name": "UEFA.tv (UCL · UEL)",
     "short_code": "UEFA",
-    "subtitle": "Résumés, matchs classiques & Youth League",
+    "subtitle": "Ligue des Champions, Europa & Youth",
     "url": "https://www.uefa.tv/competition/UCL",
-    "logo": ""
-  },
-  {
-    "id": "rep_pl",
-    "country": "FOOT",
-    "name": "Premier League & Sky Sports",
-    "short_code": "PL",
-    "subtitle": "Résumés gratuits de chaque journée anglaise",
-    "url": "https://www.youtube.com/@SkySportsPremierLeague/videos",
-    "logo": ""
-  },
-  {
-    "id": "rep_bbc",
-    "country": "FOOT",
-    "name": "BBC Sport Football (FA Cup)",
-    "short_code": "BBC",
-    "subtitle": "Match of the Day & FA Cup (Auto-VPN UK)",
-    "url": "https://www.bbc.co.uk/sport/football",
-    "logo": ""
-  },
-  {
-    "id": "rep_laliga",
-    "country": "FOOT",
-    "name": "LaLiga & Serie A (YouTube HD)",
-    "short_code": "LIGA",
-    "subtitle": "Tous les résumés Espagne & Italie",
-    "url": "https://www.youtube.com/@LaLiga/videos",
-    "logo": ""
-  },
-  {
-    "id": "rep_rts_sport",
-    "country": "FOOT",
-    "name": "RTS Sport (Suisse FR)",
-    "short_code": "RTS",
-    "subtitle": "Ligue des Champions & Europa en français",
-    "url": "https://www.rts.ch/sport/football/",
-    "logo": ""
-  },
-  {
-    "id": "rep_rtbf_sport",
-    "country": "FOOT",
-    "name": "RTBF Auvio Sport (Belgique FR)",
-    "short_code": "RTBF",
-    "subtitle": "Coupes d'Europe & Diables Rouges en français",
-    "url": "https://auvio.rtbf.be/categorie/sport-9",
-    "logo": ""
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=uefa.com"
   },
   {
     "id": "rep_fifa",
     "country": "FOOT",
     "name": "FIFA+ Replays",
     "short_code": "FIFA",
-    "subtitle": "Matchs complets & documentaires foot gratuits",
+    "subtitle": "Matchs complets & docs foot gratuits",
     "url": "https://www.plus.fifa.com/fr/",
-    "logo": ""
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=fifa.com"
+  },
+  {
+    "id": "rep_rts_sport",
+    "country": "FOOT",
+    "name": "RTS Sport (Suisse FR)",
+    "short_code": "RTS",
+    "subtitle": "LDC, Europa, F1, Tennis & Hockey FR",
+    "url": "https://www.rts.ch/sport/",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=rts.ch"
+  },
+  {
+    "id": "rep_rtbf_sport",
+    "country": "FOOT",
+    "name": "RTBF Auvio Sport (BE)",
+    "short_code": "RTBF",
+    "subtitle": "Coupes d'Europe, F1 & Cyclisme FR",
+    "url": "https://auvio.rtbf.be/categorie/sport-9",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=rtbf.be"
+  },
+  {
+    "id": "rep_bbc_sport",
+    "country": "FOOT",
+    "name": "BBC Sport Football",
+    "short_code": "BBC",
+    "subtitle": "FA Cup & Match of the Day (UK)",
+    "url": "https://www.bbc.co.uk/sport/football",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=bbc.co.uk"
   },
   {
     "id": "rep_nhl",
     "country": "NHL",
-    "name": "NHL.com Video & Replays",
+    "name": "NHL.com Replays",
     "short_code": "NHL",
-    "subtitle": "Résumés complets gratuits de chaque match NHL",
+    "subtitle": "Résumés gratuits de chaque match NHL",
     "url": "https://www.nhl.com/video/",
-    "logo": ""
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=nhl.com"
   },
   {
-    "id": "rep_nhl_yt",
-    "country": "NHL",
-    "name": "NHL YouTube Officiel",
-    "short_code": "YTH",
-    "subtitle": "Extended Highlights & Top Saves 2026-27",
-    "url": "https://www.youtube.com/@NHL/videos",
-    "logo": ""
+    "id": "rep_f1",
+    "country": "F1",
+    "name": "Formula 1 Replays",
+    "short_code": "F1",
+    "subtitle": "Résumés GP, qualifs & caméras onboard",
+    "url": "https://www.formula1.com/en/video",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=formula1.com"
   },
   {
-    "id": "rep_tvas",
-    "country": "NHL",
-    "name": "TVA Sports & RDS (LNH FR)",
-    "short_code": "LNH",
-    "subtitle": "Analyses et résumés NHL en français",
-    "url": "https://www.youtube.com/@TVASports/videos",
-    "logo": ""
+    "id": "rep_motogp",
+    "country": "F1",
+    "name": "MotoGP Vidéos",
+    "short_code": "MGP",
+    "subtitle": "Courses, sprints & chutes MotoGP",
+    "url": "https://www.motogp.com/fr/videos",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=motogp.com"
+  },
+  {
+    "id": "rep_nba",
+    "country": "NBA",
+    "name": "NBA Video Highlights",
+    "short_code": "NBA",
+    "subtitle": "Résumés complets & Top 10 NBA",
+    "url": "https://www.nba.com/watch/featured",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=nba.com"
+  },
+  {
+    "id": "rep_atp",
+    "country": "TENNIS",
+    "name": "ATP Tour & Roland-Garros",
+    "short_code": "ATP",
+    "subtitle": "Résumés Grand Chelem & Masters 1000",
+    "url": "https://www.atptour.com/en/video",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=atptour.com"
+  },
+  {
+    "id": "rep_ufc",
+    "country": "COMBAT",
+    "name": "UFC & DAZN Boxing",
+    "short_code": "UFC",
+    "subtitle": "Combats gratuits, KO & conférences",
+    "url": "https://www.ufc.com/videos",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=ufc.com"
+  },
+  {
+    "id": "rep_rugby",
+    "country": "RUGBY",
+    "name": "Top 14 & Six Nations",
+    "short_code": "RUG",
+    "subtitle": "Résumés Top 14, Champions Cup & XV",
+    "url": "https://top14.lnr.fr/videos",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=lnr.fr"
+  },
+  {
+    "id": "rep_cyclisme",
+    "country": "CYCLISME",
+    "name": "Tour de France & Eurosport",
+    "short_code": "TDF",
+    "subtitle": "Étapes, classiques & grands tours",
+    "url": "https://www.letour.fr/fr/videos",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=letour.fr"
   },
   {
     "id": "rep_redbull",
-    "country": "NHL",
-    "name": "Red Bull TV Replays",
+    "country": "F1",
+    "name": "Red Bull TV Sport",
     "short_code": "RBTV",
-    "subtitle": "Sports extrêmes, hockey, F1 & moto gratuits",
+    "subtitle": "WRC, Moto, VTT, Ski & Sports extrêmes",
     "url": "https://www.redbull.com/fr-fr/discover",
-    "logo": ""
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=redbull.com"
   }
 ]
