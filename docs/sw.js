@@ -1,4 +1,4 @@
-const CACHE = "burratv-pwa-v5";
+const CACHE = "burratv-pwa-v7";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./tesla.html", "./burra_sync.js", "./manifest.json", "./icon.svg"])));
   self.skipWaiting();

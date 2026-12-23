@@ -106,6 +106,66 @@ def is_likely_geo_blocked(name: str, country: str, explicit_geo: bool = False) -
     return False
 
 
+DIRECT_LIVE_WEB_URLS = {
+    "tf1": "https://www.tf1.fr/tf1/direct",
+    "tmc": "https://www.tf1.fr/tmc/direct",
+    "tfx": "https://www.tf1.fr/tfx/direct",
+    "tf1 series films": "https://www.tf1.fr/tf1-series-films/direct",
+    "lci": "https://www.tf1.fr/lci/direct",
+    "m6": "https://www.m6plus.fr/m6/direct",
+    "w9": "https://www.m6plus.fr/w9/direct",
+    "6ter": "https://www.m6plus.fr/6ter/direct",
+    "gulli": "https://www.m6plus.fr/gulli/direct",
+    "france 2": "https://www.france.tv/france-2/direct.html",
+    "france 3": "https://www.france.tv/france-3/direct.html",
+    "france 4": "https://www.france.tv/france-4/direct.html",
+    "france 5": "https://www.france.tv/france-5/direct.html",
+    "franceinfo": "https://www.francetvinfo.fr/en-direct/tv.html",
+    "arte": "https://www.arte.tv/fr/direct/",
+    "bfm tv": "https://www.bfmtv.com/en-direct/",
+    "cnews": "https://www.cnews.fr/le-direct",
+    "rmc decouverte": "https://www.rmcbfmplay.com/direct-tv/rmc-decouverte",
+    "rmc story": "https://www.rmcbfmplay.com/direct-tv/rmc-story",
+    "la 1": "https://www.rtve.es/play/videos/directo/canales-lineales/la-1/",
+    "la 2": "https://www.rtve.es/play/videos/directo/canales-lineales/la-2/",
+    "24h": "https://www.rtve.es/play/videos/directo/canales-lineales/24h/",
+    "teledeporte": "https://www.rtve.es/play/videos/directo/canales-lineales/tdp/",
+    "tdp": "https://www.rtve.es/play/videos/directo/canales-lineales/tdp/",
+    "antena 3": "https://www.atresplayer.com/directos/antena3/",
+    "lasexta": "https://www.atresplayer.com/directos/lasexta/",
+    "neox": "https://www.atresplayer.com/directos/neox/",
+    "nova": "https://www.atresplayer.com/directos/nova/",
+    "mega": "https://www.atresplayer.com/directos/mega/",
+    "atreseries": "https://www.atresplayer.com/directos/atreseries/",
+    "telecinco": "https://www.mitele.es/directo/telecinco/",
+    "cuatro": "https://www.mitele.es/directo/cuatro/",
+    "fdf": "https://www.mitele.es/directo/fdf/",
+    "energy": "https://www.mitele.es/directo/energy/",
+    "divinity": "https://www.mitele.es/directo/divinity/",
+    "boing": "https://www.mitele.es/directo/boing/",
+    "be mad": "https://www.mitele.es/directo/bemad/",
+    "sic": "https://sic.pt/direto/",
+    "sic noticias": "https://sicnoticias.pt/direto/",
+    "tvi": "https://tviplayer.iol.pt/direto/TVI",
+    "cnn portugal": "https://tviplayer.iol.pt/direto/CNN",
+    "rtp 1": "https://www.rtp.pt/play/direto/rtp1",
+    "rtp 2": "https://www.rtp.pt/play/direto/rtp2",
+    "rtp 3": "https://www.rtp.pt/play/direto/rtp3",
+    "rtp internacional": "https://www.rtp.pt/play/direto/rtpinternacional",
+    "canal extremadura": "https://www.canalextremadura.es/directo-tv",
+    "tvg": "https://www.agalega.gal/videos/directos",
+    "canal sur": "https://www.canalsurmas.es/videos/category/1-directos",
+}
+
+def resolve_direct_live_web(name: str, existing_web: str) -> str:
+    n = normalize(name)
+    if n in DIRECT_LIVE_WEB_URLS:
+        return DIRECT_LIVE_WEB_URLS[n]
+    for k, v in DIRECT_LIVE_WEB_URLS.items():
+        if len(k) >= 4 and (n.startswith(k + " ") or n == k):
+            return v
+    return existing_web or ""
+
 def check_hls_alive(url: str) -> bool:
     if not url or not url.startswith("http"):
         return False
@@ -114,9 +174,12 @@ def check_hls_alive(url: str) -> bool:
         if r.status_code not in (200, 206):
             r.close()
             return False
-        chunk = next(r.iter_content(chunk_size=1024), b"")
+        chunk = next(r.iter_content(chunk_size=2048), b"")
         r.close()
         text = chunk.decode("utf-8", errors="ignore").lstrip()
+        # Rejeter les flux DRM Widevine/SAMPLE-AES qui renvoient un écran noir dans ExoPlayer sans clé
+        if "SAMPLE-AES" in text.upper() or "WIDEVINE" in text.upper():
+            return False
         return ("#EXTM3U" in text) or ("<MPD" in text) or ("#EXT-X-" in text)
     except Exception:
         return False
@@ -408,7 +471,7 @@ def build() -> None:
                 "region": ch.get("region", c),
                 "epg_id": ch.get("epg_id", ""),
                 "logo": ch.get("logo", ""),
-                "web_player": ch.get("web", ""),
+                "web_player": resolve_direct_live_web(ch["name"], ch.get("web", "")),
                 "replay_url": ch.get("replay_url", ""),
                 "works_in_france": not ch.get("geo_es", False),
                 "geo_es": ch.get("geo_es", False),
@@ -490,6 +553,10 @@ def build() -> None:
 
         if verified_hls:
             ordered_streams = verified_hls + all_yt + unverified_hls
+        elif p.get("prefer_web_if_no_verified_hls") and p.get("web_player"):
+            # Évite un HLS mort/DRM en #1 sur TF1, M6, SIC, TVI, RTS, BBC... -> ouvre directement le lecteur Live officiel !
+            live_yt = [s for s in all_yt if s.get("verified")]
+            ordered_streams = live_yt
         else:
             live_yt = [s for s in all_yt if s.get("verified")]
             other_yt = [s for s in all_yt if not s.get("verified")]
@@ -547,7 +614,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "5.0.0",
+        "version": "7.0.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
