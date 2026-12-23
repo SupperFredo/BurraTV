@@ -282,10 +282,6 @@
       const tryNext = () => {
         if (i < hlsList.length) playHlsSlot(slot, hlsList[i++].url, tryNext);
         else if (ch.youtube && ch.youtube.embed_url) playYtSlot(slot, ch.youtube.embed_url);
-        else if (ch.web_player) {
-          badges[slot].textContent = `🔒 ${ch.name} — Clique "🌐 Direct" en bas`;
-          showToast(`🔒 ${ch.name} est protégé DRM : appuie sur 🌐 Direct en bas`);
-        }
       };
       tryNext();
       renderSourceBar();
@@ -316,7 +312,6 @@
           const b = document.createElement("button"); b.className = "btn red"; b.textContent = "▶ YT";
           b.onclick = () => playYtSlot(dualMode ? activeSlot : 0, ch.youtube.embed_url); bar.appendChild(b);
         }
-        if (ch.web_player) { const w = document.createElement("a"); w.className = "btn red"; w.href = ch.web_player; w.target = "_blank"; w.textContent = "🌐 Direct"; bar.appendChild(w); }
         if (ch.replay_url) {
           const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.textContent = "🎬 Replay"; bar.appendChild(a);
         }

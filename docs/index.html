@@ -233,33 +233,10 @@
       const ed = document.createElement("button"); ed.className = "btn"; ed.textContent = "✏️"; ed.onclick = () => openEditor(ch);
       sourcesRow.appendChild(ed);
 
-      let drmBox = document.getElementById("drmLaunchBox");
-      if (!drmBox) {
-        drmBox = document.createElement("div");
-        drmBox.id = "drmLaunchBox";
-        drmBox.style.cssText = "display:none;position:absolute;inset:0;background:radial-gradient(circle at center,#1d1218,#08080c);flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;z-index:15;";
-        document.querySelector(".player-stage").appendChild(drmBox);
-      }
-      drmBox.style.display = "none";
-
       let idx = 0;
-      const showDrmCard = () => {
-        stopPlayers();
-        statusPill.textContent = "DRM OFFICIEL · OUVERTURE DIRECTE";
-        drmBox.innerHTML = `
-          <div style="font-size:1.25rem;font-weight:900;">🔒 ${ch.name}</div>
-          <div style="color:#9898AE;max-width:440px;font-size:0.88rem;">Ce diffuseur protège son flux en DRM Widevine et interdit l'intégration en iframe. Ouvre le direct officiel en 1 clic :</div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px;">
-            ${ch.web_player ? `<a class="btn primary" href="${ch.web_player}" target="_blank" rel="noopener">▶️ Lancer Direct Officiel</a>` : ""}
-            ${ch.replay_url ? `<a class="btn" href="${ch.replay_url}" target="_blank" rel="noopener">🎬 Replay Complet</a>` : ""}
-            ${ch.country === "FR" ? `<a class="btn" href="https://app.molotov.tv/" target="_blank" rel="noopener">📺 Molotov Web</a>` : ""}
-          </div>`;
-        drmBox.style.display = "flex";
-      };
       const tryNext = () => {
         if (idx < hlsList.length) playHls(hlsList[idx++].url, tryNext);
         else if (ch.youtube && ch.youtube.embed_url) playYt(ch);
-        else showDrmCard();
       };
       tryNext();
       renderGrid();

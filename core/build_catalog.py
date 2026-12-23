@@ -558,6 +558,49 @@ def fetch_arte_native_replays() -> List[Dict[str, Any]]:
     print(f"[ARTE VOD] {len(out)} replays complets MP4/HLS natifs ajoutés")
     return out
 
+
+def fetch_rtve_native_replays() -> List[Dict[str, Any]]:
+    """Récupère les derniers replays publics RTVE Play (La 1, La 2, Teledeporte) avec miniatures HD."""
+    out: List[Dict[str, Any]] = []
+    try:
+        r = requests.get("https://www.rtve.es/api/videos.json?size=15", headers=HEADERS, timeout=12)
+        if r.status_code != 200:
+            return out
+        items = (r.json().get("page", {}).get("items") or [])[:12]
+        for it in items:
+            vid_id = str(it.get("id") or "").strip()
+            title = (it.get("longTitle") or it.get("title") or "").strip()
+            if not vid_id or not title:
+                continue
+            thumb = (it.get("thumbnail") or "").strip()
+            page_url = (it.get("htmlUrl") or "").strip()
+            # Essayer de trouver un flux MP4/HLS public dans qualities si présent
+            stream_url = ""
+            for q in (it.get("qualities") or []):
+                u = (q.get("filePath") or "").strip()
+                if u.startswith("http") and (".m3u8" in u or ".mp4" in u):
+                    stream_url = u
+                    break
+            if stream_url:
+                out.append({
+                    "id": f"rtve_{vid_id}",
+                    "video_id": "",
+                    "stream_url": stream_url,
+                    "title": f"[RTVE] {title}",
+                    "category": "ES",
+                    "source_id": "rtve_vod",
+                    "source_name": "RTVE Play Complet",
+                    "source_logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/la-1-es.png",
+                    "thumbnail": thumb,
+                    "published_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
+                    "watch_url": page_url,
+                    "embed_url": "",
+                })
+    except Exception as e:
+        print(f"[RTVE VOD] {e}")
+    print(f"[RTVE VOD] {len(out)} replays directs RTVE ajoutés")
+    return out
+
 def fetch_all_native_replays() -> Dict[str, Any]:
     if not REPLAY_SOURCES_FILE.exists():
         return {"videos": [], "resolved_sources": []}
@@ -584,6 +627,7 @@ def fetch_all_native_replays() -> Dict[str, Any]:
                 pass
 
     all_vids.extend(fetch_arte_native_replays())
+    all_vids.extend(fetch_rtve_native_replays())
     seen = set()
     unique = []
     for v in sorted(all_vids, key=lambda x: x.get("published_at", ""), reverse=True):
@@ -729,12 +773,8 @@ def build() -> None:
                         s["verified"] = False
                         unverified_hls.append(s)
 
-        is_drm_pref = bool(p.get("drm_web_preferred", False))
         if verified_hls:
-            ordered_streams = verified_hls + all_yt + ([] if is_drm_pref else unverified_hls)
-        elif is_drm_pref:
-            # Ne JAMAIS mettre un lien HLS mort/403 sur TF1/M6/FranceTV DRM : bascule directe sur Chrome DRM / Web Officiel !
-            ordered_streams = [s for s in all_yt if s.get("verified")]
+            ordered_streams = verified_hls + all_yt + unverified_hls
         else:
             live_yt = [s for s in all_yt if s.get("verified")]
             other_yt = [s for s in all_yt if not s.get("verified")]
@@ -758,7 +798,6 @@ def build() -> None:
             "streams": ordered_streams,
             "youtube": yt_info,
             "is_priority": True,
-            "drm_web_preferred": is_drm_pref,
         })
 
     for key, item in merged_map.items():

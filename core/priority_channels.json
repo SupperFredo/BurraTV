@@ -536,8 +536,7 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.france.tv/france-2/direct.html",
     "replay_url": "https://www.france.tv/france-2/",
-    "works_in_france": true,
-    "drm_web_preferred": true
+    "works_in_france": true
   },
   {
     "id": "france_3",
@@ -560,8 +559,7 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.france.tv/france-3/direct.html",
     "replay_url": "https://www.france.tv/france-3/",
-    "works_in_france": true,
-    "drm_web_preferred": true
+    "works_in_france": true
   },
   {
     "id": "arte_fr",
@@ -672,7 +670,7 @@
     "rank": 36,
     "country": "FR",
     "required_vpn": null,
-    "name": "TF1 (Direct · TF1+)",
+    "name": "TF1 (Équipe de France · TF1+)",
     "short_code": "TF1",
     "category": "🇫🇷 France — TNT & Infos",
     "region": "France",
@@ -686,16 +684,15 @@
     "youtube_handle": null,
     "youtube_exclude_keywords": [],
     "web_player": "https://www.tf1.fr/tf1/direct",
-    "replay_url": "https://www.tf1.fr/tf1",
-    "works_in_france": true,
-    "drm_web_preferred": true
+    "replay_url": "https://www.tf1.fr/",
+    "works_in_france": true
   },
   {
     "id": "m6_fr",
     "rank": 37,
     "country": "FR",
     "required_vpn": null,
-    "name": "M6 (Direct & Finale LDC)",
+    "name": "M6 & W9 (Finale LDC · Europa)",
     "short_code": "M6",
     "category": "🇫🇷 France — TNT & Infos",
     "region": "France",
@@ -709,9 +706,8 @@
     "youtube_handle": null,
     "youtube_exclude_keywords": [],
     "web_player": "https://www.m6plus.fr/m6/direct",
-    "replay_url": "https://www.m6plus.fr/m6",
-    "works_in_france": true,
-    "drm_web_preferred": true
+    "replay_url": "https://www.m6plus.fr/",
+    "works_in_france": true
   },
   {
     "id": "foot_lequipe",
@@ -1229,242 +1225,6 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.redbull.com/fr-fr/live-events",
     "replay_url": "https://www.redbull.com/fr-fr/discover",
-    "works_in_france": true
-  },
-  {
-    "id": "france_4",
-    "rank": 31,
-    "country": "FR",
-    "required_vpn": null,
-    "drm_web_preferred": true,
-    "name": "France 4 (Culturebox)",
-    "short_code": "FR4",
-    "category": "🇫🇷 France — TNT & Infos",
-    "region": "France · Groupe France TV",
-    "epg_id": "France4.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-4-fr.png",
-    "match_keywords": [
-      "france 4",
-      "france4"
-    ],
-    "fallback_hls": [],
-    "youtube_channel_id": null,
-    "youtube_handle": null,
-    "youtube_exclude_keywords": [],
-    "web_player": "https://www.france.tv/france-4/direct.html",
-    "replay_url": "https://www.france.tv/france-4/",
-    "works_in_france": true
-  },
-  {
-    "id": "france_5",
-    "rank": 31,
-    "country": "FR",
-    "required_vpn": null,
-    "drm_web_preferred": true,
-    "name": "France 5",
-    "short_code": "FR5",
-    "category": "🇫🇷 France — TNT & Infos",
-    "region": "France · Groupe France TV",
-    "epg_id": "France5.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-5-fr.png",
-    "match_keywords": [
-      "france 5",
-      "france5"
-    ],
-    "fallback_hls": [],
-    "youtube_channel_id": null,
-    "youtube_handle": null,
-    "youtube_exclude_keywords": [],
-    "web_player": "https://www.france.tv/france-5/direct.html",
-    "replay_url": "https://www.france.tv/france-5/",
-    "works_in_france": true
-  },
-  {
-    "id": "franceinfo_fr",
-    "rank": 32,
-    "country": "FR",
-    "required_vpn": null,
-    "drm_web_preferred": false,
-    "name": "franceinfo (Direct 24/7)",
-    "short_code": "INFO",
-    "category": "🇫🇷 France — TNT & Infos",
-    "region": "France · Infos",
-    "epg_id": "FranceInfo.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/franceinfo-fr.png",
-    "match_keywords": [
-      "franceinfo",
-      "france info"
-    ],
-    "fallback_hls": [],
-    "youtube_channel_id": null,
-    "youtube_handle": "@franceinfo",
-    "youtube_exclude_keywords": [
-      "radio"
-    ],
-    "web_player": "https://www.francetvinfo.fr/en-direct/tv.html",
-    "replay_url": "https://www.france.tv/franceinfo/",
-    "works_in_france": true
-  },
-  {
-    "id": "tmc_fr",
-    "rank": 38,
-    "country": "FR",
-    "required_vpn": null,
-    "drm_web_preferred": true,
-    "name": "TMC (Groupe TF1)",
-    "short_code": "TMC",
-    "category": "🇫🇷 France — Groupe TF1+",
-    "region": "France · Groupe TF1",
-    "epg_id": "TMC.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tmc-fr.png",
-    "match_keywords": [
-      "tmc"
-    ],
-    "fallback_hls": [],
-    "youtube_channel_id": null,
-    "youtube_handle": null,
-    "youtube_exclude_keywords": [],
-    "web_player": "https://www.tf1.fr/tmc/direct",
-    "replay_url": "https://www.tf1.fr/tmc",
-    "works_in_france": true
-  },
-  {
-    "id": "tfx_fr",
-    "rank": 39,
-    "country": "FR",
-    "required_vpn": null,
-    "drm_web_preferred": true,
-    "name": "TFX (Groupe TF1)",
-    "short_code": "TFX",
-    "category": "🇫🇷 France — Groupe TF1+",
-    "region": "France · Groupe TF1",
-    "epg_id": "TFX.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tfx-fr.png",
-    "match_keywords": [
-      "tfx"
-    ],
-    "fallback_hls": [],
-    "youtube_channel_id": null,
-    "youtube_handle": null,
-    "youtube_exclude_keywords": [],
-    "web_player": "https://www.tf1.fr/tfx/direct",
-    "replay_url": "https://www.tf1.fr/tfx",
-    "works_in_france": true
-  },
-  {
-    "id": "tf1_series_fr",
-    "rank": 40,
-    "country": "FR",
-    "required_vpn": null,
-    "drm_web_preferred": true,
-    "name": "TF1 Séries Films",
-    "short_code": "TF1S",
-    "category": "🇫🇷 France — Groupe TF1+",
-    "region": "France · Groupe TF1",
-    "epg_id": "TF1SeriesFilms.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tf1-series-films-fr.png",
-    "match_keywords": [
-      "tf1 series films",
-      "tf1 séries films"
-    ],
-    "fallback_hls": [],
-    "youtube_channel_id": null,
-    "youtube_handle": null,
-    "youtube_exclude_keywords": [],
-    "web_player": "https://www.tf1.fr/tf1-series-films/direct",
-    "replay_url": "https://www.tf1.fr/tf1-series-films",
-    "works_in_france": true
-  },
-  {
-    "id": "lci_fr",
-    "rank": 41,
-    "country": "FR",
-    "required_vpn": null,
-    "drm_web_preferred": true,
-    "name": "LCI (Groupe TF1 · Infos)",
-    "short_code": "LCI",
-    "category": "🇫🇷 France — Groupe TF1+",
-    "region": "France · Groupe TF1",
-    "epg_id": "LCI.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/lci-fr.png",
-    "match_keywords": [
-      "lci"
-    ],
-    "fallback_hls": [],
-    "youtube_channel_id": null,
-    "youtube_handle": "@TF1INFO",
-    "youtube_exclude_keywords": [],
-    "web_player": "https://www.tf1.fr/lci/direct",
-    "replay_url": "https://www.tf1.fr/lci",
-    "works_in_france": true
-  },
-  {
-    "id": "w9_fr",
-    "rank": 42,
-    "country": "FR",
-    "required_vpn": null,
-    "drm_web_preferred": true,
-    "name": "W9 (Groupe M6 · Europa)",
-    "short_code": "W9",
-    "category": "🇫🇷 France — Groupe M6+",
-    "region": "France · Groupe M6",
-    "epg_id": "W9.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/w9-fr.png",
-    "match_keywords": [
-      "w9"
-    ],
-    "fallback_hls": [],
-    "youtube_channel_id": null,
-    "youtube_handle": null,
-    "youtube_exclude_keywords": [],
-    "web_player": "https://www.m6plus.fr/w9/direct",
-    "replay_url": "https://www.m6plus.fr/w9",
-    "works_in_france": true
-  },
-  {
-    "id": "sixter_fr",
-    "rank": 43,
-    "country": "FR",
-    "required_vpn": null,
-    "drm_web_preferred": true,
-    "name": "6ter (Groupe M6)",
-    "short_code": "6TER",
-    "category": "🇫🇷 France — Groupe M6+",
-    "region": "France · Groupe M6",
-    "epg_id": "6ter.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/6ter-fr.png",
-    "match_keywords": [
-      "6ter"
-    ],
-    "fallback_hls": [],
-    "youtube_channel_id": null,
-    "youtube_handle": null,
-    "youtube_exclude_keywords": [],
-    "web_player": "https://www.m6plus.fr/6ter/direct",
-    "replay_url": "https://www.m6plus.fr/6ter",
-    "works_in_france": true
-  },
-  {
-    "id": "gulli_fr",
-    "rank": 44,
-    "country": "FR",
-    "required_vpn": null,
-    "drm_web_preferred": true,
-    "name": "Gulli (Groupe M6)",
-    "short_code": "GULL",
-    "category": "🇫🇷 France — Groupe M6+",
-    "region": "France · Groupe M6",
-    "epg_id": "Gulli.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/gulli-fr.png",
-    "match_keywords": [
-      "gulli"
-    ],
-    "fallback_hls": [],
-    "youtube_channel_id": null,
-    "youtube_handle": null,
-    "youtube_exclude_keywords": [],
-    "web_player": "https://www.m6plus.fr/gulli/direct",
-    "replay_url": "https://www.m6plus.fr/gulli",
     "works_in_france": true
   }
 ]
