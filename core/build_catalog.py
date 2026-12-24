@@ -120,7 +120,7 @@ def is_known_dead_url(url: str) -> bool:
     return any(p in low for p in DEAD_STREAM_PATTERNS)
 
 
-def check_hls_status(url: str) -> str:
+def check_hls_status(url: str, timeout: int = 7) -> str:
     """Retourne 'ALIVE' (HTTP 200+M3U8), 'MAYBE_GEO' (HTTP 403/451 possible blocage IP Azure US) ou 'DEAD' (404/DNS/DRM)."""
     if not url or not url.startswith("http") or is_known_dead_url(url):
         return "DEAD"
@@ -144,7 +144,7 @@ def check_hls_status(url: str) -> str:
             req_headers["Origin"] = "https://www.netplus.ch"
             req_headers["Referer"] = "https://www.netplus.ch/"
 
-        r = requests.get(url, headers=req_headers, timeout=7, stream=True, allow_redirects=True)
+        r = requests.get(url, headers=req_headers, timeout=timeout, stream=True, allow_redirects=True)
         code = r.status_code
         if code in (401, 403, 451):
             r.close()
@@ -830,12 +830,9 @@ def build() -> None:
     all_raw.extend(fetch_m3u_source(SCHUMIJO_FR_URL, "FR", "Schumijo-FR", limit=0))
 
     sports_raw = fetch_m3u_source(IPTV_ORG_SPORTS_URL, "SPORT", "IPTV-org-Sport", limit=0)
-    sport_kw = ["football", "fifa", "uefa", "real madrid", "barca", "betis", "sevilla", "porto", "benfica", "sporting", "equipe", "sport en france", "canal 11", "premier", "hockey", "nhl", "red bull", "winter", "bein", "eurosport", "dazn", "f1", "motogp", "nba", "tennis", "ufc", "rugby", "sport tv"]
     for sp in sports_raw:
-        nm = normalize(sp["name"])
-        if any(k in nm for k in sport_kw):
-            sp["country"] = "SPORT"
-            all_raw.append(sp)
+        sp["country"] = "SPORT"
+        all_raw.append(sp)
 
     merged_map: Dict[str, Dict[str, Any]] = {}
     for ch in all_raw:
@@ -982,19 +979,81 @@ def build() -> None:
             "is_priority": True,
         })
 
-    extra_per_country: Dict[str, int] = {}
-    MAX_EXTRA_PER_COUNTRY = 45
+    # Déblocage ILLIMITÉ de toutes les chaînes secondaires + vérification parallèle rapide des flux (priorité aux flux ALIVE !)
+    extra_candidates: List[Dict[str, Any]] = []
+    unique_extra_urls = set()
     for key, item in merged_map.items():
         if key in consumed_keys:
-            continue
-        c_extra = item["country"]
-        if extra_per_country.get(c_extra, 0) >= MAX_EXTRA_PER_COUNTRY:
             continue
         item["streams"] = dedupe_streams([s for s in item["streams"] if not is_known_dead_url(s.get("url", ""))])
         if not item["streams"] and not item["web_player"]:
             continue
-        extra_per_country[c_extra] = extra_per_country.get(c_extra, 0) + 1
+        for s in item["streams"]:
+            if s.get("format") in ("hls", "dash") and s.get("url"):
+                unique_extra_urls.add(s["url"])
+        extra_candidates.append(item)
+
+    print(f"[EXTRA] Vérification parallèle de {len(unique_extra_urls)} flux uniques sur {len(extra_candidates)} chaînes...")
+    url_status_cache: Dict[str, str] = {}
+    if unique_extra_urls:
+        with ThreadPoolExecutor(max_workers=24) as pool:
+            futures = {pool.submit(check_hls_status, u, 4): u for u in unique_extra_urls}
+            for fut in as_completed(futures):
+                u = futures[fut]
+                try:
+                    url_status_cache[u] = fut.result()
+                except Exception:
+                    url_status_cache[u] = "TIMEOUT"
+
+    extra_alive_count = 0
+    extra_geo_web_count = 0
+    extra_dropped_dead = 0
+    for item in extra_candidates:
+        alive_s: List[Dict[str, Any]] = []
+        maybe_geo_s: List[Dict[str, Any]] = []
+        yt_s: List[Dict[str, Any]] = []
+        for s in item["streams"]:
+            fmt = s.get("format")
+            if fmt == "youtube":
+                yt_s.append(s)
+            elif fmt in ("hls", "dash"):
+                st = url_status_cache.get(s.get("url", ""), "DEAD")
+                if st == "ALIVE":
+                    s_ok = dict(s)
+                    s_ok["verified"] = True
+                    alive_s.append(s_ok)
+                elif st == "MAYBE_GEO":
+                    s_geo = dict(s)
+                    s_geo["verified"] = False
+                    maybe_geo_s.append(s_geo)
+                # DEAD / TIMEOUT : supprimé automatiquement pour ne garder que des flux fiables !
+
+        ordered_extra_streams = alive_s + yt_s + maybe_geo_s
+        if not ordered_extra_streams and not item.get("web_player"):
+            extra_dropped_dead += 1
+            continue
+
+        item["streams"] = ordered_extra_streams
+        if alive_s:
+            extra_alive_count += 1
+        else:
+            extra_geo_web_count += 1
         final_channels.append(item)
+
+    print(
+        f"[EXTRA] Résultat : {extra_alive_count} chaînes ALIVE (200 OK) | "
+        f"{extra_geo_web_count} GEO/YT/Web | {extra_dropped_dead} chaînes mortes supprimées"
+    )
+
+    def _stream_health_rank(ch: Dict[str, Any]) -> int:
+        streams = ch.get("streams") or []
+        if any(s.get("verified") and s.get("format") in ("hls", "dash") for s in streams):
+            return 0  # Flux HLS/DASH vérifié fonctionnel (200 OK) en PREMIER !
+        if any(s.get("format") == "youtube" for s in streams):
+            return 1  # YouTube Live ensuite
+        if streams:
+            return 2  # Flux MAYBE_GEO (403 depuis US, potentiellement OK en EU/VPN)
+        return 3      # Page web uniquement en dernier
 
     country_order = {"ES": 0, "PT": 1, "FR": 2, "SPORT": 3}
     final_channels.sort(
@@ -1002,6 +1061,7 @@ def build() -> None:
             0 if c["is_priority"] else 1,
             c["rank"],
             country_order.get(c["country"], 9),
+            _stream_health_rank(c),
             0 if c["works_in_france"] else 1,
             normalize(c["name"]),
         )
@@ -1010,6 +1070,7 @@ def build() -> None:
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     counts = {
         "total_channels": len(final_channels),
+        "verified_live_channels": sum(1 for c in final_channels if _stream_health_rank(c) == 0),
         "works_in_france": sum(1 for c in final_channels if c["works_in_france"]),
         "es": sum(1 for c in final_channels if c["country"] == "ES"),
         "pt": sum(1 for c in final_channels if c["country"] == "PT"),
