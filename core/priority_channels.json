@@ -71,7 +71,7 @@
     "category": "⭐ Favoris BurraTV",
     "region": "Andalucía",
     "epg_id": "CanalSurAndalucia.es",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-sur-es.png",
+    "logo": "https://SupperFredo.github.io/BurraTV/logos/andalucia_tv.png",
     "match_keywords": [
       "canal sur andalucia",
       "canal sur andalucía",
@@ -91,10 +91,8 @@
     "web_player": "https://www.canalsurmas.es/videos/category/1-directos",
     "replay_url": "https://www.canalsurmas.es/",
     "works_in_france": true,
-    "logo_fallbacks": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Canal_Sur_Televisi%C3%B3n_logo.svg/512px-Canal_Sur_Televisi%C3%B3n_logo.svg.png",
-      "https://www.google.com/s2/favicons?sz=128&domain=canalsur.es"
-    ]
+    "logo_fallbacks": [],
+    "lock_logo": true
   },
   {
     "id": "tve_24h",

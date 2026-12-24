@@ -907,7 +907,7 @@ def build() -> None:
                     if nkw == item_nname and item_country == country:
                         consumed_keys.add(key)
 
-        found_logo = pick_best_verified_logo(logo_candidates, p.get("web_player", ""))
+        found_logo = p["logo"] if (p.get("lock_logo") and p.get("logo")) else pick_best_verified_logo(logo_candidates, p.get("web_player", ""))
 
         fallback_streams = [
             {"url": fb, "format": "hls", "source": "BurraTV-Fallback"}
@@ -1034,7 +1034,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "11.4.0",
+        "version": "11.5.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
