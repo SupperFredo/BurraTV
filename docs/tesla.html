@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080C" />
-  <title>BurraTV v10.2 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
+  <title>BurraTV v10.4 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./burra_sync.js"></script>
@@ -39,6 +39,13 @@
     .video-wrap.dual { grid-template-columns:1fr 1fr; }
     .slot { position:relative; width:100%; height:100%; background:#000; overflow:hidden; border:2px solid transparent; }
     .slot.audio-on { border-color:var(--red); }
+    .web-fb { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; background:radial-gradient(circle at center,#1a1a28 0%,#08080c 100%); z-index:6; }
+    .web-fb.show { display:flex; }
+    .web-fb-logo { width:72px; height:72px; border-radius:16px; background:#fff; padding:6px; object-fit:contain; }
+    .web-fb h3 { margin:0; font-size:1.25rem; font-weight:900; color:#fff; }
+    .web-fb p { margin:0; max-width:460px; font-size:0.9rem; color:#a4a4bb; line-height:1.4; }
+    .web-fb-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:4px; }
+    .web-fb-actions .btn { padding:12px 18px; font-size:0.95rem; border-radius:12px; }
     .slot-badge { position:absolute; bottom:10px; left:10px; z-index:15; background:rgba(8,8,12,0.82); padding:5px 10px; border-radius:8px; font-size:0.8rem; font-weight:800; pointer-events:none; }
     video, iframe { width:100%; height:100%; border:0; background:#000; }
     .topbar { background:var(--panel); border-top:1px solid var(--border); padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
@@ -85,19 +92,21 @@
         <div class="slot audio-on" id="slotA" onclick="focusSlot(0)">
           <video id="vidA" controls playsinline autoplay></video>
           <iframe id="ytA" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+          <div class="web-fb" id="webFbA"></div>
           <div class="slot-badge" id="badgeA">Écran A</div>
         </div>
 
         <div class="slot" id="slotB" style="display:none;" onclick="focusSlot(1)">
           <video id="vidB" controls playsinline autoplay muted></video>
           <iframe id="ytB" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+          <div class="web-fb" id="webFbB"></div>
           <div class="slot-badge" id="badgeB">Écran B (clique une chaîne)</div>
         </div>
       </div>
 
       <div class="topbar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v10.2 — Tesla 15"</div>
+          <div class="now-title" id="nowTitle">BurraTV v10.4 — Tesla 15"</div>
           <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>
@@ -250,22 +259,73 @@
       }, showToast);
     };
 
+    const fbs = [document.getElementById("webFbA"), document.getElementById("webFbB")];
+    const hlsTimers = [null, null];
+
     function stopSlot(idx) {
+      if (hlsTimers[idx]) { clearTimeout(hlsTimers[idx]); hlsTimers[idx] = null; }
       if (hlsInst[idx]) { hlsInst[idx].destroy(); hlsInst[idx] = null; }
       vids[idx].pause(); vids[idx].removeAttribute("src"); vids[idx].load();
       yts[idx].src = "about:blank";
       vids[idx].style.display = "none"; yts[idx].style.display = "none";
+      if (fbs[idx]) { fbs[idx].classList.remove("show"); fbs[idx].innerHTML = ""; }
     }
+
+    function showWebFallbackSlot(idx, ch, reasonText) {
+      stopSlot(idx);
+      const box = fbs[idx];
+      if (!box) return;
+      const logoImg = ch.logo ? `<img class="web-fb-logo" src="${ch.logo}" alt="${ch.short_code || 'TV'}" onerror="this.style.display='none'">` : "";
+      const directBtn = ch.web_player
+        ? `<a class="btn red" href="${ch.web_player}" target="_blank" rel="noopener">📺 Ouvrir le Direct Officiel (${ch.short_code || ch.name})</a>`
+        : "";
+      const ytBtn = (ch.youtube && ch.youtube.embed_url)
+        ? `<button class="btn" id="fbYt_${idx}">▶ YouTube Live</button>` : "";
+      const repBtn = ch.replay_url
+        ? `<a class="btn" href="${ch.replay_url}" target="_blank" rel="noopener">🎬 Replays</a>` : "";
+      const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
+      const retryBtn = hlsList.length
+        ? `<button class="btn" id="fbRetry_${idx}">🔄 Réessayer HLS</button>` : "";
+
+      box.innerHTML = `
+        ${logoImg}
+        <h3>${ch.name}</h3>
+        <p>${reasonText}</p>
+        <div class="web-fb-actions">${directBtn}${ytBtn}${repBtn}${retryBtn}</div>
+      `;
+      box.classList.add("show");
+      const yEl = document.getElementById(`fbYt_${idx}`);
+      if (yEl && ch.youtube && ch.youtube.embed_url) yEl.onclick = () => playYtSlot(idx, ch.youtube.embed_url);
+      const rEl = document.getElementById(`fbRetry_${idx}`);
+      if (rEl && hlsList.length) rEl.onclick = () => playHlsSlot(idx, hlsList[0].url, () => showWebFallbackSlot(idx, ch, reasonText));
+    }
+
     function playHlsSlot(idx, url, onFail) {
       stopSlot(idx); vids[idx].style.display = "block";
       vids[idx].muted = dualMode && (idx !== activeSlot);
+      let failed = false;
+      const failOnce = () => {
+        if (failed) return;
+        failed = true;
+        if (hlsTimers[idx]) { clearTimeout(hlsTimers[idx]); hlsTimers[idx] = null; }
+        if (onFail) onFail();
+      };
+      hlsTimers[idx] = setTimeout(() => {
+        if (vids[idx].readyState < 2) failOnce();
+      }, 8500);
+      vids[idx].onplaying = () => {
+        if (hlsTimers[idx]) { clearTimeout(hlsTimers[idx]); hlsTimers[idx] = null; }
+      };
       if (window.Hls && Hls.isSupported()) {
-        hlsInst[idx] = new Hls({ lowLatencyMode: true }); hlsInst[idx].loadSource(url); hlsInst[idx].attachMedia(vids[idx]);
+        hlsInst[idx] = new Hls({ lowLatencyMode: true, manifestLoadingTimeOut: 7000, fragLoadingTimeOut: 7000 });
+        hlsInst[idx].loadSource(url); hlsInst[idx].attachMedia(vids[idx]);
         hlsInst[idx].on(Hls.Events.MANIFEST_PARSED, () => vids[idx].play().catch(() => {}));
-        hlsInst[idx].on(Hls.Events.ERROR, (e, d) => { if (d.fatal && onFail) onFail(); });
-      } else if (vids[idx].canPlayType("application/vnd.apple.mpegurl")) { vids[idx].src = url; vids[idx].play().catch(() => {}); }
-      else if (onFail) onFail();
+        hlsInst[idx].on(Hls.Events.ERROR, (e, d) => { if (d.fatal) failOnce(); });
+      } else if (vids[idx].canPlayType("application/vnd.apple.mpegurl")) {
+        vids[idx].src = url; vids[idx].onerror = failOnce; vids[idx].play().catch(() => {});
+      } else failOnce();
     }
+
     function playYtSlot(idx, embed) { stopSlot(idx); yts[idx].style.display = "block"; yts[idx].src = embed; }
 
     function openChannel(ch) {
@@ -280,8 +340,18 @@
       const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
       let i = 0;
       const tryNext = () => {
-        if (i < hlsList.length) playHlsSlot(slot, hlsList[i++].url, tryNext);
-        else if (ch.youtube && ch.youtube.embed_url) playYtSlot(slot, ch.youtube.embed_url);
+        if (i < hlsList.length) {
+          playHlsSlot(slot, hlsList[i++].url, tryNext);
+        } else if (ch.youtube && ch.youtube.embed_url) {
+          playYtSlot(slot, ch.youtube.embed_url);
+        } else if (ch.web_player) {
+          const msg = hlsList.length > 0
+            ? "Le serveur vidéo bloque la lecture intégrée dans le navigateur Tesla (sécurité CORS/Referer, ex. RTP). Ouvre directement le lecteur officiel ci-dessous :"
+            : "Cette chaîne diffuse son direct en DRM Widevine (TF1+ / M6+ / portail officiel). Clique ci-dessous pour ouvrir le direct officiel dans le navigateur Tesla :";
+          showWebFallbackSlot(slot, ch, msg);
+        } else {
+          showWebFallbackSlot(slot, ch, "Aucun flux compatible navigateur Tesla disponible pour cette chaîne.");
+        }
       };
       tryNext();
       renderSourceBar();
@@ -306,14 +376,20 @@
         const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
         hlsList.slice(0, 2).forEach((s, i) => {
           const b = document.createElement("button"); b.className = "btn"; b.textContent = `HLS #${i+1}`;
-          b.onclick = () => playHlsSlot(dualMode ? activeSlot : 0, s.url); bar.appendChild(b);
+          b.onclick = () => playHlsSlot(dualMode ? activeSlot : 0, s.url, () => {
+            if (ch.web_player) showWebFallbackSlot(dualMode ? activeSlot : 0, ch, "Flux HLS bloqué par CORS dans le navigateur Tesla. Ouvre le Direct Officiel :");
+          });
+          bar.appendChild(b);
         });
         if (ch.youtube && ch.youtube.embed_url) {
           const b = document.createElement("button"); b.className = "btn red"; b.textContent = "▶ YT";
           b.onclick = () => playYtSlot(dualMode ? activeSlot : 0, ch.youtube.embed_url); bar.appendChild(b);
         }
+        if (ch.web_player) {
+          const a = document.createElement("a"); a.className = "btn red"; a.href = ch.web_player; a.target = "_blank"; a.rel = "noopener"; a.textContent = "🌐 Direct"; bar.appendChild(a);
+        }
         if (ch.replay_url) {
-          const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.textContent = "🎬 Replay"; bar.appendChild(a);
+          const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "🎬 Replay"; bar.appendChild(a);
         }
       }
       const fs = document.createElement("a"); fs.className = "btn"; fs.href = "https://www.youtube.com/redirect?q=" + encodeURIComponent(window.location.href); fs.textContent = "🚗 Theater"; bar.appendChild(fs);

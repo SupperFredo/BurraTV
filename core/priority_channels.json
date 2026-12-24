@@ -1216,15 +1216,21 @@
     "epg_id": "RedBullTV.us",
     "logo": "https://www.google.com/s2/favicons?sz=128&domain=redbull.com",
     "match_keywords": [
-      "red bull tv"
+      "red bull tv",
+      "redbull tv",
+      "red bull"
     ],
     "fallback_hls": [
-      "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8"
+      "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8",
+      "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_6660.m3u8",
+      "https://886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-957-WORBLATAMESFAST-WHALETVPLUS/957/whaletvplus/hls/master/playlist.m3u8",
+      "https://0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-644-WORBUSENFAST-LG_US/644/lgtv/hls/master/playlist.m3u8",
+      "https://jmp2.uk/plu-67813f893886aa863497733d.m3u8"
     ],
     "youtube_channel_id": null,
-    "youtube_handle": "@redbull",
+    "youtube_handle": null,
     "youtube_exclude_keywords": [],
-    "web_player": "https://www.redbull.com/fr-fr/live-events",
+    "web_player": "https://www.redbull.com/int-en/live-events",
     "replay_url": "https://www.redbull.com/fr-fr/discover",
     "works_in_france": true
   }
