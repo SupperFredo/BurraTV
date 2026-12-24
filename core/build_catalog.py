@@ -340,7 +340,7 @@ def map_category(country: str, region: str, geo_blocked: bool) -> str:
         return "🇵🇹 Portugal — Direct FR" if not geo_blocked else "🇵🇹 Portugal (Auto-VPN PT)"
     if country == "FR":
         return "🇫🇷 France — TNT & Infos"
-    if country == "FOOT":
+    if country in ("FOOT", "NHL", "SPORT"):
         return "⚽ Foot Européen"
     if country == "NHL":
         return "🏒 NHL — Hockey"
@@ -649,6 +649,68 @@ def fetch_all_native_replays() -> Dict[str, Any]:
     return {"videos": unique, "resolved_sources": resolved_sources}
 
 
+
+RADIO_EXCLUDE_HINTS = (
+    "radio", "rádio", "antena 1", "antena 2", "antena 3", "rfm", "mega hits",
+    "cidade fm", "renascença", "renascenca", "m80", "tsf", "smooth fm",
+    "france inter", "france culture", "france bleu", "rtl2", "nrj radio", "skyrock", "nostalgie"
+)
+SPANISH_FORCE_HINTS = (
+    "tve", "rtve", "canal 24 horas", "la 1", "la 2", "teledeporte", "tvg", "galicia",
+    "extremadura", "canal sur", "andalucia", "andalucía", "aragon", "aragón",
+    "telemadrid", "tv3", "3cat", "etb", "eitb", "antena 3", "lasexta", "telecinco",
+    "cuatro", "neox", "nova", "atres", "trece", "real madrid", "barca", "barça",
+    "sevilla fc", "betis", "espanol", "español", "castilla", "valencia", "murcia",
+    "canarias", "asturias", "navarra", "rioja", "cantabria", "baleares", "ib3", "apunt", "à punt"
+)
+FRENCH_FORCE_HINTS = (
+    "tf1", "france 2", "france 3", "france 4", "france 5", "franceinfo", "france 24",
+    "m6", "w9", "tmc", "tfx", "cnews", "bfm", "lci", "arte fr", "tv5monde", "gulli", "6ter", "rmc decouverte"
+)
+PORTUGUESE_FORCE_HINTS = (
+    "rtp", "sic", "tvi", "cnn portugal", "cmtv", "porto canal", "canal 11", "sport tv",
+    "beira baixa", "kuriakos", "cancao nova", "canção nova", "artv", "a bola", "benfica", "sporting", "noticias ao minuto"
+)
+SPORT_FORCE_HINTS = (
+    "sport", "foot", "futebol", "futbol", "fútbol", "soccer", "nhl", "hockey", "nba",
+    "basket", "tennis", "f1", "formula 1", "motogp", "racing", "motorsport", "ufc", "boxe",
+    "boxing", "mma", "rugby", "golf", "cycling", "eurosport", "bein", "dazn", "red bull",
+    "fifa", "uefa", "teledeporte", "gol play", "real madrid tv", "canal 11", "l'equipe", "lequipe",
+    "tva sports", "rds", "sky sports", "premier league", "laliga", "serie a", "bundesliga"
+)
+
+def sanitize_strict_country(name: str, group: str, url: str, default_country: str) -> Optional[str]:
+    low = f"{name} {group}".lower()
+    url_low = url.lower()
+    if any(r in low for r in RADIO_EXCLUDE_HINTS) or "radio" in group.lower():
+        return None
+    if default_country in ("FOOT", "NHL", "SPORT") or any(s in low for s in SPORT_FORCE_HINTS):
+        return "SPORT"
+    if default_country == "PT":
+        if any(es in low for es in SPANISH_FORCE_HINTS) or ".es/" in url_low:
+            if not any(pt in low for pt in PORTUGUESE_FORCE_HINTS):
+                return "ES"
+        if any(fr in low for fr in FRENCH_FORCE_HINTS):
+            return "FR"
+        foreign_noise = (
+            "al jazeera", "cgtn", "nhk", "dw ", "deutsche welle", "euronews en",
+            "bbc world", "cnn int", "bloomberg", "cnbc", "sky news", "france 24 en",
+            "telesur", "cubavision", "record tv", "globo", "sbt", "band "
+        )
+        if any(fn in low for fn in foreign_noise):
+            return None
+    if default_country == "ES":
+        if any(pt in low for pt in PORTUGUESE_FORCE_HINTS) and "real madrid" not in low:
+            return "PT"
+        if any(fr in low for fr in FRENCH_FORCE_HINTS):
+            return "FR"
+    if default_country == "FR":
+        if any(pt in low for pt in PORTUGUESE_FORCE_HINTS):
+            return "PT"
+        if any(es in low for es in SPANISH_FORCE_HINTS):
+            return "ES"
+    return default_country
+
 def build() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     priorities = json.loads(PRIORITY_FILE.read_text(encoding="utf-8"))
@@ -658,31 +720,32 @@ def build() -> None:
 
     all_raw: List[Dict[str, Any]] = []
     all_raw.extend(fetch_tdt_spain())
-    all_raw.extend(fetch_m3u_source(FREE_TV_ES_URL, "ES", "Free-TV-ES", limit=120))
-    all_raw.extend(fetch_m3u_source(IPTV_ORG_ES_URL, "ES", "IPTV-org-ES", limit=160))
+    all_raw.extend(fetch_m3u_source(FREE_TV_ES_URL, "ES", "Free-TV-ES", limit=60))
+    all_raw.extend(fetch_m3u_source(IPTV_ORG_ES_URL, "ES", "IPTV-org-ES", limit=70))
 
-    all_raw.extend(fetch_m3u_source(M3UPT_URL, "PT", "M3UPT", limit=140))
+    all_raw.extend(fetch_m3u_source(M3UPT_URL, "PT", "M3UPT", limit=60))
     all_raw.extend(fetch_m3u_source(FREE_TV_PT_URL, "PT", "Free-TV-PT", limit=60))
     all_raw.extend(fetch_m3u_source(IPTV_ORG_PT_URL, "PT", "IPTV-org-PT", limit=80))
 
-    all_raw.extend(fetch_m3u_source(FREE_TV_FR_URL, "FR", "Free-TV-FR", limit=100))
-    all_raw.extend(fetch_m3u_source(IPTV_ORG_FR_URL, "FR", "IPTV-org-FR", limit=140))
+    all_raw.extend(fetch_m3u_source(FREE_TV_FR_URL, "FR", "Free-TV-FR", limit=50))
+    all_raw.extend(fetch_m3u_source(IPTV_ORG_FR_URL, "FR", "IPTV-org-FR", limit=60))
 
-    sports_raw = fetch_m3u_source(IPTV_ORG_SPORTS_URL, "FOOT", "IPTV-org-Sport", limit=120)
-    foot_kw = ["football", "fifa", "uefa", "real madrid", "barca", "betis", "sevilla", "porto", "benfica", "sporting", "equipe", "sport en france", "canal 11", "premier"]
-    nhl_kw = ["hockey", "nhl", "red bull", "winter"]
+    sports_raw = fetch_m3u_source(IPTV_ORG_SPORTS_URL, "SPORT", "IPTV-org-Sport", limit=80)
+    sport_kw = ["football", "fifa", "uefa", "real madrid", "barca", "betis", "sevilla", "porto", "benfica", "sporting", "equipe", "sport en france", "canal 11", "premier", "hockey", "nhl", "red bull", "winter", "bein", "eurosport", "dazn", "f1", "motogp", "nba", "tennis", "ufc", "rugby", "sport tv"]
     for sp in sports_raw:
         nm = normalize(sp["name"])
-        if any(k in nm for k in nhl_kw):
-            sp["country"] = "NHL"
-            all_raw.append(sp)
-        elif any(k in nm for k in foot_kw):
-            sp["country"] = "FOOT"
+        if any(k in nm for k in sport_kw):
+            sp["country"] = "SPORT"
             all_raw.append(sp)
 
     merged_map: Dict[str, Dict[str, Any]] = {}
     for ch in all_raw:
-        c = ch["country"]
+        first_u = ch["streams"][0]["url"] if ch.get("streams") else ""
+        strict_c = sanitize_strict_country(ch.get("name", ""), ch.get("region", ""), first_u, ch["country"])
+        if not strict_c:
+            continue
+        ch["country"] = strict_c
+        c = strict_c
         key = f"{c}:{normalize(ch['name'])}"
         if not normalize(ch["name"]):
             continue
@@ -818,7 +881,7 @@ def build() -> None:
             continue
         final_channels.append(item)
 
-    country_order = {"ES": 0, "PT": 1, "FR": 2, "FOOT": 3, "NHL": 4}
+    country_order = {"ES": 0, "PT": 1, "FR": 2, "SPORT": 3}
     final_channels.sort(
         key=lambda c: (
             0 if c["is_priority"] else 1,
@@ -857,7 +920,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "10.4.0",
+        "version": "11.1.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

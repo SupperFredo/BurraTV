@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080C" />
-  <title>BurraTV v10.4 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
+  <title>BurraTV v11.1 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./burra_sync.js"></script>
@@ -106,7 +106,7 @@
 
       <div class="topbar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v10.4 — Tesla 15"</div>
+          <div class="now-title" id="nowTitle">BurraTV v11.1 — Tesla 15"</div>
           <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>
@@ -118,7 +118,7 @@
     <div class="modal">
       <h3>➕ Ajouter une chaîne (Sync TV / Mobile / Tesla)</h3>
       <input id="tName" placeholder="Nom de la chaîne *" />
-      <select id="tCountry"><option value="ES">🇪🇸 ES</option><option value="PT">🇵🇹 PT</option><option value="FR">🇫🇷 FR</option><option value="FOOT">⚽ FOOT</option><option value="NHL">🏒 NHL</option></select>
+      <select id="tCountry"><option value="ES">🇪🇸 ES</option><option value="PT">🇵🇹 PT</option><option value="FR">🇫🇷 FR</option><option value="SPORT">⚽ SPORT</option></select>
       <input id="tHls" placeholder="URL Flux HLS (.m3u8)" />
       <input id="tYt" placeholder="URL YouTube Live (optionnel)" />
       <input id="tLogo" placeholder="URL Logo (auto si vide)" />
@@ -399,7 +399,7 @@
       const tr = BurraStore.t();
       const TABS = [
         { id: "ALL", label: tr.all }, { id: "ES", label: tr.es }, { id: "PT", label: tr.pt },
-        { id: "FR", label: tr.fr }, { id: "FOOT", label: tr.foot }, { id: "NHL", label: tr.nhl },
+        { id: "FR", label: tr.fr }, { id: "SPORT", label: tr.sport || "⚽ Sport" },
         { id: "CUSTOM", label: tr.custom }, { id: "REPLAY", label: tr.replay }
       ];
       const el = document.getElementById("pillsEl"); el.innerHTML = "";

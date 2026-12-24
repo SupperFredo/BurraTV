@@ -14,7 +14,7 @@ const BURRA_I18N = {
   },
   pt: {
     flag: "🇵🇹", name: "Português", speech: "pt-PT",
-    all: "🔥 Tudo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", foot: "⚽ Futebol", nhl: "🏒 NHL", fav: "★ Fav", custom: "➕ Meus", replay: "🎬 Replay",
+    all: "🔥 Tudo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "⚽ Desporto", fav: "★ Fav", custom: "➕ Meus", replay: "🎬 Replay",
     frOk: "🇫🇷 FR OK", withVpn: "🌍 + VPN", addCh: "➕ Canal", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
     search: "Nome ou n.º (1, RTP, SIC, TVG, Futebol...)",
     ready: "BurraTV v5.0 — Pronto",
@@ -26,7 +26,7 @@ const BURRA_I18N = {
   },
   es: {
     flag: "🇪🇸", name: "Español", speech: "es-ES",
-    all: "🔥 Todo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", foot: "⚽ Fútbol", nhl: "🏒 NHL", fav: "★ Fav", custom: "➕ Míos", replay: "🎬 Replay",
+    all: "🔥 Todo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "⚽ Deportes", fav: "★ Fav", custom: "➕ Míos", replay: "🎬 Replay",
     frOk: "🇫🇷 FR OK", withVpn: "🌍 + VPN", addCh: "➕ Canal", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
     search: "Nombre o n.º (1, Extremadura, TVG, Sur...)",
     ready: "BurraTV v5.0 — Listo",

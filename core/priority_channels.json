@@ -159,6 +159,7 @@
       "aragón tv"
     ],
     "fallback_hls": [
+      "https://viamotionhsi.netplus.ch/live/eds/aragontv/browser-HLS8/aragontv.m3u8",
       "https://cartv.streaming.aranova.es/hls/live/aragontv_canal1.m3u8"
     ],
     "youtube_channel_id": null,
@@ -356,8 +357,8 @@
     "id": "sic_pt",
     "rank": 14,
     "country": "PT",
-    "required_vpn": null,
-    "name": "SIC (Europa League PT)",
+    "required_vpn": "PT",
+    "name": "SIC (OPTO · VPN PT)",
     "short_code": "SIC",
     "category": "🇵🇹 Portugal — Direct FR",
     "region": "Portugal",
@@ -373,9 +374,9 @@
     "youtube_channel_id": null,
     "youtube_handle": "@SIC",
     "youtube_exclude_keywords": [],
-    "web_player": "https://sic.pt/direto/",
+    "web_player": "https://opto.sic.pt/stream-fullscreen",
     "replay_url": "https://opto.sic.pt/",
-    "works_in_france": true
+    "works_in_france": false
   },
   {
     "id": "sic_noticias",
@@ -518,6 +519,29 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.rtp.pt/play/direto/rtpmadeira",
     "replay_url": "https://www.rtp.pt/play/canais/rtpmadeira",
+    "works_in_france": true
+  },
+  {
+    "id": "beira_baixa_tv",
+    "rank": 21,
+    "country": "PT",
+    "required_vpn": null,
+    "name": "Beira Baixa TV",
+    "short_code": "BBTV",
+    "category": "🇵🇹 Portugal — Régionales & Direct FR",
+    "region": "Beira Baixa · Castelo Branco",
+    "epg_id": "",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=beirabaixatv.pt",
+    "match_keywords": [
+      "beira baixa tv",
+      "beirabaixatv"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": "UCvOJ8FDnc8hA0PQG3grDQWQ",
+    "youtube_handle": "@BeiraBaixaTv",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.beirabaixatv.pt/",
+    "replay_url": "https://www.youtube.com/@BeiraBaixaTv/videos",
     "works_in_france": true
   },
   {
@@ -713,7 +737,7 @@
   {
     "id": "foot_lequipe",
     "rank": 45,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": null,
     "name": "La chaîne L'Équipe (Direct FR)",
     "short_code": "EQP",
@@ -737,7 +761,7 @@
   {
     "id": "foot_uefa_tv",
     "rank": 46,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": null,
     "name": "UEFA.tv (UCL · UEL · Conference)",
     "short_code": "UEFA",
@@ -757,9 +781,29 @@
     "works_in_france": true
   },
   {
+    "id": "sport_beinsports_fr",
+    "rank": 46,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "beIN SPORTS France (Connect)",
+    "short_code": "beIN",
+    "category": "⚽ Sport — Foot & Chaînes Sport",
+    "region": "France · LaLiga · NBA · NFL",
+    "epg_id": "beINSPORTS1.fr",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bein-sports-1-fr.png",
+    "match_keywords": [],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": "@beinsportsfrance",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://connect.beinsports.com/fr",
+    "replay_url": "https://www.beinsports.com/fr-fr/videos",
+    "works_in_france": true
+  },
+  {
     "id": "foot_rts2_ch",
     "rank": 47,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": "CH",
     "name": "RTS 2 Suisse (LDC & Europa FR)",
     "short_code": "RTS2",
@@ -780,9 +824,29 @@
     "works_in_france": false
   },
   {
+    "id": "sport_sporttv_pt",
+    "rank": 47,
+    "country": "SPORT",
+    "required_vpn": "PT",
+    "name": "Sport TV Portugal (Multiscreen)",
+    "short_code": "SPTV",
+    "category": "⚽ Sport — Foot & Chaînes Sport",
+    "region": "Portugal · Liga PT · F1 · NBA",
+    "epg_id": "SportTV1.pt",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-1-pt.png",
+    "match_keywords": [],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": "@sporttvportugal",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.sporttv.pt/multiscreen",
+    "replay_url": "https://www.sporttv.pt/",
+    "works_in_france": false
+  },
+  {
     "id": "foot_rtl_club_be",
     "rank": 48,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": "BE",
     "name": "RTL Club Belgique (LDC FR)",
     "short_code": "RTLC",
@@ -803,9 +867,29 @@
     "works_in_france": false
   },
   {
+    "id": "sport_rmcsport_fr",
+    "rank": 48,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "RMC Sport (UFC · Combat · Foot)",
+    "short_code": "RMC",
+    "category": "⚽ Sport — Foot & Chaînes Sport",
+    "region": "France · UFC · Boxe",
+    "epg_id": "RMCSport1.fr",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=rmcsport.bfmtv.com",
+    "match_keywords": [],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": "@RMCSport",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.rmcsport.tv/",
+    "replay_url": "https://rmcsport.bfmtv.com/",
+    "works_in_france": true
+  },
+  {
     "id": "foot_rtbf_tipik_be",
     "rank": 49,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": "BE",
     "name": "RTBF Tipik / Auvio (Europa FR)",
     "short_code": "RTBF",
@@ -826,9 +910,29 @@
     "works_in_france": false
   },
   {
+    "id": "sport_eurosport_fr",
+    "rank": 49,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "Eurosport France (Tennis · Vélo · Ski)",
+    "short_code": "EURO",
+    "category": "⚽ Sport — Multisports & Directs",
+    "region": "France · Direct & Max",
+    "epg_id": "Eurosport1.fr",
+    "logo": "https://www.google.com/s2/favicons?sz=128&domain=eurosport.fr",
+    "match_keywords": [],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": "@EurosportFrance",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.eurosport.fr/",
+    "replay_url": "https://www.eurosport.fr/videos/",
+    "works_in_france": true
+  },
+  {
     "id": "foot_canal11_pt",
     "rank": 50,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": null,
     "name": "Canal 11 & Liga Portugal (FPF)",
     "short_code": "C11",
@@ -849,9 +953,33 @@
     "works_in_france": true
   },
   {
+    "id": "sport_teledeporte_es",
+    "rank": 50,
+    "country": "SPORT",
+    "required_vpn": "ES",
+    "name": "Teledeporte (RTVE · 24h/24)",
+    "short_code": "TDP",
+    "category": "⚽ Sport — Multisports & Directs",
+    "region": "España · Auto-VPN ES",
+    "epg_id": "Teledeporte.es",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/teledeporte-es.png",
+    "match_keywords": [
+      "teledeporte"
+    ],
+    "fallback_hls": [
+      "https://ztnr.rtve.es/ztnr/1712295.m3u8"
+    ],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.rtve.es/play/videos/directo/deportes/tdp/",
+    "replay_url": "https://www.rtve.es/play/deportes/",
+    "works_in_france": false
+  },
+  {
     "id": "foot_sic_uel_pt",
     "rank": 51,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": "PT",
     "name": "SIC / TVI Portugal (Europa & LDC)",
     "short_code": "PT-EU",
@@ -875,7 +1003,7 @@
   {
     "id": "foot_bbc_one_uk",
     "rank": 52,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": "UK",
     "name": "BBC One / iPlayer (FA Cup · MOTD)",
     "short_code": "BBC1",
@@ -898,7 +1026,7 @@
   {
     "id": "foot_itv1_uk",
     "rank": 53,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": "UK",
     "name": "ITV1 / ITVX (FA Cup · Carabao · EN)",
     "short_code": "ITV1",
@@ -921,7 +1049,7 @@
   {
     "id": "foot_pl_highlights",
     "rank": 54,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": null,
     "name": "Premier League & Sky Sports (Résumés)",
     "short_code": "PL",
@@ -941,7 +1069,7 @@
   {
     "id": "foot_rmtv_es",
     "rank": 55,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": null,
     "name": "Real Madrid TV (HD Direct FR)",
     "short_code": "RMTV",
@@ -965,7 +1093,7 @@
   {
     "id": "foot_gol_play_es",
     "rank": 56,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": "ES",
     "name": "Gol Play & Teledeporte (LaLiga / Copa)",
     "short_code": "GOL",
@@ -988,7 +1116,7 @@
   {
     "id": "foot_tv8_it",
     "rank": 57,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": "IT",
     "name": "TV8 Italia & RAI Sport (Europa / Coppa)",
     "short_code": "TV8",
@@ -1011,7 +1139,7 @@
   {
     "id": "foot_zdf_rtl_de",
     "rank": 58,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": "DE",
     "name": "ZDF / RTL Sport (LDC & Europa DE)",
     "short_code": "ZDF",
@@ -1035,7 +1163,7 @@
   {
     "id": "foot_rte2_ie",
     "rank": 59,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": "IE",
     "name": "RTÉ 2 Irlande (LDC Mardi en clair)",
     "short_code": "RTE2",
@@ -1058,11 +1186,11 @@
   {
     "id": "foot_canal_yt",
     "rank": 60,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": null,
-    "name": "Canal+ Sport & Résumés Foot EU (FR)",
+    "name": "Canal+ Sport & Foot (myCANAL)",
     "short_code": "C+FR",
-    "category": "🏆 Ligue des Champions & Europa",
+    "category": "⚽ Sport — Foot & Chaînes Sport",
     "region": "France · YouTube Officiel",
     "epg_id": "",
     "logo": "https://www.google.com/s2/favicons?sz=128&domain=canalplus.com",
@@ -1071,14 +1199,14 @@
     "youtube_channel_id": null,
     "youtube_handle": "@CANALPLUSSport",
     "youtube_exclude_keywords": [],
-    "web_player": "https://www.youtube.com/@CANALPLUSSport/videos",
-    "replay_url": "https://www.youtube.com/@CANALPLUSSport/playlists",
+    "web_player": "https://www.canalplus.com/",
+    "replay_url": "https://www.canalplus.com/sport/",
     "works_in_france": true
   },
   {
     "id": "foot_fifa_plus",
     "rank": 61,
-    "country": "FOOT",
+    "country": "SPORT",
     "required_vpn": null,
     "name": "FIFA+ (Football Direct Gratuit)",
     "short_code": "FIFA",
@@ -1101,7 +1229,7 @@
   {
     "id": "nhl_dazn_free",
     "rank": 70,
-    "country": "NHL",
+    "country": "SPORT",
     "required_vpn": null,
     "name": "NHL Gratuit (Match offert DAZN)",
     "short_code": "NHL",
@@ -1121,7 +1249,7 @@
   {
     "id": "nhl_tva_sports_fr",
     "rank": 71,
-    "country": "NHL",
+    "country": "SPORT",
     "required_vpn": null,
     "name": "TVA Sports — LNH en Français",
     "short_code": "TVAS",
@@ -1141,7 +1269,7 @@
   {
     "id": "nhl_rds_fr",
     "rank": 72,
-    "country": "NHL",
+    "country": "SPORT",
     "required_vpn": null,
     "name": "RDS Hockey — LNH en Français",
     "short_code": "RDS",
@@ -1161,7 +1289,7 @@
   {
     "id": "nhl_ran_de",
     "rank": 73,
-    "country": "NHL",
+    "country": "SPORT",
     "required_vpn": "DE",
     "name": "ProSieben Maxx / ran NHL (Dimanche)",
     "short_code": "RAN",
@@ -1183,7 +1311,7 @@
   {
     "id": "nhl_sport_en_france",
     "rank": 74,
-    "country": "NHL",
+    "country": "SPORT",
     "required_vpn": null,
     "name": "Sport en France (Hockey & Multisport)",
     "short_code": "SEF",
@@ -1207,12 +1335,12 @@
   {
     "id": "nhl_redbull_tv",
     "rank": 75,
-    "country": "NHL",
+    "country": "SPORT",
     "required_vpn": null,
-    "name": "Red Bull TV (Sport HD 24/7)",
+    "name": "Red Bull TV (FR / International HD)",
     "short_code": "RBTV",
-    "category": "🏒 NHL — Hockey Gratuit",
-    "region": "International · Direct FR",
+    "category": "⚽ Sport — Multisports & Directs",
+    "region": "FR / International · Direct FR",
     "epg_id": "RedBullTV.us",
     "logo": "https://www.google.com/s2/favicons?sz=128&domain=redbull.com",
     "match_keywords": [
@@ -1221,16 +1349,15 @@
       "red bull"
     ],
     "fallback_hls": [
+      "https://jmp2.uk/stvp-FR1700004PK",
       "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8",
       "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_6660.m3u8",
-      "https://886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-957-WORBLATAMESFAST-WHALETVPLUS/957/whaletvplus/hls/master/playlist.m3u8",
-      "https://0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-644-WORBUSENFAST-LG_US/644/lgtv/hls/master/playlist.m3u8",
-      "https://jmp2.uk/plu-67813f893886aa863497733d.m3u8"
+      "https://0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-644-WORBUSENFAST-LG_US/644/lgtv/hls/master/playlist.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": null,
     "youtube_exclude_keywords": [],
-    "web_player": "https://www.redbull.com/int-en/live-events",
+    "web_player": "https://www.redbull.com/fr-fr/live-events",
     "replay_url": "https://www.redbull.com/fr-fr/discover",
     "works_in_france": true
   }
