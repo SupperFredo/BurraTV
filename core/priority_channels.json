@@ -13,9 +13,11 @@
     "match_keywords": [
       "canal extremadura sat",
       "extremadura sat",
-      "canal extremadura"
+      "canal extremadura",
+      "extremadura tv"
     ],
     "fallback_hls": [
+      "https://canalextremadura-live.flumotion.cloud/canalextremadura/live_all/playlist.m3u8",
       "https://hlstv.canalextremadura.es/livetv/smil:multistream.smil/playlist.m3u8"
     ],
     "youtube_channel_id": "UC7kKUci4lTpIim4LHki10vA",
@@ -45,8 +47,9 @@
       "tvg"
     ],
     "fallback_hls": [
-      "https://europa-crtvg.flumotion.com/crtvg/europa_high/playlist.m3u8",
-      "https://crtvg-europa-hls.flumotion.cloud/playlist.m3u8"
+      "https://crtvg-europa.flumotion.cloud/playlist.m3u8",
+      "https://europa-crtvg.flumotion.com/playlist.m3u8",
+      "https://europa-crtvg.flumotion.com/crtvg/europa_high/playlist.m3u8"
     ],
     "youtube_channel_id": "UCz46p3cffUXUSGUtcnw_Ouw",
     "youtube_handle": "@TVG",
@@ -74,7 +77,7 @@
       "canal sur andalucía",
       "andalucia tv",
       "andalucía tv",
-      "canal sur 1"
+      "canal sur"
     ],
     "fallback_hls": [
       "https://canalsur-live.flumotion.com/canalsur/live/playlist.m3u8"
@@ -103,6 +106,7 @@
     "match_keywords": [
       "24h",
       "canal 24 horas",
+      "24 horas",
       "tve 24h"
     ],
     "fallback_hls": [
@@ -128,15 +132,14 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/telemadrid-es.png",
     "match_keywords": [
       "telemadrid int",
-      "telemadrid internacional"
+      "telemadrid internacional",
+      "telemadrid"
     ],
-    "fallback_hls": [
-      "https://telemadridhls2-live-hls.secure2.footprint.net/egress/chandler/telemadrid/telemadrid_int/index.m3u8"
-    ],
+    "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": null,
     "youtube_exclude_keywords": [],
-    "web_player": "https://www.telemadrid.es/emision-en-directo/",
+    "web_player": "https://www.telemadrid.es/emision-en-directo-telemadrid-int/",
     "replay_url": "https://www.telemadrid.es/programas/",
     "works_in_france": true
   },
@@ -182,7 +185,9 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tv3-es.png",
     "match_keywords": [
       "tv3cat",
-      "tv3 cat"
+      "tv3 cat",
+      "tv3",
+      "3cat"
     ],
     "fallback_hls": [
       "https://directes-tv-int.ccma.cat/live-origin/tvi-hls/master.m3u8"
@@ -207,7 +212,8 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/etb-sat-es.png",
     "match_keywords": [
       "etb basque",
-      "etb sat"
+      "etb sat",
+      "etb"
     ],
     "fallback_hls": [
       "https://multimedia.eitb.eus/live-content/etbbasque-hls/master.m3u8"
@@ -232,7 +238,8 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/la-1-es.png",
     "match_keywords": [
       "la 1",
-      "la1"
+      "la1",
+      "rtve la 1"
     ],
     "fallback_hls": [
       "https://ztnr.rtve.es/ztnr/1688877.m3u8"
@@ -289,6 +296,7 @@
     ],
     "fallback_hls": [
       "https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/live/simulcast/RTP1/index.m3u8",
       "https://streaming-live.rtp.pt/liverepeater/rtp1HD.smil/playlist.m3u8"
     ],
     "youtube_channel_id": null,
@@ -315,6 +323,7 @@
     ],
     "fallback_hls": [
       "https://streaming-live.rtp.pt/liverepeater/smil:rtp2HD.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/live/simulcast/RTP2/index.m3u8",
       "https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8"
     ],
     "youtube_channel_id": null,
@@ -656,7 +665,9 @@
     "match_keywords": [
       "cnews"
     ],
-    "fallback_hls": [],
+    "fallback_hls": [
+      "https://viamotionhsi.netplus.ch/live/eds/itele/browser-HLS8/itele.m3u8"
+    ],
     "youtube_channel_id": null,
     "youtube_handle": "@CNEWS",
     "youtube_exclude_keywords": [],
@@ -681,7 +692,8 @@
       "france 24 français"
     ],
     "fallback_hls": [
-      "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8"
+      "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8",
+      "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": "@FRANCE24",
@@ -748,9 +760,12 @@
     "match_keywords": [
       "l'equipe",
       "l equipe",
-      "lequipe"
+      "lequipe",
+      "la chaine l'equipe"
     ],
-    "fallback_hls": [],
+    "fallback_hls": [
+      "https://jmp2.uk/stvp-FR200016Y5"
+    ],
     "youtube_channel_id": null,
     "youtube_handle": "@lequipe",
     "youtube_exclude_keywords": [],
@@ -964,7 +979,8 @@
     "epg_id": "Teledeporte.es",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/teledeporte-es.png",
     "match_keywords": [
-      "teledeporte"
+      "teledeporte",
+      "tdp"
     ],
     "fallback_hls": [
       "https://ztnr.rtve.es/ztnr/1712295.m3u8"
@@ -996,7 +1012,7 @@
     "youtube_channel_id": null,
     "youtube_handle": "@ligaportugal",
     "youtube_exclude_keywords": [],
-    "web_player": "https://sic.pt/direto/",
+    "web_player": "https://opto.sic.pt/stream-fullscreen",
     "replay_url": "https://www.rtp.pt/play/programas/desporto",
     "works_in_france": false
   },
@@ -1095,7 +1111,7 @@
     "rank": 56,
     "country": "SPORT",
     "required_vpn": "ES",
-    "name": "Gol Play & Teledeporte (LaLiga / Copa)",
+    "name": "Gol Play (LaLiga · Copa ES)",
     "short_code": "GOL",
     "category": "🇪🇸 Foot Espagnol (LaLiga & Copa)",
     "region": "España · Auto-VPN ES",
@@ -1103,14 +1119,15 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/gol-play-es.png",
     "match_keywords": [
       "gol play",
-      "teledeporte"
+      "gol television",
+      "gol tv"
     ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@LaLiga",
     "youtube_exclude_keywords": [],
-    "web_player": "https://www.rtve.es/play/videos/directo/canales-lineales/tdp/",
-    "replay_url": "https://www.rtve.es/play/deportes/",
+    "web_player": "https://golplay.com/en-directo",
+    "replay_url": "https://golplay.com/",
     "works_in_france": false
   },
   {
