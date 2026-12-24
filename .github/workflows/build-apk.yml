@@ -1,4 +1,4 @@
-name: BurraTV v9.0 — Auto-Release APK (Doublage Vocal IA · Replays par Groupe · 24 Comptes Sport · Guide 48h)
+name: BurraTV v11.1 — Auto-Release APK (Full Télécommande TV · Touches Couleurs · Retour Position · Mode Simple Maman · Auto-Update GitHub)
 
 on:
   schedule:
@@ -14,9 +14,9 @@ on:
           - apk_only
           - catalog_only
       version_name:
-        description: "Numéro de version APK (ex: 9.0.0)"
+        description: "Numéro de version APK (ex: 11.1.0)"
         required: false
-        default: "9.0.0"
+        default: "11.1.0"
   push:
     branches: [main, master]
     paths:
@@ -36,7 +36,7 @@ permissions:
 
 jobs:
   update-catalog:
-    name: 1. Auto-Update Chaînes + 67 Sources Replays + ARTE VOD + M3U + Tesla
+    name: 1. Auto-Update Chaînes (Tri Strict ES/PT/FR/SPORT · Beira Baixa · Red Bull FR · Aragón HLS) & M3U
     if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'apk_only'
     runs-on: ubuntu-latest
     steps:
@@ -75,7 +75,7 @@ jobs:
           git config user.email "bot@burratv.local"
           git add docs/ core/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update BurraTV v9.0 catalog, replays & M3U"
+            git commit -m "chore: update BurraTV v11.1 catalog (strict sorting, Sport unified, Beira Baixa) & M3U"
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
@@ -83,7 +83,7 @@ jobs:
           fi
 
   build-apk:
-    name: 2. Build APK Universel v9.0 & Auto-Release (gh release create)
+    name: 2. Build APK Universel v11.1 & Auto-Release (gh release create)
     needs: [update-catalog]
     if: |
       always() &&
@@ -129,7 +129,7 @@ jobs:
           from pathlib import Path
           data = json.loads(Path("docs/data/burratv_catalog.json").read_text(encoding="utf-8"))
           prios = [c for c in data.get("channels", []) if c.get("is_priority")]
-          data["channels"] = prios[:70] if prios else data.get("channels", [])[:70]
+          data["channels"] = prios[:75] if prios else data.get("channels", [])[:75]
           data["replay_videos"] = data.get("replay_videos", [])[:150]
           out = Path("_build/android/app/src/main/assets/burratv_fallback.json")
           out.parent.mkdir(parents=True, exist_ok=True)
@@ -172,13 +172,13 @@ jobs:
             exit 1
           fi
 
-      - name: Compiler l'APK Universel BurraTV v9.0
+      - name: Compiler l'APK Universel BurraTV v11.1
         working-directory: _build/android
         env:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
           BRANCH: ${{ github.ref_name }}
-          VER: ${{ github.event.inputs.version_name || '9.0.0' }}
+          VER: ${{ github.event.inputs.version_name || '11.1.0' }}
         run: |
           PAGES_URL="https://${OWNER}.github.io/${REPO}/data/burratv_catalog.json"
           RAW_URL="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/docs/data/burratv_catalog.json"
@@ -196,7 +196,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
-          VER: ${{ github.event.inputs.version_name || '9.0.0' }}
+          VER: ${{ github.event.inputs.version_name || '11.1.0' }}
         run: |
           mkdir -p dist
           cp _build/android/app/build/outputs/apk/debug/app-debug.apk "dist/BurraTV-latest.apk"
@@ -206,20 +206,21 @@ jobs:
           if [ -f "docs/burratv.m3u" ]; then FILES+=("docs/burratv.m3u"); elif [ -f "_build/docs/burratv.m3u" ]; then FILES+=("_build/docs/burratv.m3u"); fi
 
           cat <<EOF > release_notes.md
-          ## 🫏📺 BurraTV v${VER} — Doublage Vocal IA · Replays par Groupe (TF1+, M6+, france.tv) · 24 Comptes Sport · Guide 48h Réparé
+          ## 🫏📺 BurraTV v${VER} — Télécommande Android TV 100 % Débloquée · Touches Couleurs · Retour Position · Mode Simple (Maman) · Auto-Update GitHub
 
-          - **🔊 Traduction Vocale (Doublage TTS) + Audio IA Réparé** :
-            - Fix PCM16/PCM_FLOAT dans ExoPlayer + suppression du faux blocage « Direct FR » sur les chaînes sportives étrangères (FIFA+, UEFA, Red Bull, BBC, ZDF, NHL...).
-            - Nouveau **`LiveVoiceDubber`** (TextToSpeech) qui **parle la traduction en direct** en baissant automatiquement le volume TV à 22 % pendant la phrase, avec bouton **`🔊 Tester voix`** et réglage de vitesse dans **`🤖 Trad ⚙`**.
-          - **🎬 Replays repensés PAR GROUPE DE CHAÎNES** : fini le mélange ! Choisis **TF1+**, **M6+**, **france.tv** (logo réparé !), **ARTE.tv**, **Extremadura**, **TVG**, **Canal Sur**, **RTVE**, **Atresplayer**, **Mitele**, **RTP**, **SIC**, **TVI**, **Foot EU**, **NHL**, **F1** → ouvre tout le catalogue complet (DRM + Auto-Login `🔑`) ou les vidéos directes du groupe.
-          - **🔐 24 Comptes Diffuseurs & Sport** : ajout de **beIN SPORTS France**, **Sport TV Portugal**, **Canal+ / myCANAL**, **DAZN**, **RMC Sport**, **Eurosport / Max**, **RTS Play (CH)**, **RTBF Auvio (BE)**, **RTL Play (BE)**, **Movistar Plus+**, **Prime Video**, **NHL.tv** !
-          - **📅 Guide TV 48h corrigé** : `Ce soir (20h+)` et `Demain` ne restent plus bloqués sur les cartes LIVE (avec bouton 1-clic pour voir toute la soirée FR/ES/PT + nouvelle source `xmltvfr.fr`).
+          - **🎮 Navigation Télécommande Android TV débloquée dans le lecteur** : quand la barre OSD est ouverte, **▲ ▼ ◀ ▶ / OK** naviguent librement sur **TOUS** les boutons (`🤖 Trad ⚙`, `🤖 IA`, `🛡️ VPN`, `2 Flux`, `CC`, `Format`, `Replay`, `HLS #1/#2`, `❤️`, `🎙️`, `✏️`) !
+          - **📍 Mémorisation exacte de la position de défilement + focus** : quitter une chaîne te ramène **exactement là où tu étais** (plus de retour tout en haut !).
+          - **🎨 Touches Couleurs Télécommande TV (🔴 🟢 🟡 🔵)** :
+            - Dans le lecteur : **🔴 Favori** · **🟢 Traduction IA** · **🟡 Changer de source** · **🔵 Assistant IA**.
+            - Sur l'accueil : **🔴 Favoris** · **🟢 VPN rapide** · **🟡 Mode Simple (Maman)** · **🔵 YouTube Sans Pub**.
+          - **🎙️ Micro Android TV réparé** : `<queries>` Speech + `RECORD_AUDIO` + bascule automatique vers la **Recherche TV intégrée** si la TV n'expose pas le micro Google.
+          - **🔄 Auto-Update GitHub direct Android**, **👵 Mode Simple (Maman)**, **❤️ Favoris persistants tout en haut**, **🫏 Logo & bannière ultra-épurés (âne seul)**, **⚡ Démarrage instantané TV**, **⚽ Sport unifié**, **Beira Baixa TV**, **Aragón TV HLS natif** & **Red Bull TV FR/INT**.
           EOF
 
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest 2>/dev/null || true
 
           gh release create latest "${FILES[@]}" \
-            --title "BurraTV v${VER} — Doublage Vocal IA · Replays par Groupe · 24 Comptes Sport" \
+            --title "BurraTV v${VER} — Télécommande TV 100% · Touches Couleurs · Mode Simple · Auto-Update" \
             --notes-file release_notes.md \
             --latest
