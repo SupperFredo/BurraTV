@@ -1,4 +1,4 @@
-name: BurraTV v11.1 — Auto-Release APK (Full Télécommande TV · Touches Couleurs · Retour Position · Mode Simple Maman · Auto-Update GitHub)
+name: BurraTV v11.2 — Auto-Release APK (Audit 57 Chaînes · Fix Telemadrid INT / RTP / Extremadura / TVG / CNEWS / L'Équipe · Scan A-Z)
 
 on:
   schedule:
@@ -14,9 +14,9 @@ on:
           - apk_only
           - catalog_only
       version_name:
-        description: "Numéro de version APK (ex: 11.1.0)"
+        description: "Numéro de version APK (ex: 11.2.0)"
         required: false
-        default: "11.1.0"
+        default: "11.2.0"
   push:
     branches: [main, master]
     paths:
@@ -36,7 +36,7 @@ permissions:
 
 jobs:
   update-catalog:
-    name: 1. Auto-Update Chaînes (Tri Strict ES/PT/FR/SPORT · Beira Baixa · Red Bull FR · Aragón HLS) & M3U
+    name: 1. Auto-Update Chaînes (Scan Complet A-Z · Vérif 3-États ALIVE/GEO/DEAD · 57 Prioritaires) & M3U
     if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'apk_only'
     runs-on: ubuntu-latest
     steps:
@@ -75,7 +75,7 @@ jobs:
           git config user.email "bot@burratv.local"
           git add docs/ core/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update BurraTV v11.1 catalog (strict sorting, Sport unified, Beira Baixa) & M3U"
+            git commit -m "chore: update BurraTV v11.2 catalog (full A-Z scan, Telemadrid/RTP/TVG/CNEWS/L'Equipe fixes) & M3U"
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
@@ -83,7 +83,7 @@ jobs:
           fi
 
   build-apk:
-    name: 2. Build APK Universel v11.1 & Auto-Release (gh release create)
+    name: 2. Build APK Universel v11.2 & Auto-Release (gh release create)
     needs: [update-catalog]
     if: |
       always() &&
@@ -172,13 +172,13 @@ jobs:
             exit 1
           fi
 
-      - name: Compiler l'APK Universel BurraTV v11.1
+      - name: Compiler l'APK Universel BurraTV v11.2
         working-directory: _build/android
         env:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
           BRANCH: ${{ github.ref_name }}
-          VER: ${{ github.event.inputs.version_name || '11.1.0' }}
+          VER: ${{ github.event.inputs.version_name || '11.2.0' }}
         run: |
           PAGES_URL="https://${OWNER}.github.io/${REPO}/data/burratv_catalog.json"
           RAW_URL="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/docs/data/burratv_catalog.json"
@@ -196,7 +196,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
-          VER: ${{ github.event.inputs.version_name || '11.1.0' }}
+          VER: ${{ github.event.inputs.version_name || '11.2.0' }}
         run: |
           mkdir -p dist
           cp _build/android/app/build/outputs/apk/debug/app-debug.apk "dist/BurraTV-latest.apk"
@@ -205,22 +205,21 @@ jobs:
           FILES=("dist/BurraTV-latest.apk" "dist/BurraTV-v${VER}-universal.apk")
           if [ -f "docs/burratv.m3u" ]; then FILES+=("docs/burratv.m3u"); elif [ -f "_build/docs/burratv.m3u" ]; then FILES+=("_build/docs/burratv.m3u"); fi
 
-          cat <<EOF > release_notes.md
-          ## 🫏📺 BurraTV v${VER} — Télécommande Android TV 100 % Débloquée · Touches Couleurs · Retour Position · Mode Simple (Maman) · Auto-Update GitHub
-
-          - **🎮 Navigation Télécommande Android TV débloquée dans le lecteur** : quand la barre OSD est ouverte, **▲ ▼ ◀ ▶ / OK** naviguent librement sur **TOUS** les boutons (`🤖 Trad ⚙`, `🤖 IA`, `🛡️ VPN`, `2 Flux`, `CC`, `Format`, `Replay`, `HLS #1/#2`, `❤️`, `🎙️`, `✏️`) !
-          - **📍 Mémorisation exacte de la position de défilement + focus** : quitter une chaîne te ramène **exactement là où tu étais** (plus de retour tout en haut !).
-          - **🎨 Touches Couleurs Télécommande TV (🔴 🟢 🟡 🔵)** :
-            - Dans le lecteur : **🔴 Favori** · **🟢 Traduction IA** · **🟡 Changer de source** · **🔵 Assistant IA**.
-            - Sur l'accueil : **🔴 Favoris** · **🟢 VPN rapide** · **🟡 Mode Simple (Maman)** · **🔵 YouTube Sans Pub**.
-          - **🎙️ Micro Android TV réparé** : `<queries>` Speech + `RECORD_AUDIO` + bascule automatique vers la **Recherche TV intégrée** si la TV n'expose pas le micro Google.
-          - **🔄 Auto-Update GitHub direct Android**, **👵 Mode Simple (Maman)**, **❤️ Favoris persistants tout en haut**, **🫏 Logo & bannière ultra-épurés (âne seul)**, **⚡ Démarrage instantané TV**, **⚽ Sport unifié**, **Beira Baixa TV**, **Aragón TV HLS natif** & **Red Bull TV FR/INT**.
+          printf "## 🫏📺 BurraTV v%s — Audit Complet des 57 Chaînes & Scan A-Z (Fix Telemadrid INT, RTP, Extremadura, TVG, CNEWS, L'Équipe)\n\n" "${VER}" > release_notes.md
+          cat <<'EOF' >> release_notes.md
+          - **🔍 Fin de la coupure alphabétique dans `build_catalog.py`** : toutes les sources (`TDTChannels`, `IPTV-org`, `Free-TV`, `M3UPT`, `Schumijo FR`) sont désormais scannées de **A à Z** avant d'associer les 57 chaînes prioritaires (débloque Telemadrid, TV3, TVG, RTP, SIC, TVI, Teledeporte, Real Madrid TV, Red Bull TV, Sport en France…), puis les chaînes secondaires sont plafonnées à 45 par pays pour garder l'app rapide sur TV.
+          - **🧹 Vérificateur 3 états (`ALIVE` / `MAYBE_GEO` / `DEAD`)** : élimine automatiquement les flux morts (`404`, `DNS`, `SAMPLE-AES`, anciens `footprint.net`) tout en conservant les flux géo-protégés (`403`).
+          - **📺 Correctifs chaînes majeures** :
+            - **Telemadrid INT** : ancien lien `footprint.net` supprimé, page internationale `emision-en-directo-telemadrid-int/` + Brightcove DRM-Safe.
+            - **RTP 1 / 2 / 3 / INT** : User-Agent **Firefox** + `Origin`/`Referer` officiels + URLs `simulcast` de secours.
+            - **Extremadura TV**, **TV Galicia Europa**, **CNEWS** (HLS 1080p), **La chaîne L'Équipe** (HLS direct), **Gol Play** (séparé de Teledeporte) & **SIC UEL** (`opto.sic.pt/stream-fullscreen`).
+          - **🎮 Toutes les nouveautés v11.1 incluses** : Télécommande Android TV 100 %, Touches Couleurs (🔴🟢🟡🔵), Retour exact à la position, Mode Simple (Maman), Auto-Update GitHub direct & YouTube Sans Pub.
           EOF
 
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest 2>/dev/null || true
 
           gh release create latest "${FILES[@]}" \
-            --title "BurraTV v${VER} — Télécommande TV 100% · Touches Couleurs · Mode Simple · Auto-Update" \
+            --title "BurraTV v${VER} — Audit 57 Chaînes & Scan A-Z (Telemadrid, RTP, TVG, CNEWS, L'Équipe)" \
             --notes-file release_notes.md \
             --latest
