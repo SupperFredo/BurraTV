@@ -17,7 +17,7 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 import xml.etree.ElementTree as ET
 import requests
 
@@ -149,9 +149,12 @@ def check_hls_status(url: str) -> str:
         if code in (401, 403, 451):
             r.close()
             return "MAYBE_GEO"
-        if code not in (200, 206):
+        if code in (404, 410):
             r.close()
             return "DEAD"
+        if code not in (200, 206):
+            r.close()
+            return "TIMEOUT"
         chunk = next(r.iter_content(chunk_size=1024), b"")
         r.close()
         text = chunk.decode("utf-8", errors="ignore").lstrip()
@@ -162,7 +165,7 @@ def check_hls_status(url: str) -> str:
             return "ALIVE"
         return "DEAD"
     except Exception:
-        return "DEAD"
+        return "TIMEOUT"
 
 
 def check_hls_alive(url: str) -> bool:
@@ -411,7 +414,10 @@ def check_logo_alive(url: str) -> bool:
     if url in _LOGO_CHECK_CACHE:
         return _LOGO_CHECK_CACHE[url]
     try:
-        r = requests.get(url, headers=HEADERS, timeout=5, stream=True, allow_redirects=True)
+        logo_hdrs = dict(HEADERS)
+        if "wikimedia.org" in url.lower():
+            logo_hdrs["User-Agent"] = "BurraTV/11.4 (https://github.com/SupperFredo/BurraTV)"
+        r = requests.get(url, headers=logo_hdrs, timeout=5, stream=True, allow_redirects=True)
         ctype = (r.headers.get("Content-Type") or "").lower()
         ok = r.status_code == 200 and ("image" in ctype or url.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".svg")))
         r.close()
@@ -750,6 +756,58 @@ def sanitize_strict_country(name: str, group: str, url: str, default_country: st
             return "ES"
     return default_country
 
+
+def enrich_beira_baixa_channel(p: Dict[str, Any], yt_info: Optional[Dict[str, Any]], yt_streams: List[Dict[str, Any]]) -> Tuple[Optional[Dict[str, Any]], List[Dict[str, Any]], str]:
+    """Résout le dernier direct / la dernière émission de Beira Baixa TV (@BeiraBaixaTv + WP API beirabaixatv.pt)."""
+    web_url = p.get("web_player", "https://www.beirabaixatv.pt/")
+    # 1. Chercher le dernier article "EM DIRETO: BEIRA BAIXA TV" sur beirabaixatv.pt
+    try:
+        r = requests.get("https://www.beirabaixatv.pt/wp-json/wp/v2/posts?search=em+direto&per_page=1", headers=HEADERS, timeout=10)
+        if r.status_code == 200:
+            posts = r.json()
+            if isinstance(posts, list) and posts:
+                link = (posts[0].get("link") or "").strip()
+                if link.startswith("http"):
+                    web_url = link
+                # Si l'article embarque une vidéo YouTube, l'extraire !
+                content_html = (posts[0].get("content", {}).get("rendered") or "")
+                m_yt = re.search(r'(?:youtube\.com/embed/|youtu\.be/|youtube\.com/watch\?v=)([a-zA-Z0-9_-]{11})', content_html)
+                if m_yt:
+                    vid = m_yt.group(1)
+                    yt_info = {
+                        "channel_id": (yt_info or {}).get("channel_id"),
+                        "video_id": vid,
+                        "watch_url": f"https://www.youtube.com/watch?v={vid}",
+                        "embed_url": f"https://www.youtube.com/embed/{vid}?autoplay=1&playsinline=1",
+                        "is_live": True,
+                    }
+                    yt_streams = [{"url": yt_info["watch_url"], "format": "youtube", "source": "BeiraBaixa-Direct", "verified": True}]
+                    return yt_info, yt_streams, web_url
+    except Exception:
+        pass
+
+    # 2. Si @BeiraBaixaTv n'est pas en live 24/7, charger la dernière vidéo RSS pour éviter "Vidéo non disponible" !
+    if not (yt_info and yt_info.get("video_id")):
+        cid = (yt_info or {}).get("channel_id") or resolve_yt_channel_id("@BeiraBaixaTv")
+        if cid:
+            try:
+                rr = requests.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", headers=YT_HEADERS, timeout=10)
+                if rr.status_code == 200:
+                    mv = re.search(r"<yt:videoId>([a-zA-Z0-9_-]{11})</yt:videoId>", rr.text)
+                    if mv:
+                        vid = mv.group(1)
+                        yt_info = {
+                            "channel_id": cid,
+                            "video_id": vid,
+                            "watch_url": f"https://www.youtube.com/watch?v={vid}",
+                            "embed_url": f"https://www.youtube.com/embed/{vid}?autoplay=1&playsinline=1",
+                            "is_live": False,
+                        }
+                        yt_streams = [{"url": yt_info["watch_url"], "format": "youtube", "source": "BeiraBaixa-YouTube", "verified": True}]
+            except Exception:
+                pass
+    return yt_info, yt_streams, web_url
+
 def build() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     priorities = json.loads(PRIORITY_FILE.read_text(encoding="utf-8"))
@@ -828,6 +886,9 @@ def build() -> None:
         logo_candidates: List[str] = []
         if p.get("logo"):
             logo_candidates.append(p["logo"])
+        for lfb in p.get("logo_fallbacks", []):
+            if lfb:
+                logo_candidates.append(lfb)
         found_epg = p.get("epg_id", "")
 
         for kw in p.get("match_keywords", []):
@@ -841,7 +902,8 @@ def build() -> None:
                     if not found_epg and item["epg_id"]:
                         found_epg = item["epg_id"]
                     if item.get("logo"):
-                        logo_candidates.insert(0, item["logo"])
+                        # Conserver le logo officiel prioritaire en #1 (ne jamais l'écraser par une chaîne secondaire ex: Noticias !)
+                        logo_candidates.append(item["logo"])
                     if nkw == item_nname and item_country == country:
                         consumed_keys.add(key)
 
@@ -867,6 +929,9 @@ def build() -> None:
                     "source": "YouTube-Official",
                     "verified": bool(yt_info.get("is_live")),
                 })
+        resolved_web_player = p.get("web_player", "")
+        if p["id"] == "beira_baixa_tv":
+            yt_info, yt_streams, resolved_web_player = enrich_beira_baixa_channel(p, yt_info, yt_streams)
 
         hls_candidates = dedupe_streams(
             [s for s in (live_discovered + fallback_streams) if s["format"] in ("hls", "dash") and not is_known_dead_url(s["url"])]
@@ -874,6 +939,7 @@ def build() -> None:
         yt_discovered = [s for s in live_discovered if s["format"] == "youtube"]
         all_yt = dedupe_streams(yt_streams + yt_discovered)
 
+        fallback_url_set = set(p.get("fallback_hls", []))
         verified_hls, maybe_geo_hls = [], []
         if hls_candidates:
             with ThreadPoolExecutor(max_workers=6) as pool:
@@ -884,7 +950,8 @@ def build() -> None:
                     if st == "ALIVE":
                         s["verified"] = True
                         verified_hls.append(s)
-                    elif st == "MAYBE_GEO":
+                    elif st == "MAYBE_GEO" or (st == "TIMEOUT" and s["url"] in fallback_url_set):
+                        # Conserver les fallback_hls officiels en cas de timeout depuis le runner US (ex: Aragón TV / RTP / Netplus) !
                         s["verified"] = False
                         maybe_geo_hls.append(s)
 
@@ -906,7 +973,7 @@ def build() -> None:
             "region": p["region"],
             "epg_id": found_epg,
             "logo": found_logo,
-            "web_player": p.get("web_player", ""),
+            "web_player": resolved_web_player,
             "replay_url": p.get("replay_url", ""),
             "works_in_france": p.get("works_in_france", True),
             "geo_es": not p.get("works_in_france", True),
@@ -967,7 +1034,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "11.2.0",
+        "version": "11.4.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

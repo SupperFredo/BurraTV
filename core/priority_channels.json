@@ -77,7 +77,7 @@
       "canal sur andalucía",
       "andalucia tv",
       "andalucía tv",
-      "canal sur"
+      "canal sur 1"
     ],
     "fallback_hls": [
       "https://canalsur-live.flumotion.com/canalsur/live/playlist.m3u8"
@@ -90,7 +90,11 @@
     ],
     "web_player": "https://www.canalsurmas.es/videos/category/1-directos",
     "replay_url": "https://www.canalsurmas.es/",
-    "works_in_france": true
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Canal_Sur_Televisi%C3%B3n_logo.svg/512px-Canal_Sur_Televisi%C3%B3n_logo.svg.png",
+      "https://www.google.com/s2/favicons?sz=128&domain=canalsur.es"
+    ]
   },
   {
     "id": "tve_24h",
@@ -162,8 +166,8 @@
       "aragón tv"
     ],
     "fallback_hls": [
-      "https://viamotionhsi.netplus.ch/live/eds/aragontv/browser-HLS8/aragontv.m3u8",
-      "https://cartv.streaming.aranova.es/hls/live/aragontv_canal1.m3u8"
+      "https://cartv.streaming.aranova.es/hls/live/aragontv_canal1.m3u8",
+      "https://viamotionhsi.netplus.ch/live/eds/aragontv/browser-HLS8/aragontv.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": null,
@@ -546,7 +550,7 @@
       "beirabaixatv"
     ],
     "fallback_hls": [],
-    "youtube_channel_id": "UCvOJ8FDnc8hA0PQG3grDQWQ",
+    "youtube_channel_id": null,
     "youtube_handle": "@BeiraBaixaTv",
     "youtube_exclude_keywords": [],
     "web_player": "https://www.beirabaixatv.pt/",
@@ -805,7 +809,7 @@
     "category": "⚽ Sport — Foot & Chaînes Sport",
     "region": "France · LaLiga · NBA · NFL",
     "epg_id": "beINSPORTS1.fr",
-    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bein-sports-1-fr.png",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/BeIN_Sports_logo.svg/512px-BeIN_Sports_logo.svg.png",
     "match_keywords": [],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -813,7 +817,12 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://connect.beinsports.com/fr",
     "replay_url": "https://www.beinsports.com/fr-fr/videos",
-    "works_in_france": true
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bein-sports-1-fr.png",
+      "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bein-sports-fr.png",
+      "https://www.google.com/s2/favicons?sz=128&domain=beinsports.com"
+    ]
   },
   {
     "id": "foot_rts2_ch",
@@ -856,7 +865,11 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.sporttv.pt/multiscreen",
     "replay_url": "https://www.sporttv.pt/",
-    "works_in_france": false
+    "works_in_france": false,
+    "logo_fallbacks": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Sport_TV_logo.svg/512px-Sport_TV_logo.svg.png",
+      "https://www.google.com/s2/favicons?sz=128&domain=sporttv.pt"
+    ]
   },
   {
     "id": "foot_rtl_club_be",
@@ -891,7 +904,7 @@
     "category": "⚽ Sport — Foot & Chaînes Sport",
     "region": "France · UFC · Boxe",
     "epg_id": "RMCSport1.fr",
-    "logo": "https://www.google.com/s2/favicons?sz=128&domain=rmcsport.bfmtv.com",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-sport-1-fr.png",
     "match_keywords": [],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -899,7 +912,11 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.rmcsport.tv/",
     "replay_url": "https://rmcsport.bfmtv.com/",
-    "works_in_france": true
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://upload.wikimedia.org/wikipedia/fr/thumb/0/03/RMC_Sport_logo_2018.svg/512px-RMC_Sport_logo_2018.svg.png",
+      "https://www.google.com/s2/favicons?sz=128&domain=rmcsport.bfmtv.com"
+    ]
   },
   {
     "id": "foot_rtbf_tipik_be",
@@ -934,7 +951,7 @@
     "category": "⚽ Sport — Multisports & Directs",
     "region": "France · Direct & Max",
     "epg_id": "Eurosport1.fr",
-    "logo": "https://www.google.com/s2/favicons?sz=128&domain=eurosport.fr",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/eurosport-1-fr.png",
     "match_keywords": [],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -942,7 +959,11 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.eurosport.fr/",
     "replay_url": "https://www.eurosport.fr/videos/",
-    "works_in_france": true
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Eurosport_Logo_2015.svg/512px-Eurosport_Logo_2015.svg.png",
+      "https://www.google.com/s2/favicons?sz=128&domain=eurosport.fr"
+    ]
   },
   {
     "id": "foot_canal11_pt",
@@ -1210,7 +1231,7 @@
     "category": "⚽ Sport — Foot & Chaînes Sport",
     "region": "France · YouTube Officiel",
     "epg_id": "",
-    "logo": "https://www.google.com/s2/favicons?sz=128&domain=canalplus.com",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-sport-fr.png",
     "match_keywords": [],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -1218,7 +1239,11 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.canalplus.com/",
     "replay_url": "https://www.canalplus.com/sport/",
-    "works_in_france": true
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-fr.png",
+      "https://www.google.com/s2/favicons?sz=128&domain=canalplus.com"
+    ]
   },
   {
     "id": "foot_fifa_plus",
@@ -1253,7 +1278,7 @@
     "category": "🏒 NHL — Hockey Gratuit",
     "region": "NHL · Direct FR",
     "epg_id": "",
-    "logo": "https://www.google.com/s2/favicons?sz=128&domain=nhl.com",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/dazn-int.png",
     "match_keywords": [],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -1261,7 +1286,10 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.dazn.com/fr-FR/competition/Competition:nhl",
     "replay_url": "https://www.nhl.com/video/",
-    "works_in_france": true
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://www.google.com/s2/favicons?sz=128&domain=dazn.com"
+    ]
   },
   {
     "id": "nhl_tva_sports_fr",
@@ -1273,7 +1301,7 @@
     "category": "🏒 NHL — Hockey Gratuit",
     "region": "Québec · Français",
     "epg_id": "",
-    "logo": "https://www.google.com/s2/favicons?sz=128&domain=tvasports.ca",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/tva-sports-ca.png",
     "match_keywords": [],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -1281,7 +1309,10 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.tvasports.ca/hockey/lnh",
     "replay_url": "https://www.youtube.com/@TVASports/videos",
-    "works_in_france": true
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://www.google.com/s2/favicons?sz=128&domain=tvasports.ca"
+    ]
   },
   {
     "id": "nhl_rds_fr",
@@ -1293,7 +1324,7 @@
     "category": "🏒 NHL — Hockey Gratuit",
     "region": "Québec · Français",
     "epg_id": "",
-    "logo": "https://www.google.com/s2/favicons?sz=128&domain=rds.ca",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/rds-ca.png",
     "match_keywords": [],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -1301,7 +1332,10 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.rds.ca/hockey/lnh",
     "replay_url": "https://www.youtube.com/@RDS/videos",
-    "works_in_france": true
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://www.google.com/s2/favicons?sz=128&domain=rds.ca"
+    ]
   },
   {
     "id": "nhl_ran_de",
@@ -1335,7 +1369,7 @@
     "category": "🏒 NHL — Hockey Gratuit",
     "region": "France · Direct FR",
     "epg_id": "SportEnFrance.fr",
-    "logo": "https://www.google.com/s2/favicons?sz=128&domain=sportenfrance.com",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/sport-en-france-fr.png",
     "match_keywords": [
       "sport en france"
     ],
@@ -1347,7 +1381,10 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.sportenfrance.com/le-direct/",
     "replay_url": "https://www.sportenfrance.com/replays/",
-    "works_in_france": true
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://www.google.com/s2/favicons?sz=128&domain=sportenfrance.com"
+    ]
   },
   {
     "id": "nhl_redbull_tv",
@@ -1359,7 +1396,7 @@
     "category": "⚽ Sport — Multisports & Directs",
     "region": "FR / International · Direct FR",
     "epg_id": "RedBullTV.us",
-    "logo": "https://www.google.com/s2/favicons?sz=128&domain=redbull.com",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/red-bull-tv-int.png",
     "match_keywords": [
       "red bull tv",
       "redbull tv",
@@ -1376,6 +1413,10 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.redbull.com/fr-fr/live-events",
     "replay_url": "https://www.redbull.com/fr-fr/discover",
-    "works_in_france": true
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Red_Bull_TV_logo.svg/512px-Red_Bull_TV_logo.svg.png",
+      "https://www.google.com/s2/favicons?sz=128&domain=redbull.com"
+    ]
   }
 ]
