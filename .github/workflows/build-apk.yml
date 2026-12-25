@@ -1,4 +1,4 @@
-name: BurraTV v12.2 — Auto-Release APK (Voix Naturelle Hybride HD/Cloud · Traduction Directe Turbo VAD + Flash-Lite)
+name: BurraTV v13.0 — Édition Ultime (Piper/Kokoro + Whisper/Zipformer Hors Ligne · OSD Mobile Tactile · PiP & Cast · Sous-titres CC · PCM TV)
 
 on:
   schedule:
@@ -75,7 +75,7 @@ jobs:
           git config user.email "bot@burratv.local"
           git add docs/ core/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update BurraTV v12.2 catalog & M3U"
+            git commit -m "chore: update BurraTV v13.0 catalog & M3U"
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
@@ -83,7 +83,7 @@ jobs:
           fi
 
   build-apk:
-    name: 2. Build APK Universel v12.2 & Auto-Release (gh release create)
+    name: 2. Build APK Universel v13.0 (Sherpa-ONNX Piper/Kokoro/ASR intégré) & Auto-Release
     needs: [update-catalog]
     if: |
       always() &&
@@ -123,9 +123,54 @@ jobs:
             exit 1
           fi
           AUTO_VER=$(grep -oE 'BURRA_VERSION_NAME.*"[0-9]+\.[0-9]+\.[0-9]+"' _build/android/app/build.gradle.kts | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 || true)
-          FINAL_VER="${INPUT_VER:-${AUTO_VER:-12.2.0}}"
+          FINAL_VER="${INPUT_VER:-${AUTO_VER:-13.0.0}}"
           echo "RESOLVED_VER=${FINAL_VER}" >> "$GITHUB_ENV"
           echo "Version APK détectée : ${FINAL_VER}"
+
+      - name: Télécharger le moteur natif Sherpa-ONNX AAR (Piper + Kokoro + Whisper + Zipformer)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p _build/android/app/libs
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from pathlib import Path
+
+          headers = {"User-Agent": "BurraTV-Builder/13.0"}
+          tok = os.environ.get("GH_TOKEN", "")
+          if tok:
+              headers["Authorization"] = f"Bearer {tok}"
+
+          aar_url = None
+          try:
+              req = urllib.request.Request("https://api.github.com/repos/k2-fsa/sherpa-onnx/releases?per_page=10", headers=headers)
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  releases = json.loads(r.read().decode("utf-8"))
+              for rel in releases:
+                  assets = rel.get("assets", [])
+                  exact = [a for a in assets if re.match(r"^sherpa-onnx-\d+\.\d+\.\d+\.aar$", a.get("name", ""))]
+                  if exact:
+                      aar_url = exact[0]["browser_download_url"]
+                      break
+                  any_aar = [a for a in assets if a.get("name", "").endswith(".aar") and "16k" not in a.get("name", "").lower()]
+                  if any_aar:
+                      aar_url = any_aar[0]["browser_download_url"]
+                      break
+          except Exception as e:
+              print("API GitHub sherpa-onnx indisponible, fallback URL directe :", e)
+
+          if not aar_url:
+              aar_url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.14/sherpa-onnx-1.12.14.aar"
+
+          print("Téléchargement Sherpa-ONNX AAR :", aar_url)
+          dest = Path("_build/android/app/libs/sherpa-onnx.aar")
+          req_dl = urllib.request.Request(aar_url, headers={"User-Agent": "BurraTV-Builder/13.0"})
+          with urllib.request.urlopen(req_dl, timeout=90) as resp, open(dest, "wb") as out:
+              out.write(resp.read())
+          size_mb = dest.stat().st_size / (1024 * 1024)
+          print(f"Sherpa-ONNX AAR prêt : {dest} ({size_mb:.2f} Mo)")
+          assert dest.stat().st_size > 1_000_000, "AAR trop petit ou corrompu !"
+          PY
 
       - name: Synchroniser le catalogue frais (prioritaires + 150 replays natifs) dans l'APK
         run: |
@@ -211,19 +256,19 @@ jobs:
           FILES=("dist/BurraTV-latest.apk" "dist/BurraTV-v${VER}-universal.apk")
           if [ -f "docs/burratv.m3u" ]; then FILES+=("docs/burratv.m3u"); elif [ -f "_build/docs/burratv.m3u" ]; then FILES+=("_build/docs/burratv.m3u"); fi
 
-          printf "## 🫏📺 BurraTV v%s — Voix Naturelle Hybride HD/Cloud & Traduction Directe Turbo (3–5× plus rapide)\n\n" "${VER}" > release_notes.md
+          printf "## 🫏📺 BurraTV v%s — Édition Ultime (Piper/Kokoro + Whisper/Zipformer Hors Ligne · Tactile Mobile · PiP & Cast · Sous-titres CC · PCM TV)\n\n" "${VER}" > release_notes.md
           cat <<'EOF' >> release_notes.md
-          - **🗣️ Voix Naturelle Hybride (`LiveVoiceDubber.kt`)** : sélection intelligente de la meilleure voix **Neuronale / WaveNet HD+** de l'appareil + **Voix Cloud Naturelle sans compte** (audio MP3 fluide intégré dans l'app, fonctionne même sur une TV Hisense ou Sony sans pack vocal français !), avec 4 profils dans **Trad IA** (`✨ Auto Naturelle`, `☁️ Cloud Naturelle`, `👩 Femme HD`, `👨 Homme HD`).
-          - **⚡ Traduction Audio IA 3 à 5× plus rapide (`LiveAudioTapProcessor.kt` & `BurraAiEngine.kt`)** :
-            - Détection intelligente de fin de phrase (**Smart VAD** : envoi immédiat dès une micro-pause de 260 ms après 1,45 s de parole) + cadence **⚡ 2s / 3s** + WAV 12 kHz allégé de 25 %.
-            - Cascade directe sur **Gemini 2.5 Flash-Lite / 2.5 Flash** avec **mise en cache du modèle actif** (fini les 4 erreurs 404 répétées à chaque phrase !) et **`thinkingBudget: 0`** pour une réponse directe en ~0,4 s.
-          - **💬 Sous-titres CC ultra-réactifs (`BurraViewModel.kt`)** : micro-debounce 95 ms + annulation des requêtes obsolètes + dédoublonnage pour éviter que les phrases partielles ne se chevauchent à l'oral.
+          - **📱 Lecteur mobile réparé (`BurraApp.kt` & `TripleEnginePlayer.kt`)** : `useController = false` permanent + couche tactile dédiée (1 tap n'importe où réaffiche immédiatement `Trad IA`, `CC`, `PiP`, `Cast`), bouton central **Play/Pause**, **PiP** non tronqué + **Auto-PiP** sur touche Accueil, et **Chromecast** directement activable sur la vidéo (contexte Activity corrigé + Auto-Cast dès sélection de la TV).
+          - **📺 Traduction enfin instantanée sur Sony & Hisense Android TV** : décodage PCM forcé (`AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES`) dans `DefaultAudioSink` pour ne plus contourner `LiveAudioTapProcessor` sur les sorties HDMI Surround.
+          - **💬 Sous-titres CC visibles sur 100 % des chaînes** : sélection forcée par `TrackSelectionOverride` + affichage unifié propre (traduction IA ou sous-titres natifs `CC` dès que le bouton `CC` est actif).
+          - **🗣️ Piper TTS & Kokoro 82M intégrés directement dans BurraTV (`SherpaOfflineEngine.kt`)** : télécharge en 1 clic `🇫🇷 Siwis`, `🇫🇷 Tom`, `✨ Kokoro Multi`, `🇵🇹 Tugão`, `🇪🇸 DaveFX` ou `🇬🇧 Lessac` avec barre de progression — zéro appli externe, zéro quota !
+          - **🎙️ Moteur ASR Hors Ligne intégré (`Whisper Tiny`, `Zipformer EN Sport`, `Whisper Base`)** + mode **`📦 100% Hors ligne (ASR + Piper)`** : traduit même les chaînes sans sous-titres `CC` (comme FIFA+) sans internet et sert de secours automatique anti-429.
           EOF
 
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest 2>/dev/null || true
 
           gh release create latest "${FILES[@]}" \
-            --title "BurraTV v${VER} — Voix Naturelle HD/Cloud · Traduction Directe Turbo" \
+            --title "BurraTV v${VER} — Édition Ultime (Piper/Kokoro · Whisper ASR · PiP & Cast · CC · PCM TV)" \
             --notes-file release_notes.md \
             --latest
