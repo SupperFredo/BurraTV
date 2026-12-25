@@ -143,6 +143,9 @@ def check_hls_status(url: str, timeout: int = 7) -> str:
         elif "netplus.ch" in low_u:
             req_headers["Origin"] = "https://www.netplus.ch"
             req_headers["Referer"] = "https://www.netplus.ch/"
+        elif "interactvty.pro" in low_u or "canalsur" in low_u:
+            req_headers["Origin"] = "https://www.canalsurmas.es"
+            req_headers["Referer"] = "https://www.canalsurmas.es/"
 
         r = requests.get(url, headers=req_headers, timeout=timeout, stream=True, allow_redirects=True)
         code = r.status_code
@@ -888,18 +891,27 @@ def build() -> None:
                 logo_candidates.append(lfb)
         found_epg = p.get("epg_id", "")
 
+        excl_kw = [normalize(ek) for ek in p.get("exclude_keywords", []) if ek]
+        excl_url_pats = [ep.lower() for ep in p.get("exclude_url_patterns", []) if ep]
+        pref_url_pats = [pp.lower() for pp in p.get("prefer_url_patterns", []) if pp]
+
         for kw in p.get("match_keywords", []):
             nkw = normalize(kw)
             for key, item in merged_map.items():
                 item_country, item_nname = key.split(":", 1)
                 if item_country != country and country != "SPORT":
                     continue
+                if excl_kw and any(ek in item_nname for ek in excl_kw):
+                    continue
                 if nkw == item_nname or (len(nkw) >= 5 and nkw in item_nname):
-                    live_discovered.extend(item["streams"])
+                    for st_item in item["streams"]:
+                        u_low = (st_item.get("url") or "").lower()
+                        if excl_url_pats and any(ep in u_low for ep in excl_url_pats):
+                            continue
+                        live_discovered.append(st_item)
                     if not found_epg and item["epg_id"]:
                         found_epg = item["epg_id"]
                     if item.get("logo"):
-                        # Conserver le logo officiel prioritaire en #1 (ne jamais l'écraser par une chaîne secondaire ex: Noticias !)
                         logo_candidates.append(item["logo"])
                     if nkw == item_nname and item_country == country:
                         consumed_keys.add(key)
@@ -931,33 +943,66 @@ def build() -> None:
             yt_info, yt_streams, resolved_web_player = enrich_beira_baixa_channel(p, yt_info, yt_streams)
 
         hls_candidates = dedupe_streams(
-            [s for s in (live_discovered + fallback_streams) if s["format"] in ("hls", "dash") and not is_known_dead_url(s["url"])]
+            [
+                s for s in (live_discovered + fallback_streams)
+                if s["format"] in ("hls", "dash")
+                and not is_known_dead_url(s["url"])
+                and not (excl_url_pats and any(ep in (s["url"] or "").lower() for ep in excl_url_pats))
+            ]
         )
         yt_discovered = [s for s in live_discovered if s["format"] == "youtube"]
         all_yt = dedupe_streams(yt_streams + yt_discovered)
 
-        fallback_url_set = set(p.get("fallback_hls", []))
         verified_hls, maybe_geo_hls = [], []
         if hls_candidates:
+            status_by_url: Dict[str, str] = {}
             with ThreadPoolExecutor(max_workers=6) as pool:
-                futures = {pool.submit(check_hls_status, s["url"]): s for s in hls_candidates}
+                futures = {pool.submit(check_hls_status, s["url"]): s["url"] for s in hls_candidates}
                 for fut in as_completed(futures):
-                    s = futures[fut]
-                    st = fut.result()
-                    if st == "ALIVE":
-                        s["verified"] = True
-                        verified_hls.append(s)
-                    elif st == "MAYBE_GEO" or (st == "TIMEOUT" and s["url"] in fallback_url_set):
-                        # Conserver les fallback_hls officiels en cas de timeout depuis le runner US (ex: Aragón TV / RTP / Netplus) !
-                        s["verified"] = False
-                        maybe_geo_hls.append(s)
+                    u_checked = futures[fut]
+                    try:
+                        status_by_url[u_checked] = fut.result()
+                    except Exception:
+                        status_by_url[u_checked] = "TIMEOUT"
 
-        if verified_hls:
-            ordered_streams = verified_hls + all_yt + maybe_geo_hls
+            for s in hls_candidates:
+                st = status_by_url.get(s["url"], "TIMEOUT")
+                if st == "ALIVE":
+                    s["verified"] = True
+                    verified_hls.append(s)
+                elif st in ("MAYBE_GEO", "TIMEOUT"):
+                    # Pour les chaînes prioritaires : ne JAMAIS perdre un flux européen (ex: interactvty.pro / aranova / rtp)
+                    # simplement parce que le runner US GitHub a eu un timeout ou HTTP 403 !
+                    s["verified"] = False
+                    maybe_geo_hls.append(s)
+
+            def _prio_stream_key(st_obj: Dict[str, Any]) -> Tuple[int, int, int]:
+                u_l = (st_obj.get("url") or "").lower()
+                src_l = (st_obj.get("source") or "").lower()
+                pref_rank = 0
+                if pref_url_pats:
+                    pref_rank = next((idx for idx, pat in enumerate(pref_url_pats) if pat in u_l), len(pref_url_pats))
+                src_rank = 0 if ("tdt" in src_l or "m3upt" in src_l or "free-tv" in src_l or "official" in src_l) else (1 if "fallback" in src_l else 2)
+                alive_rank = 0 if st_obj.get("verified") else 1
+                return (pref_rank, alive_rank, src_rank)
+
+            verified_hls.sort(key=_prio_stream_key)
+            maybe_geo_hls.sort(key=_prio_stream_key)
+
+        all_hls_ordered = sorted(
+            verified_hls + maybe_geo_hls,
+            key=lambda st_obj: (
+                next((idx for idx, pat in enumerate(pref_url_pats) if pat in (st_obj.get("url") or "").lower()), len(pref_url_pats)) if pref_url_pats else 0,
+                0 if st_obj.get("verified") else 1,
+                0 if any(k in (st_obj.get("source") or "").lower() for k in ("tdt", "m3upt", "free-tv", "official")) else 1,
+            ),
+        )
+        if all_hls_ordered:
+            ordered_streams = all_hls_ordered + all_yt
         else:
             live_yt = [s for s in all_yt if s.get("verified")]
             other_yt = [s for s in all_yt if not s.get("verified")]
-            ordered_streams = live_yt + maybe_geo_hls + other_yt
+            ordered_streams = live_yt + other_yt
 
         final_channels.append({
             "id": p["id"],

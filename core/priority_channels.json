@@ -77,7 +77,8 @@
       "canal sur andalucía",
       "andalucia tv",
       "andalucía tv",
-      "canal sur 1"
+      "canal sur 1",
+      "canal sur tv"
     ],
     "fallback_hls": [
       "https://canalsur-live.flumotion.com/canalsur/live/playlist.m3u8"
@@ -92,7 +93,30 @@
     "replay_url": "https://www.canalsurmas.es/",
     "works_in_france": true,
     "logo_fallbacks": [],
-    "lock_logo": true
+    "lock_logo": true,
+    "exclude_keywords": [
+      "canal sur 2",
+      "sur 2",
+      "accesible",
+      "subtitul",
+      "signos",
+      "noticias",
+      "radio",
+      "flamenco",
+      "mas",
+      "más"
+    ],
+    "exclude_url_patterns": [
+      "cdnlive.codev8.net/rtvalive/",
+      "channel22",
+      "canalsur2",
+      "cs2"
+    ],
+    "prefer_url_patterns": [
+      "interactvty.pro",
+      "canalsur-live",
+      "flumotion"
+    ]
   },
   {
     "id": "tve_24h",
