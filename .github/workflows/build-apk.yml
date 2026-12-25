@@ -1,8 +1,8 @@
-name: BurraTV v11.2 — Auto-Release APK (Audit 57 Chaînes · Fix Telemadrid INT / RTP / Extremadura / TVG / CNEWS / L'Équipe · Scan A-Z)
+name: BurraTV v12.2 — Auto-Release APK (Voix Naturelle Hybride HD/Cloud · Traduction Directe Turbo VAD + Flash-Lite)
 
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -14,9 +14,9 @@ on:
           - apk_only
           - catalog_only
       version_name:
-        description: "Numéro de version APK (ex: 11.2.0)"
+        description: "Numéro de version APK (vide = auto depuis latest.zip)"
         required: false
-        default: "11.2.0"
+        default: ""
   push:
     branches: [main, master]
     paths:
@@ -36,7 +36,7 @@ permissions:
 
 jobs:
   update-catalog:
-    name: 1. Auto-Update Chaînes (Scan Complet A-Z · Vérif 3-États ALIVE/GEO/DEAD · 57 Prioritaires) & M3U
+    name: 1. Auto-Update Chaînes (Toutes les 6h · Scrapers Officiels RTP/Aragón/Telemadrid · Zéro Canal Sur 2) & M3U
     if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'apk_only'
     runs-on: ubuntu-latest
     steps:
@@ -75,7 +75,7 @@ jobs:
           git config user.email "bot@burratv.local"
           git add docs/ core/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update BurraTV v11.2 catalog (full A-Z scan, Telemadrid/RTP/TVG/CNEWS/L'Equipe fixes) & M3U"
+            git commit -m "chore: update BurraTV v12.2 catalog & M3U"
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
@@ -83,7 +83,7 @@ jobs:
           fi
 
   build-apk:
-    name: 2. Build APK Universel v11.2 & Auto-Release (gh release create)
+    name: 2. Build APK Universel v12.2 & Auto-Release (gh release create)
     needs: [update-catalog]
     if: |
       always() &&
@@ -109,7 +109,9 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Décompresser latest.zip dans _build/
+      - name: Décompresser latest.zip dans _build/ & détecter la version exacte
+        env:
+          INPUT_VER: ${{ github.event.inputs.version_name }}
         run: |
           rm -rf _build && mkdir -p _build
           if [ -f "latest.zip" ]; then
@@ -120,6 +122,10 @@ jobs:
             echo "ERREUR : latest.zip introuvable !"
             exit 1
           fi
+          AUTO_VER=$(grep -oE 'BURRA_VERSION_NAME.*"[0-9]+\.[0-9]+\.[0-9]+"' _build/android/app/build.gradle.kts | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 || true)
+          FINAL_VER="${INPUT_VER:-${AUTO_VER:-12.2.0}}"
+          echo "RESOLVED_VER=${FINAL_VER}" >> "$GITHUB_ENV"
+          echo "Version APK détectée : ${FINAL_VER}"
 
       - name: Synchroniser le catalogue frais (prioritaires + 150 replays natifs) dans l'APK
         run: |
@@ -172,13 +178,13 @@ jobs:
             exit 1
           fi
 
-      - name: Compiler l'APK Universel BurraTV v11.2
+      - name: Compiler l'APK Universel BurraTV
         working-directory: _build/android
         env:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
           BRANCH: ${{ github.ref_name }}
-          VER: ${{ github.event.inputs.version_name || '11.2.0' }}
+          VER: ${{ env.RESOLVED_VER }}
         run: |
           PAGES_URL="https://${OWNER}.github.io/${REPO}/data/burratv_catalog.json"
           RAW_URL="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/docs/data/burratv_catalog.json"
@@ -196,7 +202,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
-          VER: ${{ github.event.inputs.version_name || '11.2.0' }}
+          VER: ${{ env.RESOLVED_VER }}
         run: |
           mkdir -p dist
           cp _build/android/app/build/outputs/apk/debug/app-debug.apk "dist/BurraTV-latest.apk"
@@ -205,21 +211,19 @@ jobs:
           FILES=("dist/BurraTV-latest.apk" "dist/BurraTV-v${VER}-universal.apk")
           if [ -f "docs/burratv.m3u" ]; then FILES+=("docs/burratv.m3u"); elif [ -f "_build/docs/burratv.m3u" ]; then FILES+=("_build/docs/burratv.m3u"); fi
 
-          printf "## 🫏📺 BurraTV v%s — Audit Complet des 57 Chaînes & Scan A-Z (Fix Telemadrid INT, RTP, Extremadura, TVG, CNEWS, L'Équipe)\n\n" "${VER}" > release_notes.md
+          printf "## 🫏📺 BurraTV v%s — Voix Naturelle Hybride HD/Cloud & Traduction Directe Turbo (3–5× plus rapide)\n\n" "${VER}" > release_notes.md
           cat <<'EOF' >> release_notes.md
-          - **🔍 Fin de la coupure alphabétique dans `build_catalog.py`** : toutes les sources (`TDTChannels`, `IPTV-org`, `Free-TV`, `M3UPT`, `Schumijo FR`) sont désormais scannées de **A à Z** avant d'associer les 57 chaînes prioritaires (débloque Telemadrid, TV3, TVG, RTP, SIC, TVI, Teledeporte, Real Madrid TV, Red Bull TV, Sport en France…), puis les chaînes secondaires sont plafonnées à 45 par pays pour garder l'app rapide sur TV.
-          - **🧹 Vérificateur 3 états (`ALIVE` / `MAYBE_GEO` / `DEAD`)** : élimine automatiquement les flux morts (`404`, `DNS`, `SAMPLE-AES`, anciens `footprint.net`) tout en conservant les flux géo-protégés (`403`).
-          - **📺 Correctifs chaînes majeures** :
-            - **Telemadrid INT** : ancien lien `footprint.net` supprimé, page internationale `emision-en-directo-telemadrid-int/` + Brightcove DRM-Safe.
-            - **RTP 1 / 2 / 3 / INT** : User-Agent **Firefox** + `Origin`/`Referer` officiels + URLs `simulcast` de secours.
-            - **Extremadura TV**, **TV Galicia Europa**, **CNEWS** (HLS 1080p), **La chaîne L'Équipe** (HLS direct), **Gol Play** (séparé de Teledeporte) & **SIC UEL** (`opto.sic.pt/stream-fullscreen`).
-          - **🎮 Toutes les nouveautés v11.1 incluses** : Télécommande Android TV 100 %, Touches Couleurs (🔴🟢🟡🔵), Retour exact à la position, Mode Simple (Maman), Auto-Update GitHub direct & YouTube Sans Pub.
+          - **🗣️ Voix Naturelle Hybride (`LiveVoiceDubber.kt`)** : sélection intelligente de la meilleure voix **Neuronale / WaveNet HD+** de l'appareil + **Voix Cloud Naturelle sans compte** (audio MP3 fluide intégré dans l'app, fonctionne même sur une TV Hisense ou Sony sans pack vocal français !), avec 4 profils dans **Trad IA** (`✨ Auto Naturelle`, `☁️ Cloud Naturelle`, `👩 Femme HD`, `👨 Homme HD`).
+          - **⚡ Traduction Audio IA 3 à 5× plus rapide (`LiveAudioTapProcessor.kt` & `BurraAiEngine.kt`)** :
+            - Détection intelligente de fin de phrase (**Smart VAD** : envoi immédiat dès une micro-pause de 260 ms après 1,45 s de parole) + cadence **⚡ 2s / 3s** + WAV 12 kHz allégé de 25 %.
+            - Cascade directe sur **Gemini 2.5 Flash-Lite / 2.5 Flash** avec **mise en cache du modèle actif** (fini les 4 erreurs 404 répétées à chaque phrase !) et **`thinkingBudget: 0`** pour une réponse directe en ~0,4 s.
+          - **💬 Sous-titres CC ultra-réactifs (`BurraViewModel.kt`)** : micro-debounce 95 ms + annulation des requêtes obsolètes + dédoublonnage pour éviter que les phrases partielles ne se chevauchent à l'oral.
           EOF
 
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
           git push origin :refs/tags/latest 2>/dev/null || true
 
           gh release create latest "${FILES[@]}" \
-            --title "BurraTV v${VER} — Audit 57 Chaînes & Scan A-Z (Telemadrid, RTP, TVG, CNEWS, L'Équipe)" \
+            --title "BurraTV v${VER} — Voix Naturelle HD/Cloud · Traduction Directe Turbo" \
             --notes-file release_notes.md \
             --latest
