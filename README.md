@@ -1,6 +1,6 @@
-# 🫏📺 BurraTV v11.1 — Suite TV Ultime (Auto-Update GitHub · Mode Simple Maman · Télécommande Android TV 100 % · Touches Couleurs · YouTube Sans Pub · Tesla 15")
+# 🫏📺 BurraTV v12.3 — Suite TV Ultime (Interprète Gemini Live Simultané · Voix Humaine Gemini Studio TTS · Résolveur Live · Style BurraMusic · Tesla 15")
 
-**BurraTV v11.1** est une suite TV sombre & rouge ultra-épurée pour **Android TV (Sony Bravia KD-70XF8305, Hisense, Google TV)**, **Smartphone Android (Chromecast & PiP)**, **Web PWA**, **Playlist M3U8** et **Écran 15" Tesla**.
+**BurraTV v12.3** embarque une **triple architecture de doublage vocal humain en temps réel** (Interprète simultané Gemini Live WebSocket, Voix Humaine Gemini Studio TTS et mode fluide sans compte) sur **Android TV (Sony Bravia, Hisense, Mi Box, Google TV)**, **Smartphone Android (Chromecast & PiP)**, **Web PWA**, **Playlist M3U8** et **Écran 15" Tesla**.
 
 ---
 
@@ -19,88 +19,50 @@
 
 ## 📑 Table des matières
 
-1. [Nouveautés majeures de la v11.1](#1-nouveautés-majeures-de-la-v111)
-2. [Raccourcis complets & Touches Couleurs de la télécommande TV (🔴 🟢 🟡 🔵)](#2-raccourcis-complets--touches-couleurs-de-la-télécommande-tv----)
-3. [Mode Simple (Maman) & Favoris persistants tout en haut](#3-mode-simple-maman--favoris-persistants-tout-en-haut)
-4. [Auto-Update GitHub direct dans Android & Android TV](#4-auto-update-github-direct-dans-android--android-tv)
-5. [Catalogue trié strictement (ES · PT · FR · ⚽ Sport) & Nouvelles chaînes](#5-catalogue-trié-strictement-es--pt--fr---sport--nouvelles-chaînes)
-6. [YouTube TV / Mobile Sans Pub & SponsorBlock](#6-youtube-tv--mobile-sans-pub--sponsorblock)
-7. [Traduction Audio & Vocale IA (Gemini 3.8) + 24 Comptes Diffuseurs](#7-traduction-audio--vocale-ia-gemini-38--24-comptes-diffuseurs)
-8. [Auto-VPN 4-en-1 (FastestVPN, WireGuard, VPN Gate & Proxy vérifié HTTPS)](#8-auto-vpn-4-en-1-fastestvpn-wireguard-vpn-gate--proxy-vérifié-https)
-9. [Déploiement sur GitHub & Installation](#9-déploiement-sur-github--installation)
+1. [Nouveautés v12.3 — Triple Moteur de Voix Humaine & Interprète Simultané](#1-nouveautés-v123--triple-moteur-de-voix-humaine--interprète-simultané)
+2. [Raccourcis complets & Touches Couleurs télécommande TV](#2-raccourcis-complets--touches-couleurs-télécommande-tv)
+3. [Résolveur Direct Temps Réel, Micro TV Natif & Anti-Cache](#3-résolveur-direct-temps-réel-micro-tv-natif--anti-cache)
+4. [Déploiement sur GitHub & Mise à jour](#4-déploiement-sur-github--mise-à-jour)
 
 ---
 
-## 1. Nouveautés majeures de la v11.1
+## 1. Nouveautés v12.3 — Triple Moteur de Voix Humaine & Interprète Simultané
 
-* **🎮 Navigation télécommande Android TV débloquée dans le lecteur :** quand la barre OSD s'affiche, les flèches **▲ ▼ ◀ ▶** et **OK** parcourent désormais **tous** les boutons du haut (`←`, `🎙️`, `✏️`, `❤️`, `🛡️ VPN`) et du bas (`🤖 Trad ⚙`, `🤖 IA`, `2 Flux`, `CC`, `Format`, `⏱️`, `🎬 Replay`, `📌`, `HLS #1/#2`, `Web`).
-* **📍 Retour exact à ta position :** quitter une chaîne conserve exactement la position de défilement de ta grille (`Direct`, `Mode Simple`, `Guide`, `Replay`) et remet automatiquement le focus TV sur la chaîne que tu viens de quitter.
-* **🎨 Touches de couleur 🔴 🟢 🟡 🔵 actives partout** sur les télécommandes Sony, Hisense, Philips et Android TV.
-* **🎙️ Micro en haut à droite réparé sur Android TV :** ajout des `<queries>` de reconnaissance vocale + `RECORD_AUDIO` + bascule automatique vers la **Recherche TV intégrée** si la TV n'expose pas d'intent vocal système.
-* **🫏 Logo & en-tête ultra-épurés :** icône écran d'accueil, bannière TV et en-tête affichent uniquement l'âne moderne (aucun texte parasite dessous) et la ligne doublon Extremadura/Galicia/Andalucía en haut a été supprimée.
-* **⚡ Démarrage instantané & stabilité TV :** chargement local en moins de 150 ms, tâches EPG / Replays / Update échelonnées, listes mémoïsées et cache images Coil plafonné à 15 % RAM.
+* **🔴 Niveau 3 — Interprète Simultané Gemini Live (`GeminiLiveInterpreter.kt`) :**
+  * Nouveau mode **`🔴 Live Simultané`** dans **Trad IA** : diffuse l'audio ExoPlayer en continu (trames 16 kHz / 250 ms) vers le WebSocket Gemini Live (découverte automatique du meilleur modèle `bidiGenerateContent` disponible sur ta clé) et joue directement la voix humaine 24 kHz en streaming continu avec sous-titres synchronisés.
+  * Bascule automatique et silencieuse sur **Audio IA + Gemini Studio TTS** si le quota Live atteint sa limite.
+* **🎙️ Niveau 2 — Voix Humaine Gemini Studio TTS (`LiveVoiceDubber.kt`) :**
+  * Nouveau profil **`🎙️ Gemini Studio`** (et utilisé automatiquement en **`✨ Auto Naturelle`** dès que ta clé API Gemini est renseignée) avec **5 voix humaines au choix** (`Kore`, `Puck`, `Aoede`, `Fenrir`, `Charon`) rendues en PCM 24 kHz natif.
+* **🌊 Niveau 1 — Fluidité sans coupure & Mémoire de contexte (également actif sans compte) :**
+  * **File d'enchaînement souple à 1 phrase :** laisse finir la phrase en cours au lieu de couper en plein mot.
+  * **Mémoire de contexte glissante (2 phrases) :** liaisons naturelles et pronoms cohérents entre blocs de 2–3 s, vitesse naturelle **`1.05x`** et secours automatique Cloud Gratuit / Android Neural HD.
 
 ---
 
-## 2. Raccourcis complets & Touches Couleurs de la télécommande TV (🔴 🟢 🟡 🔵)
+## 2. Raccourcis complets & Touches Couleurs télécommande TV
 
 | Touche télécommande TV | Accueil / Grille | Lecteur Direct (OSD masqué) | Lecteur Direct (OSD affiché) |
 | :--- | :--- | :--- | :--- |
-| **🔴 ROUGE** | **⭐ Basculer sur Favoris / Tout** | **❤️ Ajouter / Retirer Favori** | **❤️ Ajouter / Retirer Favori** |
-| **🟢 VERTE** | **🛡️ Sélecteur VPN rapide** | **🤖 Ouvrir Traduction IA** | **🤖 Ouvrir Traduction IA** |
-| **🟡 JAUNE** | **👵 Mode Simple (Maman) ↔ Complet** | **🔄 Changer de source** (`HLS/YT/Web`) | **🔄 Changer de source** |
-| **🔵 BLEUE** | **▶️ Ouvrir YouTube TV Sans Pub** | **🤖 Ouvrir Assistant IA Gemini** | **🤖 Ouvrir Assistant IA Gemini** |
-| **▲ / ▼** | Naviguer dans la grille | Chaîne suiv. / préc. | Naviguer haut / bas entre barres |
-| **◀ / ▶** | Naviguer dans la grille | Afficher OSD + focus boutons | Naviguer sur **tous** les boutons |
+| **ROUGE** | Favoris / Tout | Ajouter / Retirer Favori | Ajouter / Retirer Favori |
+| **VERTE** | Sélecteur VPN rapide | Ouvrir Trad IA | Ouvrir Trad IA |
+| **JAUNE** | Mode Simple (Maman) ↔ Complet | Changer de source | Changer de source |
+| **BLEUE** | Ouvrir YouTube TV Sans Pub | Ouvrir Assistant IA | Ouvrir Assistant IA |
+| **▲ / ▼** | Naviguer grille | Chaîne suiv. / préc. | Naviguer haut / bas |
+| **◀ / ▶** | Naviguer grille | Afficher OSD + focus | Naviguer sur **tous** les boutons |
 | **CH+ / CH-** | — | Chaîne suiv. / préc. | Chaîne suiv. / préc. |
-| **OK / Centre** | Ouvrir chaîne | Afficher OSD + focus boutons | Valider le bouton sélectionné |
+| **OK / Centre** | Ouvrir chaîne | Afficher OSD + focus | Valider le bouton sélectionné |
 | **MENU** | — | Afficher OSD | Masquer / Afficher OSD |
-| **Chiffres `0`–`9`** | Zapping direct par numéro | Zapping direct par numéro | Zapping direct par numéro |
 | **BACK (Retour)** | Retour / Fermer | Quitter vers la même chaîne | Quitter vers la même chaîne |
 
 ---
 
-## 3. Mode Simple (Maman) & Favoris persistants tout en haut
+## 3. Résolveur Direct Temps Réel, Micro TV Natif & Anti-Cache
 
-* **Activer le Mode Simple (Maman) :** touche **🟡 JAUNE** sur l'accueil, ou **`⚙️ Réglages → 👵 Mode Simple (Maman)`**. Affiche de grandes cartes lisibles avec de gros logos, les favoris en tête, 6 filtres simples et un lecteur épuré (`⏮ Préc.`, `⏭ Suiv.`, `❤️ Favori`, `🔄 Source`, `✖ Retour`).
-* **Favoris persistants :** sauvegardés de façon synchrone (`commit()`) + fusion intelligente local ↔ GitHub (les favoris ajoutés localement ne sont plus jamais écrasés au redémarrage) et **toujours affichés en haut de la liste**.
-
----
-
-## 4. Auto-Update GitHub direct dans Android & Android TV
-
-* **Vérification automatique** à chaque lancement (6,5 s après ouverture, sans ralentir la TV) sur les Releases de **`SupperFredo/BurraTV`**.
-* Si une nouvelle version existe, un badge rouge **`⬇️ vX.Y`** apparaît à côté du logo âne (et un bouton dédié dans **`⚙️ Réglages`**) : téléchargement direct dans l'appli avec barre de progression et lancement automatique de l'installateur Android (pense juste à autoriser une fois *Installer des applications inconnues* pour BurraTV).
+* **Résolveur côté appareil (`LiveStreamResolver.kt`) :** flux `.m3u8` frais avec ton IP française pour **RTP 1/2/3/INT/Açores/Madeira**, **Aragón TV**, **Telemadrid INT** et **Andalucía TV** (zéro Canal Sur 2 + logo vert `atv` embarqué + garde-fou 9 s).
+* **Micro Android TV natif (`VoiceSearchOverlay.kt`)**, **Mode Simple (Maman)**, **Anti-Cache `?t=`**, **Auto-Update GitHub 1-clic** et mise à jour des flux **toutes les 6 heures**.
 
 ---
 
-## 5. Catalogue trié strictement (ES · PT · FR · ⚽ Sport) & Nouvelles chaînes
+## 4. Déploiement sur GitHub & Mise à jour
 
-* **Tri strict par pays :** fini les chaînes espagnoles qui apparaissaient dans `🇵🇹 PT` (filtre strict sur `M3UPT.m3u`, suppression des radios et flux hors-sujet).
-* **Fusion `Foot` + `NHL` → onglet unique `⚽ Sport` :** regroupe tout le sport avec ajout de **beIN SPORTS France**, **Sport TV Portugal**, **Canal+ Sport & Foot**, **RMC Sport**, **Eurosport France**, **Teledeporte (RTVE)**, **Red Bull TV (FR / International HD)** (fini l'espagnol LATAM), **Aragón TV** en HLS natif (sans page web) et **Beira Baixa TV** dans `🇵🇹 Portugal`.
-
----
-
-## 6. YouTube TV / Mobile Sans Pub & SponsorBlock
-
-* 4ᵉ onglet principal (ou touche **🔵 BLEUE** sur l'accueil TV) : mode **`✨ Auto`** (Mobile sombre tactile + PiP sur smartphone, YouTube TV 1080p/4K VP9 sur Android TV), bloqueur de pubs multi-couches + **SponsorBlock** + connexion compte Google isolée (sans toucher aux cookies TF1+/M6+).
-
----
-
-## 7. Traduction Audio & Vocale IA (Gemini 3.8) + 24 Comptes Diffuseurs
-
-* **Traduction Vocale IA (touche 🟢 VERTE dans le lecteur) :** capture audio numérique sans micro dans ExoPlayer → **Gemini 3.8 Flash** (auto-guérison anti-404) → sous-titres + doublage vocal TTS.
-* **24 Comptes locaux (`🔐 Comptes`) :** TF1+, M6+, france.tv, Canal+, beIN SPORTS FR, Sport TV PT, DAZN, RMC Sport, Eurosport, RTS, RTBF, RTL Play, RTVE, Atresplayer, Mitele, RTP, OPTO/SIC, TVI Player…
-
----
-
-## 8. Auto-VPN 4-en-1 (FastestVPN, WireGuard, VPN Gate & Proxy vérifié HTTPS)
-
-* Sélecteur **`🛡️ VPN`** en haut de chaque chaîne (ou touche **🟢 VERTE** sur l'accueil) : WireGuard natif, OpenVPN FastestVPN / VPN Gate, Proxy SOCKS5 FastestVPN et Proxys gratuits désormais vérifiés en **HTTPS réel** avant activation.
-
----
-
-## 9. Déploiement sur GitHub & Installation
-
-1. Sur **`https://github.com/SupperFredo/BurraTV`** (dépôt **Public**) : remplace **`latest.zip`**, **`README.md`** et **`.github/workflows/build-apk.yml`** (conserve **`debug_keystore.zip`**).
-2. Laisse les 2 jobs GitHub Actions passer au vert (~3-4 min) : les versions suivantes pourront ensuite se mettre à jour **en 1 clic depuis l'app BurraTV**.
+Remplace **`latest.zip`**, **`README.md`** et **`.github/workflows/build-apk.yml`** sur **`https://github.com/SupperFredo/BurraTV`** (conserve **`debug_keystore.zip`**), puis mets à jour en 1 clic via **Réglages → Vérifier mise à jour GitHub**.
