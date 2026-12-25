@@ -11,8 +11,10 @@ Agrège et vérifie :
   - 📅 EPG multi-pays auto-actualisé (ES, PT, FR)
 """
 
+import base64
 import json
 import re
+from urllib.parse import unquote
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -811,6 +813,73 @@ def enrich_beira_baixa_channel(p: Dict[str, Any], yt_info: Optional[Dict[str, An
                 pass
     return yt_info, yt_streams, web_url
 
+
+def _extract_m3u8_urls(html: str) -> List[str]:
+    norm = html.replace("\\/", "/").replace("&amp;", "&")
+    found = re.findall(r'https?://[^\s"\'<>\\]+\.m3u8(?:\?[^\s"\'<>\\]*)?', norm, flags=re.IGNORECASE)
+    out = []
+    for u in found:
+        u = u.rstrip(",;)]")
+        if u not in out and not is_known_dead_url(u):
+            out.append(u)
+    return out
+
+
+def fetch_official_page_hls(channel_id: str) -> List[Dict[str, Any]]:
+    """Extrait les flux .m3u8 frais depuis les pages officielles RTP Play, CARTV Aragón et Telemadrid INT."""
+    rtp_map = {
+        "rtp_1": "rtp1",
+        "rtp_2": "rtp2",
+        "rtp_3": "rtp3",
+        "rtp_internacional": "rtpinternacional",
+        "rtp_acores": "rtpacores",
+        "rtp_madeira": "rtpmadeira",
+    }
+    urls: List[str] = []
+    try:
+        if channel_id in rtp_map:
+            slug = rtp_map[channel_id]
+            r = requests.get(f"https://www.rtp.pt/play/direto/{slug}", headers=HEADERS, timeout=10)
+            if r.status_code == 200:
+                html = r.text
+                urls.extend(_extract_m3u8_urls(html))
+                # Obfuscation atob(["...","..."].join(""))
+                for m in re.finditer(r'atob\s*\(\s*\[([^\]]+)\]\s*\.join\s*\(\s*["\']{2}\s*\)\s*\)', html):
+                    joined = "".join(re.findall(r'["\']([^"\']+)["\']', m.group(1)))
+                    try:
+                        dec = unquote(base64.b64decode(joined).decode("utf-8", errors="ignore")).strip()
+                        if dec.startswith("http") and ".m3u8" in dec.lower():
+                            urls.append(dec)
+                    except Exception:
+                        pass
+                for m in re.finditer(r'atob\s*\(\s*["\']([A-Za-z0-9+/=%_-]{24,})["\']\s*\)', html):
+                    try:
+                        dec = unquote(base64.b64decode(m.group(1)).decode("utf-8", errors="ignore")).strip()
+                        if dec.startswith("http") and ".m3u8" in dec.lower():
+                            urls.append(dec)
+                    except Exception:
+                        pass
+        elif channel_id == "aragon_tv_int":
+            for page in ("https://www.cartv.es/aragonnoticias/directo", "https://www.aragontelevision.es/directo"):
+                r = requests.get(page, headers=HEADERS, timeout=10)
+                if r.status_code == 200:
+                    urls.extend([u for u in _extract_m3u8_urls(r.text) if "netplus.ch" not in u.lower()])
+                    if urls:
+                        break
+        elif channel_id == "telemadrid_int":
+            r = requests.get("https://www.telemadrid.es/emision-en-directo-telemadrid-int/", headers=HEADERS, timeout=10)
+            if r.status_code == 200:
+                urls.extend(_extract_m3u8_urls(r.text))
+    except Exception:
+        pass
+    seen = set()
+    res = []
+    for u in urls:
+        if u not in seen:
+            seen.add(u)
+            res.append({"url": u, "format": "hls", "source": "Official-Page"})
+    return res
+
 def build() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     priorities = json.loads(PRIORITY_FILE.read_text(encoding="utf-8"))
@@ -942,9 +1011,10 @@ def build() -> None:
         if p["id"] == "beira_baixa_tv":
             yt_info, yt_streams, resolved_web_player = enrich_beira_baixa_channel(p, yt_info, yt_streams)
 
+        official_scraped = fetch_official_page_hls(p["id"])
         hls_candidates = dedupe_streams(
             [
-                s for s in (live_discovered + fallback_streams)
+                s for s in (official_scraped + live_discovered + fallback_streams)
                 if s["format"] in ("hls", "dash")
                 and not is_known_dead_url(s["url"])
                 and not (excl_url_pats and any(ep in (s["url"] or "").lower() for ep in excl_url_pats))
@@ -970,9 +1040,7 @@ def build() -> None:
                 if st == "ALIVE":
                     s["verified"] = True
                     verified_hls.append(s)
-                elif st in ("MAYBE_GEO", "TIMEOUT"):
-                    # Pour les chaînes prioritaires : ne JAMAIS perdre un flux européen (ex: interactvty.pro / aranova / rtp)
-                    # simplement parce que le runner US GitHub a eu un timeout ou HTTP 403 !
+                elif st in ("MAYBE_GEO", "TIMEOUT") and not p.get("strict_alive_hls_only"):
                     s["verified"] = False
                     maybe_geo_hls.append(s)
 
@@ -1074,7 +1142,7 @@ def build() -> None:
                 # DEAD / TIMEOUT : supprimé automatiquement pour ne garder que des flux fiables !
 
         ordered_extra_streams = alive_s + yt_s + maybe_geo_s
-        if not ordered_extra_streams and not item.get("web_player"):
+        if not ordered_extra_streams:
             extra_dropped_dead += 1
             continue
 
@@ -1140,7 +1208,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "11.5.0",
+        "version": "12.0.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
