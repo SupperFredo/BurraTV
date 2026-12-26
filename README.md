@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="112" alt="Logo BurraTV" />
 </p>
 
-<h1 align="center">BurraTV v14.0 — Double Édition (Ultime & Light) · iPhone · iPad · Web · Tesla</h1>
+<h1 align="center">BurraTV v14.1 — Double Édition (Ultime & Light) · iPhone · iPad · Web · Tesla</h1>
 
 <p align="center">
   <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · iPhone & iPad (AirPlay + PiP) · Web PWA · Tesla 15" · M3U8</strong><br/>
@@ -47,7 +47,7 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ## Table des matières
 
-1. [Nouveautés majeures de la v14.0](#1-nouveautés-majeures-de-la-v140)
+1. [Nouveautés majeures de la v14.1](#1-nouveautés-majeures-de-la-v141)
 2. [Guide Matchs Sport 7 jours (LDC, Europa League, Foot Européen & NHL)](#2-guide-matchs-sport-7-jours-ldc-europa-league-foot-européen--nhl)
 3. [Créer un raccourci sur iPhone, iPad et Android + Web PiP](#3-créer-un-raccourci-sur-iphone-ipad-et-android--web-pip)
 4. [Télécommande Android TV (Retour 2 temps · P+/P- dans Web · 1×clic instantané)](#4-télécommande-android-tv-retour-2-temps--pp-dans-web--1clic-instantané)
@@ -58,8 +58,9 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ---
 
-## 1. Nouveautés majeures de la v14.0
+## 1. Nouveautés majeures de la v14.1
 
+* **Playlists M3U externes auto-rafraîchies (Réglages) :** colle 1 ou plusieurs URLs `.m3u` / `.m3u8` personnelles — BurraTV les recharge automatiquement au démarrage et à chaque actualisation, puis **fusionne leurs flux en priorité #1 (`HLS #1`)** directement dans les cartes existantes sans créer de doublons (synchronisable aussi sur ta TV via GitHub Sync).
 * **Guide Matchs Sport 7 jours (onglet Guide → `Matchs 7j`) :** récupère automatiquement tous les jours en avance les matchs de **Ligue des Champions, Europa League, Conference League, Ligue 1, Premier League, LaLiga, Serie A, Bundesliga, Liga Portugal et NHL**, avec renvoi en 1 clic vers les chaînes correspondantes (liens directs sans VPN prioritaires) + bouton **Actualiser** manuel.
 * **Interface Nouvelle Génération épurée :** remplacement des flammes et anciens emojis par des icônes vectorielles Material3 (Android/TV) et SVG minimalistes (Web/iOS), alignées avec le nouveau logo sans cercles.
 * **1×clic instantané sur tous les boutons (`Trad IA`, `CC`…) :** suppression des 19 doublons `.focusable() + .clickable()` et libellé stable `Trad IA · ON` — plus jamais besoin d'appuyer longtemps.
