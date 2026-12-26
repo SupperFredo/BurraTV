@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="116" alt="Logo BurraTV" />
 </p>
 
-<h1 align="center">BurraTV v14.5 — Double Édition (Ultime & Light) · Android TV · Mobile · iPhone · iPad · Web · Tesla</h1>
+<h1 align="center">BurraTV v14.7 — Double Édition (Ultime & Light) · Android TV · Mobile · iPhone · iPad · Web · Tesla</h1>
 
 <p align="center">
   <strong>Direct · Guide EPG &amp; Matchs Sport 7j · Replays Hors Ligne · Playlists M3U Auto-Rafraîchies · YouTube Sans Pub · Auto-VPN · Traduction &amp; Doublage IA</strong><br/>
@@ -49,7 +49,7 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ## 📑 Table des matières
 
-1. [Nouveautés majeures de la v14.5](#1-nouveautés-majeures-de-la-v145)
+1. [Nouveautés majeures de la v14.7](#1-nouveautés-majeures-de-la-v147)
 2. [Guide complet de la télécommande Android TV (Codes couleurs · Retour 2 temps · P+/P-)](#2-guide-complet-de-la-télécommande-android-tv-codes-couleurs--retour-2-temps--pp-)
 3. [Commandes tactiles Smartphone, PiP instantané (image 0), Mini-Lecteur & Chromecast](#3-commandes-tactiles-smartphone-pip-instantané-image-0-mini-lecteur--chromecast)
 4. [iPhone, iPad & Web PWA : Raccourci Écran d'accueil, AirPlay & Web PiP](#4-iphone-ipad--web-pwa--raccourci-écran-daccueil-airplay--web-pip)
@@ -65,8 +65,16 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ---
 
-## 1. Nouveautés majeures de la v14.5
+## 1. Nouveautés majeures de la v14.7
 
+* **Mode `Organiser` entièrement refondu & 100 % fonctionnel (Android · Pliable · Android TV · Web/iOS) :**
+  * **Bug critique résolu :** les chaînes favorites ne bloquent plus le réordonnancement (`customOrder` prioritaire + synchro `favorites`) — **`◀`**, **`▶`**, **`#1`** et les flèches TV déplacent désormais **100 % des chaînes** immédiatement.
+  * **Smartphone & Pliable :** badge `#N` en haut à droite + **4 boutons vectoriels pleine largeur** (`◀`, `▶`, `#1`, crayon `Modifier` — fini le texte vertical coupé !) + **déplacement en 2 appuis** (touche une chaîne puis touche la destination).
+  * **Android TV :** 1 seul focus propre par carte (`OK` saisir → flèches `◀ ▶ ▲ ▼` déplacer avec suivi automatique du scroll → `OK` poser · **`🟡 Jaune`** modifier · **`🔴 Rouge`** placer en `#1` · **`Retour`** quitter).
+  * **Web / iPhone / iPad :** bouton **`Organiser`** ajouté dans `ios.html` & `index.html` (réordonner, 2-taps, modifier ou masquer).
+* **Fix définitif cache Web (`docs/sw.js` Network-First) :** purge automatique des anciens caches PWA (`burratv-pwa-v5`) et téléchargement prioritaire de la dernière version en ligne à chaque ouverture sur `ios.html`, `index.html` et `tesla.html`.
+* **Déblocage CORS/HTTP sur Web, iPhone, iPad & Tesla (Proxy HLS Cloudflare Worker) :** script prêt à coller **`cloudflare/cloudflare_hls_proxy.js`** (100 000 req/jour gratuites sur Cloudflare Workers) + bascule automatique dans **Réglages → URL Proxy HLS** pour lire toutes les chaînes bloquées en navigateur.
+* **Traduction IA en direct sur les Web Apps (`ios.html`, `index.html`, `tesla.html`) :** nouveau bouton **`Trad IA`** dans le lecteur Web — capture audio temps réel (`Web Audio API` 16 kHz + détection de silence VAD), rotation **Anti-429** Gemini, mode **Sous-titres seuls (Éco API)** ou **Sous-titres + Voix doublée (Web Speech gratuit)**.
 * **Design Monochrome Gris (`#B4B4C8`) 100 % unifié (Android · TV · Réglages · Web · iPhone/iPad · Tesla 15") :** suppression de **tous** les vieux emojis et icônes colorées dépareillées (y compris le double cadenas `🔒 🔒` du lecteur, les réglages, la recherche vocale, YouTube TV et `tesla.html`) au profit d'icônes vectorielles épurées de nouvelle génération.
 * **Démarrage vidéo instantané sur l'interface Web (`ios.html` & `index.html`) :** lance automatiquement au démarrage la **dernière chaîne regardée** (ou le premier favori / flux HLS direct disponible), avec fond noir OLED propre (fini l'icône d'image cassée) et bouton 1-clic **`Activer le son`** si le navigateur impose le démarrage muet.
 * **Chaîne dédiée `NHL Network` restaurée :** séparée proprement de `DAZN NHL` pour qu'elle ne soit plus jamais absorbée dans le catalogue et directement reliée en #1 dans le guide **Matchs NHL**.
@@ -149,6 +157,14 @@ L'onglet **Guide** propose 4 vues rapides :
 
 ## 6. Playlists M3U Auto-Rafraîchies, Scan Quotidien (4×/jour), Regroupement & Zéro Faux YouTube Live
 
+* **Mode `Organiser` entièrement refondu & 100 % fonctionnel (Android · Pliable · Android TV · Web/iOS) :**
+  * **Bug critique résolu :** les chaînes favorites ne bloquent plus le réordonnancement (`customOrder` prioritaire + synchro `favorites`) — **`◀`**, **`▶`**, **`#1`** et les flèches TV déplacent désormais **100 % des chaînes** immédiatement.
+  * **Smartphone & Pliable :** badge `#N` en haut à droite + **4 boutons vectoriels pleine largeur** (`◀`, `▶`, `#1`, crayon `Modifier` — fini le texte vertical coupé !) + **déplacement en 2 appuis** (touche une chaîne puis touche la destination).
+  * **Android TV :** 1 seul focus propre par carte (`OK` saisir → flèches `◀ ▶ ▲ ▼` déplacer avec suivi automatique du scroll → `OK` poser · **`🟡 Jaune`** modifier · **`🔴 Rouge`** placer en `#1` · **`Retour`** quitter).
+  * **Web / iPhone / iPad :** bouton **`Organiser`** ajouté dans `ios.html` & `index.html` (réordonner, 2-taps, modifier ou masquer).
+* **Fix définitif cache Web (`docs/sw.js` Network-First) :** purge automatique des anciens caches PWA (`burratv-pwa-v5`) et téléchargement prioritaire de la dernière version en ligne à chaque ouverture sur `ios.html`, `index.html` et `tesla.html`.
+* **Déblocage CORS/HTTP sur Web, iPhone, iPad & Tesla (Proxy HLS Cloudflare Worker) :** script prêt à coller **`cloudflare/cloudflare_hls_proxy.js`** (100 000 req/jour gratuites sur Cloudflare Workers) + bascule automatique dans **Réglages → URL Proxy HLS** pour lire toutes les chaînes bloquées en navigateur.
+* **Traduction IA en direct sur les Web Apps (`ios.html`, `index.html`, `tesla.html`) :** nouveau bouton **`Trad IA`** dans le lecteur Web — capture audio temps réel (`Web Audio API` 16 kHz + détection de silence VAD), rotation **Anti-429** Gemini, mode **Sous-titres seuls (Éco API)** ou **Sous-titres + Voix doublée (Web Speech gratuit)**.
 * **Design Monochrome Gris (`#B4B4C8`) 100 % unifié (Android · TV · Réglages · Web · iPhone/iPad · Tesla 15") :** suppression de **tous** les vieux emojis et icônes colorées dépareillées (y compris le double cadenas `🔒 🔒` du lecteur, les réglages, la recherche vocale, YouTube TV et `tesla.html`) au profit d'icônes vectorielles épurées de nouvelle génération.
 * **Démarrage vidéo instantané sur l'interface Web (`ios.html` & `index.html`) :** lance automatiquement au démarrage la **dernière chaîne regardée** (ou le premier favori / flux HLS direct disponible), avec fond noir OLED propre (fini l'icône d'image cassée) et bouton 1-clic **`Activer le son`** si le navigateur impose le démarrage muet.
 * **Chaîne dédiée `NHL Network` restaurée :** séparée proprement de `DAZN NHL` pour qu'elle ne soit plus jamais absorbée dans le catalogue et directement reliée en #1 dans le guide **Matchs NHL**.

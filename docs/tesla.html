@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080C" />
-  <title>BurraTV v14.5 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
+  <title>BurraTV v14.7 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./burra_sync.js"></script>
+  <script src="./burra_web_ai.js"></script>
   <style>
     :root { --bg:#07070A; --panel:#111118; --card:#171722; --hover:#222232; --red:#E50914; --text:#F5F5FA; --muted:#8D8DA3; --icon:#B4B4C8; --border:rgba(255,255,255,0.09); }
     .ico { width:16px; height:16px; stroke:var(--icon); fill:none; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; flex-shrink:0; }
@@ -63,6 +64,8 @@
     .modal input, .modal select { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:10px; border-radius:10px; font-size:0.94rem; }
     .toast { position:fixed; bottom:20px; right:20px; background:var(--red); color:#fff; padding:10px 16px; border-radius:10px; font-weight:800; opacity:0; transition:0.25s; pointer-events:none; z-index:99; }
     .toast.show { opacity:1; }
+    .tesla-ai-sub { position:absolute; left:50%; bottom:48px; transform:translateX(-50%); z-index:25; max-width:86%; background:rgba(7,7,10,0.88); border:1px solid rgba(255,255,255,0.18); color:#fff; font-weight:800; font-size:1rem; padding:7px 16px; border-radius:10px; text-align:center; display:none; pointer-events:none; }
+    .tesla-ai-sub.show { display:block; }
   </style>
 </head>
 <body>
@@ -90,6 +93,7 @@
       <div class="video-wrap" id="videoWrap">
         <button class="float-toggle" id="theaterBtn" style="display:inline-flex;align-items:center;gap:6px;"><svg class="ico" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>Plein écran</button>
         <div class="clock-pill" id="clockPill">--:--</div>
+        <div class="tesla-ai-sub" id="teslaAiSub"></div>
 
         <div class="slot audio-on" id="slotA" onclick="focusSlot(0)">
           <video id="vidA" controls playsinline autoplay poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%2307070A'/%3E%3C/svg%3E"></video>
@@ -108,7 +112,7 @@
 
       <div class="topbar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v14.5 — Tesla 15"</div>
+          <div class="now-title" id="nowTitle">BurraTV v14.7 — Tesla 15"</div>
           <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>
@@ -133,8 +137,10 @@
 
   <div class="modal-bg" id="syncModal">
     <div class="modal">
-      <h3>Sync GitHub (SupperFredo/BurraTV)</h3>
-      <input id="tsToken" type="password" placeholder="Token GitHub PAT (pour envoyer depuis Tesla)" />
+      <h3>Réglages · Sync · Proxy HLS · Trad IA</h3>
+      <input id="tsToken" type="password" placeholder="Token GitHub PAT (pour Sync / Dépôt Privé)" />
+      <input id="tsProxy" type="url" placeholder="URL Proxy HLS Cloudflare (ex: https://burratv-proxy...workers.dev)" />
+      <input id="tsGemini" type="password" placeholder="Clé API Gemini (optionnel — Traduction IA en direct)" />
       <div style="display:flex;gap:8px;">
         <button class="btn red" id="tsSave" style="flex:1;">Enregistrer</button>
         <button class="btn" id="tsPull" style="flex:1;">Synchroniser</button>
@@ -279,7 +285,7 @@
       if (!box) return;
       const logoImg = ch.logo ? `<img class="web-fb-logo" src="${ch.logo}" alt="${ch.short_code || 'TV'}" onerror="this.style.display='none'">` : "";
       const directBtn = ch.web_player
-        ? `<a class="btn red" href="${ch.web_player}" target="_blank" rel="noopener">📺 Ouvrir le Direct Officiel (${ch.short_code || ch.name})</a>`
+        ? `<a class="btn red" href="${ch.web_player}" target="_blank" rel="noopener">Ouvrir le Direct Officiel (${ch.short_code || ch.name})</a>`
         : "";
       const ytBtn = (ch.youtube && ch.youtube.embed_url)
         ? `<button class="btn" id="fbYt_${idx}">▶ YouTube Live</button>` : "";
@@ -302,14 +308,23 @@
       if (rEl && hlsList.length) rEl.onclick = () => playHlsSlot(idx, hlsList[0].url, () => showWebFallbackSlot(idx, ch, reasonText));
     }
 
-    function playHlsSlot(idx, url, onFail) {
+    function playHlsSlot(idx, url, onFail, useProxy = false) {
       stopSlot(idx); vids[idx].style.display = "block";
       vids[idx].muted = dualMode && (idx !== activeSlot);
+      const hasProxy = !!BurraWebEngine.getProxyUrl();
+      const forceProxy = useProxy || (hasProxy && location.protocol === "https:" && url.startsWith("http://")) || (hasProxy && idx === 0 && window._teslaAi && window._teslaAi.active);
+      const finalUrl = forceProxy ? BurraWebEngine.wrapProxy(url) : url;
+      if (forceProxy) vids[idx].crossOrigin = "anonymous"; else vids[idx].removeAttribute("crossorigin");
+
       let failed = false;
       const failOnce = () => {
         if (failed) return;
         failed = true;
         if (hlsTimers[idx]) { clearTimeout(hlsTimers[idx]); hlsTimers[idx] = null; }
+        if (!forceProxy && hasProxy) {
+          playHlsSlot(idx, url, onFail, true);
+          return;
+        }
         if (onFail) onFail();
       };
       hlsTimers[idx] = setTimeout(() => {
@@ -320,11 +335,11 @@
       };
       if (window.Hls && Hls.isSupported()) {
         hlsInst[idx] = new Hls({ lowLatencyMode: true, manifestLoadingTimeOut: 7000, fragLoadingTimeOut: 7000 });
-        hlsInst[idx].loadSource(url); hlsInst[idx].attachMedia(vids[idx]);
+        hlsInst[idx].loadSource(finalUrl); hlsInst[idx].attachMedia(vids[idx]);
         hlsInst[idx].on(Hls.Events.MANIFEST_PARSED, () => vids[idx].play().catch(() => {}));
         hlsInst[idx].on(Hls.Events.ERROR, (e, d) => { if (d.fatal) failOnce(); });
       } else if (vids[idx].canPlayType("application/vnd.apple.mpegurl")) {
-        vids[idx].src = url; vids[idx].onerror = failOnce; vids[idx].play().catch(() => {});
+        vids[idx].src = finalUrl; vids[idx].onerror = failOnce; vids[idx].play().catch(() => {});
       } else failOnce();
     }
 
@@ -337,7 +352,7 @@
       document.getElementById("nowTitle").textContent = dualMode && currentA && currentB
         ? `A: ${currentA.name}  |  B: ${currentB.name}`
         : `#${ch._num} · ${ch.name}`;
-      document.getElementById("nowSub").textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "🇫🇷 FR OK" : "🛡️ VPN " + (ch.required_vpn || ch.country)}`;
+      document.getElementById("nowSub").textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "FR OK" : "VPN " + (ch.required_vpn || ch.country)}`;
 
       const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
       let i = 0;
@@ -368,6 +383,26 @@
       mv.textContent = dualMode ? "2 Flux ON" : "2 Flux";
       mv.onclick = toggleDualMode;
       bar.appendChild(mv);
+      const aiBtn = document.createElement("button");
+      aiBtn.className = "btn" + (window._teslaAi && window._teslaAi.active ? " red" : "");
+      aiBtn.textContent = (window._teslaAi && window._teslaAi.active) ? "Trad IA · ON" : "Trad IA";
+      aiBtn.onclick = () => {
+        if (!window._teslaAi) return;
+        if (window._teslaAi.active) {
+          window._teslaAi.stop(true);
+          showToast("Trad IA coupée");
+        } else {
+          if (!localStorage.getItem("burra_gemini_key")) {
+            document.getElementById("syncBtn").click();
+            showToast("Entre ta clé API Gemini dans Réglages");
+            return;
+          }
+          window._teslaAi.start();
+          showToast("Trad IA active (Sous-titres)");
+        }
+        renderSourceBar();
+      };
+      bar.appendChild(aiBtn);
 
       if (dualMode) {
         const sw = document.createElement("button"); sw.className = "btn"; sw.textContent = activeSlot === 0 ? "Son A" : "Son B";
@@ -384,24 +419,24 @@
           bar.appendChild(b);
         });
         if (ch.youtube && ch.youtube.embed_url) {
-          const b = document.createElement("button"); b.className = "btn red"; b.textContent = "▶ YT";
+          const b = document.createElement("button"); b.className = "btn red"; b.textContent = "YouTube";
           b.onclick = () => playYtSlot(dualMode ? activeSlot : 0, ch.youtube.embed_url); bar.appendChild(b);
         }
         if (ch.web_player) {
-          const a = document.createElement("a"); a.className = "btn red"; a.href = ch.web_player; a.target = "_blank"; a.rel = "noopener"; a.textContent = "🌐 Direct"; bar.appendChild(a);
+          const a = document.createElement("a"); a.className = "btn red"; a.href = ch.web_player; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Site Officiel"; bar.appendChild(a);
         }
         if (ch.replay_url) {
-          const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "🎬 Replay"; bar.appendChild(a);
+          const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Replay"; bar.appendChild(a);
         }
       }
-      const fs = document.createElement("a"); fs.className = "btn"; fs.href = "https://www.youtube.com/redirect?q=" + encodeURIComponent(window.location.href); fs.textContent = "🚗 Theater"; bar.appendChild(fs);
+      const fs = document.createElement("a"); fs.className = "btn"; fs.href = "https://www.youtube.com/redirect?q=" + encodeURIComponent(window.location.href); fs.textContent = "Theater"; bar.appendChild(fs);
     }
 
     function renderPills() {
       const tr = BurraStore.t();
       const TABS = [
         { id: "ALL", label: tr.all }, { id: "ES", label: tr.es }, { id: "PT", label: tr.pt },
-        { id: "FR", label: tr.fr }, { id: "SPORT", label: tr.sport || "⚽ Sport" },
+        { id: "FR", label: tr.fr }, { id: "SPORT", label: tr.sport || "Sport" },
         { id: "CUSTOM", label: tr.custom }, { id: "REPLAY", label: tr.replay }
       ];
       const el = document.getElementById("pillsEl"); el.innerHTML = "";
@@ -461,6 +496,13 @@
       applyLang();
       if (channels.length) openChannel(channels[0]);
     });
+    BurraWebEngine.registerFreshSw();
+    const teslaAiSub = document.getElementById("teslaAiSub");
+    window._teslaAi = new BurraWebEngine.WebAiTranslator(
+      vids[0],
+      (line) => { teslaAiSub.textContent = line; teslaAiSub.classList.toggle("show", !!line); },
+      (st) => { if (st.text && st.text.includes("CORS")) showToast(st.text); }
+    );
   </script>
 </body>
 </html>

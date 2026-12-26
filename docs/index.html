@@ -7,12 +7,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BurraTV" />
   <meta name="theme-color" content="#07070A" />
-  <title>BurraTV v14.5 — Direct · Matchs · Chromecast · AirPlay · PiP</title>
+  <title>BurraTV v14.7 — Direct · Matchs · Chromecast · AirPlay · PiP</title>
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1" async></script>
+  <script src="./burra_web_ai.js"></script>
   <style>
     :root {
       --bg:#07070A; --surface:#111118; --surface-2:#1A1A25; --glass:rgba(17,17,24,0.88);
@@ -211,6 +212,26 @@
     }
     .unmute-pill.show { display:inline-flex; }
     .unmute-pill .ico { stroke:#fff; width:14px; height:14px; }
+
+    .ai-sub-overlay {
+      position:absolute; left:50%; bottom:52px; transform:translateX(-50%);
+      z-index:9; max-width:92%; pointer-events:none;
+      background:rgba(7,7,10,0.86); border:1px solid rgba(255,255,255,0.16);
+      color:#fff; font-weight:800; font-size:0.94rem; line-height:1.3;
+      padding:6px 14px; border-radius:10px; text-align:center;
+      display:none; box-shadow:0 8px 24px rgba(0,0,0,0.55);
+    }
+    .ai-sub-overlay.show { display:block; }
+
+    .org-bar { display:grid; grid-template-columns:repeat(4, 1fr); gap:5px; margin-top:4px; }
+    .org-btn {
+      height:30px; border-radius:8px; border:1px solid var(--border-strong);
+      background:#1E1E2E; color:#fff; font-weight:800; font-size:0.74rem;
+      display:flex; align-items:center; justify-content:center; cursor:pointer;
+    }
+    .org-btn:hover { background:#2A2A40; }
+    .org-btn .ico { width:14px; height:14px; }
+    .card.org-selected { border-color:#F59E0B; background:rgba(245,158,11,0.14); }
   </style>
 </head>
 <body>
@@ -218,7 +239,7 @@
     <div class="brand">
       <img src="./apple-touch-icon.png" alt="BurraTV" />
       <div>BURRA<span>TV</span></div>
-      <span class="ver-tag">v14.5</span>
+      <span class="ver-tag">v14.7</span>
     </div>
     <div class="controls">
       <button class="btn icon-only" id="btnPrev" title="Chaîne précédente">
@@ -247,6 +268,7 @@
           <div class="stage" id="stage">
             <div class="status-pill" id="statusPill">Chargement du direct...</div>
             <video id="videoEl" controls autoplay playsinline webkit-playsinline x-webkit-airplay="allow" preload="auto" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%2307070A'/%3E%3C/svg%3E"></video>
+            <div class="ai-sub-overlay" id="aiSubOverlay"></div>
             <button class="unmute-pill" id="btnUnmutePill" type="button">
               <svg class="ico" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
               Activer le son
@@ -260,13 +282,17 @@
           <div class="player-bar">
             <div class="bar-row">
               <div style="min-width:0;flex:1">
-                <div class="now-title" id="nowTitle">BurraTV v14.5</div>
+                <div class="now-title" id="nowTitle">BurraTV v14.7</div>
                 <div class="now-sub" id="nowSub">HLS Natif · PiP · Chromecast · AirPlay</div>
               </div>
               <div class="controls">
                 <button class="btn" id="btnZapDrawer" title="Tiroir Chaînes (Zapping rapide)">
                   <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
                   Chaînes
+                </button>
+                <button class="btn" id="btnWebAi" title="Traduction IA en direct">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+                  Trad IA
                 </button>
                 <button class="btn" id="btnPip" title="Picture-in-Picture">
                   <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.2"/><rect x="11.5" y="10.5" width="7" height="5.2" rx="1.2"/></svg>
@@ -304,6 +330,10 @@
             <button class="btn" data-c="FR">France</button>
             <button class="btn" data-c="ES">Espagne</button>
             <button class="btn" data-c="PT">Portugal</button>
+            <button class="btn" id="btnWebOrganize" type="button" style="margin-left:auto">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg>
+              Organiser
+            </button>
           </div>
         </div>
         <div class="grid" id="channelGrid"></div>
@@ -311,6 +341,71 @@
       </section>
     </div>
   </main>
+
+  <!-- Modal Traduction IA en direct (Web / iPhone / iPad) -->
+  <div class="modal-bg" id="aiModal">
+    <div class="modal">
+      <h3>Traduction IA en direct (Web)</h3>
+      <p id="aiDiagText">Traduit l'audio du direct en sous-titres (Éco API) ou avec voix doublée gratuite. Pour les chaînes protégées CORS, renseigne ton Proxy HLS Cloudflare dans Réglages.</p>
+      <div>
+        <label>Clé API Gemini (aistudio.google.com/apikey)</label>
+        <input type="password" id="aiGeminiKeyInput" placeholder="AIza..." />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label>Langue cible</label>
+          <select id="aiTargetLangInput" style="width:100%;background:var(--bg);border:1px solid var(--border-strong);color:#fff;padding:9px;border-radius:10px;font-size:14px">
+            <option value="fr">Français</option>
+            <option value="pt">Português</option>
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div>
+          <label>Cadence (Éco API)</label>
+          <select id="aiChunkSecInput" style="width:100%;background:var(--bg);border:1px solid var(--border-strong);color:#fff;padding:9px;border-radius:10px;font-size:14px">
+            <option value="5">5s (Éco · recommandé)</option>
+            <option value="4">4s (Fluide)</option>
+            <option value="7">7s (Ultra-Éco)</option>
+          </select>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="btnAiSubsOnly" type="button" style="flex:1">Sous-titres seuls (Éco)</button>
+        <button class="btn" id="btnAiWithVoice" type="button" style="flex:1">Sous-titres + Voix</button>
+      </div>
+      <div class="controls" style="justify-content:flex-end;margin-top:4px">
+        <button class="btn" id="btnCloseAi" type="button">Fermer</button>
+        <button class="btn green" id="btnToggleAiRun" type="button">Activer Trad IA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Modifier une chaîne (Mode Organiser Web) -->
+  <div class="modal-bg" id="editChModal">
+    <div class="modal">
+      <h3>Modifier la chaîne</h3>
+      <div>
+        <label>Nom</label>
+        <input type="text" id="editChName" />
+      </div>
+      <div>
+        <label>Flux HLS direct (.m3u8) prioritaire</label>
+        <input type="url" id="editChHls" placeholder="https://.../flux.m3u8" />
+      </div>
+      <div>
+        <label>URL Site officiel (optionnel)</label>
+        <input type="url" id="editChWeb" placeholder="https://..." />
+      </div>
+      <div class="controls" style="justify-content:space-between;margin-top:4px">
+        <button class="btn" id="btnHideCh" type="button" style="color:#FF5A65">Masquer</button>
+        <div class="controls">
+          <button class="btn" id="btnCloseEditCh" type="button">Fermer</button>
+          <button class="btn primary" id="btnSaveEditCh" type="button">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Raccourci iPhone / iPad / Android -->
   <div class="modal-bg" id="installModal">
@@ -326,6 +421,10 @@
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
       <h3>Réglages · M3U Auto &amp; Dépôt Privé</h3>
+      <div>
+        <label>URL Proxy HLS Cloudflare Worker (débloque CORS/HTTP + Trad IA audio)</label>
+        <input type="url" id="hlsProxyInput" placeholder="https://burratv-proxy.ton-compte.workers.dev" />
+      </div>
       <div>
         <label>Playlists M3U externes (1 URL par ligne, fusionnées en priorité #1)</label>
         <textarea id="m3uUrlsInput" rows="3" placeholder="https://.../ma_playlist.m3u8"></textarea>
@@ -387,6 +486,12 @@
     let deferredInstallPrompt = null;
     let castSession = null;
     let favorites = new Set(JSON.parse(localStorage.getItem("burra_ios_favs") || "[]"));
+    let webCustomOrder = JSON.parse(localStorage.getItem("burra_web_order") || "[]");
+    let webOverrides = JSON.parse(localStorage.getItem("burra_web_overrides") || "{}");
+    let webHidden = new Set(JSON.parse(localStorage.getItem("burra_web_hidden") || "[]"));
+    let isOrganizeMode = false;
+    let selectedOrganizeId = null;
+    let editingWebCh = null;
 
     const videoEl = document.getElementById("videoEl");
     const stageEl = document.getElementById("stage");
@@ -501,6 +606,7 @@
       document.getElementById("ghRepoInput").value = localStorage.getItem("burra_gh_repo") || "BurraTV";
       document.getElementById("ghTokenInput").value = localStorage.getItem("burra_gh_token") || "";
       document.getElementById("m3uUrlsInput").value = localStorage.getItem("burra_ext_m3u") || "";
+      document.getElementById("hlsProxyInput").value = BurraWebEngine.getProxyUrl();
       document.getElementById("settingsModal").classList.add("open");
     };
     document.getElementById("btnCloseSettings").onclick = () => document.getElementById("settingsModal").classList.remove("open");
@@ -509,6 +615,7 @@
       localStorage.setItem("burra_gh_repo", (document.getElementById("ghRepoInput").value || "BurraTV").trim());
       localStorage.setItem("burra_gh_token", (document.getElementById("ghTokenInput").value || "").trim());
       localStorage.setItem("burra_ext_m3u", (document.getElementById("m3uUrlsInput").value || "").trim());
+      BurraWebEngine.setProxyUrl(document.getElementById("hlsProxyInput").value || "");
       document.getElementById("settingsModal").classList.remove("open");
       // --- Tiroir de Zapping Rapide Web (sans couper la vidéo) ---
     let zapFilter = "ALL";
@@ -560,6 +667,147 @@
         renderZapDrawer();
       };
     });
+
+    // --- Service Worker Network-First + Moteur Traduction IA Web ---
+    BurraWebEngine.registerFreshSw();
+
+    const aiSubOverlay = document.getElementById("aiSubOverlay");
+    const aiDiagText = document.getElementById("aiDiagText");
+    const btnWebAi = document.getElementById("btnWebAi");
+    const btnToggleAiRun = document.getElementById("btnToggleAiRun");
+    const btnAiSubsOnly = document.getElementById("btnAiSubsOnly");
+    const btnAiWithVoice = document.getElementById("btnAiWithVoice");
+    let aiVoiceDraft = localStorage.getItem("burra_ai_voice") === "1";
+
+    const webAi = new BurraWebEngine.WebAiTranslator(
+      videoEl,
+      (line) => {
+        aiSubOverlay.textContent = line;
+        aiSubOverlay.classList.toggle("show", !!line);
+      },
+      (st) => {
+        aiDiagText.textContent = st.text;
+        btnWebAi.classList.toggle("green", st.active);
+        btnToggleAiRun.textContent = st.active ? "Couper Trad IA" : "Activer Trad IA";
+        btnToggleAiRun.className = "btn " + (st.active ? "primary" : "green");
+      }
+    );
+
+    function syncAiVoiceModeButtons() {
+      btnAiSubsOnly.classList.toggle("active", !aiVoiceDraft);
+      btnAiWithVoice.classList.toggle("active", aiVoiceDraft);
+    }
+    btnAiSubsOnly.onclick = () => { aiVoiceDraft = false; syncAiVoiceModeButtons(); };
+    btnAiWithVoice.onclick = () => { aiVoiceDraft = true; syncAiVoiceModeButtons(); };
+
+    btnWebAi.onclick = () => {
+      const c = webAi.getConfig();
+      document.getElementById("aiGeminiKeyInput").value = c.apiKey;
+      document.getElementById("aiTargetLangInput").value = c.targetLang;
+      document.getElementById("aiChunkSecInput").value = String(c.chunkSec);
+      aiVoiceDraft = c.voiceEnabled;
+      syncAiVoiceModeButtons();
+      document.getElementById("aiModal").classList.add("open");
+    };
+    document.getElementById("btnCloseAi").onclick = () => document.getElementById("aiModal").classList.remove("open");
+    btnToggleAiRun.onclick = () => {
+      webAi.saveConfig({
+        apiKey: document.getElementById("aiGeminiKeyInput").value,
+        targetLang: document.getElementById("aiTargetLangInput").value,
+        chunkSec: parseInt(document.getElementById("aiChunkSecInput").value, 10) || 5,
+        voiceEnabled: aiVoiceDraft
+      });
+      if (webAi.active) {
+        webAi.stop(true);
+        showToast("Traduction IA arrêtée");
+      } else {
+        const ok = webAi.start();
+        if (ok) {
+          document.getElementById("aiModal").classList.remove("open");
+          // Si un Proxy HLS est configuré, relancer la source active via Proxy pour garantir l'audio CORS !
+          if (BurraWebEngine.getProxyUrl() && activeChannel && activeSources[activeSourceIdx]?.type === "hls") {
+            playSource(activeSourceIdx, false, false, true);
+          }
+          showToast(aiVoiceDraft ? "Trad IA active (Sous-titres + Voix)" : "Trad IA active (Éco Sous-titres)");
+        }
+      }
+    };
+
+    // --- Mode Organiser Web (Réordonner + 2-taps + Modifier chaînes sur iPhone/iPad/Web) ---
+    function ensureWebOrderInitialized() {
+      const curIds = filtered.map(c => c.id);
+      const allIds = channels.map(c => c.id);
+      const merged = [...webCustomOrder.filter(id => allIds.includes(id))];
+      for (const id of [...curIds, ...allIds]) {
+        if (!merged.includes(id)) merged.push(id);
+      }
+      webCustomOrder = merged;
+    }
+    function saveWebOrder() { localStorage.setItem("burra_web_order", JSON.stringify(webCustomOrder)); }
+    function moveWebChannelByDelta(chId, delta) {
+      ensureWebOrderInitialized();
+      const visIdx = filtered.findIndex(c => c.id === chId);
+      if (visIdx < 0) return;
+      const targetIdx = Math.max(0, Math.min(filtered.length - 1, visIdx + delta));
+      if (targetIdx === visIdx) return;
+      moveWebChannelToTarget(chId, filtered[targetIdx].id);
+    }
+    function moveWebChannelToTarget(sourceId, targetId) {
+      ensureWebOrderInitialized();
+      const from = webCustomOrder.indexOf(sourceId);
+      const to = webCustomOrder.indexOf(targetId);
+      if (from < 0 || to < 0) return;
+      webCustomOrder.splice(from, 1);
+      webCustomOrder.splice(to, 0, sourceId);
+      saveWebOrder();
+    }
+    function moveWebChannelToTop(chId) {
+      ensureWebOrderInitialized();
+      const from = webCustomOrder.indexOf(chId);
+      if (from > 0) { webCustomOrder.splice(from, 1); webCustomOrder.unshift(chId); saveWebOrder(); }
+    }
+    function openWebEditModal(ch) {
+      editingWebCh = ch;
+      document.getElementById("editChName").value = ch.name || "";
+      const firstHls = (ch.streams || []).find(s => s.format === "hls" || s.format === "dash");
+      document.getElementById("editChHls").value = firstHls ? firstHls.url : "";
+      document.getElementById("editChWeb").value = ch.web_player || "";
+      document.getElementById("editChModal").classList.add("open");
+    }
+    const btnWebOrganize = document.getElementById("btnWebOrganize");
+    btnWebOrganize.onclick = () => {
+      isOrganizeMode = !isOrganizeMode;
+      selectedOrganizeId = null;
+      btnWebOrganize.classList.toggle("active", isOrganizeMode);
+      btnWebOrganize.lastChild.textContent = isOrganizeMode ? " Terminer" : " Organiser";
+      if (activeCountry === "MATCHES") { activeCountry = "ALL"; }
+      renderView();
+    };
+    document.getElementById("btnCloseEditCh").onclick = () => document.getElementById("editChModal").classList.remove("open");
+    document.getElementById("btnHideCh").onclick = () => {
+      if (!editingWebCh) return;
+      webHidden.add(editingWebCh.id);
+      localStorage.setItem("burra_web_hidden", JSON.stringify([...webHidden]));
+      document.getElementById("editChModal").classList.remove("open");
+      showToast("Chaîne masquée");
+      renderView();
+    };
+    document.getElementById("btnSaveEditCh").onclick = () => {
+      if (!editingWebCh) return;
+      const nm = document.getElementById("editChName").value.trim() || editingWebCh.name;
+      const hls = document.getElementById("editChHls").value.trim();
+      const web = document.getElementById("editChWeb").value.trim();
+      webOverrides[editingWebCh.id] = { name: nm, hls, web };
+      localStorage.setItem("burra_web_overrides", JSON.stringify(webOverrides));
+      editingWebCh.name = nm;
+      editingWebCh.web_player = web;
+      if (hls) {
+        editingWebCh.streams = [{ url: hls, format: "hls", source: "M3U-Auto", verified: true }, ...(editingWebCh.streams || []).filter(s => s.url !== hls)];
+      }
+      document.getElementById("editChModal").classList.remove("open");
+      showToast("Modifications enregistrées");
+      renderView();
+    };
 
     loadCatalog();
     };
@@ -644,7 +892,7 @@
       webOverlay.classList.add("show");
     }
 
-    function playSource(idx, userClickedWeb = false, isAutoStart = false) {
+    function playSource(idx, userClickedWeb = false, isAutoStart = false, useProxyNow = false) {
       if (!activeChannel || !activeSources.length) return;
       activeSourceIdx = idx % activeSources.length;
       const src = activeSources[activeSourceIdx];
@@ -677,28 +925,49 @@
         return;
       }
 
-      // Avertissement Mixed-Content (HTTP sur page HTTPS) : bascule auto vers source suivante si disponible
-      if (location.protocol === "https:" && src.url.startsWith("http://")) {
+      const hasProxy = !!BurraWebEngine.getProxyUrl();
+      const forceProxy = (useProxyNow === true) ||
+        (hasProxy && location.protocol === "https:" && src.url.startsWith("http://")) ||
+        (hasProxy && webAi && webAi.active);
+
+      if (!forceProxy && location.protocol === "https:" && src.url.startsWith("http://")) {
         const httpsAlt = activeSources.findIndex((s, i) => i > activeSourceIdx && s.type === "hls" && s.url.startsWith("https://"));
-        if (httpsAlt >= 0) { playSource(httpsAlt, false); return; }
+        if (httpsAlt >= 0) { playSource(httpsAlt, false, isAutoStart, false); return; }
       }
 
-      statusPill.textContent = `Connexion ${src.label}...`;
+      const streamUrl = forceProxy ? BurraWebEngine.wrapProxy(src.url) : src.url;
+      const lbl = forceProxy ? `${src.label} · Proxy` : src.label;
+      if (forceProxy || (webAi && webAi.active)) {
+        videoEl.crossOrigin = "anonymous";
+      } else {
+        videoEl.removeAttribute("crossorigin");
+      }
+
+      const onStreamFail = () => {
+        if (!forceProxy && hasProxy) {
+          showToast(`CORS détecté → bascule Proxy HLS (${src.label})`);
+          playSource(activeSourceIdx, false, isAutoStart, true);
+        } else {
+          tryNextSource(isAutoStart);
+        }
+      };
+
+      statusPill.textContent = `Connexion ${lbl}...`;
       if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
-        videoEl.src = src.url;
-        startVideoPlayback(src.label, isAutoStart);
-        videoEl.onerror = () => tryNextSource(isAutoStart);
+        videoEl.src = streamUrl;
+        startVideoPlayback(lbl, isAutoStart);
+        videoEl.onerror = onStreamFail;
       } else if (window.Hls && Hls.isSupported()) {
         hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true, maxBufferLength: 20 });
-        hlsInstance.loadSource(src.url);
+        hlsInstance.loadSource(streamUrl);
         hlsInstance.attachMedia(videoEl);
         hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-          startVideoPlayback(src.label, isAutoStart);
+          startVideoPlayback(lbl, isAutoStart);
         });
-        hlsInstance.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) tryNextSource(isAutoStart); });
+        hlsInstance.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) onStreamFail(); });
       } else {
-        videoEl.src = src.url;
-        startVideoPlayback(src.label, isAutoStart);
+        videoEl.src = streamUrl;
+        startVideoPlayback(lbl, isAutoStart);
       }
       if (castSession) castCurrentHls();
     }
@@ -713,7 +982,7 @@
         statusPill.textContent = "Flux bloqué (CORS/HTTP)";
         showWebOverlay(
           activeChannel ? activeChannel.name : "Flux indisponible",
-          "Ce flux est bloqué par les restrictions navigateur (CORS ou HTTP). Il fonctionne dans l'APK Android, ou choisis une autre source ci-dessous.",
+          BurraWebEngine.getProxyUrl() ? "Flux indisponible même via ton Proxy HLS. Essaie une autre source ou le site officiel." : "Flux bloqué par CORS/HTTP dans le navigateur. Ajoute ton Proxy HLS Cloudflare gratuit dans Réglages pour le débloquer partout !",
           webSrc ? webSrc.url : null
         );
       }
@@ -840,7 +1109,12 @@
         if (activeCountry !== "ALL" && activeCountry !== "FAV" && c !== activeCountry) return false;
         if (q && !(ch.name.toLowerCase().includes(q) || (ch.region || "").toLowerCase().includes(q))) return false;
         return true;
-      }).sort((a, b) => {
+      }).filter(ch => !webHidden.has(ch.id)).sort((a, b) => {
+        if (webCustomOrder.length) {
+          const ia = webCustomOrder.indexOf(a.id);
+          const ib = webCustomOrder.indexOf(b.id);
+          if (ia !== -1 || ib !== -1) return (ia === -1 ? 99999 : ia) - (ib === -1 ? 99999 : ib);
+        }
         const fa = favorites.has(a.id) ? 0 : 1;
         const fb = favorites.has(b.id) ? 0 : 1;
         if (fa !== fb) return fa - fb;
@@ -851,31 +1125,68 @@
       filtered.forEach((ch, idx) => {
         const hlsCnt = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash").length;
         const card = document.createElement("div");
-        card.className = "card" + (activeChannel && activeChannel.id === ch.id ? " playing" : "");
-        card.onclick = () => openChannel(ch);
+        const isSel = isOrganizeMode && selectedOrganizeId === ch.id;
+        card.className = "card" + (isSel ? " org-selected" : (activeChannel && activeChannel.id === ch.id ? " playing" : ""));
+        card.onclick = () => {
+          if (isOrganizeMode) {
+            if (selectedOrganizeId && selectedOrganizeId !== ch.id) {
+              moveWebChannelToTarget(selectedOrganizeId, ch.id);
+              selectedOrganizeId = null;
+              showToast("Chaîne déplacée");
+              renderView();
+            } else {
+              selectedOrganizeId = (selectedOrganizeId === ch.id) ? null : ch.id;
+              renderView();
+            }
+          } else {
+            openChannel(ch);
+          }
+        };
         const isFav = favorites.has(ch.id);
+        const footerHtml = isOrganizeMode
+          ? `<div class="org-bar">
+               <button class="org-btn" data-act="prev" title="Reculer"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+               <button class="org-btn" data-act="next" title="Avancer"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+               <button class="org-btn" data-act="top" title="Placer en #1">#1</button>
+               <button class="org-btn" data-act="edit" title="Modifier"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+             </div>`
+          : `<div class="badges">
+               <div style="display:flex;gap:4px;align-items:center">
+                 <span class="badge b-num">${idx + 1}</span>
+                 <span class="badge ${hlsCnt > 0 ? "b-hls" : "b-web"}">${hlsCnt > 1 ? `${hlsCnt} flux HLS` : (hlsCnt === 1 ? "HLS Direct" : "Web")}</span>
+               </div>
+               <button class="fav-btn ${isFav ? "on" : ""}" title="Favori">
+                 <svg class="ico" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+               </button>
+             </div>`;
         card.innerHTML = `
           <div class="card-top">
             <div class="logo-box">${ch.logo ? `<img src="${ch.logo}" alt="" loading="lazy" onerror="this.remove()" />` : (ch.short_code || "TV")}</div>
             <div style="min-width:0;flex:1">
               <div class="ch-name">${ch.name}</div>
-              <div class="ch-region">${ch.region || ch.country}</div>
+              <div class="ch-region">${isOrganizeMode ? `#${idx + 1} · ${ch.region || ch.country}` : (ch.region || ch.country)}</div>
             </div>
           </div>
-          <div class="badges">
-            <div style="display:flex;gap:4px;align-items:center">
-              <span class="badge b-num">${idx + 1}</span>
-              <span class="badge ${hlsCnt > 0 ? "b-hls" : "b-web"}">${hlsCnt > 1 ? `${hlsCnt} flux HLS` : (hlsCnt === 1 ? "HLS Direct" : "Web")}</span>
-            </div>
-            <button class="fav-btn ${isFav ? "on" : ""}" title="Favori">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-            </button>
-          </div>`;
-        card.querySelector(".fav-btn").onclick = (ev) => {
-          ev.stopPropagation();
-          if (favorites.has(ch.id)) favorites.delete(ch.id); else favorites.add(ch.id);
-          saveFavs(); updateFavNowBtn(); renderView();
-        };
+          ${footerHtml}`;
+        if (isOrganizeMode) {
+          card.querySelectorAll(".org-btn").forEach(b => {
+            b.onclick = (ev) => {
+              ev.stopPropagation();
+              const act = b.dataset.act;
+              if (act === "prev") moveWebChannelByDelta(ch.id, -1);
+              else if (act === "next") moveWebChannelByDelta(ch.id, +1);
+              else if (act === "top") { moveWebChannelToTop(ch.id); showToast(`${ch.name} → #1`); }
+              else if (act === "edit") openWebEditModal(ch);
+              renderView();
+            };
+          });
+        } else {
+          card.querySelector(".fav-btn").onclick = (ev) => {
+            ev.stopPropagation();
+            if (favorites.has(ch.id)) favorites.delete(ch.id); else favorites.add(ch.id);
+            saveFavs(); updateFavNowBtn(); renderView();
+          };
+        }
         gridEl.appendChild(card);
       });
     }
@@ -1034,7 +1345,12 @@
           if (cn.length >= 2 && !canonToKey.has(cn)) canonToKey.set(cn, key);
         }
       }
-      return [...grouped.values()];
+      return [...grouped.values()].map(ch => {
+        const ov = webOverrides[ch.id];
+        if (!ov) return ch;
+        const nextStreams = ov.hls ? [{ url: ov.hls, format: "hls", source: "M3U-Auto", verified: true }, ...(ch.streams || []).filter(s => s.url !== ov.hls)] : (ch.streams || []);
+        return { ...ch, name: ov.name || ch.name, web_player: ov.web !== undefined ? ov.web : ch.web_player, streams: nextStreams };
+      });
     }
 
     async function fetchMatchesLiveBrowser() {
