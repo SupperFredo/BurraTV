@@ -1,13 +1,41 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-23T07:00:00Z",
-  "custom_channels": [],
-  "channel_overrides": {},
-  "custom_order": [],
-  "favorites": [
-    "extremadura_tv",
-    "tv_galicia",
-    "andalucia_tv"
-  ],
-  "hidden_ids": []
+    "version": 1,
+    "updated_at": "2026-12-26T17:29:19Z",
+    "custom_channels": [],
+    "channel_overrides": {
+        "telemadrid_int": {
+            "name": "Telemadrid INT",
+            "country": "ES",
+            "region": "Madrid",
+            "logo": "https://www.google.com/s2/favicons?sz=128&domain=www.telemadrid.es",
+            "epg_id": "TelemadridINT.es",
+            "web_player": "https://www.telemadrid.es/emision-en-directo-telemadrid-int/",
+            "replay_url": "https://www.telemadrid.es/programas/",
+            "required_vpn": null,
+            "works_in_france": true,
+            "streams": [
+                {
+                    "url": "https://telemadridhls2-live-hls.secure2.footprint.net/egress/chandler/telemadrid/telemadrid_int/index.m3u8",
+                    "format": "hls",
+                    "source": "Custom",
+                    "verified": true
+                }
+            ],
+            "youtube": null
+        }
+    },
+    "custom_order": [],
+    "favorites": [
+        "nhl_network",
+        "sport_rmc_sport_1",
+        "foot_fifa_plus",
+        "sport_nhl_network",
+        "la1_rtve_es",
+        "es_la_2",
+        "extremadura_tv",
+        "tv_galicia",
+        "andalucia_tv"
+    ],
+    "hidden_ids": [],
+    "external_m3u_urls": []
 }
