@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "updated_at": "2026-12-26T17:59:15Z",
+    "updated_at": "2026-12-26T18:16:46Z",
     "custom_channels": [],
     "channel_overrides": {
         "telemadrid_int": {
@@ -25,6 +25,7 @@
         }
     },
     "custom_order": [
+        "sport_canal_foot",
         "tvi_pt",
         "nhl_network",
         "foot_fifa_plus",
@@ -1431,7 +1432,6 @@
         "sport_brondby_tv",
         "sport_canal_11_internacional",
         "sport_canal_showsport",
-        "sport_canal_foot",
         "sport_cbs_sports_golazo_network",
         "sport_cbs_sports_hq",
         "sport_cbs_sports_network_usa_hd",
@@ -1814,6 +1814,7 @@
         "sport_sportitalia_motori"
     ],
     "favorites": [
+        "sport_canal_foot",
         "tvi_pt",
         "nhl_network",
         "foot_fifa_plus",
