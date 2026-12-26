@@ -625,199 +625,7 @@
       localStorage.setItem("burra_ext_m3u", (document.getElementById("m3uUrlsInput").value || "").trim());
       BurraWebEngine.setProxyUrl(document.getElementById("hlsProxyInput").value || "");
       document.getElementById("settingsModal").classList.remove("open");
-      // --- Tiroir de Zapping Rapide Web (sans couper la vidéo) ---
-    let zapFilter = "ALL";
-    const zapDrawer = document.getElementById("zapDrawer");
-    const zapBackdrop = document.getElementById("zapBackdrop");
-    const zapSearch = document.getElementById("zapSearch");
-    const zapList = document.getElementById("zapList");
-
-    function renderZapDrawer() {
-      const q = (zapSearch.value || "").trim().toLowerCase();
-      const sorted = [...channels].sort((a, b) => {
-        const fa = favorites.has(a.id) ? 0 : 1, fb = favorites.has(b.id) ? 0 : 1;
-        return fa !== fb ? fa - fb : (a.rank || 999) - (b.rank || 999);
-      });
-      const list = sorted.filter((ch, idx) => {
-        const c = (ch.country === "FOOT" || ch.country === "NHL") ? "SPORT" : ch.country;
-        if (zapFilter === "FAV" && !favorites.has(ch.id)) return false;
-        if (zapFilter !== "ALL" && zapFilter !== "FAV" && c !== zapFilter) return false;
-        if (q && !(ch.name.toLowerCase().includes(q) || String(idx + 1) === q)) return false;
-        return true;
-      });
-      zapList.innerHTML = "";
-      list.forEach((ch, idx) => {
-        const isPlay = activeChannel && activeChannel.id === ch.id;
-        const row = document.createElement("div");
-        row.className = "zap-row" + (isPlay ? " playing" : "");
-        row.innerHTML = `
-          <span class="badge ${isPlay ? "b-num" : "b-web"}">${idx + 1}</span>
-          <div class="zap-logo">${ch.logo ? `<img src="${ch.logo}" alt="" loading="lazy" onerror="this.remove()" />` : (ch.short_code || "TV")}</div>
-          <div style="min-width:0;flex:1">
-            <div class="ch-name">${ch.name}</div>
-            <div class="ch-region">${isPlay ? "En direct" : (ch.region || ch.country)}</div>
-          </div>`;
-        row.onclick = () => { closeZapDrawer(); openChannel(ch); };
-        zapList.appendChild(row);
-      });
-    }
-    function openZapDrawer() { renderZapDrawer(); zapDrawer.classList.add("open"); zapBackdrop.classList.add("open"); }
-    function closeZapDrawer() { zapDrawer.classList.remove("open"); zapBackdrop.classList.remove("open"); }
-    document.getElementById("btnZapDrawer").onclick = openZapDrawer;
-    document.getElementById("btnCloseZap").onclick = closeZapDrawer;
-    zapBackdrop.onclick = closeZapDrawer;
-    zapSearch.addEventListener("input", renderZapDrawer);
-    document.querySelectorAll("#zapTabs .btn").forEach(b => {
-      b.onclick = () => {
-        document.querySelectorAll("#zapTabs .btn").forEach(x => x.classList.remove("active"));
-        b.classList.add("active");
-        zapFilter = b.dataset.f;
-        renderZapDrawer();
-      };
-    });
-
-    // --- Service Worker Network-First + Moteur Traduction IA Web ---
-    BurraWebEngine.registerFreshSw();
-
-    const aiSubOverlay = document.getElementById("aiSubOverlay");
-    const aiDiagText = document.getElementById("aiDiagText");
-    const btnWebAi = document.getElementById("btnWebAi");
-    const btnToggleAiRun = document.getElementById("btnToggleAiRun");
-    const btnAiSubsOnly = document.getElementById("btnAiSubsOnly");
-    const btnAiWithVoice = document.getElementById("btnAiWithVoice");
-    let aiVoiceDraft = localStorage.getItem("burra_ai_voice") === "1";
-
-    const webAi = new BurraWebEngine.WebAiTranslator(
-      videoEl,
-      (line) => {
-        aiSubOverlay.textContent = line;
-        aiSubOverlay.classList.toggle("show", !!line);
-      },
-      (st) => {
-        aiDiagText.textContent = st.text;
-        btnWebAi.classList.toggle("green", st.active);
-        btnToggleAiRun.textContent = st.active ? "Couper Trad IA" : "Activer Trad IA";
-        btnToggleAiRun.className = "btn " + (st.active ? "primary" : "green");
-      }
-    );
-
-    function syncAiVoiceModeButtons() {
-      btnAiSubsOnly.classList.toggle("active", !aiVoiceDraft);
-      btnAiWithVoice.classList.toggle("active", aiVoiceDraft);
-    }
-    btnAiSubsOnly.onclick = () => { aiVoiceDraft = false; syncAiVoiceModeButtons(); };
-    btnAiWithVoice.onclick = () => { aiVoiceDraft = true; syncAiVoiceModeButtons(); };
-
-    btnWebAi.onclick = () => {
-      const c = webAi.getConfig();
-      document.getElementById("aiGeminiKeyInput").value = c.apiKey;
-      document.getElementById("aiTargetLangInput").value = c.targetLang;
-      document.getElementById("aiChunkSecInput").value = String(c.chunkSec);
-      aiVoiceDraft = c.voiceEnabled;
-      syncAiVoiceModeButtons();
-      document.getElementById("aiModal").classList.add("open");
-    };
-    document.getElementById("btnCloseAi").onclick = () => document.getElementById("aiModal").classList.remove("open");
-    btnToggleAiRun.onclick = () => {
-      webAi.saveConfig({
-        apiKey: document.getElementById("aiGeminiKeyInput").value,
-        targetLang: document.getElementById("aiTargetLangInput").value,
-        chunkSec: parseInt(document.getElementById("aiChunkSecInput").value, 10) || 5,
-        voiceEnabled: aiVoiceDraft
-      });
-      if (webAi.active) {
-        webAi.stop(true);
-        showToast("Traduction IA arrêtée");
-      } else {
-        const ok = webAi.start();
-        if (ok) {
-          document.getElementById("aiModal").classList.remove("open");
-          // Si un Proxy HLS est configuré, relancer la source active via Proxy pour garantir l'audio CORS !
-          if (BurraWebEngine.getProxyUrl() && activeChannel && activeSources[activeSourceIdx]?.type === "hls") {
-            playSource(activeSourceIdx, false, false, true);
-          }
-          showToast(aiVoiceDraft ? "Trad IA active (Sous-titres + Voix)" : "Trad IA active (Éco Sous-titres)");
-        }
-      }
-    };
-
-    // --- Mode Organiser Web (Réordonner + 2-taps + Modifier chaînes sur iPhone/iPad/Web) ---
-    function ensureWebOrderInitialized() {
-      const curIds = filtered.map(c => c.id);
-      const allIds = channels.map(c => c.id);
-      const merged = [...webCustomOrder.filter(id => allIds.includes(id))];
-      for (const id of [...curIds, ...allIds]) {
-        if (!merged.includes(id)) merged.push(id);
-      }
-      webCustomOrder = merged;
-    }
-    function saveWebOrder() { localStorage.setItem("burra_web_order", JSON.stringify(webCustomOrder)); }
-    function moveWebChannelByDelta(chId, delta) {
-      ensureWebOrderInitialized();
-      const visIdx = filtered.findIndex(c => c.id === chId);
-      if (visIdx < 0) return;
-      const targetIdx = Math.max(0, Math.min(filtered.length - 1, visIdx + delta));
-      if (targetIdx === visIdx) return;
-      moveWebChannelToTarget(chId, filtered[targetIdx].id);
-    }
-    function moveWebChannelToTarget(sourceId, targetId) {
-      ensureWebOrderInitialized();
-      const from = webCustomOrder.indexOf(sourceId);
-      const to = webCustomOrder.indexOf(targetId);
-      if (from < 0 || to < 0) return;
-      webCustomOrder.splice(from, 1);
-      webCustomOrder.splice(to, 0, sourceId);
-      saveWebOrder();
-    }
-    function moveWebChannelToTop(chId) {
-      ensureWebOrderInitialized();
-      const from = webCustomOrder.indexOf(chId);
-      if (from > 0) { webCustomOrder.splice(from, 1); webCustomOrder.unshift(chId); saveWebOrder(); }
-    }
-    function openWebEditModal(ch) {
-      editingWebCh = ch;
-      document.getElementById("editChName").value = ch.name || "";
-      const firstHls = (ch.streams || []).find(s => s.format === "hls" || s.format === "dash");
-      document.getElementById("editChHls").value = firstHls ? firstHls.url : "";
-      document.getElementById("editChWeb").value = ch.web_player || "";
-      document.getElementById("editChModal").classList.add("open");
-    }
-    const btnWebOrganize = document.getElementById("btnWebOrganize");
-    btnWebOrganize.onclick = () => {
-      isOrganizeMode = !isOrganizeMode;
-      selectedOrganizeId = null;
-      btnWebOrganize.classList.toggle("active", isOrganizeMode);
-      btnWebOrganize.lastChild.textContent = isOrganizeMode ? " Terminer" : " Organiser";
-      if (activeCountry === "MATCHES") { activeCountry = "ALL"; }
-      renderView();
-    };
-    document.getElementById("btnCloseEditCh").onclick = () => document.getElementById("editChModal").classList.remove("open");
-    document.getElementById("btnHideCh").onclick = () => {
-      if (!editingWebCh) return;
-      webHidden.add(editingWebCh.id);
-      localStorage.setItem("burra_web_hidden", JSON.stringify([...webHidden]));
-      document.getElementById("editChModal").classList.remove("open");
-      showToast("Chaîne masquée");
-      renderView();
-    };
-    document.getElementById("btnSaveEditCh").onclick = () => {
-      if (!editingWebCh) return;
-      const nm = document.getElementById("editChName").value.trim() || editingWebCh.name;
-      const hls = document.getElementById("editChHls").value.trim();
-      const web = document.getElementById("editChWeb").value.trim();
-      webOverrides[editingWebCh.id] = { name: nm, hls, web };
-      localStorage.setItem("burra_web_overrides", JSON.stringify(webOverrides));
-      editingWebCh.name = nm;
-      editingWebCh.web_player = web;
-      if (hls) {
-        editingWebCh.streams = [{ url: hls, format: "hls", source: "M3U-Auto", verified: true }, ...(editingWebCh.streams || []).filter(s => s.url !== hls)];
-      }
-      document.getElementById("editChModal").classList.remove("open");
-      showToast("Modifications enregistrées");
-      renderView();
-    };
-
-    loadCatalog();
+      loadCatalog();
     };
 
     function showToast(msg) {
@@ -936,7 +744,7 @@
       const hasProxy = !!BurraWebEngine.getProxyUrl();
       const forceProxy = (useProxyNow === true) ||
         (hasProxy && location.protocol === "https:" && src.url.startsWith("http://")) ||
-        (hasProxy && webAi && webAi.active);
+        (hasProxy && typeof webAi !== "undefined" && webAi && webAi.active);
 
       if (!forceProxy && location.protocol === "https:" && src.url.startsWith("http://")) {
         const httpsAlt = activeSources.findIndex((s, i) => i > activeSourceIdx && s.type === "hls" && s.url.startsWith("https://"));
@@ -945,7 +753,7 @@
 
       const streamUrl = forceProxy ? BurraWebEngine.wrapProxy(src.url) : src.url;
       const lbl = forceProxy ? `${src.label} · Proxy` : src.label;
-      if (forceProxy || (webAi && webAi.active)) {
+      if (forceProxy || (typeof webAi !== "undefined" && webAi && webAi.active)) {
         videoEl.crossOrigin = "anonymous";
       } else {
         videoEl.removeAttribute("crossorigin");
@@ -1493,6 +1301,198 @@
       showToast(`${channels.length} chaînes prêtes`);
       if (!matches.length) fetchMatchesLiveBrowser();
     }
+
+    // --- Tiroir de Zapping Rapide Web (sans couper la vidéo) ---
+    let zapFilter = "ALL";
+    const zapDrawer = document.getElementById("zapDrawer");
+    const zapBackdrop = document.getElementById("zapBackdrop");
+    const zapSearch = document.getElementById("zapSearch");
+    const zapList = document.getElementById("zapList");
+
+    function renderZapDrawer() {
+      const q = (zapSearch.value || "").trim().toLowerCase();
+      const sorted = [...channels].sort((a, b) => {
+        const fa = favorites.has(a.id) ? 0 : 1, fb = favorites.has(b.id) ? 0 : 1;
+        return fa !== fb ? fa - fb : (a.rank || 999) - (b.rank || 999);
+      });
+      const list = sorted.filter((ch, idx) => {
+        const c = (ch.country === "FOOT" || ch.country === "NHL") ? "SPORT" : ch.country;
+        if (zapFilter === "FAV" && !favorites.has(ch.id)) return false;
+        if (zapFilter !== "ALL" && zapFilter !== "FAV" && c !== zapFilter) return false;
+        if (q && !(ch.name.toLowerCase().includes(q) || String(idx + 1) === q)) return false;
+        return true;
+      });
+      zapList.innerHTML = "";
+      list.forEach((ch, idx) => {
+        const isPlay = activeChannel && activeChannel.id === ch.id;
+        const row = document.createElement("div");
+        row.className = "zap-row" + (isPlay ? " playing" : "");
+        row.innerHTML = `
+          <span class="badge ${isPlay ? "b-num" : "b-web"}">${idx + 1}</span>
+          <div class="zap-logo">${ch.logo ? `<img src="${ch.logo}" alt="" loading="lazy" onerror="this.remove()" />` : (ch.short_code || "TV")}</div>
+          <div style="min-width:0;flex:1">
+            <div class="ch-name">${ch.name}</div>
+            <div class="ch-region">${isPlay ? "En direct" : (ch.region || ch.country)}</div>
+          </div>`;
+        row.onclick = () => { closeZapDrawer(); openChannel(ch); };
+        zapList.appendChild(row);
+      });
+    }
+    function openZapDrawer() { renderZapDrawer(); zapDrawer.classList.add("open"); zapBackdrop.classList.add("open"); }
+    function closeZapDrawer() { zapDrawer.classList.remove("open"); zapBackdrop.classList.remove("open"); }
+    document.getElementById("btnZapDrawer").onclick = openZapDrawer;
+    document.getElementById("btnCloseZap").onclick = closeZapDrawer;
+    zapBackdrop.onclick = closeZapDrawer;
+    zapSearch.addEventListener("input", renderZapDrawer);
+    document.querySelectorAll("#zapTabs .btn").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll("#zapTabs .btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        zapFilter = b.dataset.f;
+        renderZapDrawer();
+      };
+    });
+
+    // --- Service Worker Network-First + Moteur Traduction IA Web ---
+    BurraWebEngine.registerFreshSw();
+
+    const aiSubOverlay = document.getElementById("aiSubOverlay");
+    const aiDiagText = document.getElementById("aiDiagText");
+    const btnWebAi = document.getElementById("btnWebAi");
+    const btnToggleAiRun = document.getElementById("btnToggleAiRun");
+    const btnAiSubsOnly = document.getElementById("btnAiSubsOnly");
+    const btnAiWithVoice = document.getElementById("btnAiWithVoice");
+    let aiVoiceDraft = localStorage.getItem("burra_ai_voice") === "1";
+
+    const webAi = new BurraWebEngine.WebAiTranslator(
+      videoEl,
+      (line) => {
+        aiSubOverlay.textContent = line;
+        aiSubOverlay.classList.toggle("show", !!line);
+      },
+      (st) => {
+        aiDiagText.textContent = st.text;
+        btnWebAi.classList.toggle("green", st.active);
+        btnToggleAiRun.textContent = st.active ? "Couper Trad IA" : "Activer Trad IA";
+        btnToggleAiRun.className = "btn " + (st.active ? "primary" : "green");
+      }
+    );
+
+    function syncAiVoiceModeButtons() {
+      btnAiSubsOnly.classList.toggle("active", !aiVoiceDraft);
+      btnAiWithVoice.classList.toggle("active", aiVoiceDraft);
+    }
+    btnAiSubsOnly.onclick = () => { aiVoiceDraft = false; syncAiVoiceModeButtons(); };
+    btnAiWithVoice.onclick = () => { aiVoiceDraft = true; syncAiVoiceModeButtons(); };
+
+    btnWebAi.onclick = () => {
+      const c = webAi.getConfig();
+      document.getElementById("aiGeminiKeyInput").value = c.apiKey;
+      document.getElementById("aiTargetLangInput").value = c.targetLang;
+      document.getElementById("aiChunkSecInput").value = String(c.chunkSec);
+      aiVoiceDraft = c.voiceEnabled;
+      syncAiVoiceModeButtons();
+      document.getElementById("aiModal").classList.add("open");
+    };
+    document.getElementById("btnCloseAi").onclick = () => document.getElementById("aiModal").classList.remove("open");
+    btnToggleAiRun.onclick = () => {
+      webAi.saveConfig({
+        apiKey: document.getElementById("aiGeminiKeyInput").value,
+        targetLang: document.getElementById("aiTargetLangInput").value,
+        chunkSec: parseInt(document.getElementById("aiChunkSecInput").value, 10) || 5,
+        voiceEnabled: aiVoiceDraft
+      });
+      if (webAi.active) {
+        webAi.stop(true);
+        showToast("Traduction IA arrêtée");
+      } else {
+        const ok = webAi.start();
+        if (ok) {
+          document.getElementById("aiModal").classList.remove("open");
+          // Si un Proxy HLS est configuré, relancer la source active via Proxy pour garantir l'audio CORS !
+          if (BurraWebEngine.getProxyUrl() && activeChannel && activeSources[activeSourceIdx]?.type === "hls") {
+            playSource(activeSourceIdx, false, false, true);
+          }
+          showToast(aiVoiceDraft ? "Trad IA active (Sous-titres + Voix)" : "Trad IA active (Éco Sous-titres)");
+        }
+      }
+    };
+
+    // --- Mode Organiser Web (Réordonner + 2-taps + Modifier chaînes sur iPhone/iPad/Web) ---
+    function ensureWebOrderInitialized() {
+      const curIds = filtered.map(c => c.id);
+      const allIds = channels.map(c => c.id);
+      const merged = [...webCustomOrder.filter(id => allIds.includes(id))];
+      for (const id of [...curIds, ...allIds]) {
+        if (!merged.includes(id)) merged.push(id);
+      }
+      webCustomOrder = merged;
+    }
+    function saveWebOrder() { localStorage.setItem("burra_web_order", JSON.stringify(webCustomOrder)); }
+    function moveWebChannelByDelta(chId, delta) {
+      ensureWebOrderInitialized();
+      const visIdx = filtered.findIndex(c => c.id === chId);
+      if (visIdx < 0) return;
+      const targetIdx = Math.max(0, Math.min(filtered.length - 1, visIdx + delta));
+      if (targetIdx === visIdx) return;
+      moveWebChannelToTarget(chId, filtered[targetIdx].id);
+    }
+    function moveWebChannelToTarget(sourceId, targetId) {
+      ensureWebOrderInitialized();
+      const from = webCustomOrder.indexOf(sourceId);
+      const to = webCustomOrder.indexOf(targetId);
+      if (from < 0 || to < 0) return;
+      webCustomOrder.splice(from, 1);
+      webCustomOrder.splice(to, 0, sourceId);
+      saveWebOrder();
+    }
+    function moveWebChannelToTop(chId) {
+      ensureWebOrderInitialized();
+      const from = webCustomOrder.indexOf(chId);
+      if (from > 0) { webCustomOrder.splice(from, 1); webCustomOrder.unshift(chId); saveWebOrder(); }
+    }
+    function openWebEditModal(ch) {
+      editingWebCh = ch;
+      document.getElementById("editChName").value = ch.name || "";
+      const firstHls = (ch.streams || []).find(s => s.format === "hls" || s.format === "dash");
+      document.getElementById("editChHls").value = firstHls ? firstHls.url : "";
+      document.getElementById("editChWeb").value = ch.web_player || "";
+      document.getElementById("editChModal").classList.add("open");
+    }
+    const btnWebOrganize = document.getElementById("btnWebOrganize");
+    btnWebOrganize.onclick = () => {
+      isOrganizeMode = !isOrganizeMode;
+      selectedOrganizeId = null;
+      btnWebOrganize.classList.toggle("active", isOrganizeMode);
+      btnWebOrganize.lastChild.textContent = isOrganizeMode ? " Terminer" : " Organiser";
+      if (activeCountry === "MATCHES") { activeCountry = "ALL"; }
+      renderView();
+    };
+    document.getElementById("btnCloseEditCh").onclick = () => document.getElementById("editChModal").classList.remove("open");
+    document.getElementById("btnHideCh").onclick = () => {
+      if (!editingWebCh) return;
+      webHidden.add(editingWebCh.id);
+      localStorage.setItem("burra_web_hidden", JSON.stringify([...webHidden]));
+      document.getElementById("editChModal").classList.remove("open");
+      showToast("Chaîne masquée");
+      renderView();
+    };
+    document.getElementById("btnSaveEditCh").onclick = () => {
+      if (!editingWebCh) return;
+      const nm = document.getElementById("editChName").value.trim() || editingWebCh.name;
+      const hls = document.getElementById("editChHls").value.trim();
+      const web = document.getElementById("editChWeb").value.trim();
+      webOverrides[editingWebCh.id] = { name: nm, hls, web };
+      localStorage.setItem("burra_web_overrides", JSON.stringify(webOverrides));
+      editingWebCh.name = nm;
+      editingWebCh.web_player = web;
+      if (hls) {
+        editingWebCh.streams = [{ url: hls, format: "hls", source: "M3U-Auto", verified: true }, ...(editingWebCh.streams || []).filter(s => s.url !== hls)];
+      }
+      document.getElementById("editChModal").classList.remove("open");
+      showToast("Modifications enregistrées");
+      renderView();
+    };
 
     document.getElementById("btnRefreshAll").onclick = () => { loadCatalog(); fetchMatchesLiveBrowser(); };
     loadCatalog();
