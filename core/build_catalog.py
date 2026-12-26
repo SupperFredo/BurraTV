@@ -77,6 +77,16 @@ def canonical_channel_group_key(name: str) -> str:
     n = re.sub(r"\s+", " ", n).strip()
     return n
 
+def clean_display_name(name: str) -> str:
+    """Supprime les parenthèses (...) et crochets [...] pour garder un nom de chaîne court et moderne."""
+    if not name:
+        return ""
+    s = re.sub(r"\s*\([^)]*\)", "", name)
+    s = re.sub(r"\s*\[[^\]]*\]", "", s)
+    s = re.sub(r"\s*[—–\-·|/:]+\s*$", "", s)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s or name.strip()
+
 ESPN_MATCH_FEEDS = [
     ("LDC", "UEFA Champions League", "soccer/uefa.champions", ["foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "foot_rte2_ie", "tvi_pt", "foot_canal_yt", "sport_sporttv_pt", "m6_fr"]),
     ("EUROPA", "UEFA Europa League", "soccer/uefa.europa", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_sic_uel_pt", "foot_tv8_it", "m6_fr", "foot_canal_yt", "sport_sporttv_pt"]),
@@ -90,84 +100,133 @@ ESPN_MATCH_FEEDS = [
     ("NHL", "NHL Hockey", "hockey/nhl", ["nhl_dazn_free", "sport_beinsports_fr", "sport_beinsports_2_fr", "nhl_ran_de", "nhl_tva_sports_fr", "nhl_rds_fr", "nhl_sport_en_france"]),
 ]
 
-def fetch_upcoming_sports_matches(channels_index: Dict[str, Dict[str, Any]], days_ahead: int = 7) -> List[Dict[str, Any]]:
-    """Récupère les matchs à venir sur 7 jours (LDC, Europa, Grands Championnats EU, Liga PT, NHL) via l'API publique ESPN."""
+def fetch_upcoming_sports_matches(channels_index: Dict[str, Dict[str, Any]], days_ahead: int = 14) -> List[Dict[str, Any]]:
+    """Récupère les prochains matchs (LDC, Europa, Conference, Foot EU, Liga PT, NHL) via ESPN (14j + prochaine journée) + secours TheSportsDB."""
     from datetime import datetime, timedelta, timezone
     now_utc = datetime.now(timezone.utc)
     start_str = now_utc.strftime("%Y%m%d")
     end_str = (now_utc + timedelta(days=days_ahead)).strftime("%Y%m%d")
-    results: List[Dict[str, Any]] = []
+
+    TSDB_IDS = {
+        "UEFA Champions League": "4480",
+        "UEFA Europa League": "4481",
+        "UEFA Conference League": "5071",
+        "Ligue 1": "4334",
+        "Premier League": "4328",
+        "LaLiga": "4335",
+        "Serie A": "4332",
+        "Bundesliga": "4331",
+        "Liga Portugal": "4344",
+        "NHL Hockey": "4380",
+    }
+
+    def _rank_channels(default_ch_ids: List[str]) -> List[str]:
+        ch_candidates = []
+        for cid in default_ch_ids:
+            ch_obj = channels_index.get(cid)
+            if not ch_obj:
+                continue
+            has_verified = any(s.get("verified") and s.get("format") in ("hls", "dash") for s in ch_obj.get("streams", []))
+            has_hls = any(s.get("format") in ("hls", "dash") for s in ch_obj.get("streams", []))
+            no_vpn = bool(ch_obj.get("works_in_france", True))
+            ch_candidates.append((0 if (has_verified and no_vpn) else (1 if has_hls else 2), cid))
+        ch_candidates.sort(key=lambda x: x[0])
+        return [cid for _, cid in ch_candidates[:4]] or default_ch_ids[:3]
+
+    def _parse_espn(data: Dict[str, Any], group_code: str, comp_name: str, mapped_ids: List[str]) -> List[Dict[str, Any]]:
+        out = []
+        for ev in data.get("events", []):
+            ev_id = str(ev.get("id") or "")
+            date_iso = ev.get("date") or ""
+            comp = (ev.get("competitions") or [{}])[0]
+            competitors = comp.get("competitors") or []
+            home = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0] if competitors else {})
+            away = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1] if len(competitors) > 1 else {})
+            home_name = (home.get("team") or {}).get("shortDisplayName") or (home.get("team") or {}).get("displayName") or ""
+            away_name = (away.get("team") or {}).get("shortDisplayName") or (away.get("team") or {}).get("displayName") or ""
+            if not home_name or not away_name:
+                continue
+            status_obj = comp.get("status") or ev.get("status") or {}
+            st_state = (status_obj.get("type") or {}).get("state") or "pre"
+            if st_state == "post":
+                continue
+            is_live = st_state == "in"
+            score_txt = ""
+            if is_live:
+                hs = home.get("score") or "0"
+                as_ = away.get("score") or "0"
+                clk = status_obj.get("displayClock") or ""
+                score_txt = f"{hs}-{as_}" + (f" ({clk})" if clk else "")
+            tv_names = []
+            for br in (comp.get("broadcasts") or []):
+                for nm in (br.get("names") or []):
+                    if nm and nm not in tv_names:
+                        tv_names.append(nm)
+            out.append({
+                "id": f"{group_code.lower()}_{ev_id}",
+                "group": group_code,
+                "competition": comp_name,
+                "home": home_name,
+                "away": away_name,
+                "kickoff_iso": date_iso,
+                "is_live": is_live,
+                "score": score_txt,
+                "broadcasters": tv_names[:3],
+                "channel_ids": mapped_ids,
+            })
+        return out
 
     def _fetch_one(feed):
         group_code, comp_name, path, default_ch_ids = feed
-        url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={start_str}-{end_str}&limit=40"
-        out = []
-        try:
-            r = requests.get(url, headers={"User-Agent": "BurraTV/14.0"}, timeout=9)
-            if r.status_code != 200:
-                return []
-            data = r.json()
-            for ev in data.get("events", []):
-                ev_id = str(ev.get("id") or "")
-                date_iso = ev.get("date") or ""
-                comp = (ev.get("competitions") or [{}])[0]
-                competitors = comp.get("competitors") or []
-                home = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0] if competitors else {})
-                away = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1] if len(competitors) > 1 else {})
-                home_name = (home.get("team") or {}).get("shortDisplayName") or (home.get("team") or {}).get("displayName") or ""
-                away_name = (away.get("team") or {}).get("shortDisplayName") or (away.get("team") or {}).get("displayName") or ""
-                if not home_name or not away_name:
-                    continue
-                status_obj = comp.get("status") or ev.get("status") or {}
-                st_type = status_obj.get("type") or {}
-                st_state = st_type.get("state") or "pre"
-                if st_state == "post":
-                    continue
-                is_live = st_state == "in"
-                score_txt = ""
-                if is_live:
-                    hs = home.get("score") or "0"
-                    as_ = away.get("score") or "0"
-                    clk = status_obj.get("displayClock") or ""
-                    score_txt = f"{hs}-{as_}" + (f" ({clk})" if clk else "")
+        mapped_ids = _rank_channels(default_ch_ids)
+        hdrs = {"User-Agent": "Mozilla/5.0 (compatible; BurraTV/14.2)"}
+        # 1. ESPN 14 jours puis ESPN journée par défaut (couvre trêves LDC/Europa)
+        for url in [
+            f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={start_str}-{end_str}&limit=40",
+            f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard",
+        ]:
+            try:
+                r = requests.get(url, headers=hdrs, timeout=9)
+                if r.status_code == 200:
+                    found = _parse_espn(r.json(), group_code, comp_name, mapped_ids)
+                    if found:
+                        return found
+            except Exception:
+                pass
+        # 2. Secours TheSportsDB (renvoie toujours les 15 prochains matchs planifiés !)
+        lid = TSDB_IDS.get(comp_name)
+        if lid:
+            try:
+                r2 = requests.get(f"https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id={lid}", headers=hdrs, timeout=9)
+                if r2.status_code == 200:
+                    evs = r2.json().get("events") or []
+                    out2 = []
+                    for ev in evs[:15]:
+                        hn = ev.get("strHomeTeam") or ""
+                        an = ev.get("strAwayTeam") or ""
+                        if not hn or not an:
+                            continue
+                        ts = ev.get("strTimestamp") or (f"{ev.get('dateEvent','')}T{(ev.get('strTime') or '20:00:00')[:8]}Z" if ev.get("dateEvent") else "")
+                        out2.append({
+                            "id": f"tsdb_{ev.get('idEvent','')}",
+                            "group": group_code,
+                            "competition": comp_name,
+                            "home": hn,
+                            "away": an,
+                            "kickoff_iso": ts,
+                            "is_live": False,
+                            "score": "",
+                            "broadcasters": [],
+                            "channel_ids": mapped_ids,
+                        })
+                    if out2:
+                        return out2
+            except Exception:
+                pass
+        return []
 
-                # Trier les chaînes proposées : flux HLS vérifiés sans VPN EN PREMIER !
-                ch_candidates = []
-                for cid in default_ch_ids:
-                    ch_obj = channels_index.get(cid)
-                    if not ch_obj:
-                        continue
-                    has_verified = any(s.get("verified") and s.get("format") in ("hls", "dash") for s in ch_obj.get("streams", []))
-                    has_hls = any(s.get("format") in ("hls", "dash") for s in ch_obj.get("streams", []))
-                    no_vpn = bool(ch_obj.get("works_in_france", True))
-                    ch_candidates.append((0 if (has_verified and no_vpn) else (1 if has_hls else 2), cid))
-                ch_candidates.sort(key=lambda x: x[0])
-                mapped_ids = [cid for _, cid in ch_candidates[:4]] or default_ch_ids[:3]
-
-                # Chaînes diffuseurs officielles annoncées par ESPN (si présentes)
-                tv_names = []
-                for br in (comp.get("broadcasts") or []):
-                    for nm in (br.get("names") or []):
-                        if nm and nm not in tv_names:
-                            tv_names.append(nm)
-
-                out.append({
-                    "id": f"{group_code.lower()}_{ev_id}",
-                    "group": group_code,
-                    "competition": comp_name,
-                    "home": home_name,
-                    "away": away_name,
-                    "kickoff_iso": date_iso,
-                    "is_live": is_live,
-                    "score": score_txt,
-                    "broadcasters": tv_names[:3],
-                    "channel_ids": mapped_ids,
-                })
-        except Exception:
-            return []
-        return out
-
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    results: List[Dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
         futs = [pool.submit(_fetch_one, feed) for feed in ESPN_MATCH_FEEDS]
         for fut in as_completed(futs):
             try:
@@ -175,10 +234,16 @@ def fetch_upcoming_sports_matches(channels_index: Dict[str, Dict[str, Any]], day
             except Exception:
                 pass
 
-    results.sort(key=lambda m: (0 if m.get("is_live") else 1, m.get("kickoff_iso") or "9999"))
-    print(f"[MATCHS-7J] {len(results)} matchs a venir (LDC, Europa, Foot EU, Liga PT, NHL) recuperes !")
-    return results[:160]
-
+    # Dédupliquer & trier (EN DIRECT d'abord puis chronologique)
+    seen = set()
+    uniq = []
+    for m in results:
+        if m["id"] not in seen:
+            seen.add(m["id"])
+            uniq.append(m)
+    uniq.sort(key=lambda m: (0 if m.get("is_live") else 1, m.get("kickoff_iso") or "9999"))
+    print(f"[MATCHS-14J] {len(uniq)} matchs a venir (ESPN + TheSportsDB) recuperes !")
+    return uniq[:180]
 
 EPG_URLS = {
     "ES": "https://www.tdtchannels.com/epg/TV.xml.gz",
@@ -189,24 +254,23 @@ EPG_URLS = {
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     ),
-    "Accept-Language": "fr-FR,fr;q=0.9,es-ES;q=0.8,pt-PT;q=0.8",
+    "Accept": "*/*",
 }
 
-KNOWN_GEO_ES = [
-    "la 1", "la 2", "tdp", "teledeporte", "clan",
-    "antena 3", "lasexta", "la sexta", "neox", "nova", "mega", "atreseries",
-    "telecinco", "cuatro", "fdf", "energy", "divinity", "boing", "be mad",
-    "dmax", "dkiss", "paramount", "gol play", "ten"
-]
+KNOWN_GEO_ES = {
+    "la 1", "la 2", "antena 3", "cuatro", "telecinco", "lasexta", "la sexta",
+    "neox", "nova", "mega", "atreseries", "fdf", "energy", "divinity", "boing",
+    "bemad", "clan", "teledeporte", "dmax", "dkiss", "ten", "paramount",
+    "trece", "real madrid tv", "gol play", "telemadrid", "canal sur", "etb 1", "etb 2",
+}
 
-OPEN_INT_KEYWORDS = [
-    "sat", "int", "internacional", "europa", "global", "exterior",
+OPEN_INT_KEYWORDS = (
+    "int", "internacional", "europa", "sat", "exterior", "global", "world",
     "cat", "net", "24h", "24 horas", "youtube", "parlamento", "negocios",
-    "rtpi", "france 24", "tv5", "euronews", "arte", "red bull", "fifa", "real madrid tv"
-]
+    "extremadura", "galicia", "andalucia", "aragon", "rtpi", "france 24",
+)
 
 
 def normalize(text: str) -> str:
@@ -690,7 +754,7 @@ def fetch_single_replay_feed(src: Dict[str, Any]) -> Dict[str, Any]:
                 "title": title,
                 "category": src["category"],
                 "source_id": src.get("id", ""),
-                "source_name": src["source_name"],
+                "source_name": src.get("source_name", src.get("name", "source")),
                 "source_logo": verified_logo or src.get("logo", ""),
                 "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
                 "published_at": pub_raw,
@@ -814,7 +878,7 @@ def fetch_all_native_replays() -> Dict[str, Any]:
                     resolved_sources.append({
                         "id": src.get("id", ""),
                         "category": src["category"],
-                        "source_name": src["source_name"],
+                        "source_name": src.get("source_name", src.get("name", "source")),
                         "channel_id": res["channel_id"],
                         "logo": src.get("logo", ""),
                     })
@@ -1077,7 +1141,7 @@ def build() -> None:
                 "rank": 999,
                 "country": c,
                 "required_vpn": ch.get("required_vpn"),
-                "name": ch["name"],
+                "name": clean_display_name(ch["name"]),
                 "short_code": make_short_code(ch["name"]),
                 "category": map_category(c, ch.get("region", ""), ch.get("geo_es", False)),
                 "region": ch.get("region", c),
@@ -1250,7 +1314,7 @@ def build() -> None:
             "rank": p["rank"],
             "country": country,
             "required_vpn": p.get("required_vpn"),
-            "name": p["name"],
+            "name": clean_display_name(p["name"]),
             "short_code": p.get("short_code") or make_short_code(p["name"]),
             "category": p["category"],
             "region": p["region"],
@@ -1381,7 +1445,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "14.1.0",
+        "version": "14.2.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

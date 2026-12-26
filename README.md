@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="116" alt="Logo BurraTV" />
 </p>
 
-<h1 align="center">BurraTV v14.1 — Double Édition (Ultime & Light) · Android TV · Mobile · iPhone · iPad · Web · Tesla</h1>
+<h1 align="center">BurraTV v14.2 — Double Édition (Ultime & Light) · Android TV · Mobile · iPhone · iPad · Web · Tesla</h1>
 
 <p align="center">
   <strong>Direct · Guide EPG &amp; Matchs Sport 7j · Replays Hors Ligne · Playlists M3U Auto-Rafraîchies · YouTube Sans Pub · Auto-VPN · Traduction &amp; Doublage IA</strong><br/>
@@ -49,7 +49,7 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ## 📑 Table des matières
 
-1. [Nouveautés majeures de la v14.1](#1-nouveautés-majeures-de-la-v141)
+1. [Nouveautés majeures de la v14.2](#1-nouveautés-majeures-de-la-v142)
 2. [Guide complet de la télécommande Android TV (Codes couleurs · Retour 2 temps · P+/P-)](#2-guide-complet-de-la-télécommande-android-tv-codes-couleurs--retour-2-temps--pp-)
 3. [Commandes tactiles Smartphone, PiP instantané (image 0), Mini-Lecteur & Chromecast](#3-commandes-tactiles-smartphone-pip-instantané-image-0-mini-lecteur--chromecast)
 4. [iPhone, iPad & Web PWA : Raccourci Écran d'accueil, AirPlay & Web PiP](#4-iphone-ipad--web-pwa--raccourci-écran-daccueil-airplay--web-pip)
@@ -65,8 +65,11 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ---
 
-## 1. Nouveautés majeures de la v14.1
+## 1. Nouveautés majeures de la v14.2
 
+* **Design uniforme nouvelle génération (Android & Web) :** tous les icônes (AirPlay, Chromecast, PiP, Cast, Micro, IA, Réglages, Clé, Bouclier) passent au **gris métallisé monochrome uniforme (`#B4B4C8`)**, les parenthèses descriptives `(LDC ...)`, `(SAT)`, `(Équipe ...)` sont supprimées sur 100 % des chaînes, et **Chromecast** est intégré directement dans l'interface Web (`ios.html` & `index.html`).
+* **Fix Guide Matchs Sport 14j (ESPN parallèle + secours TheSportsDB) :** correction du moteur qui restait à 0 match — les matchs LDC, Europa, Conference, Ligue 1, Premier League, LaLiga, Serie A, Bundesliga, Liga Portugal et NHL chargent en ~1,5 s automatiquement au démarrage et sur `Actualiser`.
+* **Fix Mini-PiP → PiP Système & Web App adaptative :** passer du Mini-Lecteur intégré vers le PiP extérieur affiche désormais la vidéo immédiatement sans écran noir ; la Web App fusionne tous les doublons (`TF1`, `M6`, `beIN`, `RMC`, `NHL`, `user_sync`, M3U externes) avec choix de flux sans jamais ouvrir automatiquement `myTF1`.
 * **Playlists M3U externes auto-rafraîchies (`⚙️ Réglages`) :** ajoute 1 ou plusieurs URLs `.m3u` / `.m3u8` personnelles (1 par ligne). BurraTV les télécharge automatiquement au démarrage et sur actualisation manuelle (`Rafraîchir M3U`), puis **fusionne leurs flux en priorité #1 (`HLS #1`)** directement dans tes cartes existantes (`TF1`, `M6`, `beIN SPORTS 1–3`, `RMC Sport 1–3`, `Sport TV 1–5`, `RTS 2`, `RTBF`, `ZDF`…) sans créer de doublon — et synchronise tes URLs M3U vers ta TV via GitHub Sync.
 * **Guide Matchs Sport 7 jours (`Guide → Matchs 7j`) :** calendrier automatique sur 7 jours des matchs **Ligue des Champions**, **Europa League**, **Conference League**, **Ligue 1**, **Premier League**, **LaLiga**, **Serie A**, **Bundesliga**, **Liga Portugal** et **NHL**, avec renvoi en 1 clic vers les chaînes correspondantes (flux directs sans VPN en vert en premier) + bouton **Actualiser** manuel.
 * **Appui simple instantané sur tous les boutons (`Trad IA`, `CC`, `Multi-Vue`, `Veille`…) :** suppression de 19 doublons `.focusable() + .clickable()` dans Jetpack Compose + libellé stable `Trad IA · ON` qui ne décale plus la barre horizontale. Fini l'appui long !
@@ -141,6 +144,9 @@ L'onglet **Guide** propose 4 vues rapides :
 
 ## 6. Playlists M3U Auto-Rafraîchies, Scan Quotidien (4×/jour), Regroupement & Zéro Faux YouTube Live
 
+* **Design uniforme nouvelle génération (Android & Web) :** tous les icônes (AirPlay, Chromecast, PiP, Cast, Micro, IA, Réglages, Clé, Bouclier) passent au **gris métallisé monochrome uniforme (`#B4B4C8`)**, les parenthèses descriptives `(LDC ...)`, `(SAT)`, `(Équipe ...)` sont supprimées sur 100 % des chaînes, et **Chromecast** est intégré directement dans l'interface Web (`ios.html` & `index.html`).
+* **Fix Guide Matchs Sport 14j (ESPN parallèle + secours TheSportsDB) :** correction du moteur qui restait à 0 match — les matchs LDC, Europa, Conference, Ligue 1, Premier League, LaLiga, Serie A, Bundesliga, Liga Portugal et NHL chargent en ~1,5 s automatiquement au démarrage et sur `Actualiser`.
+* **Fix Mini-PiP → PiP Système & Web App adaptative :** passer du Mini-Lecteur intégré vers le PiP extérieur affiche désormais la vidéo immédiatement sans écran noir ; la Web App fusionne tous les doublons (`TF1`, `M6`, `beIN`, `RMC`, `NHL`, `user_sync`, M3U externes) avec choix de flux sans jamais ouvrir automatiquement `myTF1`.
 * **Playlists M3U externes auto-rafraîchies (`⚙️ Réglages`) :** colle tes URLs `.m3u` / `.m3u8` (1 par ligne) → rechargement automatique à chaque démarrage + bouton **Rafraîchir M3U** manuel + fusion en **priorité #1 (`HLS #1`)** dans les cartes existantes sans doublon + synchronisation cloud vers la TV.
 * **Scan automatique toutes les 6 heures (`0 */6 * * *`) :** GitHub Actions scanne TDTChannels, M3UPT, Schumijo FR, Free-TV (ES/PT/FR/UK/DE/IT/CH/BE/CA/US) et IPTV-org (11 pays + Sport), vérifie chaque flux HLS en parallèle et trie les liens actifs en tête **avant** le site officiel.
 * **Regroupement intelligent des doublons :** toutes les variantes d'une même chaîne (`TF1 HD`, `TF1 1080p`, `M6`, `Sport TV 1–5`, `beIN SPORTS 1–3`, `RMC Sport 1–3`, `RTS 2`, `RTBF`, `ZDF`…) sont réunies sur **une seule carte propre** avec le meilleur lien direct en `#1`.
