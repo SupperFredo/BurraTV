@@ -1,0 +1,165 @@
+=== BURRATV DIAGNOSTIC DUMP ===
+Date: 2026-12-26 11:15:16
+App: BurraTV v13.11.0 Ultime (code=45) | Mode=Android TV
+Device: Hisense HiSmart 2K ATV4 | Android 11 (SDK 30)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=216 Mo libres / 907 Mo total (lowMem=false)
+
+--- ACTIVE PLAYER & TRANSLATION ---
+Active channel: NHL Network (id=sport_nhl_network, country=SPORT, region=Sports)
+Source: HLS #1 (HLS_DASH) | Video=720p | Audio=48 kHz Stéréo
+TranslationMode=live | Target=fr | ChunkSec=5 | ChunksSent=2
+VoiceDubbing=true | Profile=auto | Rate=1.0 | DuckVol=0.45
+SubtitlesEnabled=false | ShowTranslatedSubs=true | AutoTranslate=true
+GeminiKeyPresent=true | SelectedModel=auto | ActiveModel= | Anti429=true ()
+LiveStatus: 🔊 Audio direct (48 kHz Stéréo) → écoute IA en cours...
+GeminiLive: connected=true | active=true | sentFrames=85 | receivedTurns=1 | status=🔴 Live Simultané (4-live-translate · Voix clonée → FR)
+ML Kit Offline Packs: en, fr
+
+--- SHERPA-ONNX ENGINE AUDIT ---
+Installed packs: piper_fr_jessica, piper_fr_pierre, asr_whisper_base
+Active TTS: piper_fr_pierre | Active ASR: asr_whisper_base | ASR lang: auto
+Status: 
+AAR OfflineTtsVitsModelConfig fields: dataDir:String, dictDir:String, lengthScale:float, lexicon:String, model:String, noiseScale:float, noiseScaleW:float, tokens:String
+AAR OfflineTtsKokoroModelConfig fields: dataDir:String, dictDir:String, lang:String, lengthScale:float, lexicon:String, model:String, tokens:String, voices:String
+sharedEspeakDir: /data/user/0/com.burratv.app/files/burratv_sherpa_models/shared_espeak/espeak-ng-data (exists=true, healthy=true, files=355)
+  espeak/phontab: exists=true size=55796
+  espeak/phondata: exists=true size=550424
+  espeak/phonindex: exists=true size=39074
+  espeak/intonations: exists=true size=2040
+  espeak/fr_dict: exists=true size=63727
+  espeak/en_dict: exists=true size=166944
+  espeak/lang/roa/fr: exists=true size=79
+Model folders under /data/user/0/com.burratv.app/files/burratv_sherpa_models:
+  [asr_whisper_base]: .ready_v2(0KB), base-tokens.txt(797KB), base-encoder.int8.onnx(28438KB), trans.txt(0KB), base-decoder.int8.onnx(127609KB)
+  [piper_fr_upmc_shared]: .ready_tts_v3(0KB), MODEL_CARD(0KB), tokens.txt(0KB), fr_FR-upmc-medium.onnx(74885KB), fr_FR-upmc-medium.onnx.json(4KB)
+--- SHERPA TTS LIVE SELF-TEST (piper_fr_pierre) ---
+Resolved paths -> base=/data/user/0/com.burratv.app/files/burratv_sherpa_models/piper_fr_upmc_shared/vits-piper-fr_FR-upmc-medium | onnx=fr_FR-upmc-medium.onnx(76682529B) | tokens=tokens.txt(940B) | lex=empty | dataDir=/data/user/0/com.burratv.app/files/burratv_sherpa_models/shared_espeak/espeak-ng-data
+Self-test result: initOK sr=22050 numSpeakers=2 | sid0=30768 samples (sr=22050) | sid1=33280 samples
+
+--- ANDROID TTS ENGINE ---
+Android TTS ready=true | hasHighQualityLocal=false | profile=auto | status=Voix Gemini Studio prête (FR)
+Installed Android voices (top 12 of 473):
+  - en-us-x-tpf-local (loc=en_US, q=400, net=false)
+  - en-us-x-sfg-network (loc=en_US, q=400, net=true)
+  - en-us-x-sfg-local (loc=en_US, q=400, net=false)
+  - en-us-x-iob-local (loc=en_US, q=400, net=false)
+  - en-us-x-tpd-network (loc=en_US, q=400, net=true)
+  - en-us-x-tpc-network (loc=en_US, q=400, net=true)
+  - en-us-x-iob-network (loc=en_US, q=400, net=true)
+  - en-us-x-iol-network (loc=en_US, q=400, net=true)
+  - en-us-x-iom-network (loc=en_US, q=400, net=true)
+  - en-us-x-iom-local (loc=en_US, q=400, net=false)
+  - en-US-language (loc=en_US, q=400, net=false)
+  - en-us-x-tpd-local (loc=en_US, q=400, net=false)
+
+--- RECENT BURRATV EVENTS ---
+[11:13:36.766][EXO_AUDIO] audio/mp4a-latm 2ch -1Hz sel=true sup=true
+[11:13:37.190][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[11:14:26.732][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
+[11:14:26.767][GEMINI_LIVE] Connected: 🔴 Live Simultané (4-live-translate · Voix clonée → FR)
+[11:14:27.269][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[11:14:27.420][GEMINI_LIVE] First 16kHz PCM audio frame sent (3412B)
+[11:14:28.290][GEMINI_LIVE] Connected: 🔴 Live Simultané (4-live-translate · Voix clonée → FR)
+[11:14:28.408][GEMINI_LIVE] Connected: 🔴 Live Simultané (live-1 · Kore → FR)
+[11:14:29.033][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
+[11:14:29.036][EXO_TEXT] application/cea-608 lang=en sel=false sup=true | application/x-media3-cues lang=en sel=false sup=true
+[11:14:29.735][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[11:14:29.786][GEMINI_LIVE] First 16kHz PCM audio frame sent (3412B)
+[11:15:04.924][EXO_AUDIO] audio/ac3 -1ch -1Hz sel=true sup=true
+[11:15:04.983][GEMINI_LIVE] Connected: 🔴 Live Simultané (4-live-translate · Voix clonée → FR)
+[11:15:05.280][AUDIO_TAP] onConfigure sr=48000 ch=6 enc=2 ok=true
+[11:15:05.370][GEMINI_LIVE] First 16kHz PCM audio frame sent (4096B)
+
+--- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
+12-26 11:15:03.272 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:04.747 14505 14780 W Codec2Client: query -- param skipped: index = 1342179345.
+12-26 11:15:04.747 14505 14780 W Codec2Client: query -- param skipped: index = 2415921170.
+12-26 11:15:04.747 14505 14780 W Codec2Client: query -- param skipped: index = 1610614798.
+12-26 11:15:04.803 14505 14780 I chatty  : uid=10144(com.burratv.app) identical 2 lines
+12-26 11:15:05.053 14505 14807 E ACodec  : [OMX.MS.AVC.Decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-26 11:15:05.218 14505 14807 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 11 failed: -22
+12-26 11:15:05.218 14505 14807 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 10 failed: -22
+12-26 11:15:05.272 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:05.602 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 48766(3493KB) AllocSpace objects, 72(1556KB) LOS objects, 9% free, 33MB/37MB, paused 568us total 198.929ms
+12-26 11:15:06.571 14505 14519 I com.burratv.ap: Background concurrent copying GC freed 64918(4027KB) AllocSpace objects, 194(11MB) LOS objects, 24% free, 23MB/31MB, paused 237us total 381.850ms
+12-26 11:15:07.274 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:07.938 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 16603(2685KB) AllocSpace objects, 77(1728KB) LOS objects, 13% free, 27MB/31MB, paused 1.025ms total 101.555ms
+12-26 11:15:08.959 14505 14519 I com.burratv.ap: Background concurrent copying GC freed 51604(3403KB) AllocSpace objects, 62(1448KB) LOS objects, 22% free, 28MB/36MB, paused 151us total 339.169ms
+12-26 11:15:09.276 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:10.743 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 33518(3670KB) AllocSpace objects, 97(2160KB) LOS objects, 14% free, 30MB/36MB, paused 279us total 175.819ms
+12-26 11:15:11.278 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:12.133 14505 14519 I com.burratv.ap: Background concurrent copying GC freed 44312(3499KB) AllocSpace objects, 72(1652KB) LOS objects, 19% free, 32MB/40MB, paused 216us total 435.532ms
+12-26 11:15:13.281 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:13.826 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 40744(3576KB) AllocSpace objects, 85(1936KB) LOS objects, 9% free, 36MB/40MB, paused 944us total 420.126ms
+12-26 11:15:14.852 14505 14519 I com.burratv.ap: Background concurrent copying GC freed 34156(3024KB) AllocSpace objects, 72(1652KB) LOS objects, 18% free, 36MB/44MB, paused 167us total 354.648ms
+12-26 11:15:14.962 14505 14505 W Choreographer: Frame time is 0.305093 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-26 11:15:15.283 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:15.915 14505 14505 W Choreographer: Frame time is 0.11556 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-26 11:15:16.603 14505 14662 W Choreographer: Frame time is 0.002572 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-26 11:15:16.997 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 46234(4948KB) AllocSpace objects, 114(2536KB) LOS objects, 14% free, 37MB/44MB, paused 1.370ms total 297.253ms
+12-26 11:15:17.279 14505 14635 W sherpa-onnx: config:
+12-26 11:15:17.279 14505 14635 W sherpa-onnx: OfflineTtsConfig(model=OfflineTtsModelConfig(vits=OfflineTtsVitsModelConfig(model="/data/user/0/com.burratv.app/files/burratv_sherpa_models/piper_fr_upmc_shared/vits-piper-fr_FR-upmc-medium/fr_FR-upmc-medium.onnx", lexicon="", tokens="/data/user/0/com.burratv.app/files/burratv_sherpa_models/piper_fr_upmc_shared/vits-piper-fr_FR-upmc-medium/tokens.txt", data_dir="/data/user/0/com.burratv.app/files/burratv_sherpa_models/shared_espeak/espeak-ng-data", dict_dir="", noise_scale=0.667, noise_scale_w=0.8, length_scale=1), matcha=OfflineTtsMatchaModelConfig(acoustic_model="", vocoder="", lexicon="", tokens="", data_dir="", dict_dir="", noise_scale=1, length_scale=1), kokoro=OfflineTtsKokoroModelConfig(model="", voices="", tokens="", lexicon="", data_dir="", dict_dir="", length_scale=1, lang=""), zipvoice=OfflineTtsZipvoiceModelConfig(tokens="", text_model="", flow_matching_model="", vocoder="", data_dir="", pinyin_dict="", feat_scale=0.1, t_shift=0.5, target_rms=0.1, guidance_scale=1), kitten=OfflineTtsKitte
+12-26 11:15:17.284 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:18.656 14505 14519 I com.burratv.ap: NativeAlloc concurrent copying GC freed 77934(5717KB) AllocSpace objects, 88(1952KB) LOS objects, 18% free, 36MB/44MB, paused 239us total 629.136ms
+12-26 11:15:18.664 14505 14521 W System  : A resource failed to call release.
+12-26 11:15:19.285 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:19.773 14505 14505 W Choreographer: Frame time is 0.02938 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-26 11:15:20.294 14505 14519 I com.burratv.ap: NativeAlloc concurrent copying GC freed 57169(4605KB) AllocSpace objects, 96(2156KB) LOS objects, 18% free, 36MB/44MB, paused 354us total 783.584ms
+12-26 11:15:21.287 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:21.823 14505 14505 W Choreographer: Frame time is 0.245301 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-26 11:15:22.710 14505 14519 I com.burratv.ap: NativeAlloc concurrent copying GC freed 54465(5033KB) AllocSpace objects, 126(2828KB) LOS objects, 18% free, 36MB/44MB, paused 227us total 897.958ms
+12-26 11:15:23.108 14505 14505 W Choreographer: Frame time is 0.174869 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-26 11:15:23.289 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:24.895 14505 14505 W Choreographer: Frame time is 0.050791 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-26 11:15:25.265 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 37158(5212KB) AllocSpace objects, 157(3504KB) LOS objects, 18% free, 35MB/43MB, paused 223us total 144.384ms
+12-26 11:15:25.289 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:27.290 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:28.391 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 17611(4426KB) AllocSpace objects, 165(3668KB) LOS objects, 17% free, 35MB/43MB, paused 2.027ms total 253.566ms
+12-26 11:15:29.292 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:29.517 14505 14505 W Choreographer: Frame time is 0.142117 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-26 11:15:31.293 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:31.482 14505 14519 I com.burratv.ap: Background concurrent copying GC freed 74477(6560KB) AllocSpace objects, 162(3640KB) LOS objects, 17% free, 36MB/44MB, paused 237us total 856.785ms
+12-26 11:15:33.034 14505 14505 W Choreographer: Frame time is 0.057329 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+12-26 11:15:33.294 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:33.832 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 46393(5329KB) AllocSpace objects, 147(3288KB) LOS objects, 18% free, 36MB/44MB, paused 286us total 136.059ms
+12-26 11:15:35.294 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:36.320 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 44980(4924KB) AllocSpace objects, 138(3064KB) LOS objects, 17% free, 36MB/44MB, paused 230us total 136.010ms
+12-26 11:15:37.295 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:39.055 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 24349(4574KB) AllocSpace objects, 153(3404KB) LOS objects, 17% free, 36MB/44MB, paused 199us total 117.275ms
+12-26 11:15:39.295 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:41.296 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:42.018 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 18893(4363KB) AllocSpace objects, 156(3520KB) LOS objects, 14% free, 37MB/44MB, paused 1.326ms total 251.066ms
+12-26 11:15:43.297 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: ---vits model---
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: sample_rate=22050
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: n_speakers=2
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: voice=fr
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: language=French
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: comment=piper
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: has_espeak=1
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: model_type=vits
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: ----------input names----------
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: 0 input
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: 1 input_lengths
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: 2 scales
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: 3 sid
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: ----------output names----------
+12-26 11:15:44.455 14505 14635 W sherpa-onnx: 0 output
+12-26 11:15:44.455 14505 14635 W sherpa-onnx:
+12-26 11:15:44.526 14505 14635 W sherpa-onnx: Raw text: Bonjour test BurraTV.
+12-26 11:15:44.679 14505 14519 I com.burratv.ap: Background concurrent copying GC freed 40477(4945KB) AllocSpace objects, 151(3456KB) LOS objects, 17% free, 37MB/45MB, paused 1.278ms total 648.273ms
+12-26 11:15:45.299 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:47.300 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:47.384 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 46699(5314KB) AllocSpace objects, 150(3332KB) LOS objects, 17% free, 37MB/45MB, paused 511us total 353.066ms
+12-26 11:15:49.301 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:51.302 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:53.183 14505 14635 W sherpa-onnx: Raw text: Bonjour test BurraTV.
+12-26 11:15:53.303 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:53.403 14505 14519 I com.burratv.ap: Background concurrent copying GC freed 65054(7707KB) AllocSpace objects, 222(4940KB) LOS objects, 15% free, 43MB/51MB, paused 5.906ms total 3.585s
+12-26 11:15:55.304 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:56.260 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 59237(8394KB) AllocSpace objects, 264(5880KB) LOS objects, 17% free, 38MB/46MB, paused 465us total 401.952ms
+12-26 11:15:57.305 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:15:59.309 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:16:00.842 14505 14519 I com.burratv.ap: Background concurrent copying GC freed 85267(8392KB) AllocSpace objects, 224(5076KB) LOS objects, 16% free, 39MB/47MB, paused 393us total 2.136s
+12-26 11:16:01.311 14505 14517 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 11:16:02.650 14505 14519 I com.burratv.ap: Background young concurrent copying GC freed 86004(7120KB) AllocSpace objects, 146(3348KB) LOS objects, 17% free, 37MB/45MB, paused 190us total 157.722ms
