@@ -265,6 +265,35 @@
     "works_in_france": true
   },
   {
+    "id": "antena3_es",
+    "rank": 9,
+    "country": "ES",
+    "required_vpn": "ES",
+    "name": "Antena 3",
+    "short_code": "A3",
+    "category": "Espagne",
+    "region": "España · Atresplayer",
+    "epg_id": "Antena3.es",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/antena-3-es.png",
+    "match_keywords": [
+      "antena 3",
+      "antena3",
+      "antena 3 internacional"
+    ],
+    "exclude_keywords": [
+      "atreseries",
+      "nova",
+      "neox"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.atresplayer.com/directos/antena3/",
+    "replay_url": "https://www.atresplayer.com/",
+    "works_in_france": false
+  },
+  {
     "id": "la1_rtve_es",
     "rank": 9,
     "country": "ES",
@@ -278,7 +307,9 @@
     "match_keywords": [
       "la 1",
       "la1",
-      "rtve la 1"
+      "rtve la 1",
+      "tve 1",
+      "tve1"
     ],
     "fallback_hls": [
       "https://ztnr.rtve.es/ztnr/1688877.m3u8"
@@ -288,6 +319,61 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.rtve.es/play/videos/directo/canales-lineales/la-1/",
     "replay_url": "https://www.rtve.es/play/",
+    "works_in_france": false
+  },
+  {
+    "id": "la2_rtve_es",
+    "rank": 9,
+    "country": "ES",
+    "required_vpn": "ES",
+    "name": "La 2",
+    "short_code": "LA2",
+    "category": "Espagne",
+    "region": "España · RTVE",
+    "epg_id": "La2.es",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/la-2-es.png",
+    "match_keywords": [
+      "la 2",
+      "la2",
+      "rtve la 2",
+      "tve 2",
+      "tve2"
+    ],
+    "exclude_keywords": [
+      "teledeporte",
+      "24h",
+      "la 1"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.rtve.es/play/videos/directo/canales-lineales/la-2/",
+    "replay_url": "https://www.rtve.es/play/",
+    "works_in_france": false
+  },
+  {
+    "id": "lasexta_es",
+    "rank": 9,
+    "country": "ES",
+    "required_vpn": "ES",
+    "name": "laSexta",
+    "short_code": "LA6",
+    "category": "Espagne",
+    "region": "España · Atresplayer",
+    "epg_id": "laSexta.es",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/la-sexta-es.png",
+    "match_keywords": [
+      "lasexta",
+      "la sexta"
+    ],
+    "exclude_keywords": [],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.atresplayer.com/directos/lasexta/",
+    "replay_url": "https://www.atresplayer.com/",
     "works_in_france": false
   },
   {
@@ -468,7 +554,9 @@
     "match_keywords": [
       "tvi",
       "tvi hd",
-      "tvi internacional"
+      "tvi internacional",
+      "tvi ficcao",
+      "tvi reality"
     ],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -476,7 +564,13 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://tviplayer.iol.pt/direto/TVI",
     "replay_url": "https://tviplayer.iol.pt/",
-    "works_in_france": true
+    "works_in_france": true,
+    "exclude_keywords": [
+      "tvi24",
+      "cnn",
+      "tvi ficcao",
+      "tvi reality"
+    ]
   },
   {
     "id": "cnn_portugal",
@@ -550,6 +644,30 @@
     "works_in_france": true
   },
   {
+    "id": "rtp_memoria",
+    "rank": 19,
+    "country": "PT",
+    "required_vpn": null,
+    "name": "RTP Memória",
+    "short_code": "RTPM",
+    "category": "Portugal",
+    "region": "Portugal",
+    "epg_id": "RTPMemoria.pt",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/rtp-memoria-pt.png",
+    "match_keywords": [
+      "rtp memoria",
+      "rtp memória"
+    ],
+    "exclude_keywords": [],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.rtp.pt/play/direto/rtpmemoria",
+    "replay_url": "https://www.rtp.pt/play/",
+    "works_in_france": true
+  },
+  {
     "id": "rtp_madeira",
     "rank": 20,
     "country": "PT",
@@ -595,6 +713,57 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.beirabaixatv.pt/",
     "replay_url": "https://www.youtube.com/@BeiraBaixaTv/videos",
+    "works_in_france": true
+  },
+  {
+    "id": "euronews_pt",
+    "rank": 22,
+    "country": "PT",
+    "required_vpn": null,
+    "name": "Euronews Português",
+    "short_code": "ENPT",
+    "category": "Portugal",
+    "region": "Portugal · Info 24h",
+    "epg_id": "EuronewsPortuguese.pt",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/euronews-int.png",
+    "match_keywords": [
+      "euronews portugues",
+      "euronews português",
+      "euronews pt",
+      "euronews portuguese"
+    ],
+    "exclude_keywords": [],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": "@euronewspt",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://pt.euronews.com/em-direto",
+    "replay_url": "https://pt.euronews.com/",
+    "works_in_france": true
+  },
+  {
+    "id": "artv_pt",
+    "rank": 23,
+    "country": "PT",
+    "required_vpn": null,
+    "name": "ARTV Parlamento",
+    "short_code": "ARTV",
+    "category": "Portugal",
+    "region": "Portugal",
+    "epg_id": "ARTV.pt",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/artv-pt.png",
+    "match_keywords": [
+      "artv",
+      "canal parlamento",
+      "parlamento pt"
+    ],
+    "exclude_keywords": [],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://canal.parlamento.pt/",
+    "replay_url": "https://canal.parlamento.pt/",
     "works_in_france": true
   },
   {
@@ -810,10 +979,48 @@
     "replay_url": "https://www.m6plus.fr/",
     "works_in_france": true,
     "exclude_keywords": [
+      "w9",
       "m6 music",
       "m6 boutique",
       "6ter",
-      "suisse"
+      "gulli",
+      "suisse",
+      "belgique"
+    ]
+  },
+  {
+    "id": "w9_fr",
+    "rank": 38,
+    "country": "FR",
+    "required_vpn": null,
+    "name": "W9",
+    "short_code": "W9",
+    "category": "France — TNT & Infos",
+    "region": "France",
+    "epg_id": "W9.fr",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/w9-fr.png",
+    "match_keywords": [
+      "w9",
+      "w9 hd",
+      "w9 fhd",
+      "w9 france"
+    ],
+    "exclude_keywords": [
+      "m6",
+      "6ter",
+      "gulli",
+      "suisse",
+      "belgique"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.m6plus.fr/w9/direct",
+    "replay_url": "https://www.m6plus.fr/w9",
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/W9_logo_2018.svg/512px-W9_logo_2018.svg.png"
     ]
   },
   {
@@ -863,6 +1070,34 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.uefa.tv/",
     "replay_url": "https://www.uefa.tv/competition/UCL",
+    "works_in_france": true
+  },
+  {
+    "id": "sport_bein_xtra",
+    "rank": 46,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "beIN SPORTS XTRA",
+    "short_code": "XTRA",
+    "category": "Sport International",
+    "region": "FAST Officiel · Gratuit",
+    "epg_id": "beINSportsXTRA.us",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/BeIN_Sports_logo.svg/512px-BeIN_Sports_logo.svg.png",
+    "match_keywords": [
+      "bein sports xtra",
+      "bein sport xtra",
+      "bein xtra"
+    ],
+    "exclude_keywords": [
+      "espanol",
+      "español"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.beinsportsxtra.com/",
+    "replay_url": "",
     "works_in_france": true
   },
   {
@@ -1597,7 +1832,8 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/tv8-it.png",
     "match_keywords": [
       "tv8",
-      "rai sport"
+      "tv8 italia",
+      "tv8 hd"
     ],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -1605,6 +1841,37 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.tv8.it/streaming",
     "replay_url": "https://www.youtube.com/@seriea/videos",
+    "works_in_france": false,
+    "exclude_keywords": [
+      "rai sport",
+      "france",
+      "turkey",
+      "tv8.5"
+    ]
+  },
+  {
+    "id": "sport_rai_sport_it",
+    "rank": 57,
+    "country": "SPORT",
+    "required_vpn": "IT",
+    "name": "RAI Sport",
+    "short_code": "RAIS",
+    "category": "Sport International",
+    "region": "Italia · Direct & Auto-VPN IT",
+    "epg_id": "RaiSport.it",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png",
+    "match_keywords": [
+      "rai sport",
+      "rai sport hd",
+      "rai sport+"
+    ],
+    "exclude_keywords": [],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.raiplay.it/dirette/raisport",
+    "replay_url": "https://www.raiplay.it/",
     "works_in_france": false
   },
   {
@@ -1620,9 +1887,7 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/zdf-de.png",
     "match_keywords": [
       "zdf",
-      "zdf hd",
-      "zdf info",
-      "zdf neo"
+      "zdf hd"
     ],
     "fallback_hls": [
       "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8"
@@ -1635,8 +1900,94 @@
     "works_in_france": false,
     "exclude_keywords": [
       "zdfinfo",
-      "zdfneo"
+      "zdfneo",
+      "zdf_neo"
     ]
+  },
+  {
+    "id": "sport_ard_de",
+    "rank": 58,
+    "country": "SPORT",
+    "required_vpn": "DE",
+    "name": "ARD Das Erste",
+    "short_code": "ARD",
+    "category": "Sport International",
+    "region": "Deutschland · DFB-Pokal & Foot",
+    "epg_id": "DasErste.de",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/das-erste-de.png",
+    "match_keywords": [
+      "das erste",
+      "ard",
+      "ard das erste",
+      "das erste hd"
+    ],
+    "exclude_keywords": [
+      "ard alpha",
+      "one",
+      "tagesschau"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.ardmediathek.de/live",
+    "replay_url": "https://www.sportschau.de/",
+    "works_in_france": true
+  },
+  {
+    "id": "sport_rsi_la2_ch",
+    "rank": 58,
+    "country": "SPORT",
+    "required_vpn": "CH",
+    "name": "RSI La 2",
+    "short_code": "RSI2",
+    "category": "Sport International",
+    "region": "Suisse · LDC & F1",
+    "epg_id": "RSILA2.ch",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/switzerland/rsi-la-2-ch.png",
+    "match_keywords": [
+      "rsi la 2",
+      "rsi la2",
+      "la 2 svizzera"
+    ],
+    "exclude_keywords": [
+      "la 1"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.rsi.ch/play/tv/live/la-2",
+    "replay_url": "https://www.rsi.ch/sport/",
+    "works_in_france": false
+  },
+  {
+    "id": "sport_srf2_ch",
+    "rank": 58,
+    "country": "SPORT",
+    "required_vpn": "CH",
+    "name": "SRF zwei",
+    "short_code": "SRF2",
+    "category": "Sport International",
+    "region": "Suisse · LDC & Sport",
+    "epg_id": "SRFzwei.ch",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/switzerland/srf-zwei-ch.png",
+    "match_keywords": [
+      "srf zwei",
+      "srf 2",
+      "srf2"
+    ],
+    "exclude_keywords": [
+      "srf 1",
+      "srf info"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.srf.ch/play/tv/live/srf-zwei",
+    "replay_url": "https://www.srf.ch/sport",
+    "works_in_france": false
   },
   {
     "id": "foot_rte2_ie",
@@ -1660,6 +2011,32 @@
     "web_player": "https://www.rte.ie/player/onnow/66546216066",
     "replay_url": "https://www.rte.ie/player/sport",
     "works_in_france": false
+  },
+  {
+    "id": "sport_servustv_at",
+    "rank": 59,
+    "country": "SPORT",
+    "required_vpn": "AT",
+    "name": "ServusTV",
+    "short_code": "SRVS",
+    "category": "Sport International",
+    "region": "Autriche / DE · F1, MotoGP & LDC",
+    "epg_id": "ServusTV.at",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/austria/servus-tv-at.png",
+    "match_keywords": [
+      "servustv",
+      "servus tv",
+      "servustv osterreich",
+      "servustv deutschland"
+    ],
+    "exclude_keywords": [],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.servustv.com/aktuelles/v/aa-1q859591s1w11/",
+    "replay_url": "https://www.servustv.com/sport/",
+    "works_in_france": true
   },
   {
     "id": "foot_canal_yt",

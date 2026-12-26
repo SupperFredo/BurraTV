@@ -49,6 +49,8 @@ EXTRA_DAILY_PRIORITY_M3US = [
     ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_germany.m3u8", "SPORT", "Free-TV-DE"),
     ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_italy.m3u8", "SPORT", "Free-TV-IT"),
     ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_switzerland.m3u8", "SPORT", "Free-TV-CH"),
+    ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_austria.m3u8", "SPORT", "Free-TV-AT"),
+    ("https://iptv-org.github.io/iptv/countries/at.m3u", "SPORT", "IPTV-org-AT"),
     ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_belgium.m3u8", "SPORT", "Free-TV-BE"),
     ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_canada.m3u8", "SPORT", "Free-TV-CA"),
     ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8", "SPORT", "Free-TV-US"),
@@ -1452,7 +1454,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "14.9.0",
+        "version": "15.0.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

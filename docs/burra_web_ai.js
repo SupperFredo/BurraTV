@@ -1,4 +1,4 @@
-// BurraTV v14.9 — Module partagé Web/iOS/Tesla : Cache Network-First, Proxy HLS & Traduction IA en direct
+// BurraTV v15.0 — Module partagé Web/iOS/Tesla : Cache Network-First, Proxy HLS & Traduction IA en direct
 window.BurraWebEngine = (function () {
   const GEMINI_MODELS = [
     "gemini-2.5-flash-lite",
