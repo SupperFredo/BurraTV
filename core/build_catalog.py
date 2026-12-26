@@ -91,12 +91,12 @@ ESPN_MATCH_FEEDS = [
     ("LDC", "UEFA Champions League", "soccer/uefa.champions", ["foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "foot_rte2_ie", "tvi_pt", "foot_canal_yt", "sport_sporttv_pt", "m6_fr"]),
     ("EUROPA", "UEFA Europa League", "soccer/uefa.europa", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_sic_uel_pt", "foot_tv8_it", "m6_fr", "foot_canal_yt", "sport_sporttv_pt"]),
     ("CONF", "UEFA Conference League", "soccer/uefa.europa.conf", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_canal_yt", "sport_sporttv_pt"]),
-    ("FOOT_EU", "Ligue 1", "soccer/fra.1", ["nhl_dazn_free", "sport_beinsports_fr", "foot_lequipe"]),
-    ("FOOT_EU", "Premier League", "soccer/eng.1", ["foot_canal_yt", "foot_bbc_one_uk", "foot_pl_highlights", "sport_sporttv_pt"]),
-    ("FOOT_EU", "LaLiga", "soccer/esp.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es", "foot_rmtv_es", "la1_rtve_es"]),
-    ("FOOT_EU", "Serie A", "soccer/ita.1", ["foot_tv8_it", "foot_lequipe", "sport_sporttv_2_pt"]),
-    ("FOOT_EU", "Bundesliga", "soccer/ger.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_zdf_rtl_de"]),
-    ("FOOT_EU", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt", "rtp_1", "rtp_internacional"]),
+    ("LIGUE1", "Ligue 1", "soccer/fra.1", ["nhl_dazn_free", "sport_beinsports_fr", "foot_lequipe"]),
+    ("LALIGA", "LaLiga", "soccer/esp.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es", "foot_rmtv_es", "la1_rtve_es"]),
+    ("PL", "Premier League", "soccer/eng.1", ["foot_canal_yt", "nhl_dazn_free", "sport_sporttv_pt", "foot_bbc_one_uk"]),
+    ("SERIEA", "Serie A", "soccer/ita.1", ["foot_tv8_it", "foot_lequipe", "sport_sporttv_2_pt"]),
+    ("BUNDES", "Bundesliga", "soccer/ger.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_zdf_rtl_de"]),
+    ("LIGAPT", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt", "rtp_1", "rtp_internacional"]),
     ("NHL", "NHL Hockey", "hockey/nhl", ["nhl_network", "nhl_dazn_free", "sport_beinsports_fr", "sport_beinsports_2_fr", "nhl_ran_de", "nhl_tva_sports_fr", "nhl_rds_fr", "nhl_sport_en_france"]),
 ]
 
@@ -162,16 +162,23 @@ def fetch_upcoming_sports_matches(channels_index: Dict[str, Dict[str, Any]], day
                 for nm in (br.get("names") or []):
                     if nm and nm not in tv_names:
                         tv_names.append(nm)
+            short_det = ((status_obj.get("type") or {}).get("shortDetail") or "").strip()
+            live_clk = short_det if (is_live and short_det and "scheduled" not in short_det.lower()) else (status_obj.get("displayClock") or "" if is_live else "")
             out.append({
                 "id": f"{group_code.lower()}_{ev_id}",
                 "group": group_code,
                 "competition": comp_name,
                 "home": home_name,
                 "away": away_name,
+                "home_logo": (home.get("team") or {}).get("logo") or "",
+                "away_logo": (away.get("team") or {}).get("logo") or "",
+                "home_score": str(home.get("score") or "0") if is_live else "",
+                "away_score": str(away.get("score") or "0") if is_live else "",
+                "live_clock": live_clk,
                 "kickoff_iso": date_iso,
                 "is_live": is_live,
                 "score": score_txt,
-                "broadcasters": tv_names[:3],
+                "broadcasters": tv_names[:5],
                 "channel_ids": mapped_ids,
             })
         return out
@@ -1445,7 +1452,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "14.7.0",
+        "version": "14.9.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

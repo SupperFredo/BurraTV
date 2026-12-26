@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="116" alt="Logo BurraTV" />
 </p>
 
-<h1 align="center">BurraTV v14.7 — Double Édition (Ultime & Light) · Android TV · Mobile · iPhone · iPad · Web · Tesla</h1>
+<h1 align="center">BurraTV v14.9 — Double Édition (Ultime & Light) · Android TV · Mobile · iPhone · iPad · Web · Tesla</h1>
 
 <p align="center">
   <strong>Direct · Guide EPG &amp; Matchs Sport 7j · Replays Hors Ligne · Playlists M3U Auto-Rafraîchies · YouTube Sans Pub · Auto-VPN · Traduction &amp; Doublage IA</strong><br/>
@@ -49,7 +49,7 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ## 📑 Table des matières
 
-1. [Nouveautés majeures de la v14.7](#1-nouveautés-majeures-de-la-v147)
+1. [Nouveautés majeures de la v14.9](#1-nouveautés-majeures-de-la-v149)
 2. [Guide complet de la télécommande Android TV (Codes couleurs · Retour 2 temps · P+/P-)](#2-guide-complet-de-la-télécommande-android-tv-codes-couleurs--retour-2-temps--pp-)
 3. [Commandes tactiles Smartphone, PiP instantané (image 0), Mini-Lecteur & Chromecast](#3-commandes-tactiles-smartphone-pip-instantané-image-0-mini-lecteur--chromecast)
 4. [iPhone, iPad & Web PWA : Raccourci Écran d'accueil, AirPlay & Web PiP](#4-iphone-ipad--web-pwa--raccourci-écran-daccueil-airplay--web-pip)
@@ -65,8 +65,15 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ---
 
-## 1. Nouveautés majeures de la v14.7
+## 1. Nouveautés majeures de la v14.9
 
+* **Scores Sportifs Vraiment en Direct (style FNL-TV) & Rechargement des Guides (`v14.9`) :**
+  * **Mises à jour temps réel sans cache (`FORCE_NETWORK`) :** ouverture de **Guide → Matchs Sports** interroge instantanément ESPN en direct (plus jamais bloqué sur l'ancien snapshot 6h GitHub) + **rafraîchissement automatique toutes les 30 secondes** tant que l'onglet est ouvert (sur Android, TV et Web).
+  * **Affichage Tableau de Score Pro :** logos officiels des deux équipes, score centré en grand (`0 - 1` / `VS`), chronomètre/mi-temps exact (`EN DIRECT · HT`, `67'`, `2nd 14:20`), diffuseurs, **11 filtres compétitions** (`Tous · LDC · Europa · Conférence · Ligue 1 · LaLiga · Premier L. · Serie A · Bundesliga · Liga PT · NHL`), chaînes directes en 1 clic et bouton **`Rappel`**.
+  * **Rechargement manuel de TOUS les guides :** bouton **`Direct HH:mm`** / **`Actualiser`** sur Matchs Sports + bouton **`Recharger EPG`** sur `En cours / Ce soir / Demain` + actualisation globale via le bouton `↻` en haut.
+* **Finition OLED sans cadres parasites & Étoiles grises (`★`) partout :**
+  * **Suppression des cadres blancs autour des cartes, pilules, en-tête et tiroir :** seul l'élément actuellement sélectionné affiche un cadre de focus net (sans aucun rognage sur les bords des grilles et barres sur Android TV).
+  * **Étoile grise uniforme (`#B4B4C8`) à la place de tous les cœurs :** affichée sur **toutes** les cartes favorites (y compris sur Android TV), dans le Tiroir `Chaînes`, le lecteur plein écran, le Mode Simple et la Web App (`ios.html` / `index.html`).
 * **Mode `Organiser` entièrement refondu & 100 % fonctionnel (Android · Pliable · Android TV · Web/iOS) :**
   * **Bug critique résolu :** les chaînes favorites ne bloquent plus le réordonnancement (`customOrder` prioritaire + synchro `favorites`) — **`◀`**, **`▶`**, **`#1`** et les flèches TV déplacent désormais **100 % des chaînes** immédiatement.
   * **Smartphone & Pliable :** badge `#N` en haut à droite + **4 boutons vectoriels pleine largeur** (`◀`, `▶`, `#1`, crayon `Modifier` — fini le texte vertical coupé !) + **déplacement en 2 appuis** (touche une chaîne puis touche la destination).
@@ -157,6 +164,13 @@ L'onglet **Guide** propose 4 vues rapides :
 
 ## 6. Playlists M3U Auto-Rafraîchies, Scan Quotidien (4×/jour), Regroupement & Zéro Faux YouTube Live
 
+* **Scores Sportifs Vraiment en Direct (style FNL-TV) & Rechargement des Guides (`v14.9`) :**
+  * **Mises à jour temps réel sans cache (`FORCE_NETWORK`) :** ouverture de **Guide → Matchs Sports** interroge instantanément ESPN en direct (plus jamais bloqué sur l'ancien snapshot 6h GitHub) + **rafraîchissement automatique toutes les 30 secondes** tant que l'onglet est ouvert (sur Android, TV et Web).
+  * **Affichage Tableau de Score Pro :** logos officiels des deux équipes, score centré en grand (`0 - 1` / `VS`), chronomètre/mi-temps exact (`EN DIRECT · HT`, `67'`, `2nd 14:20`), diffuseurs, **11 filtres compétitions** (`Tous · LDC · Europa · Conférence · Ligue 1 · LaLiga · Premier L. · Serie A · Bundesliga · Liga PT · NHL`), chaînes directes en 1 clic et bouton **`Rappel`**.
+  * **Rechargement manuel de TOUS les guides :** bouton **`Direct HH:mm`** / **`Actualiser`** sur Matchs Sports + bouton **`Recharger EPG`** sur `En cours / Ce soir / Demain` + actualisation globale via le bouton `↻` en haut.
+* **Finition OLED sans cadres parasites & Étoiles grises (`★`) partout :**
+  * **Suppression des cadres blancs autour des cartes, pilules, en-tête et tiroir :** seul l'élément actuellement sélectionné affiche un cadre de focus net (sans aucun rognage sur les bords des grilles et barres sur Android TV).
+  * **Étoile grise uniforme (`#B4B4C8`) à la place de tous les cœurs :** affichée sur **toutes** les cartes favorites (y compris sur Android TV), dans le Tiroir `Chaînes`, le lecteur plein écran, le Mode Simple et la Web App (`ios.html` / `index.html`).
 * **Mode `Organiser` entièrement refondu & 100 % fonctionnel (Android · Pliable · Android TV · Web/iOS) :**
   * **Bug critique résolu :** les chaînes favorites ne bloquent plus le réordonnancement (`customOrder` prioritaire + synchro `favorites`) — **`◀`**, **`▶`**, **`#1`** et les flèches TV déplacent désormais **100 % des chaînes** immédiatement.
   * **Smartphone & Pliable :** badge `#N` en haut à droite + **4 boutons vectoriels pleine largeur** (`◀`, `▶`, `#1`, crayon `Modifier` — fini le texte vertical coupé !) + **déplacement en 2 appuis** (touche une chaîne puis touche la destination).
