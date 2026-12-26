@@ -1,31 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1A1A26"/>
-      <stop offset="100%" stop-color="#09090D"/>
+    <linearGradient id="obsidian" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181824"/>
+      <stop offset="55%" stop-color="#0C0C12"/>
+      <stop offset="100%" stop-color="#07070A"/>
     </linearGradient>
-    <linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FF2233"/>
-      <stop offset="100%" stop-color="#C80710"/>
+    <radialGradient id="redGlow" cx="50%" cy="46%" r="46%">
+      <stop offset="0%" stop-color="#E50914" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#E50914" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#E50914" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="racingRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF293B"/>
+      <stop offset="100%" stop-color="#D40712"/>
+    </linearGradient>
+    <linearGradient id="whiteHead" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAEFF7"/>
+    </linearGradient>
+    <linearGradient id="muzzleFacet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCE2EE"/>
+      <stop offset="100%" stop-color="#C6CFE0"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="#09090D"/>
-  <rect x="24" y="24" width="464" height="464" rx="92" fill="url(#bgGrad)" stroke="#E50914" stroke-width="18"/>
-  <circle cx="256" cy="272" r="158" fill="url(#redGrad)"/>
-  <circle cx="256" cy="272" r="142" fill="#14141C"/>
-  <path d="M214 205 C186 146 146 82 126 62 C116 52 106 60 112 78 C124 116 144 176 174 222 Z" fill="#FFFFFF"/>
-  <path d="M202 194 C180 148 150 102 134 86 C140 118 158 166 178 206 Z" fill="#E50914"/>
-  <path d="M298 205 C326 146 366 82 386 62 C396 52 406 60 400 78 C388 116 368 176 338 222 Z" fill="#FFFFFF"/>
-  <path d="M310 194 C332 148 362 102 378 86 C372 118 354 166 334 206 Z" fill="#E50914"/>
-  <path d="M226 196 L246 154 L256 184 L274 156 L286 196 Z" fill="#E50914"/>
-  <path d="M180 226 C180 184 214 174 256 174 C298 174 332 184 332 226 C332 262 318 294 316 334 C314 374 290 402 256 402 C222 402 198 374 196 334 C194 294 180 262 180 226 Z" fill="#FFFFFF"/>
-  <path d="M198 318 C216 306 296 306 314 318 C316 366 292 402 256 402 C220 402 196 366 198 318 Z" fill="#DCE0EA"/>
-  <ellipse cx="218" cy="256" rx="15" ry="18" fill="#09090D"/>
-  <circle cx="223" cy="250" r="5" fill="#FFFFFF"/>
-  <ellipse cx="294" cy="256" rx="15" ry="18" fill="#09090D"/>
-  <circle cx="299" cy="250" r="5" fill="#FFFFFF"/>
-  <path d="M244 218 L272 232 L244 246 Z" fill="#E50914"/>
-  <ellipse cx="232" cy="346" rx="10" ry="7" transform="rotate(-18 232 346)" fill="#09090D"/>
-  <ellipse cx="280" cy="346" rx="10" ry="7" transform="rotate(18 280 346)" fill="#09090D"/>
-  <path d="M230 374 Q256 390 282 374" stroke="#E50914" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+  <rect width="512" height="512" rx="116" fill="url(#obsidian)"/>
+  <rect width="512" height="512" rx="116" fill="url(#redGlow)"/>
+
+  <!-- Oreilles géométriques élancées (zéro cercle, zéro cadre) -->
+  <path d="M210 202 L144 64 C138 52 152 42 164 50 L236 154 Z" fill="url(#whiteHead)"/>
+  <path d="M204 188 L158 88 L220 162 Z" fill="url(#racingRed)"/>
+
+  <path d="M302 202 L368 64 C374 52 360 42 348 50 L276 154 Z" fill="url(#whiteHead)"/>
+  <path d="M308 188 L354 88 L292 162 Z" fill="url(#racingRed)"/>
+
+  <!-- Crête minimaliste rouge racing -->
+  <path d="M236 164 L256 122 L276 164 Z" fill="url(#racingRed)"/>
+
+  <!-- Silhouette géométrique épurée de la tête -->
+  <path d="M180 198 C184 166 216 154 256 154 C296 154 328 166 332 198 L342 262 C344 282 336 298 324 312 L310 382 C306 416 286 436 256 436 C226 436 206 416 202 382 L188 312 C176 298 168 282 170 262 Z" fill="url(#whiteHead)"/>
+
+  <!-- Museau facetté moderne -->
+  <path d="M196 322 C216 308 296 308 316 322 L310 382 C306 416 286 436 256 436 C226 436 206 416 202 382 Z" fill="url(#muzzleFacet)"/>
+
+  <!-- Regard minimaliste ultra-net -->
+  <path d="M202 246 L234 256 L224 270 L200 262 Z" fill="#0B0B10"/>
+  <path d="M310 246 L278 256 L288 270 L312 262 Z" fill="#0B0B10"/>
+
+  <!-- Triangle Play TV rouge racing au front -->
+  <path d="M244 196 L278 214 L244 232 Z" fill="url(#racingRed)"/>
+
+  <!-- Narines fines minimalistes -->
+  <rect x="223" y="362" width="16" height="8" rx="4" transform="rotate(-20 231 366)" fill="#0B0B10"/>
+  <rect x="273" y="362" width="16" height="8" rx="4" transform="rotate(20 281 366)" fill="#0B0B10"/>
 </svg>
