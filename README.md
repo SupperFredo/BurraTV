@@ -1,62 +1,87 @@
-# 🫏📺 BurraTV v13.1 — Édition Ultime (Android TV · Smartphone · Web PWA · Tesla 15" · M3U8)
+<p align="center">
+  <img src="docs/icon.svg" width="112" alt="Logo BurraTV" />
+</p>
 
-**BurraTV v13.1** est une suite TV complète pensée autour d'une interface OLED sombre à accents rouge racing (**style BurraMusic**), compatible **Android TV** (Sony Bravia, Hisense, Mi Box, Google TV), **Smartphone Android** (tactile, PiP & Chromecast), **Navigateur Web / PWA**, **Écran 15" Tesla** et **lecteurs M3U8** (TiviMate, Kodi, VLC).
+<h1 align="center">BurraTV v13.12 — Double Édition (Ultime & Light)</h1>
 
-Elle réunit la télévision en direct (Espagne, Portugal, France, Sport européen & NHL), un résolveur de flux HLS en temps réel côté appareil, un Guide EPG avec rappels, des Replays natifs et téléchargeables hors ligne, **YouTube sans pub**, un gestionnaire de **24 comptes diffuseurs**, un **Auto-VPN WireGuard/FastestVPN**, ainsi qu'une **architecture complète de traduction et doublage vocal IA — en ligne comme 100 % hors ligne** (Gemini 4 Live Translate, Gemini 3.8 Studio TTS, ML Kit, Piper UPMC/Siwis/Tom, Kokoro 82M v1.0 et Whisper/Zipformer ASR).
+<p align="center">
+  <strong>Android TV (Sony · Hisense · Mi Box · Google TV) · Smartphone Android · Web PWA · Tesla 15" · M3U8</strong><br/>
+  Interface OLED sombre à accents rouge racing · Direct · Guide EPG · Replays Hors Ligne · YouTube Sans Pub · Auto-VPN · Traduction & Doublage IA
+</p>
 
 ---
 
-## 🔗 Liens permanents (`SupperFredo/BurraTV`)
+## 📥 Téléchargements directs (`SupperFredo/BurraTV`)
 
 | Usage | Lien permanent direct |
 | :--- | :--- |
-| **📥 APK Universel (Android TV + Smartphone)** | `https://github.com/SupperFredo/BurraTV/releases/latest/download/BurraTV-latest.apk` |
-| **🚗 Mode Tesla 15" (Multi-Vue + Replays + YT)** | `https://SupperFredo.github.io/BurraTV/tesla.html` |
-| **🚗 Tesla Plein Écran (mode Theater)** | `https://www.youtube.com/redirect?q=https://SupperFredo.github.io/BurraTV/tesla.html` |
+| **🔥 APK Édition Ultime (Complet + Packs hors ligne)** | [`BurraTV-latest.apk`](https://github.com/SupperFredo/BurraTV/releases/latest/download/BurraTV-latest.apk) |
+| **⚡ APK Édition Light (Ultra-léger · Idéal TV Hisense / Mi Box)** | [`BurraTV-light-latest.apk`](https://github.com/SupperFredo/BurraTV/releases/latest/download/BurraTV-light-latest.apk) |
+| **🚗 Mode Tesla 15" (Multi-Vue + Replays + YouTube)** | `https://SupperFredo.github.io/BurraTV/tesla.html` |
+| **🚗 Tesla Plein Écran (Mode Theater)** | `https://www.youtube.com/redirect?q=https://SupperFredo.github.io/BurraTV/tesla.html` |
 | **🌐 BurraTV Web / PWA** | `https://SupperFredo.github.io/BurraTV/` |
 | **📋 Playlist M3U8 (TiviMate, Kodi, VLC)** | `https://SupperFredo.github.io/BurraTV/burratv.m3u` |
 | **☁️ Sync Cloud (chaînes perso, ordre & favoris)** | `https://raw.githubusercontent.com/SupperFredo/BurraTV/main/docs/data/user_sync.json` |
+| **🩺 Dernier Dump Diagnostic TV → GitHub** | `https://raw.githubusercontent.com/SupperFredo/BurraTV/main/docs/data/last_dump.txt` |
+
+---
+
+## 📦 Comparatif : Édition Ultime vs Édition Light
+
+Les deux éditions partagent exactement la **même signature (`debug.keystore`)** : tu peux passer de l'une à l'autre sur n'importe quel appareil sans perdre tes favoris, ta clé Gemini ni tes réglages. Une fois installée, la mise à jour directe dans l'appli reste automatiquement sur l'édition choisie.
+
+| Fonctionnalité | 🔥 **Édition Ultime** (`BurraTV-latest.apk`) | ⚡ **Édition Light** (`BurraTV-light-latest.apk`) |
+| :--- | :---: | :---: |
+| **Poids APK (ARM32 + ARM64 compressé)** | **~45–55 Mo** | **~16–22 Mo** *(ultra-léger)* |
+| **Appareils recommandés** | Smartphones puissants & TV récentes (Sony) | **TV Hisense, Mi Box 3** & mobiles légers |
+| **Direct, Guide EPG, Replays Natifs/Hors ligne, Multi-Vue 2 chaînes** | ✅ | ✅ |
+| **YouTube Sans Pub + SponsorBlock, 24 Comptes Diffuseurs, Mode Maman** | ✅ | ✅ |
+| **Tactile Mobile, Mini-Lecteur PiP dans l'app, Auto-PiP, Chromecast sur vidéo** | ✅ | ✅ |
+| **Audio vocal 48 kHz zéro grésillement + Sous-titres CC natifs (OFF par défaut)** | ✅ | ✅ |
+| **Traduction Gemini (Live Simultané + Watchdog 15s, Studio IA Anti-429, Neural Gratuit)** | ✅ | ✅ |
+| **🌿 Sous-titres IA seuls sans voix (Éco API) + Pause auto vidéo/inactif** | ✅ | ✅ |
+| **Auto-VPN WireGuard/FastestVPN + Sync GitHub (`Chaînes + Dumps` ou `Dumps seuls`)** | ✅ | ✅ |
+| **🩺 Dump Logs Diagnostic + Envoi 1-clic TV → GitHub** | ✅ | ✅ |
+| **Packs hors ligne intégrés (ML Kit + Voix Piper Jessica/Pierre & Kokoro + ASR Whisper/Zipformer)** | ✅ | ❌ *(exclus pour préserver RAM & stockage)* |
 
 ---
 
 ## 📑 Table des matières
 
-1. [Vue d'ensemble et nouveautés de la v13.1 Édition Ultime](#1-vue-densemble-et-nouveautés-de-la-v131-édition-ultime)
+1. [Nouveautés majeures de la v13.12](#1-nouveautés-majeures-de-la-v1312)
 2. [Guide complet des touches télécommande Android TV (Rouge · Verte · Jaune · Bleue)](#2-guide-complet-des-touches-télécommande-android-tv-rouge--verte--jaune--bleue)
-3. [Commandes tactiles Smartphone, Picture-in-Picture (PiP) & Chromecast](#3-commandes-tactiles-smartphone-picture-in-picture-pip--chromecast)
-4. [Traduction & Doublage Vocal IA (En ligne, Anti-429 & 100 % Hors Ligne)](#4-traduction--doublage-vocal-ia-en-ligne-anti-429--100--hors-ligne)
-5. [Chaînes en direct, Résolveur Temps Réel & Multi-Vue 2 chaînes](#5-chaînes-en-direct-résolveur-temps-réel--multi-vue-2-chaînes)
-6. [Guide TV (EPG), Replays Natifs & Téléchargement Hors Ligne](#6-guide-tv-epg-replays-natifs--téléchargement-hors-ligne)
-7. [YouTube Sans Pub + SponsorBlock & 24 Comptes Diffuseurs](#7-youtube-sans-pub--sponsorblock--24-comptes-diffuseurs)
-8. [Mode Simple (Maman), Commande Vocale TV & Favoris Persistants](#8-mode-simple-maman-commande-vocale-tv--favoris-persistants)
-9. [Auto-VPN (FastestVPN / WireGuard), Sync GitHub & Mode Tesla 15"](#9-auto-vpn-fastestvpn--wireguard-sync-github--mode-tesla-15)
-10. [Déploiement sur GitHub, Compilation Automatique & Auto-Update](#10-déploiement-sur-github-compilation-automatique--auto-update)
+3. [Commandes tactiles Smartphone, Mini-Lecteur PiP dans l'App & Chromecast](#3-commandes-tactiles-smartphone-mini-lecteur-pip-dans-lapp--chromecast)
+4. [Traduction & Doublage Vocal IA (Live, Éco Sous-titres, Anti-429 & 100 % Hors Ligne)](#4-traduction--doublage-vocal-ia-live-éco-sous-titres-anti-429--100--hors-ligne)
+5. [Sous-titres natifs `CC` & Audio vocal 48 kHz sans grésillement](#5-sous-titres-natifs-cc--audio-vocal-48-khz-sans-grésillement)
+6. [Chaînes en direct, Résolveur Temps Réel & Multi-Vue 2 chaînes](#6-chaînes-en-direct-résolveur-temps-réel--multi-vue-2-chaînes)
+7. [Guide TV (EPG), Replays Natifs & Téléchargement Hors Ligne](#7-guide-tv-epg-replays-natifs--téléchargement-hors-ligne)
+8. [YouTube Sans Pub + SponsorBlock & 24 Comptes Diffuseurs](#8-youtube-sans-pub--sponsorblock--24-comptes-diffuseurs)
+9. [Mode Simple (Maman), Commande Vocale TV & Favoris Persistants](#9-mode-simple-maman-commande-vocale-tv--favoris-persistants)
+10. [Auto-VPN, Sync GitHub (`Chaînes + Dumps` vs `Dumps seuls`), Dump TV & Tesla 15"](#10-auto-vpn-sync-github-chaînes--dumps-vs-dumps-seuls-dump-tv--tesla-15)
+11. [Architecture 100 % Autonome (`latest.zip`), Compilation Automatique & Auto-Update](#11-architecture-100--autonome-latestzip-compilation-automatique--auto-update)
 
 ---
 
-## 1. Vue d'ensemble et nouveautés de la v13.1 Édition Ultime
+## 1. Nouveautés majeures de la v13.12
 
-* **🗣️ Voix hors ligne nettement plus naturelles (`SherpaOfflineEngine.kt`) :**
-  * **Vrai Kokoro 82M Multi-Langues v1.0** (`FR`, `PT`, `ES`, `EN`, etc.) avec sélection automatique du phonémiseur natif par langue (`lang`) et des locuteurs exacts (`ff_siwis`, `pf_dora`, `ef_dora`, `af_heart`).
-  * **Nouvelles voix Studio françaises UPMC :** **`🇫🇷 Jessica`** *(chaleureuse)* et **`🇫🇷 Pierre`** *(homme naturel)* partageant un seul téléchargement de ~63 Mo, en plus de **Siwis**, **Tom**, **Tugão (PT)**, **DaveFX (ES)** et **Lessac (EN)**.
-  * **Traitement prosodique + DSP anti-métallique :** conversion des sous-titres tout en majuscules en casse naturelle, ponctuation finale forcée, suppression de l'offset DC, lissage douceur haute fréquence et fondu cosinus 12 ms début/fin.
-* **🎙️ Moteur ASR hors ligne intégré :** télécharge en 1 clic **`Whisper Tiny`** (~75 Mo, 99 langues), **`Zipformer EN Sport`** (~65 Mo, ultra-rapide) ou **`Whisper Base`** (~145 Mo) pour traduire même les chaînes sans sous-titres `CC` (comme FIFA+) en **100 % hors ligne, 0 quota et 0 HTTP 429**.
-* **📱 Interface mobile totalement corrigée (`BurraApp.kt` & `TripleEnginePlayer.kt`) :**
-  * **Drapeau de langue (`🇫🇷` / `🇵🇹` / `🇪🇸`) toujours visible** en haut à droite (épinglé avec Réglages, barre d'outils centrale en `LazyRow` fluide).
-  * **1 appui n'importe où sur la vidéo** réaffiche ou masque immédiatement tous les contrôles (`Play/Pause`, `PiP`, `Cast`, `Trad IA`, `CC`, `Préc./Suiv.`).
-  * **PiP + Auto-PiP** (sur touche Accueil) et **Chromecast** (Auto-Cast immédiat dès choix de la TV) directement accessibles depuis l'écran vidéo.
-* **📺 Déblocage total sur Sony & Hisense Android TV :** décodage audio PCM forcé (`AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES`) pour que la traduction en direct fonctionne aussi vite sur TV que sur smartphone, et sous-titres `CC` forcés par `TrackSelectionOverride` sur 100 % des flux HLS.
+* **🫏 Nouveau Logo Ultra-Moderne & Épuré :** suppression de tous les cercles et doubles bordures — silhouette géométrique d'âne minimaliste blanc & rouge racing (`#E50914`) avec triangle Play intégré, sur fond OLED obsidienne (`docs/icon.svg`, icônes Android `mdpi → xxxhdpi` et nouvelle bannière Android TV `tv_banner.png`).
+* **🌿 Mode 1-clic « Sous-titres IA seuls sans voix (Éco API) » :** traduit les chaînes sans piste `CC` (ex. FIFA+) uniquement en sous-titres traduits sans lancer de synthèse vocale TTS ni de WebSocket audio continu — divise fortement la consommation de quota gratuit (et **0 requête API** si Whisper hors ligne est installé sur Ultime). Pause automatique lorsque la vidéo est en pause ou lorsque voix + sous-titres sont éteints, avec compteur de requêtes API en direct.
+* **🔑 Contrôle fin du Token GitHub (PAT) :** choisis par appareil dans **⚙️ Réglages → Sync GitHub** entre **`☁️ Chaînes + Dumps`** (synchro complète multi-appareils) et **`🩺 Dumps seuls`** (tes chaînes et favoris restent 100 % locaux, le PAT ne sert qu'à envoyer tes Dumps Logs sur GitHub et vérifier les releases).
+* **🔊 Audio vocal 48 kHz sans grésillement ni coupure :** rééchantillonnage natif 48 000 Hz AudioFlinger, fondu cosinus entrée/sortie et 320–380 ms de silence pur avant mise en pause de `AudioTrack` sur Android TV.
+* **💬 Sous-titres désactivés par défaut & `CC` natif réparé :** ni `CC` ni `Afficher les sous-titres traduits` ne sont cochés d'office ; l'activation manuelle de `CC` affiche enfin le `SubtitleView` natif ExoPlayer stylisé (WebVTT, CEA-608/708, DVB, Télétexte).
+* **🏒 Fix capture audio NHL Network / Dolby AC-3 sur Android TV :** décodage PCM forcé sans `AudioCapabilitiesReceiver` HDMI/ARC + reconnaissance automatique des chaînes sport anglophones (`NHL Network`, `TSN`, `ESPN`, `Sky Sports`…) + garde-fou 15 s sur `Live Simultané`.
+* **📦 `latest.zip` 100 % autonome :** un seul transfert de `latest.zip` met désormais automatiquement à jour ce **`README.md`**, le catalogue, les **2 APK (Ultime + Light)** et les **notes de release** sur GitHub.
 
 ---
 
 ## 2. Guide complet des touches télécommande Android TV (Rouge · Verte · Jaune · Bleue)
 
-### 🎨 Touches de Couleurs (accès direct 1 clic)
+### 🎨 Touches de Couleurs (accès direct en 1 clic)
 
 | Touche couleur | 🏠 Écran Accueil / Grille | 📺 Lecteur Vidéo (OSD masqué) | 🎛️ Lecteur Vidéo (OSD affiché) |
 | :--- | :--- | :--- | :--- |
 | **🔴 ROUGE** | Bascule **Favoris ↔ Toutes les chaînes** | **Ajouter / Retirer des Favoris** (chaîne en cours) | **Ajouter / Retirer des Favoris** (chaîne en cours) |
-| **🟢 VERTE** | Ouvre le **Sélecteur Auto-VPN rapide** | Ouvre le panneau **Trad IA** (doublage, voix, packs) | Ouvre le panneau **Trad IA** (doublage, voix, packs) |
+| **🟢 VERTE** | Ouvre le **Sélecteur Auto-VPN rapide** | Ouvre le panneau **Trad IA** (doublage, éco sous-titres, voix) | Ouvre le panneau **Trad IA** (doublage, éco sous-titres, voix) |
 | **🟡 JAUNE** | Bascule **Mode Simple (Maman) ↔ Mode Complet** | **Changer de source** (`Live #1` → `HLS` → `YT` → `Web`) | **Changer de source** (`Live #1` → `HLS` → `YT` → `Web`) |
 | **🔵 BLEUE** | Ouvre **YouTube TV Sans Pub** | Ouvre l'**Assistant IA BurraTV** | Ouvre l'**Assistant IA BurraTV** |
 
@@ -74,87 +99,95 @@ Elle réunit la télévision en direct (Espagne, Portugal, France, Sport europé
 
 ---
 
-## 3. Commandes tactiles Smartphone, Picture-in-Picture (PiP) & Chromecast
+## 3. Commandes tactiles Smartphone, Mini-Lecteur PiP dans l'App & Chromecast
 
-* **Afficher / Masquer le menu vidéo :** tape **1 fois n'importe où sur la vidéo** (sur les sources Web/YouTube, tape sur la bande supérieure de l'écran). Le menu disparaît automatiquement après 14 s d'inactivité (sauf si tu appuies sur l'épingle **Épingler OSD**).
-* **Play / Pause central :** bouton circulaire au centre de l'écran lorsque le menu est affiché sur un flux HLS/DASH.
-* **Picture-in-Picture (PiP) :** appuie sur le bouton **`PiP`** directement sous le titre de la chaîne, ou appuie simplement sur la **touche Accueil** de ton téléphone pour passer automatiquement en fenêtre flottante 16:9 (**Auto-PiP**).
-* **Chromecast intégré :** appuie sur le bouton **`Cast`** directement sur l'écran vidéo (ou dans la barre d'accueil), choisis ta TV Sony/Hisense/Chromecast — BurraTV lance automatiquement le flux HLS en cours sur la TV (**Auto-Cast**).
-* **Verrouillage tactile :** disponible dans le dock inférieur pour éviter les appuis accidentels dans la poche ou en regardant un match.
-* **Changement de langue de l'interface (`🇫🇷` / `🇵🇹` / `🇪🇸`) :** drapeau épinglé en permanence en haut à droite de l'écran d'accueil.
+* **Afficher / Masquer le menu vidéo :** 1 appui n'importe où sur la vidéo (bande supérieure sur source Web/YouTube).
+* **Mini-Lecteur PiP intégré dans l'application :** appuie sur **`Mini`** (ou la flèche **`⌄`** / touche Retour) pour réduire le direct dans une **fenêtre flottante 16:9 déplaçable au doigt** tout en naviguant sur **Direct**, **Guide EPG**, **Replays** et **Réglages** **sans aucun rechargement vidéo**.
+* **Picture-in-Picture Système (`PiP Ext` + Auto-PiP) :** appuie sur **`PiP Ext`** ou sur la **touche Accueil** du téléphone pour garder la vidéo en fenêtre flottante au-dessus des autres applis Android.
+* **Chromecast intégré :** bouton **`Cast`** directement sur l'écran vidéo — dès que tu sélectionnes ta TV, BurraTV lance le flux HLS automatiquement (**Auto-Cast**).
+* **Drapeau de langue (`🇫🇷` / `🇵🇹` / `🇪🇸`) :** épinglé en permanence en haut à droite à côté de **⚙️ Réglages**.
 
 ---
 
-## 4. Traduction & Doublage Vocal IA (En ligne, Anti-429 & 100 % Hors Ligne)
+## 4. Traduction & Doublage Vocal IA (Live, Éco Sous-titres, Anti-429 & 100 % Hors Ligne)
 
-Ouvre le panneau **Trad IA** (bouton **Trad IA** dans le dock ou touche **🟢 VERTE** sur TV) pour choisir ton mode, ta voix et tes packs hors ligne :
+Ouvre **🤖 Trad IA** (dock du lecteur ou touche **🟢 VERTE** sur TV). L'encadré de diagnostic en haut est épinglé à hauteur fixe (zéro tremblement sur Android TV et mobile).
 
-### Modes de traduction disponibles
+### Modes de traduction
 
-| Mode | Fonctionnement | Internet / Clé API | Idéal pour |
+| Mode | Fonctionnement | Quota / Internet | Idéal pour |
 | :--- | :--- | :--- | :--- |
-| **🔴 Live Simultané** | WebSocket **`gemini-4-live-translate`** (trames 100 ms, clonage vocal TV **`🎭 Cloner la voix TV`**, reconnexion auto 60 min) + secours `gemini-live-1` | Clé gratuite Gemini | Matchs en direct, interviews, émissions sans `CC` avec la voix la plus humaine |
-| **✨ Auto (Studio IA + CC)** | Combine **Audio IA** (détection Smart VAD 380 ms + recouvrement 350 ms + mémoire de contexte) avec protection **Anti-429** et **Sous-titres CC** | Clé Gemini *(ou sans compte via `CC`)* | Usage polyvalent quotidien sur toutes les chaînes |
-| **📦 100% Hors ligne (ASR + Piper)** | **Whisper Tiny / Base** ou **Zipformer EN** (écoute locale) → **Pack ML Kit** (~15 ms) → **Voix Piper / Kokoro** | **0 internet · 0 quota · 0 HTTP 429** | Traduction illimitée sans jamais toucher au quota, même sur FIFA+ sans `CC` |
-| **🎙️ Audio IA (Studio)** | Force l'écoute directe de l'audio TV par blocs (2s / 3s / 5s / 8s) avec rotation Anti-429 multi-modèles | Clé gratuite Gemini | Chaînes sans sous-titres `CC` |
-| **💬 Sous-titres (CC)** | Traduit les sous-titres `CC` via **Pack ML Kit hors ligne** (<15 ms) puis cascade gratuite 3 niveaux (`Google gtx` → `clients5` → `MyMemory`) | **Aucun compte** | Chaînes avec `CC` (ex. NHL Network), zéro quota |
+| **🌿 Sous-titres IA seuls (1 clic)** | Coupe la voix (0 TTS), quitte le WebSocket Live audio, affiche uniquement les sous-titres traduits (Studio IA 5s ou Whisper local) | **Économie maximale** *(ou 0 quota avec Whisper sur Ultime)* | Chaînes sans piste `CC` (FIFA+, etc.) quand tu veux lire sans voix |
+| **🔴 Live Simultané** | WebSocket **`gemini-4-live-translate`** (trames 100 ms, **`🎭 Cloner la voix TV`**, reconnexion auto 60 min + garde-fou muet 15 s) | Clé gratuite Gemini | Matchs en direct et interviews avec voix ultra-naturelle |
+| **✨ Auto (Studio IA + CC)** | Audio IA par blocs (Smart VAD + filtre stade 130 Hz + rotation **🛡️ Anti-429** sur 8 modèles Gemini) + secours `CC` | Clé gratuite Gemini | Usage quotidien polyvalent sur TV et mobile |
+| **📦 100 % Hors ligne** *(Ultime)* | **Whisper Base / Tiny** ou **Zipformer EN** (avec choix de la langue parlée + anti-hallucinations) → **Google Neural Gratuit** ou **ML Kit** → **Voix Piper / Kokoro** | **0 quota Gemini · 0 HTTP 429** | Traduction illimitée 24h/24 sur smartphone puissant |
+| **💬 Sous-titres (CC)** | Traduit les pistes `CC` via **Google Neural Gratuit** / **ML Kit** | **Aucun compte** | Chaînes avec `CC` intégrés |
 
-### Voix disponibles (Profils dans **Trad IA**)
+### Voix disponibles
 
-* **`🗣️ Piper / Kokoro (Local)` :** voix neuronales intégrées téléchargeables en 1 clic (`🇫🇷 Jessica`, `🇫🇷 Pierre`, `✨ Kokoro v1.0`, `🇫🇷 Siwis`, `🇫🇷 Tom`, `🇵🇹 Tugão`, `🇪🇸 DaveFX`, `🇬🇧 Lessac`) avec filtre DSP anti-métallique.
-* **`🎙️ Gemini Studio` :** voix humaines 24 kHz (`gemini-3.8-flash-lite-tts` / `gemini-3.8-flash-tts`) avec 5 timbres (`Kore`, `Puck`, `Aoede`, `Fenrir`, `Charon`) et lecture PCM sans coupure de fin de phrase.
-* **`✨ Auto Naturelle` :** utilise **Gemini Studio** si clé active → bascule sur **Piper / Kokoro** si installé en cas de 429 → puis **Cloud Gratuit** → puis **Android TTS HD**.
-* **`⚡ Android Hors ligne` / `☁️ Cloud Gratuit` / `👩 Femme HD` / `👨 Homme HD`** + réglage du volume TV pendant le doublage (**`0% Muet` · `20% Doux` · `45% Stade`**).
-
-### Protection 🛡️ Anti-429 Multi-Modèles & Scanner de clé (`Réglages`)
-
-* **Rotation automatique sur 8 modèles Gemini 2026 :** `3.5 Flash-Lite`, `3.8 Flash`, `3.1 Flash-Lite`, `3.6 Flash`, `4 Hydrogen`, `3 Flash`, `2.5 Flash-Lite`, `2.5 Flash` (chaque modèle ayant son propre quota gratuit, la capacité effective est multipliée par 6 à 8×).
-* **Lissage RPM (4,5 s par modèle)**, lecture automatique de `Retry-After`, secours automatique sur ton ASR hors ligne si tous les modèles sont en pause, et bouton **`🔍 Scanner`** dans Réglages pour détecter en 1 clic les modèles actifs sur ta clé API (`AQ.` ou `AIza`).
+* **🗣️ Piper / Kokoro (Local — Édition Ultime) :** moteur **`sherpa-onnx-v1.12.14`** avec voix Studio françaises **`🇫🇷 Jessica`** *(femme)* et **`🇫🇷 Pierre`** *(homme)*, **`✨ Kokoro v1.0`** *(FR/PT/ES/EN)*, **`Siwis`**, **`Tom`**, **`Tugão`**, **`DaveFX`** et **`Lessac`**, nettoyage auto des doublons `.onnx` (~540 Mo économisés) et garde-fou 2 threads sur TV < 3,5 Go RAM.
+* **🎙️ Gemini Studio / ✨ Auto Naturelle / Android HD / Cloud Gratuit :** sortie 48 kHz propre + réglage du volume TV pendant le doublage (**`0% Muet` · `20% Doux` · `45% Stade`**).
 
 ---
 
-## 5. Chaînes en direct, Résolveur Temps Réel & Multi-Vue 2 chaînes
+## 5. Sous-titres natifs `CC` & Audio vocal 48 kHz sans grésillement
 
-* **Triple Moteur de lecture (`TripleEnginePlayer.kt`) :** **ExoPlayer HLS/DASH** (prioritaire, 4K/1080p/720p, auto-reconnect, garde-fou anti-gel 9 s), **YouTube Live natif** et **Lecteur Web officiel avec AdBlock**.
-* **Résolveur Direct Temps Réel côté appareil (`LiveStreamResolver.kt`) :** extrait en direct les flux `.m3u8` frais avec ton IP française pour **RTP 1 / 2 / 3 / Internacional / Açores / Madeira**, **Aragón TV**, **Telemadrid INT** et **Andalucía TV** (exclusion stricte de *Canal Sur 2 / Accessible* et logo vert `atv` embarqué).
-* **Multi-Vue 2 chaînes simultanées :** regarde 2 matchs côte à côte (paysage/TV) ou l'un au-dessus de l'autre (portrait) avec bascule audio instantanée **Son A ↔ Son B**.
-* **Édition complète (`✏️`) & Import M3U :** modifie n'importe quelle chaîne, détecte automatiquement son logo & son Guide EPG (**Auto Logo & Guide EPG**), importe un extrait M3U, ou réinitialise une chaîne en 1 clic (**Réinitialiser cette chaîne**).
-
----
-
-## 6. Guide TV (EPG), Replays Natifs & Téléchargement Hors Ligne
-
-* **Onglet Guide :** grille horaire complète (*Maintenant*, *Ce soir*, prochains programmes), barre de progression en temps réel et **Rappels de programmes**.
-* **Onglet Replay :** hubs dédiés par chaîne/pays (France, Espagne, Portugal, Sport), ouverture dans l'appli officielle ou le navigateur intégré sans pub, et **téléchargement hors ligne** (`OfflineReplayManager.kt`) pour regarder tes replays sans réseau.
+* **Désactivés par défaut :** aucune surimpression texte indésirable au lancement d'une chaîne.
+* **Bouton `CC` (dock lecteur) :** active ou coupe les pistes de sous-titres natives diffusées par la chaîne (WebVTT, CEA-608/708, DVB, Télétexte) via `SubtitleView` stylisé ; si la chaîne ne diffuse aucune piste `CC`, BurraTV t'affiche un message clair t'invitant à utiliser **🌿 Sous-titres IA seuls** dans **Trad IA**.
+* **Sortie vocale 48 000 Hz :** élimine le rééchantillonneur matériel Android TV et les grésillements d'underrun en fin de phrase grâce aux fondus cosinus et à la queue de silence pur avant pause.
 
 ---
 
-## 7. YouTube Sans Pub + SponsorBlock & 24 Comptes Diffuseurs
+## 6. Chaînes en direct, Résolveur Temps Réel & Multi-Vue 2 chaînes
 
-* **Onglet YouTube (`YouTubeTvScreen.kt` & `YouTubeAdFreeEngine.kt`) :** navigation optimisée télécommande TV et mobile, **blocage intégré des publicités YouTube**, saut automatique des segments sponsorisés (**SponsorBlock**) et session isolée.
-* **24 Comptes Diffuseurs (`BroadcasterAccountsManager.kt`) :** icône **Clé** en haut — stocke localement tes identifiants gratuits (TF1+, M6+, France.tv, Arte, RTVE Play, Atresplayer, Canal Sur Más, RTP Play, Opto SIC, TVI Player, RTS, RTBF Auvio, DAZN…) pour une connexion rapide dans le lecteur Web.
-
----
-
-## 8. Mode Simple (Maman), Commande Vocale TV & Favoris Persistants
-
-* **Mode Simple (Maman) :** touche **🟡 JAUNE** (ou `Réglages → Mode Simple`) — grandes cartes épurées, favoris persistants (`commit()` + fusion cloud) toujours en haut, dock lecteur simplifié (`Préc.`, `Suiv.`, `Favori`, `Source`, `Retour`) et retour exact sur la chaîne quittée.
-* **Commande Vocale native (`VoiceSearchOverlay.kt`) :** demande `RECORD_AUDIO`, anneau micro animé réactif au volume de la voix, transcription en direct, raccourcis 1-clic (`Extremadura`, `Andalucía`, `RTP 1`, `Sport`, `YouTube`, `Favoris`) et bascule **Clavier TV** immédiate.
+* **Triple Moteur (`TripleEnginePlayer.kt`) :** ExoPlayer HLS/DASH (4K/1080p/720p, auto-reconnect, garde-fou anti-gel 9 s, audio PCM pur pour Android TV), YouTube Live natif et Lecteur Web officiel avec AdBlock.
+* **Résolveur Direct Temps Réel (`LiveStreamResolver.kt`) :** extrait en direct les `.m3u8` frais avec ton IP française pour **RTP 1/2/3/Internacional/Açores/Madeira**, **Aragón TV**, **Telemadrid INT** et **Andalucía TV** (exclusion stricte de *Canal Sur 2 / Accessible* et logo vert `atv` embarqué).
+* **Multi-Vue 2 chaînes :** 2 matchs simultanés côte à côte (TV/paysage) ou superposés (portrait) avec bascule **Son A ↔ Son B**.
 
 ---
 
-## 9. Auto-VPN (FastestVPN / WireGuard), Sync GitHub & Mode Tesla 15"
+## 7. Guide TV (EPG), Replays Natifs & Téléchargement Hors Ligne
 
-* **Auto-VPN par chaîne (`AutoVpnManager.kt`) :** tunnel **WireGuard natif intégré** (import de profils `.conf` par pays ES/PT/CH/BE/UK/DE/IE/IT) + support FastestVPN/OpenVPN et proxies de secours — s'active automatiquement sur les chaînes géobloquées et se coupe dès que tu reviens sur une chaîne libre en France.
-* **Sync Cloud GitHub (`GitHubSyncManager.kt`) :** lecture automatique sans token + synchronisation bi-directionnelle (TV ↔ Mobile ↔ Web ↔ Tesla) de ton ordre personnalisé, tes favoris, tes chaînes perso et tes overrides avec un GitHub PAT.
-* **Mode Tesla 15" (`docs/tesla.html`) :** interface tactile dédiée à l'écran central Tesla (Multi-Vue 2 chaînes, Replays, YouTube, Sync GitHub et anti-cache `?t=`).
+* **Onglet Guide :** grille horaire (*Maintenant*, *Ce soir*, prochains programmes), barre de progression temps réel et **Rappels**.
+* **Onglet Replay :** hubs dédiés par chaîne/pays, navigateur intégré sans pub et **téléchargement hors ligne** (`OfflineReplayManager.kt`).
 
 ---
 
-## 10. Déploiement sur GitHub, Compilation Automatique & Auto-Update
+## 8. YouTube Sans Pub + SponsorBlock & 24 Comptes Diffuseurs
 
-1. Dépose **`latest.zip`**, **`README.md`** et **`.github/workflows/build-apk.yml`** sur **`https://github.com/SupperFredo/BurraTV`** *(conserve `debug_keystore.zip` pour garder la même signature d'APK)*.
-2. **Automatisations GitHub Actions :**
-   * **Job 1 (`Auto-Update Chaînes`) :** tourne automatiquement **toutes les 6 heures** (`0 */6 * * *`), vérifie et met à jour `burratv_catalog.json` et `burratv.m3u`.
-   * **Job 2 (`Build APK Universel`) :** détecte automatiquement le numéro de version depuis `latest.zip`, télécharge **`sherpa-onnx.aar`** de manière autonome via Gradle, compile l'APK universel (ARM64 + ARMv7 + x86) et publie la release **Latest**.
-3. **Mise à jour en 1 clic sur tes appareils :** ouvre **Réglages → Vérifier mise à jour GitHub** (avec anti-cache `?t=` + `FORCE_NETWORK` et bouton **Vider le cache & forcer rechargement GitHub**).
+* **YouTube TV Sans Pub (`YouTubeTvScreen.kt`) :** interface télécommande et tactile, blocage des pubs vidéo/bannières et saut automatique **SponsorBlock**.
+* **24 Comptes Diffuseurs (`BroadcasterAccountsManager.kt`) :** icône **Clé** en haut — mémorisation locale de tes identifiants gratuits (TF1+, M6+, France.tv, Arte, RTVE Play, Atresplayer, Canal Sur Más, RTP Play, Opto SIC, TVI Player, RTS, RTBF Auvio, DAZN…).
+
+---
+
+## 9. Mode Simple (Maman), Commande Vocale TV & Favoris Persistants
+
+* **Mode Simple (Maman) :** touche **🟡 JAUNE** (ou `Réglages → Mode Simple`) — grandes cartes lisibles, favoris persistants toujours en haut, dock simplifié et retour exact sur la chaîne quittée.
+* **Commande Vocale native (`VoiceSearchOverlay.kt`) :** anneau micro animé réactif, transcription temps réel, raccourcis 1-clic et bascule **Clavier TV**.
+
+---
+
+## 10. Auto-VPN, Sync GitHub (`Chaînes + Dumps` vs `Dumps seuls`), Dump TV & Tesla 15"
+
+* **Auto-VPN par chaîne (`AutoVpnManager.kt`) :** tunnel **WireGuard natif intégré** (profils `.conf` par pays ES/PT/CH/BE/UK/DE/IE/IT) + FastestVPN/OpenVPN et proxies — activation et coupure automatiques selon la chaîne.
+* **Sync GitHub flexible (`GitHubSyncManager.kt`) :** choisis dans **⚙️ Réglages → Sync GitHub** entre :
+  * **`☁️ Chaînes + Dumps`** : synchronise tes favoris, chaînes perso et ordre sur TV, Mobile, Web et Tesla.
+  * **`🩺 Dumps seuls`** : garde tes chaînes et favoris 100 % locaux sur cet appareil, tout en utilisant le PAT uniquement pour les Dumps Logs et mises à jour.
+* **🩺 Dump Logs TV → GitHub en 1 clic :** dans **⚙️ Réglages** ou **🤖 Trad IA**, clique sur **`🩺 Dump Logs`** puis **`☁️ Envoyer GitHub`** depuis ta TV (publie `docs/data/last_dump.txt` via un commit `sync:` sans déclencher de compilation APK), puis ouvre **`📥 Lire GitHub`** → **`📋 Copier`** sur ton téléphone.
+* **Mode Tesla 15" (`docs/tesla.html`) :** interface tactile dédiée écran central Tesla (Multi-Vue, Replays, YouTube, Sync GitHub).
+
+---
+
+## 11. Architecture 100 % Autonome (`latest.zip`), Compilation Automatique & Auto-Update
+
+Une fois le workflow universel **`.github/workflows/build-apk.yml`** en place sur **`SupperFredo/BurraTV`** *(conserve aussi `debug_keystore.zip`)*, **chaque future mise à jour ne nécessite qu'un seul transfert : déposer `latest.zip` à la racine du dépôt**.
+
+GitHub Actions exécute alors tout automatiquement :
+1. **Job 1 (`update-catalog`, aussi exécuté toutes les 6h à `0 */6 * * *`) :**
+   * Extrait **`README.md`**, **`core/`** et **`docs/`** depuis `latest.zip` tout en préservant **`docs/data/user_sync.json`** et **`docs/data/last_dump.txt`**.
+   * Génère **`burratv_catalog.json`** et **`burratv.m3u`**, puis publie automatiquement le nouveau **`README.md`** en page d'accueil GitHub.
+2. **Job 2 (`build-apk`, ignoré sur cron 6h et commits `sync:`) :**
+   * Détecte automatiquement le numéro de version dans `latest.zip`.
+   * Compile en parallèle l'**Édition Ultime** (`assembleFullDebug`) et l'**Édition Light** (`assembleLightDebug`).
+   * Génère les notes de release directement depuis **`RELEASE_NOTES.md`** contenu dans `latest.zip` (avec poids exacts en Mo) et publie la release **Latest**.
+3. **Mise à jour en 1 clic dans BurraTV :** **⚙️ Réglages → Vérifier mise à jour GitHub** (chaque édition met automatiquement à jour vers sa propre variante Ultime ou Light).
