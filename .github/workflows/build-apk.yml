@@ -1,4 +1,4 @@
-name: BurraTV v13.9 — Double Build Auto-Release (Édition Ultime Compressée + Édition Light Ultra-Légère)
+name: BurraTV v13.11 — Double Build Auto-Release (Ultime + Light · Audio 48 kHz Zéro Grésillement · Sous-titres Réparés & OFF par défaut)
 
 on:
   schedule:
@@ -75,7 +75,7 @@ jobs:
           git config user.email "bot@burratv.local"
           git add docs/ core/
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update BurraTV v13.9 catalog & M3U"
+            git commit -m "chore: update BurraTV v13.11 catalog & M3U"
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           else
@@ -83,7 +83,7 @@ jobs:
           fi
 
   build-apk:
-    name: 2. Build Double APK v13.9 (Édition Ultime + Édition Light) & Auto-Release
+    name: 2. Build Double APK v13.11 (Édition Ultime + Édition Light) & Auto-Release
     needs: [update-catalog]
     if: |
       always() &&
@@ -123,7 +123,7 @@ jobs:
             exit 1
           fi
           AUTO_VER=$(grep -oE 'BURRA_VERSION_NAME.*"[0-9]+\.[0-9]+\.[0-9]+"' _build/android/app/build.gradle.kts | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 || true)
-          FINAL_VER="${INPUT_VER:-${AUTO_VER:-13.9.0}}"
+          FINAL_VER="${INPUT_VER:-${AUTO_VER:-13.11.0}}"
           echo "RESOLVED_VER=${FINAL_VER}" >> "$GITHUB_ENV"
           echo "Version APK détectée : ${FINAL_VER}"
 
@@ -232,19 +232,17 @@ jobs:
           | Caractéristique | 🔥 Édition **Ultime** (\`BurraTV-latest.apk\`) | ⚡ Édition **Light** (\`BurraTV-light-latest.apk\`) |
           | :--- | :---: | :---: |
           | **Poids de l'APK** | **~${FULL_MB} Mo** *(compressé ARM32+ARM64)* | **~${LIGHT_MB} Mo** *(ultra-léger)* |
-          | **Appareils conseillés** | Smartphones & TV récentes (Sony / Hisense) | **Mi Box 3, TV légères** & mobiles si tu veux le plus léger |
+          | **Appareils conseillés** | Smartphones & TV récentes (Sony / Hisense) | **TV Hisense / Mi Box 3** & mobiles si tu veux le plus léger |
           | **Direct, Guide EPG, Replays, YouTube Sans Pub, Auto-VPN, Sync GitHub, Mode Maman** | ✅ | ✅ |
-          | **Tactile Mobile, Mini-Lecteur PiP dans l'app, Auto-PiP, Chromecast sur vidéo, Sous-titres CC, PCM TV** | ✅ | ✅ |
-          | **Traduction Gemini (Live Simultané 100 ms, Studio IA Anti-429, Voix Studio/Cloud/Android HD, Neural Gratuit)** | ✅ | ✅ |
-          | **Dump Logs & Diagnostic IA (1 clic dans Réglages & Trad IA)** | ✅ | ✅ |
-          | **Packs hors ligne intégrés (ML Kit + Voix Piper Jessica/Pierre & Kokoro + ASR Whisper/Zipformer)** | ✅ | ❌ *(exclus pour alléger l'APK)* |
+          | **Audio vocal 48 kHz zéro grésillement + Sous-titres CC natifs réparés (OFF par défaut)** | ✅ | ✅ |
+          | **Traduction Gemini (Live Simultané + Watchdog 15s, Studio IA Anti-429, Neural Gratuit)** | ✅ | ✅ |
+          | **Dump Logs → GitHub en 1 clic depuis la TV + Lecture directe sur téléphone** | ✅ | ✅ |
+          | **Packs hors ligne intégrés (ML Kit + Piper Jessica/Pierre & Kokoro + ASR Whisper/Zipformer)** | ✅ | ❌ *(exclus pour alléger l'APK)* |
           | **Mise à jour auto dans l'app** | Reste automatiquement sur **Ultime** | Reste automatiquement sur **Light** |
 
           ### ✨ Nouveautés v${VER}
-          - **🪶 APK jusqu'à 4× plus légers** : suppression des binaires émulateurs x86/x86_64 et compression native \`jniLibs\` (Ultime passe de 201 Mo à ~${FULL_MB} Mo, Light à ~${LIGHT_MB} Mo).
-          - **🧹 Nettoyage automatique de ~540 Mo sur ton appareil** : suppression automatique des doublons float32 \`.onnx\` et fichiers \`.wav\` de démo inutilisés dans les packs Whisper Base et Zipformer EN.
-          - **🧠 Anti-hallucinations ASR** : filtrage des hallucinations CJK/japonaises sur bruit de stade et suppression des bégaiements en boucle (\`yet yet yet\`).
-          - **🗣️ Voix Piper \`🇫🇷 Jessica\` & \`🇫🇷 Pierre\` 100 % natives et fluides** (\`sherpa-onnx-v1.12.14.aar\`).
+          - **🔊 Zéro grésillement ni phrase coupée sur Android TV (\`LiveVoiceDubber.kt\` & \`GeminiLiveInterpreter.kt\`)** : sortie vocale convertie en **48 000 Hz natif AudioFlinger**, fondu cosinus entrée/sortie, marge de **320–380 ms de silence pur** en fin de phrase et mise en pause propre de \`AudioTrack\` après drainage HDMI (élimine totalement l'underrun HAL sur Gemini Live, Gemini Studio et Piper).
+          - **💬 Sous-titres natifs \`CC\` réparés & DÉSACTIVÉS par défaut (\`TripleEnginePlayer.kt\`, \`BurraApp.kt\`, \`BurraViewModel.kt\`, \`BurraAiEngine.kt\`)** : \`Afficher les sous-titres traduits\` et \`CC\` ne sont plus jamais cochés d'office ; lorsque tu actives \`CC\`, le moteur natif \`SubtitleView\` s'affiche enfin (WebVTT, CEA-608, DVB, Télétexte) avec bandeau stylisé, et t'indique clairement si la chaîne contient ou non une piste CC.
           EOF
 
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
