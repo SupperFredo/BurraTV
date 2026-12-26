@@ -1,18 +1,18 @@
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-26 22:01:39
+Date: 2026-12-26 22:18:41
 App: BurraTV v15.0.0 Ultime (code=57) | Mode=Android TV
 Device: Sony BRAVIA 4K GB ATV3 | Android 9 (SDK 28)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=517 Mo libres / 1946 Mo total (lowMem=false)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=464 Mo libres / 1946 Mo total (lowMem=false)
 
 --- ACTIVE PLAYER & TRANSLATION ---
-Active channel: FIFA+ (id=foot_fifa_plus, country=SPORT, region=International · Direct FR)
-Source: HLS #1 (HLS_DASH) | Video=720p | Audio=48 kHz Stéréo
-TranslationMode=live | Target=fr | ChunkSec=3 | ChunksSent=3
-VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.2
-SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=true
-GeminiKeyPresent=true | SelectedModel=auto | ActiveModel=gemini-3-flash-preview | Anti429=true ()
-LiveStatus: 🔊 Audio IA actif (3 Flash → FR)
-GeminiLive: connected=true | active=true | sentFrames=1102 | receivedTurns=1 | status=🔴 Live Simultané (4-live-translate · Voix clonée → FR)
+Active channel: none (id=-, country=-, region=-)
+Source: - (-) | Video= | Audio=
+TranslationMode=live | Target=fr | ChunkSec=3 | ChunksSent=0
+VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.45
+SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=false
+GeminiKeyPresent=true | SelectedModel=auto | ActiveModel= | Anti429=true ()
+LiveStatus: 
+GeminiLive: connected=false | active=false | sentFrames=0 | receivedTurns=0 | status=
 ML Kit Offline Packs: en
 
 --- SHERPA-ONNX ENGINE AUDIT ---
@@ -26,7 +26,7 @@ Model folders under /data/user/0/com.burratv.app/files/burratv_sherpa_models:
 Self-test skipped: no TTS pack installed.
 
 --- ANDROID TTS ENGINE ---
-Android TTS ready=true | hasHighQualityLocal=true | profile=auto | status=🎙️ Gemini 3.8 Studio (Kore · FR)
+Android TTS ready=true | hasHighQualityLocal=true | profile=auto | status=Voix Naturelle prête (FR · Neuronale HD)
 Installed Android voices (top 12 of 473):
   - fr-fr-x-frc-local (loc=fr_FR, q=400, net=false)
   - pt-pt-x-pmj-local (loc=pt_PT, q=400, net=false)
@@ -42,50 +42,43 @@ Installed Android voices (top 12 of 473):
   - pt-pt-x-jfb-network (loc=pt_PT, q=400, net=true)
 
 --- RECENT BURRATV EVENTS ---
-[21:58:57.918][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
-[21:58:57.936][EXO_TEXT] application/cea-608 lang=en sel=false sup=true | application/x-media3-cues lang=en sel=false sup=true
-[21:58:58.735][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
-[21:59:42.234][GEMINI_LIVE] Connected: 🔴 Live Simultané (4-live-translate · Voix clonée → FR)
-[21:59:42.320][GEMINI_LIVE] First 16kHz PCM audio frame sent (3414B)
+(aucun événement enregistré)
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-26 21:58:27.067 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.102 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.116 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.131 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.156 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.166 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.181 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.197 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.223 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.252 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.280 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.303 11801 13849 W         : buffer descriptor with invalid usage bits 0x2000
-12-26 21:58:27.792 11801 11801 E chromium: [ERROR:android_webview/browser/aw_browser_terminator.cc:165] Renderer process (13335) crash detected (code -1).
-12-26 21:58:38.091 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 490549(15MB) AllocSpace objects, 8(400KB) LOS objects, 43% free, 30MB/54MB, paused 344us total 622.515ms
-12-26 21:58:58.534 11801 14148 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
-12-26 21:59:00.536 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 338229(15MB) AllocSpace objects, 253(16MB) LOS objects, 46% free, 27MB/51MB, paused 1.078ms total 863.415ms
-12-26 21:59:09.255 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 426831(19MB) AllocSpace objects, 24(3MB) LOS objects, 41% free, 34MB/58MB, paused 1.014ms total 630.817ms
-12-26 21:59:15.643 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 373076(17MB) AllocSpace objects, 59(13MB) LOS objects, 46% free, 27MB/51MB, paused 210us total 455.223ms
-12-26 21:59:24.678 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 108586(6MB) AllocSpace objects, 83(19MB) LOS objects, 40% free, 35MB/59MB, paused 1.293ms total 458.029ms
-12-26 21:59:39.401 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 95662(12MB) AllocSpace objects, 86(20MB) LOS objects, 46% free, 28MB/52MB, paused 3.369ms total 520.312ms
-12-26 21:59:49.021 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 74578(14MB) AllocSpace objects, 387(10MB) LOS objects, 40% free, 34MB/58MB, paused 1.135ms total 459.206ms
-12-26 21:59:56.097 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 57398(16MB) AllocSpace objects, 459(14MB) LOS objects, 45% free, 28MB/52MB, paused 1.038ms total 428.377ms
-12-26 22:00:00.403 11801 12006 W libEGL  : EGLNativeWindowType 0x4ade7808 disconnect failed
-12-26 22:00:01.671 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 44506(8MB) AllocSpace objects, 385(16MB) LOS objects, 46% free, 28MB/52MB, paused 584us total 361.194ms
-12-26 22:00:09.541 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 60594(15MB) AllocSpace objects, 498(10MB) LOS objects, 47% free, 26MB/50MB, paused 282us total 343.440ms
-12-26 22:00:18.057 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 54188(15MB) AllocSpace objects, 524(10MB) LOS objects, 48% free, 25MB/49MB, paused 612us total 332.134ms
-12-26 22:00:26.502 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 35269(14MB) AllocSpace objects, 521(10MB) LOS objects, 47% free, 26MB/50MB, paused 263us total 358.703ms
-12-26 22:00:34.382 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 32377(15MB) AllocSpace objects, 494(9MB) LOS objects, 48% free, 25MB/49MB, paused 309us total 323.716ms
-12-26 22:00:42.427 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 46977(14MB) AllocSpace objects, 494(9MB) LOS objects, 46% free, 27MB/51MB, paused 225us total 365.585ms
-12-26 22:00:50.875 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 37261(15MB) AllocSpace objects, 512(10MB) LOS objects, 44% free, 29MB/53MB, paused 641us total 428.068ms
-12-26 22:00:59.317 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 40327(17MB) AllocSpace objects, 523(10MB) LOS objects, 45% free, 28MB/52MB, paused 366us total 420.082ms
-12-26 22:01:07.824 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 50868(16MB) AllocSpace objects, 533(10MB) LOS objects, 48% free, 25MB/49MB, paused 245us total 321.863ms
-12-26 22:01:15.559 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 40652(14MB) AllocSpace objects, 475(9MB) LOS objects, 45% free, 28MB/52MB, paused 1.297ms total 443.103ms
-12-26 22:01:23.802 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 75708(15MB) AllocSpace objects, 479(9MB) LOS objects, 42% free, 32MB/56MB, paused 1.558ms total 862.845ms
-12-26 22:01:32.249 11801 11923 I com.burratv.ap: Waiting for a blocking GC ProfileSaver
-12-26 22:01:32.354 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 48735(17MB) AllocSpace objects, 551(10MB) LOS objects, 45% free, 29MB/53MB, paused 499us total 583.628ms
-12-26 22:01:32.355 11801 11923 I com.burratv.ap: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 105.371ms
-12-26 22:01:40.144 11801 12006 W libEGL  : EGLNativeWindowType 0x4ade7808 disconnect failed
-12-26 22:01:40.451 11801 11813 I com.burratv.ap: Background concurrent copying GC freed 42922(16MB) AllocSpace objects, 481(9MB) LOS objects, 43% free, 30MB/54MB, paused 4.371ms total 926.789ms
-12-26 22:01:40.817 11801 12006 I chatty  : uid=10199(com.burratv.app) RenderThread identical 1 line
+12-26 22:17:20.213 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 157343(6MB) AllocSpace objects, 13(12MB) LOS objects, 49% free, 9MB/19MB, paused 516us total 1.077s
+12-26 22:17:21.778 26035 26041 I com.burratv.ap: Method exceeds compiler instruction limit: 19872 in void com.burratv.app.ui.BurraAppKt.BurraApp(com.burratv.app.ui.BurraViewModel, com.burratv.app.cast.CastManager, boolean, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
+12-26 22:17:21.831 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 69921(4MB) AllocSpace objects, 1(3MB) LOS objects, 50% free, 16MB/33MB, paused 3.596ms total 352.528ms
+12-26 22:17:27.322 26035 26041 I com.burratv.ap: JIT allocated 77KB for stack maps of void com.burratv.app.ui.BurraAppKt.ChannelCard(int, com.burratv.app.model.Channel, com.burratv.app.model.ChannelEpg, boolean, boolean, boolean, coil.ImageLoader, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int, int)
+12-26 22:17:27.334 26035 26041 I com.burratv.ap: Compiler allocated 4MB to compile void com.burratv.app.ui.BurraAppKt.ChannelCard(int, com.burratv.app.model.Channel, com.burratv.app.model.ChannelEpg, boolean, boolean, boolean, coil.ImageLoader, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int, int)
+12-26 22:17:32.493 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 295548(10MB) AllocSpace objects, 43(9MB) LOS objects, 49% free, 14MB/28MB, paused 511us total 516.309ms
+12-26 22:17:33.023 26035 26041 I com.burratv.ap: JIT allocated 64KB for stack maps of void com.burratv.app.ui.BurraAppKt.HomeScreen(com.burratv.app.ui.BurraUiState, com.burratv.app.i18n.BurraStrings, com.burratv.app.vpn.VpnUiState, com.burratv.app.offline.OfflineUiState, com.burratv.app.cast.CastState, boolean, androidx.compose.foundation.lazy.grid.LazyGridState, androidx.compose.foundation.lazy.LazyListState, androidx.compose.foundation.lazy.grid.LazyGridState, java.lang.String, coil.ImageLoader, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Func
+12-26 22:17:33.033 26035 26041 I com.burratv.ap: Compiler allocated 4MB to compile void com.burratv.app.ui.BurraAppKt.HomeScreen(com.burratv.app.ui.BurraUiState, com.burratv.app.i18n.BurraStrings, com.burratv.app.vpn.VpnUiState, com.burratv.app.offline.OfflineUiState, com.burratv.app.cast.CastState, boolean, androidx.compose.foundation.lazy.grid.LazyGridState, androidx.compose.foundation.lazy.LazyListState, androidx.compose.foundation.lazy.grid.LazyGridState, java.lang.String, coil.ImageLoader, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Functio
+12-26 22:17:43.767 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 359884(11MB) AllocSpace objects, 17(976KB) LOS objects, 50% free, 23MB/47MB, paused 433us total 1.781s
+12-26 22:17:48.126 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 765399(26MB) AllocSpace objects, 0(0B) LOS objects, 41% free, 33MB/57MB, paused 287us total 1.373s
+12-26 22:17:50.666 26035 26041 I com.burratv.ap: JIT allocated 81KB for stack maps of void com.burratv.app.ui.BurraAppKt$HomeScreen$2$1.invoke(androidx.compose.runtime.Composer, int)
+12-26 22:17:50.673 26035 26142 I com.burratv.ap: Waiting for a blocking GC ProfileSaver
+12-26 22:17:51.086 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 744309(26MB) AllocSpace objects, 42(5MB) LOS objects, 38% free, 39MB/63MB, paused 497us total 1.095s
+12-26 22:17:51.086 26035 26142 I com.burratv.ap: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 412.432ms
+12-26 22:17:52.466 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 1164187(41MB) AllocSpace objects, 3(1028KB) LOS objects, 46% free, 27MB/51MB, paused 360us total 437.603ms
+12-26 22:17:53.793 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 895627(32MB) AllocSpace objects, 1(20KB) LOS objects, 48% free, 25MB/49MB, paused 372us total 402.120ms
+12-26 22:17:56.247 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 832347(30MB) AllocSpace objects, 1(20KB) LOS objects, 50% free, 19MB/39MB, paused 259us total 317.031ms
+12-26 22:17:58.237 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 568034(21MB) AllocSpace objects, 1(20KB) LOS objects, 50% free, 18MB/36MB, paused 336us total 333.478ms
+12-26 22:18:26.736 26035 26035 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-26 22:18:26.817 26035 26035 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-26 22:18:26.870 26035 26035 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-26 22:18:26.887 26035 26035 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-26 22:18:27.082 26035 26035 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-26 22:18:27.545 26035 26035 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-26 22:18:28.034 26035 26035 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-26 22:18:28.148 26035 26035 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-26 22:18:28.275 26035 26035 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-26 22:18:28.353 26035 26035 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-26 22:18:28.434 26035 26035 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-26 22:18:28.504 26035 26035 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-26 22:18:28.515 26035 26035 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-26 22:18:28.516 26035 26035 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-26 22:18:28.518 26035 26035 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-26 22:18:28.518 26035 26035 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-26 22:18:28.589 26035 26035 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-26 22:18:42.401 26035 26222 W libEGL  : EGLNativeWindowType 0x47fd8808 disconnect failed
+12-26 22:18:42.901 26035 26222 I chatty  : uid=10199(com.burratv.app) RenderThread identical 1 line
