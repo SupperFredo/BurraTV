@@ -1,11 +1,11 @@
-// BurraTV v5.0 Shared Web & Tesla Engine (I18N FR/PT/ES + GitHub Sync + CRUD + Voice)
+// BurraTV v14.0 Shared Web & Tesla Engine (I18N FR/PT/ES + GitHub Sync + CRUD + Voice)
 const BURRA_I18N = {
   fr: {
     flag: "🇫🇷", name: "Français", speech: "fr-FR",
-    all: "🔥 Tout", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", foot: "⚽ Foot EU", nhl: "🏒 NHL", fav: "★ Fav", custom: "➕ Perso", replay: "🎬 Replay",
-    frOk: "🇫🇷 FR OK", withVpn: "🌍 + VPN", addCh: "➕ Chaîne", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
+    all: "Tout", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", foot: "⚽ Foot EU", nhl: "🏒 NHL", fav: "★ Fav", custom: "➕ Perso", replay: "🎬 Replay",
+    frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "➕ Chaîne", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
     search: "Nom ou n° (1, Extremadura, RTP, Foot, NHL...)",
-    ready: "BurraTV v5.0 — Prêt",
+    ready: "BurraTV v14.0 — Prêt",
     theater: "⛶ Plein écran", showList: "☰ Chaînes",
     save: "Enregistrer", close: "Fermer", del: "Masquer / Suppr.", autoMeta: "✨ Auto Logo & Guide EPG",
     syncPull: "⬇️ Synchroniser", syncPush: "⬆️ Envoyer sur GitHub",
@@ -14,10 +14,10 @@ const BURRA_I18N = {
   },
   pt: {
     flag: "🇵🇹", name: "Português", speech: "pt-PT",
-    all: "🔥 Tudo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "⚽ Desporto", fav: "★ Fav", custom: "➕ Meus", replay: "🎬 Replay",
-    frOk: "🇫🇷 FR OK", withVpn: "🌍 + VPN", addCh: "➕ Canal", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
+    all: "Tudo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "⚽ Desporto", fav: "★ Fav", custom: "➕ Meus", replay: "🎬 Replay",
+    frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "➕ Canal", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
     search: "Nome ou n.º (1, RTP, SIC, TVG, Futebol...)",
-    ready: "BurraTV v5.0 — Pronto",
+    ready: "BurraTV v14.0 — Pronto",
     theater: "⛶ Ecrã inteiro", showList: "☰ Canais",
     save: "Guardar", close: "Fechar", del: "Ocultar / Apagar", autoMeta: "✨ Auto Logótipo & Guia EPG",
     syncPull: "⬇️ Sincronizar", syncPush: "⬆️ Enviar para GitHub",
@@ -26,10 +26,10 @@ const BURRA_I18N = {
   },
   es: {
     flag: "🇪🇸", name: "Español", speech: "es-ES",
-    all: "🔥 Todo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "⚽ Deportes", fav: "★ Fav", custom: "➕ Míos", replay: "🎬 Replay",
-    frOk: "🇫🇷 FR OK", withVpn: "🌍 + VPN", addCh: "➕ Canal", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
+    all: "Todo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "⚽ Deportes", fav: "★ Fav", custom: "➕ Míos", replay: "🎬 Replay",
+    frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "➕ Canal", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
     search: "Nombre o n.º (1, Extremadura, TVG, Sur...)",
-    ready: "BurraTV v5.0 — Listo",
+    ready: "BurraTV v14.0 — Listo",
     theater: "⛶ Pantalla completa", showList: "☰ Canales",
     save: "Guardar", close: "Cerrar", del: "Ocultar / Borrar", autoMeta: "✨ Auto Logo y Guía EPG",
     syncPull: "⬇️ Sincronizar", syncPush: "⬆️ Subir a GitHub",

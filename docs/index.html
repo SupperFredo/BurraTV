@@ -2,9 +2,13 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BurraTV" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="theme-color" content="#E50914" />
-  <title>BurraTV v13.12 — Direct ES · PT · FR · Foot EU · NHL · Sync &amp; Replay</title>
+  <title>BurraTV v14.0 — Direct ES · PT · FR · Foot EU · NHL · Sync &amp; Replay</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
@@ -83,11 +87,11 @@
       <div class="player-stage">
         <video id="hlsVideo" controls playsinline autoplay></video>
         <iframe id="ytFrame" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-        <div class="status-pill" id="statusPill">BurraTV v13.12</div>
+        <div class="status-pill" id="statusPill">BurraTV v14.0</div>
       </div>
       <div class="player-bar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v13.12</div>
+          <div class="now-title" id="nowTitle">BurraTV v14.0</div>
           <div class="now-sub" id="nowSub">🇪🇸 ES · 🇵🇹 PT · 🇫🇷 FR · ⚽ Foot EU · 🏒 NHL</div>
         </div>
         <div class="sources-row" id="sourcesRow"></div>
@@ -479,5 +483,55 @@
       if (channels.length) selectChannel(channels[0]);
     });
   </script>
+
+<script>
+(function(){
+  var hdrControls = document.querySelector("header .controls");
+  if (hdrControls) {
+    var iosLink = document.createElement("a");
+    iosLink.className = "btn";
+    iosLink.href = "./ios.html";
+    iosLink.textContent = "iPhone / iPad";
+    hdrControls.appendChild(iosLink);
+
+    var pipBtn = document.createElement("button");
+    pipBtn.className = "btn";
+    pipBtn.textContent = "PiP";
+    pipBtn.onclick = async function() {
+      var v = document.querySelector("video");
+      if (!v) return;
+      try {
+        if (typeof v.webkitSetPresentationMode === "function") {
+          v.webkitSetPresentationMode(v.webkitPresentationMode === "picture-in-picture" ? "inline" : "picture-in-picture");
+        } else if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else if (v.requestPictureInPicture) {
+          await v.requestPictureInPicture();
+        }
+      } catch(e) {}
+    };
+    hdrControls.appendChild(pipBtn);
+
+    var installBtn = document.createElement("button");
+    installBtn.className = "btn primary";
+    installBtn.textContent = "Raccourci App";
+    installBtn.style.display = "none";
+    var deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", function(ev) {
+      ev.preventDefault();
+      deferredPrompt = ev;
+      installBtn.style.display = "inline-flex";
+    });
+    installBtn.onclick = async function() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    };
+    hdrControls.appendChild(installBtn);
+  }
+})();
+</script>
 </body>
 </html>

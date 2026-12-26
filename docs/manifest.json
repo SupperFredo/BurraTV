@@ -1,9 +1,13 @@
 {
-  "name": "BurraTV — Direct ES · PT · FR · Foot EU · NHL & Replay",
+  "name": "BurraTV v14.0 — Direct, Matchs 7j, Replay & IA",
   "short_name": "BurraTV",
-  "start_url": "./index.html",
+  "start_url": "./ios.html",
   "display": "standalone",
-  "background_color": "#08080C",
+  "background_color": "#07070A",
   "theme_color": "#E50914",
-  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }

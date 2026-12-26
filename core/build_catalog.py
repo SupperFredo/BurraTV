@@ -44,6 +44,141 @@ IPTV_ORG_FR_URL = "https://iptv-org.github.io/iptv/countries/fr.m3u"
 SCHUMIJO_FR_URL = "https://raw.githubusercontent.com/schumijo/iptv/main/fr.m3u8"
 
 IPTV_ORG_SPORTS_URL = "https://iptv-org.github.io/iptv/categories/sports.m3u"
+EXTRA_DAILY_PRIORITY_M3US = [
+    ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_uk.m3u8", "SPORT", "Free-TV-UK"),
+    ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_germany.m3u8", "SPORT", "Free-TV-DE"),
+    ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_italy.m3u8", "SPORT", "Free-TV-IT"),
+    ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_switzerland.m3u8", "SPORT", "Free-TV-CH"),
+    ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_belgium.m3u8", "SPORT", "Free-TV-BE"),
+    ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_canada.m3u8", "SPORT", "Free-TV-CA"),
+    ("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8", "SPORT", "Free-TV-US"),
+    ("https://iptv-org.github.io/iptv/countries/uk.m3u", "SPORT", "IPTV-org-UK"),
+    ("https://iptv-org.github.io/iptv/countries/de.m3u", "SPORT", "IPTV-org-DE"),
+    ("https://iptv-org.github.io/iptv/countries/it.m3u", "SPORT", "IPTV-org-IT"),
+    ("https://iptv-org.github.io/iptv/countries/ch.m3u", "SPORT", "IPTV-org-CH"),
+    ("https://iptv-org.github.io/iptv/countries/be.m3u", "SPORT", "IPTV-org-BE"),
+    ("https://iptv-org.github.io/iptv/countries/us.m3u", "SPORT", "IPTV-org-US"),
+    ("https://iptv-org.github.io/iptv/countries/ca.m3u", "SPORT", "IPTV-org-CA"),
+]
+
+def is_russian_or_cyrillic(name: str, url: str = "") -> bool:
+    """Sépare strictement les chaînes/flux russes ou cyrilliques (Match!, Sport TV RU...) des chaînes Sport PT/FR."""
+    if any("\u0400" <= ch <= "\u04FF" for ch in (name or "")):
+        return True
+    low = f"{name or ''} {url or ''}".lower()
+    ru_markers = (".ru/", ".ru:", "matchtv", "match!", "ntv+", "ntv plus", "khl ", "russia", "russian", " (ru)", "[ru]", "sport ru", "boets", "okko", "rutube", "vkvideo")
+    return any(m in low for m in ru_markers)
+
+def canonical_channel_group_key(name: str) -> str:
+    """Regroupe les doublons portant le même nom (ex: 'TF1 HD', 'TF1 (1080p)', 'TF1 FR' -> 'tf1')."""
+    n = normalize(name)
+    n = re.sub(r"[\[\]\(\)\{\}\|·•\-_:/]+", " ", n)
+    n = re.sub(r"\b(hd|fhd|uhd|4k|sd|1080p|720p|540p|geo|blocked|not|24|7|backup|alt|direct|live|officiel)\b", " ", n)
+    n = re.sub(r"\s+", " ", n).strip()
+    return n
+
+ESPN_MATCH_FEEDS = [
+    ("LDC", "UEFA Champions League", "soccer/uefa.champions", ["foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "foot_rte2_ie", "tvi_pt", "foot_canal_yt", "sport_sporttv_pt", "m6_fr"]),
+    ("EUROPA", "UEFA Europa League", "soccer/uefa.europa", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_sic_uel_pt", "foot_tv8_it", "m6_fr", "foot_canal_yt", "sport_sporttv_pt"]),
+    ("CONF", "UEFA Conference League", "soccer/uefa.europa.conf", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_canal_yt", "sport_sporttv_pt"]),
+    ("FOOT_EU", "Ligue 1", "soccer/fra.1", ["nhl_dazn_free", "sport_beinsports_fr", "foot_lequipe"]),
+    ("FOOT_EU", "Premier League", "soccer/eng.1", ["foot_canal_yt", "foot_bbc_one_uk", "foot_pl_highlights", "sport_sporttv_pt"]),
+    ("FOOT_EU", "LaLiga", "soccer/esp.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es", "foot_rmtv_es", "la1_rtve_es"]),
+    ("FOOT_EU", "Serie A", "soccer/ita.1", ["foot_tv8_it", "foot_lequipe", "sport_sporttv_2_pt"]),
+    ("FOOT_EU", "Bundesliga", "soccer/ger.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_zdf_rtl_de"]),
+    ("FOOT_EU", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt", "rtp_1", "rtp_internacional"]),
+    ("NHL", "NHL Hockey", "hockey/nhl", ["nhl_dazn_free", "sport_beinsports_fr", "sport_beinsports_2_fr", "nhl_ran_de", "nhl_tva_sports_fr", "nhl_rds_fr", "nhl_sport_en_france"]),
+]
+
+def fetch_upcoming_sports_matches(channels_index: Dict[str, Dict[str, Any]], days_ahead: int = 7) -> List[Dict[str, Any]]:
+    """Récupère les matchs à venir sur 7 jours (LDC, Europa, Grands Championnats EU, Liga PT, NHL) via l'API publique ESPN."""
+    from datetime import datetime, timedelta, timezone
+    now_utc = datetime.now(timezone.utc)
+    start_str = now_utc.strftime("%Y%m%d")
+    end_str = (now_utc + timedelta(days=days_ahead)).strftime("%Y%m%d")
+    results: List[Dict[str, Any]] = []
+
+    def _fetch_one(feed):
+        group_code, comp_name, path, default_ch_ids = feed
+        url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={start_str}-{end_str}&limit=40"
+        out = []
+        try:
+            r = requests.get(url, headers={"User-Agent": "BurraTV/14.0"}, timeout=9)
+            if r.status_code != 200:
+                return []
+            data = r.json()
+            for ev in data.get("events", []):
+                ev_id = str(ev.get("id") or "")
+                date_iso = ev.get("date") or ""
+                comp = (ev.get("competitions") or [{}])[0]
+                competitors = comp.get("competitors") or []
+                home = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0] if competitors else {})
+                away = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1] if len(competitors) > 1 else {})
+                home_name = (home.get("team") or {}).get("shortDisplayName") or (home.get("team") or {}).get("displayName") or ""
+                away_name = (away.get("team") or {}).get("shortDisplayName") or (away.get("team") or {}).get("displayName") or ""
+                if not home_name or not away_name:
+                    continue
+                status_obj = comp.get("status") or ev.get("status") or {}
+                st_type = status_obj.get("type") or {}
+                st_state = st_type.get("state") or "pre"
+                if st_state == "post":
+                    continue
+                is_live = st_state == "in"
+                score_txt = ""
+                if is_live:
+                    hs = home.get("score") or "0"
+                    as_ = away.get("score") or "0"
+                    clk = status_obj.get("displayClock") or ""
+                    score_txt = f"{hs}-{as_}" + (f" ({clk})" if clk else "")
+
+                # Trier les chaînes proposées : flux HLS vérifiés sans VPN EN PREMIER !
+                ch_candidates = []
+                for cid in default_ch_ids:
+                    ch_obj = channels_index.get(cid)
+                    if not ch_obj:
+                        continue
+                    has_verified = any(s.get("verified") and s.get("format") in ("hls", "dash") for s in ch_obj.get("streams", []))
+                    has_hls = any(s.get("format") in ("hls", "dash") for s in ch_obj.get("streams", []))
+                    no_vpn = bool(ch_obj.get("works_in_france", True))
+                    ch_candidates.append((0 if (has_verified and no_vpn) else (1 if has_hls else 2), cid))
+                ch_candidates.sort(key=lambda x: x[0])
+                mapped_ids = [cid for _, cid in ch_candidates[:4]] or default_ch_ids[:3]
+
+                # Chaînes diffuseurs officielles annoncées par ESPN (si présentes)
+                tv_names = []
+                for br in (comp.get("broadcasts") or []):
+                    for nm in (br.get("names") or []):
+                        if nm and nm not in tv_names:
+                            tv_names.append(nm)
+
+                out.append({
+                    "id": f"{group_code.lower()}_{ev_id}",
+                    "group": group_code,
+                    "competition": comp_name,
+                    "home": home_name,
+                    "away": away_name,
+                    "kickoff_iso": date_iso,
+                    "is_live": is_live,
+                    "score": score_txt,
+                    "broadcasters": tv_names[:3],
+                    "channel_ids": mapped_ids,
+                })
+        except Exception:
+            return []
+        return out
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        futs = [pool.submit(_fetch_one, feed) for feed in ESPN_MATCH_FEEDS]
+        for fut in as_completed(futs):
+            try:
+                results.extend(fut.result())
+            except Exception:
+                pass
+
+    results.sort(key=lambda m: (0 if m.get("is_live") else 1, m.get("kickoff_iso") or "9999"))
+    print(f"[MATCHS-7J] {len(results)} matchs a venir (LDC, Europa, Foot EU, Liga PT, NHL) recuperes !")
+    return results[:160]
+
 
 EPG_URLS = {
     "ES": "https://www.tdtchannels.com/epg/TV.xml.gz",
@@ -903,8 +1038,25 @@ def build() -> None:
 
     sports_raw = fetch_m3u_source(IPTV_ORG_SPORTS_URL, "SPORT", "IPTV-org-Sport", limit=0)
     for sp in sports_raw:
+        first_sp_u = sp["streams"][0]["url"] if sp.get("streams") else ""
+        if is_russian_or_cyrillic(sp.get("name", ""), first_sp_u):
+            sp["country"] = "RU"
+            continue
         sp["country"] = "SPORT"
         all_raw.append(sp)
+
+    intl_priority_pool: List[Dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futs = [pool.submit(fetch_m3u_source, u, c, nm, 0) for (u, c, nm) in EXTRA_DAILY_PRIORITY_M3US]
+        for fut in as_completed(futs):
+            try:
+                for row in fut.result():
+                    fu = row["streams"][0]["url"] if row.get("streams") else ""
+                    if not is_russian_or_cyrillic(row.get("name", ""), fu):
+                        intl_priority_pool.append(row)
+            except Exception:
+                pass
+    print(f"[DAILY-SCAN] {len(intl_priority_pool)} flux internationaux non-russes scannes pour enrichir les chaines.")
 
     merged_map: Dict[str, Dict[str, Any]] = {}
     for ch in all_raw:
@@ -914,7 +1066,9 @@ def build() -> None:
             continue
         ch["country"] = strict_c
         c = strict_c
-        key = f"{c}:{normalize(ch['name'])}"
+        if is_russian_or_cyrillic(ch.get("name", ""), first_u):
+            continue
+        key = f"{c}:{canonical_channel_group_key(ch['name'])}"
         if not normalize(ch["name"]):
             continue
         if key not in merged_map:
@@ -982,8 +1136,25 @@ def build() -> None:
                         found_epg = item["epg_id"]
                     if item.get("logo"):
                         logo_candidates.append(item["logo"])
-                    if nkw == item_nname and item_country == country:
+                    if nkw == item_nname or (len(nkw) >= 4 and nkw == canonical_channel_group_key(item["name"])):
                         consumed_keys.add(key)
+
+            for irow in intl_priority_pool:
+                inname = canonical_channel_group_key(irow.get("name", ""))
+                if not inname:
+                    continue
+                if excl_kw and any(ek in inname for ek in excl_kw):
+                    continue
+                if nkw == inname or (len(nkw) >= 5 and nkw in inname):
+                    for st_item in irow.get("streams", []):
+                        if st_item.get("format") not in ("hls", "dash"):
+                            continue
+                        u_low = (st_item.get("url") or "").lower()
+                        if is_russian_or_cyrillic(irow.get("name", ""), u_low):
+                            continue
+                        if excl_url_pats and any(ep in u_low for ep in excl_url_pats):
+                            continue
+                        live_discovered.append(st_item)
 
         found_logo = p["logo"] if (p.get("lock_logo") and p.get("logo")) else pick_best_verified_logo(logo_candidates, p.get("web_player", ""))
 
@@ -995,18 +1166,20 @@ def build() -> None:
         yt_info = None
         yt_streams: List[Dict[str, Any]] = []
         if p.get("youtube_channel_id") or p.get("youtube_handle"):
-            yt_info = resolve_youtube_live(
+            cand_yt = resolve_youtube_live(
                 p.get("youtube_channel_id"),
                 p.get("youtube_handle"),
                 p.get("youtube_exclude_keywords")
             )
-            if yt_info and yt_info.get("watch_url"):
-                yt_streams.append({
-                    "url": yt_info["watch_url"],
-                    "format": "youtube",
-                    "source": "YouTube-Official",
-                    "verified": bool(yt_info.get("is_live")),
-                })
+            if cand_yt and cand_yt.get("is_live") and (cand_yt.get("video_id") or cand_yt.get("channel_id")):
+                yt_info = cand_yt
+                if yt_info.get("watch_url"):
+                    yt_streams.append({
+                        "url": yt_info["watch_url"],
+                        "format": "youtube",
+                        "source": "YouTube-Official",
+                        "verified": True,
+                    })
         resolved_web_player = p.get("web_player", "")
         if p["id"] == "beira_baixa_tv":
             yt_info, yt_streams, resolved_web_player = enrich_beira_baixa_channel(p, yt_info, yt_streams)
@@ -1020,8 +1193,8 @@ def build() -> None:
                 and not (excl_url_pats and any(ep in (s["url"] or "").lower() for ep in excl_url_pats))
             ]
         )
-        yt_discovered = [s for s in live_discovered if s["format"] == "youtube"]
-        all_yt = dedupe_streams(yt_streams + yt_discovered)
+        yt_discovered = [s for s in live_discovered if s["format"] == "youtube" and ("watch?v=" in (s.get("url") or "") or "youtu.be/" in (s.get("url") or ""))]
+        all_yt = dedupe_streams([s for s in (yt_streams + yt_discovered) if s.get("verified") or "watch?v=" in (s.get("url") or "")])
 
         verified_hls, maybe_geo_hls = [], []
         if hls_candidates:
@@ -1208,13 +1381,14 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "13.12.0",
+        "version": "14.0.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
         "stats": counts,
         "replays": replays,
         "replay_videos": replay_videos,
+        "upcoming_matches": fetch_upcoming_sports_matches({c["id"]: c for c in final_channels}, days_ahead=7),
         "channels": final_channels,
     }
 

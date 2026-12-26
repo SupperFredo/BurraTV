@@ -761,14 +761,28 @@
     "region": "France",
     "epg_id": "TF1.fr",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tf1-fr.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "tf1",
+      "tf1 hd",
+      "tf1 fhd",
+      "tf1 france",
+      "tf1+"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": null,
     "youtube_exclude_keywords": [],
     "web_player": "https://www.tf1.fr/tf1/direct",
     "replay_url": "https://www.tf1.fr/",
-    "works_in_france": true
+    "works_in_france": true,
+    "exclude_keywords": [
+      "tf1 series",
+      "tf1 séries",
+      "tfx",
+      "tmc",
+      "suisse",
+      "belgique"
+    ]
   },
   {
     "id": "m6_fr",
@@ -781,14 +795,26 @@
     "region": "France",
     "epg_id": "M6.fr",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/m6-fr.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "m6",
+      "m6 hd",
+      "m6 fhd",
+      "m6 france",
+      "m6+"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": null,
     "youtube_exclude_keywords": [],
     "web_player": "https://www.m6plus.fr/m6/direct",
     "replay_url": "https://www.m6plus.fr/",
-    "works_in_france": true
+    "works_in_france": true,
+    "exclude_keywords": [
+      "m6 music",
+      "m6 boutique",
+      "6ter",
+      "suisse"
+    ]
   },
   {
     "id": "foot_lequipe",
@@ -840,17 +866,92 @@
     "works_in_france": true
   },
   {
+    "id": "sport_beinsports_2_fr",
+    "rank": 46,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "beIN SPORTS 2 FR",
+    "short_code": "BEIN2",
+    "category": "Foot & Sport FR",
+    "region": "France · Direct & Connect",
+    "epg_id": "beINSports2.fr",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/BeIN_Sports_logo.svg/512px-BeIN_Sports_logo.svg.png",
+    "web_player": "https://connect.beinsports.com/fr",
+    "replay_url": "https://www.beinsports.com/fr-fr/videos",
+    "works_in_france": true,
+    "match_keywords": [
+      "bein sports 2",
+      "bein sport 2",
+      "bein 2 fr"
+    ],
+    "exclude_keywords": [
+      "arabic",
+      "ar",
+      "mena",
+      "turkey",
+      "tr",
+      "usa",
+      "us",
+      "en",
+      "xtra",
+      "esp",
+      "es",
+      "asia",
+      "aus"
+    ]
+  },
+  {
+    "id": "sport_beinsports_3_fr",
+    "rank": 46,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "beIN SPORTS 3 FR",
+    "short_code": "BEIN3",
+    "category": "Foot & Sport FR",
+    "region": "France · Direct & Connect",
+    "epg_id": "beINSports3.fr",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/BeIN_Sports_logo.svg/512px-BeIN_Sports_logo.svg.png",
+    "web_player": "https://connect.beinsports.com/fr",
+    "replay_url": "https://www.beinsports.com/fr-fr/videos",
+    "works_in_france": true,
+    "match_keywords": [
+      "bein sports 3",
+      "bein sport 3",
+      "bein 3 fr"
+    ],
+    "exclude_keywords": [
+      "arabic",
+      "ar",
+      "mena",
+      "turkey",
+      "tr",
+      "usa",
+      "us",
+      "en",
+      "xtra",
+      "esp",
+      "es",
+      "asia",
+      "aus"
+    ]
+  },
+  {
     "id": "sport_beinsports_fr",
     "rank": 46,
     "country": "SPORT",
     "required_vpn": null,
-    "name": "beIN SPORTS France (Connect)",
+    "name": "beIN SPORTS 1 FR",
     "short_code": "beIN",
     "category": "⚽ Sport — Foot & Chaînes Sport",
     "region": "France · LaLiga · NBA · NFL",
     "epg_id": "beINSPORTS1.fr",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/BeIN_Sports_logo.svg/512px-BeIN_Sports_logo.svg.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "bein sports 1",
+      "bein sport 1",
+      "bein sports fr 1",
+      "bein 1 fr"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@beinsportsfrance",
@@ -862,6 +963,25 @@
       "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bein-sports-1-fr.png",
       "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bein-sports-fr.png",
       "https://www.google.com/s2/favicons?sz=128&domain=beinsports.com"
+    ],
+    "exclude_keywords": [
+      "arabic",
+      "ar",
+      "mena",
+      "turkey",
+      "tr",
+      "usa",
+      "us",
+      "en",
+      "english",
+      "xtra",
+      "max",
+      "esp",
+      "es",
+      "asia",
+      "thailand",
+      "aus",
+      "australia"
     ]
   },
   {
@@ -877,7 +997,10 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/switzerland/rts-deux-ch.png",
     "match_keywords": [
       "rts 2",
-      "rts deux"
+      "rts deux",
+      "rts2",
+      "rts deux hd",
+      "rts 2 hd"
     ],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -885,20 +1008,198 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.rts.ch/play/tv/direct/rts-2",
     "replay_url": "https://www.rts.ch/sport/football/",
-    "works_in_france": false
+    "works_in_france": false,
+    "exclude_keywords": [
+      "serbia",
+      "serbie",
+      "srbija",
+      "beograd",
+      "rts 1",
+      "rts un"
+    ]
+  },
+  {
+    "id": "sport_sporttv_2_pt",
+    "rank": 47,
+    "country": "SPORT",
+    "required_vpn": "PT",
+    "name": "Sport TV 2 Portugal",
+    "short_code": "SPTV2",
+    "category": "Foot & Sport PT",
+    "region": "Portugal · Multiscreen",
+    "epg_id": "SportTV2.pt",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Sport_TV_logo.svg/512px-Sport_TV_logo.svg.png",
+    "web_player": "https://www.sporttv.pt/multiscreen",
+    "replay_url": "https://www.sporttv.pt/",
+    "works_in_france": false,
+    "match_keywords": [
+      "sport tv 2",
+      "sporttv 2",
+      "sport tv2",
+      "sport tv 2 pt"
+    ],
+    "exclude_keywords": [
+      "russia",
+      "ru",
+      "match",
+      "ntv",
+      "ukraine",
+      "slovenia",
+      "si",
+      "czech",
+      "cz",
+      "hungary",
+      "hu",
+      "turkey",
+      "tr",
+      "israel",
+      "brazil",
+      "brasil",
+      "br",
+      "sportv"
+    ]
+  },
+  {
+    "id": "sport_sporttv_3_pt",
+    "rank": 47,
+    "country": "SPORT",
+    "required_vpn": "PT",
+    "name": "Sport TV 3 Portugal",
+    "short_code": "SPTV3",
+    "category": "Foot & Sport PT",
+    "region": "Portugal · Multiscreen",
+    "epg_id": "SportTV3.pt",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Sport_TV_logo.svg/512px-Sport_TV_logo.svg.png",
+    "web_player": "https://www.sporttv.pt/multiscreen",
+    "replay_url": "https://www.sporttv.pt/",
+    "works_in_france": false,
+    "match_keywords": [
+      "sport tv 3",
+      "sporttv 3",
+      "sport tv3",
+      "sport tv 3 pt"
+    ],
+    "exclude_keywords": [
+      "russia",
+      "ru",
+      "match",
+      "ntv",
+      "ukraine",
+      "slovenia",
+      "si",
+      "czech",
+      "cz",
+      "hungary",
+      "hu",
+      "turkey",
+      "tr",
+      "israel",
+      "brazil",
+      "brasil",
+      "br",
+      "sportv"
+    ]
+  },
+  {
+    "id": "sport_sporttv_4_pt",
+    "rank": 47,
+    "country": "SPORT",
+    "required_vpn": "PT",
+    "name": "Sport TV 4 Portugal",
+    "short_code": "SPTV4",
+    "category": "Foot & Sport PT",
+    "region": "Portugal · Multiscreen",
+    "epg_id": "SportTV4.pt",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Sport_TV_logo.svg/512px-Sport_TV_logo.svg.png",
+    "web_player": "https://www.sporttv.pt/multiscreen",
+    "replay_url": "https://www.sporttv.pt/",
+    "works_in_france": false,
+    "match_keywords": [
+      "sport tv 4",
+      "sporttv 4",
+      "sport tv4",
+      "sport tv 4 pt"
+    ],
+    "exclude_keywords": [
+      "russia",
+      "ru",
+      "match",
+      "ntv",
+      "ukraine",
+      "slovenia",
+      "si",
+      "czech",
+      "cz",
+      "hungary",
+      "hu",
+      "turkey",
+      "tr",
+      "israel",
+      "brazil",
+      "brasil",
+      "br",
+      "sportv"
+    ]
+  },
+  {
+    "id": "sport_sporttv_5_pt",
+    "rank": 47,
+    "country": "SPORT",
+    "required_vpn": "PT",
+    "name": "Sport TV 5 Portugal",
+    "short_code": "SPTV5",
+    "category": "Foot & Sport PT",
+    "region": "Portugal · Multiscreen",
+    "epg_id": "SportTV5.pt",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Sport_TV_logo.svg/512px-Sport_TV_logo.svg.png",
+    "web_player": "https://www.sporttv.pt/multiscreen",
+    "replay_url": "https://www.sporttv.pt/",
+    "works_in_france": false,
+    "match_keywords": [
+      "sport tv 5",
+      "sporttv 5",
+      "sport tv5",
+      "sport tv 5 pt"
+    ],
+    "exclude_keywords": [
+      "russia",
+      "ru",
+      "match",
+      "ntv",
+      "ukraine",
+      "slovenia",
+      "si",
+      "czech",
+      "cz",
+      "hungary",
+      "hu",
+      "turkey",
+      "tr",
+      "israel",
+      "brazil",
+      "brasil",
+      "br",
+      "sportv"
+    ]
   },
   {
     "id": "sport_sporttv_pt",
     "rank": 47,
     "country": "SPORT",
     "required_vpn": "PT",
-    "name": "Sport TV Portugal (Multiscreen)",
+    "name": "Sport TV 1 Portugal",
     "short_code": "SPTV",
     "category": "⚽ Sport — Foot & Chaînes Sport",
     "region": "Portugal · Liga PT · F1 · NBA",
     "epg_id": "SportTV1.pt",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-1-pt.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "sport tv 1",
+      "sporttv 1",
+      "sport tv1",
+      "sport tv 1 pt",
+      "sport tv 1 hd"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@sporttvportugal",
@@ -909,6 +1210,36 @@
     "logo_fallbacks": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Sport_TV_logo.svg/512px-Sport_TV_logo.svg.png",
       "https://www.google.com/s2/favicons?sz=128&domain=sporttv.pt"
+    ],
+    "exclude_keywords": [
+      "russia",
+      "ru",
+      "match",
+      "ntv",
+      "ukraine",
+      "ua",
+      "slovenia",
+      "si",
+      "czech",
+      "cz",
+      "slovakia",
+      "sk",
+      "hungary",
+      "hu",
+      "turkey",
+      "tr",
+      "israel",
+      "il",
+      "brazil",
+      "brasil",
+      "br",
+      "sportv",
+      "sport tv 2",
+      "sport tv 3",
+      "sport tv 4",
+      "sport tv 5",
+      "sport tv 6",
+      "sport tv +"
     ]
   },
   {
@@ -935,17 +1266,69 @@
     "works_in_france": false
   },
   {
+    "id": "sport_rmcsport_2_fr",
+    "rank": 48,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "RMC Sport 2 FR",
+    "short_code": "RMC2",
+    "category": "Foot & Sport FR",
+    "region": "France · Direct & Web",
+    "epg_id": "RMCSport2.fr",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/RMC_Sport_logo_2018.svg/512px-RMC_Sport_logo_2018.svg.png",
+    "web_player": "https://www.rmcsport.tv/",
+    "replay_url": "https://rmcsport.bfmtv.com/",
+    "works_in_france": true,
+    "match_keywords": [
+      "rmc sport 2",
+      "rmc sports 2"
+    ],
+    "exclude_keywords": [
+      "decouverte",
+      "story"
+    ]
+  },
+  {
+    "id": "sport_rmcsport_3_fr",
+    "rank": 48,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "RMC Sport 3 FR",
+    "short_code": "RMC3",
+    "category": "Foot & Sport FR",
+    "region": "France · Direct & Web",
+    "epg_id": "RMCSport3.fr",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/RMC_Sport_logo_2018.svg/512px-RMC_Sport_logo_2018.svg.png",
+    "web_player": "https://www.rmcsport.tv/",
+    "replay_url": "https://rmcsport.bfmtv.com/",
+    "works_in_france": true,
+    "match_keywords": [
+      "rmc sport 3",
+      "rmc sports 3",
+      "rmc sport live 3"
+    ],
+    "exclude_keywords": [
+      "decouverte",
+      "story"
+    ]
+  },
+  {
     "id": "sport_rmcsport_fr",
     "rank": 48,
     "country": "SPORT",
     "required_vpn": null,
-    "name": "RMC Sport (UFC · Combat · Foot)",
+    "name": "RMC Sport 1 FR",
     "short_code": "RMC",
     "category": "⚽ Sport — Foot & Chaînes Sport",
     "region": "France · UFC · Boxe",
     "epg_id": "RMCSport1.fr",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-sport-1-fr.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "rmc sport 1",
+      "rmc sports 1",
+      "rmc sport uhd",
+      "rmc sport"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@RMCSport",
@@ -956,6 +1339,12 @@
     "logo_fallbacks": [
       "https://upload.wikimedia.org/wikipedia/fr/thumb/0/03/RMC_Sport_logo_2018.svg/512px-RMC_Sport_logo_2018.svg.png",
       "https://www.google.com/s2/favicons?sz=128&domain=rmcsport.bfmtv.com"
+    ],
+    "exclude_keywords": [
+      "rmc decouverte",
+      "rmc découverte",
+      "rmc story",
+      "rmc bfm"
     ]
   },
   {
@@ -971,6 +1360,10 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/belgium/tipik-be.png",
     "match_keywords": [
       "tipik",
+      "rtbf tipik",
+      "rtbf la deux",
+      "la deux",
+      "rtbf auvio",
       "rtbf"
     ],
     "fallback_hls": [],
@@ -1226,7 +1619,10 @@
     "epg_id": "ZDF.de",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/zdf-de.png",
     "match_keywords": [
-      "zdf"
+      "zdf",
+      "zdf hd",
+      "zdf info",
+      "zdf neo"
     ],
     "fallback_hls": [
       "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8"
@@ -1236,7 +1632,11 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.zdf.de/live-tv",
     "replay_url": "https://www.zdf.de/sport",
-    "works_in_france": false
+    "works_in_france": false,
+    "exclude_keywords": [
+      "zdfinfo",
+      "zdfneo"
+    ]
   },
   {
     "id": "foot_rte2_ie",
@@ -1319,7 +1719,14 @@
     "region": "NHL · Direct FR",
     "epg_id": "",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/dazn-int.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "dazn",
+      "dazn 1",
+      "dazn france",
+      "dazn nhl",
+      "nhl network",
+      "nhl tv"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@NHL",
