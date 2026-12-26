@@ -1,84 +1,74 @@
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-26 22:18:41
-App: BurraTV v15.0.0 Ultime (code=57) | Mode=Android TV
-Device: Sony BRAVIA 4K GB ATV3 | Android 9 (SDK 28)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=464 Mo libres / 1946 Mo total (lowMem=false)
+Date: 2026-12-26 22:56:12
+App: BurraTV v15.1.0 Light (code=58) | Mode=Android TV
+Device: Hisense HiSmart 2K ATV4 | Android 11 (SDK 30)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=229 Mo libres / 907 Mo total (lowMem=false)
 
 --- ACTIVE PLAYER & TRANSLATION ---
-Active channel: none (id=-, country=-, region=-)
-Source: - (-) | Video= | Audio=
-TranslationMode=live | Target=fr | ChunkSec=3 | ChunksSent=0
-VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.45
+Active channel: Andalucía TV (id=andalucia_tv, country=ES, region=Andalucía)
+Source: HLS #1 (HLS_DASH) | Video=720p | Audio=48 kHz Stéréo
+TranslationMode=auto | Target=fr | ChunkSec=5 | ChunksSent=0
+VoiceDubbing=false | Profile=auto | Rate=1.05 | DuckVol=0.45
 SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=false
 GeminiKeyPresent=true | SelectedModel=auto | ActiveModel= | Anti429=true ()
-LiveStatus: 
+LiveStatus: ⏸️ Traduction auto désactivée
 GeminiLive: connected=false | active=false | sentFrames=0 | receivedTurns=0 | status=
-ML Kit Offline Packs: en
+ML Kit Offline Packs: (aucun)
 
---- SHERPA-ONNX ENGINE AUDIT ---
-Installed packs: (aucun)
-Active TTS: none | Active ASR: none | ASR lang: auto
-Status: ⬇️ Télécharge 🇫🇷 Jessica ou ✨ Kokoro v1.0 pour activer la voix hors ligne
-AAR OfflineTtsVitsModelConfig fields: dataDir:String, dictDir:String, lengthScale:float, lexicon:String, model:String, noiseScale:float, noiseScaleW:float, tokens:String
-AAR OfflineTtsKokoroModelConfig fields: dataDir:String, dictDir:String, lang:String, lengthScale:float, lexicon:String, model:String, tokens:String, voices:String
-sharedEspeakDir: /data/user/0/com.burratv.app/files/burratv_sherpa_models/shared_espeak/espeak-ng-data (exists=false, healthy=false, files=0)
-Model folders under /data/user/0/com.burratv.app/files/burratv_sherpa_models:
-Self-test skipped: no TTS pack installed.
+--- EDITION LIGHT ---
+Packs hors ligne (Sherpa-ONNX / Piper / Kokoro / Whisper / ML Kit) exclus pour un APK ultra-léger.
 
 --- ANDROID TTS ENGINE ---
-Android TTS ready=true | hasHighQualityLocal=true | profile=auto | status=Voix Naturelle prête (FR · Neuronale HD)
+Android TTS ready=true | hasHighQualityLocal=false | profile=auto | status=Voix prête (FR · Hybride Cloud/TV)
 Installed Android voices (top 12 of 473):
-  - fr-fr-x-frc-local (loc=fr_FR, q=400, net=false)
-  - pt-pt-x-pmj-local (loc=pt_PT, q=400, net=false)
-  - fr-ca-x-cad-local (loc=fr_CA, q=400, net=false)
   - en-us-x-tpf-local (loc=en_US, q=400, net=false)
-  - pt-br-x-afs-network (loc=pt_BR, q=400, net=true)
-  - fr-ca-x-caa-network (loc=fr_CA, q=400, net=true)
-  - pt-pt-x-sfs-network (loc=pt_PT, q=400, net=true)
   - en-us-x-sfg-network (loc=en_US, q=400, net=true)
-  - pt-pt-x-sfs-local (loc=pt_PT, q=400, net=false)
-  - fr-ca-x-cac-network (loc=fr_CA, q=400, net=true)
-  - pt-PT-language (loc=pt_PT, q=400, net=false)
-  - pt-pt-x-jfb-network (loc=pt_PT, q=400, net=true)
+  - en-us-x-sfg-local (loc=en_US, q=400, net=false)
+  - en-us-x-iob-local (loc=en_US, q=400, net=false)
+  - en-us-x-tpd-network (loc=en_US, q=400, net=true)
+  - en-us-x-tpc-network (loc=en_US, q=400, net=true)
+  - en-us-x-iob-network (loc=en_US, q=400, net=true)
+  - en-us-x-iol-network (loc=en_US, q=400, net=true)
+  - en-us-x-iom-network (loc=en_US, q=400, net=true)
+  - en-us-x-iom-local (loc=en_US, q=400, net=false)
+  - en-US-language (loc=en_US, q=400, net=false)
+  - en-us-x-tpd-local (loc=en_US, q=400, net=false)
 
 --- RECENT BURRATV EVENTS ---
-(aucun événement enregistré)
+[22:54:22.925][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
+[22:54:23.121][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[22:55:36.717][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
+[22:55:37.323][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[22:55:57.248][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
+[22:55:57.275][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-26 22:17:20.213 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 157343(6MB) AllocSpace objects, 13(12MB) LOS objects, 49% free, 9MB/19MB, paused 516us total 1.077s
-12-26 22:17:21.778 26035 26041 I com.burratv.ap: Method exceeds compiler instruction limit: 19872 in void com.burratv.app.ui.BurraAppKt.BurraApp(com.burratv.app.ui.BurraViewModel, com.burratv.app.cast.CastManager, boolean, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
-12-26 22:17:21.831 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 69921(4MB) AllocSpace objects, 1(3MB) LOS objects, 50% free, 16MB/33MB, paused 3.596ms total 352.528ms
-12-26 22:17:27.322 26035 26041 I com.burratv.ap: JIT allocated 77KB for stack maps of void com.burratv.app.ui.BurraAppKt.ChannelCard(int, com.burratv.app.model.Channel, com.burratv.app.model.ChannelEpg, boolean, boolean, boolean, coil.ImageLoader, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int, int)
-12-26 22:17:27.334 26035 26041 I com.burratv.ap: Compiler allocated 4MB to compile void com.burratv.app.ui.BurraAppKt.ChannelCard(int, com.burratv.app.model.Channel, com.burratv.app.model.ChannelEpg, boolean, boolean, boolean, coil.ImageLoader, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int, int)
-12-26 22:17:32.493 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 295548(10MB) AllocSpace objects, 43(9MB) LOS objects, 49% free, 14MB/28MB, paused 511us total 516.309ms
-12-26 22:17:33.023 26035 26041 I com.burratv.ap: JIT allocated 64KB for stack maps of void com.burratv.app.ui.BurraAppKt.HomeScreen(com.burratv.app.ui.BurraUiState, com.burratv.app.i18n.BurraStrings, com.burratv.app.vpn.VpnUiState, com.burratv.app.offline.OfflineUiState, com.burratv.app.cast.CastState, boolean, androidx.compose.foundation.lazy.grid.LazyGridState, androidx.compose.foundation.lazy.LazyListState, androidx.compose.foundation.lazy.grid.LazyGridState, java.lang.String, coil.ImageLoader, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Func
-12-26 22:17:33.033 26035 26041 I com.burratv.ap: Compiler allocated 4MB to compile void com.burratv.app.ui.BurraAppKt.HomeScreen(com.burratv.app.ui.BurraUiState, com.burratv.app.i18n.BurraStrings, com.burratv.app.vpn.VpnUiState, com.burratv.app.offline.OfflineUiState, com.burratv.app.cast.CastState, boolean, androidx.compose.foundation.lazy.grid.LazyGridState, androidx.compose.foundation.lazy.LazyListState, androidx.compose.foundation.lazy.grid.LazyGridState, java.lang.String, coil.ImageLoader, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Functio
-12-26 22:17:43.767 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 359884(11MB) AllocSpace objects, 17(976KB) LOS objects, 50% free, 23MB/47MB, paused 433us total 1.781s
-12-26 22:17:48.126 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 765399(26MB) AllocSpace objects, 0(0B) LOS objects, 41% free, 33MB/57MB, paused 287us total 1.373s
-12-26 22:17:50.666 26035 26041 I com.burratv.ap: JIT allocated 81KB for stack maps of void com.burratv.app.ui.BurraAppKt$HomeScreen$2$1.invoke(androidx.compose.runtime.Composer, int)
-12-26 22:17:50.673 26035 26142 I com.burratv.ap: Waiting for a blocking GC ProfileSaver
-12-26 22:17:51.086 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 744309(26MB) AllocSpace objects, 42(5MB) LOS objects, 38% free, 39MB/63MB, paused 497us total 1.095s
-12-26 22:17:51.086 26035 26142 I com.burratv.ap: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 412.432ms
-12-26 22:17:52.466 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 1164187(41MB) AllocSpace objects, 3(1028KB) LOS objects, 46% free, 27MB/51MB, paused 360us total 437.603ms
-12-26 22:17:53.793 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 895627(32MB) AllocSpace objects, 1(20KB) LOS objects, 48% free, 25MB/49MB, paused 372us total 402.120ms
-12-26 22:17:56.247 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 832347(30MB) AllocSpace objects, 1(20KB) LOS objects, 50% free, 19MB/39MB, paused 259us total 317.031ms
-12-26 22:17:58.237 26035 26047 I com.burratv.ap: Background concurrent copying GC freed 568034(21MB) AllocSpace objects, 1(20KB) LOS objects, 50% free, 18MB/36MB, paused 336us total 333.478ms
-12-26 22:18:26.736 26035 26035 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
-12-26 22:18:26.817 26035 26035 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-26 22:18:26.870 26035 26035 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-12-26 22:18:26.887 26035 26035 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
-12-26 22:18:27.082 26035 26035 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
-12-26 22:18:27.545 26035 26035 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
-12-26 22:18:28.034 26035 26035 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
-12-26 22:18:28.148 26035 26035 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-26 22:18:28.275 26035 26035 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-12-26 22:18:28.353 26035 26035 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
-12-26 22:18:28.434 26035 26035 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
-12-26 22:18:28.504 26035 26035 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
-12-26 22:18:28.515 26035 26035 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
-12-26 22:18:28.516 26035 26035 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-26 22:18:28.518 26035 26035 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-12-26 22:18:28.518 26035 26035 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
-12-26 22:18:28.589 26035 26035 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
-12-26 22:18:42.401 26035 26222 W libEGL  : EGLNativeWindowType 0x47fd8808 disconnect failed
-12-26 22:18:42.901 26035 26222 I chatty  : uid=10199(com.burratv.app) RenderThread identical 1 line
+12-26 22:55:57.140 23887 24373 W Codec2Client: query -- param skipped: index = 1107298332.
+12-26 22:55:57.147 23887 24373 W Codec2Client: query -- param skipped: index = 1342179345.
+12-26 22:55:57.148 23887 24373 W Codec2Client: query -- param skipped: index = 2415921170.
+12-26 22:55:57.148 23887 24373 W Codec2Client: query -- param skipped: index = 1610614798.
+12-26 22:55:57.160 23887 24373 E FMQ     : grantorIdx must be less than 3
+12-26 22:55:57.163 23887 24373 E FMQ     : grantorIdx must be less than 3
+12-26 22:55:57.181 23887 24373 E FMQ     : grantorIdx must be less than 3
+12-26 22:55:57.212 23887 24074 E FMQ     : grantorIdx must be less than 3
+12-26 22:55:57.267 23887 24364 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 11 failed: -22
+12-26 22:55:57.267 23887 24364 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 10 failed: -22
+12-26 22:55:57.389 23887 23965 I com.burratv.ap: Waiting for a blocking GC ProfileSaver
+12-26 22:55:58.761 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 22:55:58.831 23887 23904 I com.burratv.ap: NativeAlloc concurrent copying GC freed 62010(5542KB) AllocSpace objects, 83(5692KB) LOS objects, 22% free, 27MB/35MB, paused 2.529ms total 1.997s
+12-26 22:55:58.832 23887 23965 I com.burratv.ap: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 1.443s
+12-26 22:56:00.450 23887 23904 I com.burratv.ap: NativeAlloc concurrent copying GC freed 72130(5993KB) AllocSpace objects, 6(216KB) LOS objects, 22% free, 27MB/35MB, paused 1.318ms total 1.176s
+12-26 22:56:00.762 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 22:56:01.768 23887 23904 I com.burratv.ap: NativeAlloc concurrent copying GC freed 102351(4917KB) AllocSpace objects, 1(68KB) LOS objects, 23% free, 26MB/34MB, paused 5.140ms total 742.428ms
+12-26 22:56:02.764 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 22:56:03.244 23887 23904 I com.burratv.ap: NativeAlloc concurrent copying GC freed 105879(3587KB) AllocSpace objects, 0(0B) LOS objects, 24% free, 24MB/32MB, paused 6.156ms total 799.940ms
+12-26 22:56:04.490 23887 23904 I com.burratv.ap: NativeAlloc concurrent copying GC freed 73826(1979KB) AllocSpace objects, 0(0B) LOS objects, 24% free, 25MB/33MB, paused 225us total 715.594ms
+12-26 22:56:04.764 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 22:56:06.765 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 22:56:07.558 23887 23904 I com.burratv.ap: Background young concurrent copying GC freed 76701(5876KB) AllocSpace objects, 1(20KB) LOS objects, 13% free, 28MB/33MB, paused 322us total 182.932ms
+12-26 22:56:08.304 23887 23903 I com.burratv.ap: Compiler allocated 7224KB to compile void com.burratv.app.ui.BurraAppKt.BurraDialogsHost(com.burratv.app.ui.BurraDialogState, com.burratv.app.ui.BurraViewModel, com.burratv.app.ui.BurraUiState, com.burratv.app.i18n.BurraStrings, com.burratv.app.vpn.VpnUiState, com.burratv.app.ai.AiUiState, com.burratv.app.accounts.AccountsUiState, com.burratv.app.adblock.AdBlockState, com.burratv.app.update.AppUpdateState, boolean, java.lang.String, java.util.Set, java.util.Set, java.lang.String, com.burratv.app.ai.SherpaPacksState, coil.ImageLoader, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
+12-26 22:56:08.765 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 22:56:10.768 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 22:56:12.769 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-26 22:56:14.049 23887 23904 I com.burratv.ap: Background young concurrent copying GC freed 76472(4095KB) AllocSpace objects, 0(0B) LOS objects, 12% free, 29MB/33MB, paused 287us total 196.332ms
+12-26 22:56:14.069 23887 23906 W System  : A resource failed to call release.
