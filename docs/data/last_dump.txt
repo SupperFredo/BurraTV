@@ -1,12 +1,12 @@
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-26 22:56:12
-App: BurraTV v15.1.0 Light (code=58) | Mode=Android TV
+Date: 2026-12-27 00:19:21
+App: BurraTV v15.2.0 Light (code=59) | Mode=Android TV
 Device: Hisense HiSmart 2K ATV4 | Android 11 (SDK 30)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=229 Mo libres / 907 Mo total (lowMem=false)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=303 Mo libres / 907 Mo total (lowMem=false)
 
 --- ACTIVE PLAYER & TRANSLATION ---
-Active channel: Andalucía TV (id=andalucia_tv, country=ES, region=Andalucía)
-Source: HLS #1 (HLS_DASH) | Video=720p | Audio=48 kHz Stéréo
+Active channel: none (id=-, country=-, region=-)
+Source: HLS #3 (HLS_DASH) | Video= | Audio=48 kHz Stéréo
 TranslationMode=auto | Target=fr | ChunkSec=5 | ChunksSent=0
 VoiceDubbing=false | Profile=auto | Rate=1.05 | DuckVol=0.45
 SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=false
@@ -35,40 +35,69 @@ Installed Android voices (top 12 of 473):
   - en-us-x-tpd-local (loc=en_US, q=400, net=false)
 
 --- RECENT BURRATV EVENTS ---
-[22:54:22.925][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
-[22:54:23.121][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
-[22:55:36.717][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
-[22:55:37.323][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
-[22:55:57.248][EXO_AUDIO] audio/mp4a-latm -1ch -1Hz sel=true sup=true
-[22:55:57.275][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:12:57.521][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:13:12.580][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:13:24.251][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:13:34.832][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:14:01.019][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:14:58.105][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:15:08.816][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:15:18.129][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:15:39.043][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:16:06.244][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:16:15.261][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:16:25.037][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:16:28.758][AUDIO_TAP] onConfigure sr=44100 ch=2 enc=2 ok=true
+[00:16:38.474][AUDIO_TAP] onConfigure sr=44100 ch=2 enc=2 ok=true
+[00:16:49.046][AUDIO_TAP] onConfigure sr=44100 ch=2 enc=2 ok=true
+[00:17:43.446][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:18:15.763][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:18:26.853][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:18:37.504][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[00:18:47.864][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-26 22:55:57.140 23887 24373 W Codec2Client: query -- param skipped: index = 1107298332.
-12-26 22:55:57.147 23887 24373 W Codec2Client: query -- param skipped: index = 1342179345.
-12-26 22:55:57.148 23887 24373 W Codec2Client: query -- param skipped: index = 2415921170.
-12-26 22:55:57.148 23887 24373 W Codec2Client: query -- param skipped: index = 1610614798.
-12-26 22:55:57.160 23887 24373 E FMQ     : grantorIdx must be less than 3
-12-26 22:55:57.163 23887 24373 E FMQ     : grantorIdx must be less than 3
-12-26 22:55:57.181 23887 24373 E FMQ     : grantorIdx must be less than 3
-12-26 22:55:57.212 23887 24074 E FMQ     : grantorIdx must be less than 3
-12-26 22:55:57.267 23887 24364 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 11 failed: -22
-12-26 22:55:57.267 23887 24364 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 10 failed: -22
-12-26 22:55:57.389 23887 23965 I com.burratv.ap: Waiting for a blocking GC ProfileSaver
-12-26 22:55:58.761 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
-12-26 22:55:58.831 23887 23904 I com.burratv.ap: NativeAlloc concurrent copying GC freed 62010(5542KB) AllocSpace objects, 83(5692KB) LOS objects, 22% free, 27MB/35MB, paused 2.529ms total 1.997s
-12-26 22:55:58.832 23887 23965 I com.burratv.ap: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 1.443s
-12-26 22:56:00.450 23887 23904 I com.burratv.ap: NativeAlloc concurrent copying GC freed 72130(5993KB) AllocSpace objects, 6(216KB) LOS objects, 22% free, 27MB/35MB, paused 1.318ms total 1.176s
-12-26 22:56:00.762 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
-12-26 22:56:01.768 23887 23904 I com.burratv.ap: NativeAlloc concurrent copying GC freed 102351(4917KB) AllocSpace objects, 1(68KB) LOS objects, 23% free, 26MB/34MB, paused 5.140ms total 742.428ms
-12-26 22:56:02.764 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
-12-26 22:56:03.244 23887 23904 I com.burratv.ap: NativeAlloc concurrent copying GC freed 105879(3587KB) AllocSpace objects, 0(0B) LOS objects, 24% free, 24MB/32MB, paused 6.156ms total 799.940ms
-12-26 22:56:04.490 23887 23904 I com.burratv.ap: NativeAlloc concurrent copying GC freed 73826(1979KB) AllocSpace objects, 0(0B) LOS objects, 24% free, 25MB/33MB, paused 225us total 715.594ms
-12-26 22:56:04.764 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
-12-26 22:56:06.765 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
-12-26 22:56:07.558 23887 23904 I com.burratv.ap: Background young concurrent copying GC freed 76701(5876KB) AllocSpace objects, 1(20KB) LOS objects, 13% free, 28MB/33MB, paused 322us total 182.932ms
-12-26 22:56:08.304 23887 23903 I com.burratv.ap: Compiler allocated 7224KB to compile void com.burratv.app.ui.BurraAppKt.BurraDialogsHost(com.burratv.app.ui.BurraDialogState, com.burratv.app.ui.BurraViewModel, com.burratv.app.ui.BurraUiState, com.burratv.app.i18n.BurraStrings, com.burratv.app.vpn.VpnUiState, com.burratv.app.ai.AiUiState, com.burratv.app.accounts.AccountsUiState, com.burratv.app.adblock.AdBlockState, com.burratv.app.update.AppUpdateState, boolean, java.lang.String, java.util.Set, java.util.Set, java.lang.String, com.burratv.app.ai.SherpaPacksState, coil.ImageLoader, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
-12-26 22:56:08.765 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
-12-26 22:56:10.768 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
-12-26 22:56:12.769 23887 23902 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
-12-26 22:56:14.049 23887 23904 I com.burratv.ap: Background young concurrent copying GC freed 76472(4095KB) AllocSpace objects, 0(0B) LOS objects, 12% free, 29MB/33MB, paused 287us total 196.332ms
-12-26 22:56:14.069 23887 23906 W System  : A resource failed to call release.
+12-27 00:18:47.803 28397 29800 W Codec2Client: query -- param skipped: index = 1107298332.
+12-27 00:18:47.807 28397 29800 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:18:47.807 28397 29800 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:18:47.807 28397 29800 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:18:47.808 28397 29800 E FMQ     : grantorIdx must be less than 3
+12-27 00:18:47.808 28397 29800 E FMQ     : grantorIdx must be less than 3
+12-27 00:18:47.818 28397 29800 E FMQ     : grantorIdx must be less than 3
+12-27 00:18:47.836 28397 28852 E FMQ     : grantorIdx must be less than 3
+12-27 00:18:47.993 28397 28426 I com.burratv.ap: NativeAlloc concurrent copying GC freed 208260(6184KB) AllocSpace objects, 65(4324KB) LOS objects, 24% free, 22MB/29MB, paused 249us total 584.484ms
+12-27 00:18:49.190 28397 29800 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:18:49.190 28397 29800 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:18:49.190 28397 29800 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:18:49.270 28397 29800 I chatty  : uid=10144(com.burratv.app) identical 5 lines
+12-27 00:18:49.271 28397 29792 I chatty  : uid=10144(com.burratv.app) expire 2 lines
+12-27 00:18:49.277 28397 29800 I chatty  : uid=10144(com.burratv.app) expire 1 line
+12-27 00:18:49.587 28397 28425 I chatty  : uid=10144(com.burratv.app) Jit thread pool expire 1 line
+12-27 00:18:49.653 28397 28424 I chatty  : uid=10144(com.burratv.app) ADB-JDWP Connec expire 1 line
+12-27 00:18:49.774 28397 28425 I chatty  : uid=10144(com.burratv.app) Jit thread pool expire 1 line
+12-27 00:18:49.798 28397 28426 I chatty  : uid=10144(com.burratv.app) HeapTaskDaemon expire 1 line
+12-27 00:18:50.135 28397 28397 I chatty  : uid=10144(com.burratv.app) expire 1 line
+12-27 00:18:50.150 28397 28507 I chatty  : uid=10144(com.burratv.app) RenderThread expire 1 line
+12-27 00:18:50.307 28397 28425 I chatty  : uid=10144(com.burratv.app) Jit thread pool expire 2 lines
+12-27 00:18:51.583 28397 28426 I chatty  : uid=10144(com.burratv.app) HeapTaskDaemon expire 1 line
+12-27 00:18:51.653 28397 28424 I chatty  : uid=10144(com.burratv.app) ADB-JDWP Connec expire 1 line
+12-27 00:18:52.000 28397 28864 I chatty  : uid=10144(com.burratv.app) MediaCodec_loop expire 2 lines
+12-27 00:18:52.069 28397 28397 I chatty  : uid=10144(com.burratv.app) expire 1 line
+12-27 00:18:52.075 28397 28507 I chatty  : uid=10144(com.burratv.app) RenderThread expire 1 line
+12-27 00:18:53.000 28397 28864 I chatty  : uid=10144(com.burratv.app) MediaCodec_loop expire 3 lines
+12-27 00:18:53.653 28397 28424 I chatty  : uid=10144(com.burratv.app) ADB-JDWP Connec expire 2 lines
+12-27 00:18:56.257 28397 28425 I chatty  : uid=10144(com.burratv.app) Jit thread pool expire 1 line
+12-27 00:18:57.411 28397 28507 I chatty  : uid=10144(com.burratv.app) RenderThread expire 2 lines
+12-27 00:18:57.414 28397 28397 I chatty  : uid=10144(com.burratv.app) expire 1 line
+12-27 00:18:57.654 28397 28424 I chatty  : uid=10144(com.burratv.app) ADB-JDWP Connec expire 3 lines
+12-27 00:18:58.976 28397 28426 I chatty  : uid=10144(com.burratv.app) HeapTaskDaemon expire 1 line
+12-27 00:19:02.368 28397 28397 I chatty  : uid=10144(com.burratv.app) expire 10 lines
+12-27 00:19:03.655 28397 28424 I chatty  : uid=10144(com.burratv.app) ADB-JDWP Connec expire 3 lines
+12-27 00:19:08.671 28397 28507 I chatty  : uid=10144(com.burratv.app) RenderThread expire 1 line
+12-27 00:19:08.672 28397 28426 I chatty  : uid=10144(com.burratv.app) HeapTaskDaemon expire 1 line
+12-27 00:19:08.673 28397 28397 I chatty  : uid=10144(com.burratv.app) expire 1 line
+12-27 00:19:08.756 28397 28507 I chatty  : uid=10144(com.burratv.app) RenderThread expire 1 line
+12-27 00:19:09.656 28397 28424 I chatty  : uid=10144(com.burratv.app) ADB-JDWP Connec expire 5 lines
+12-27 00:19:19.658 28397 28424 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-27 00:19:21.658 28397 28424 E com.burratv.ap: failed to connect to jdwp control socket: Connection refused
+12-27 00:19:21.803 28397 28426 I com.burratv.ap: Background young concurrent copying GC freed 169948(5520KB) AllocSpace objects, 0(0B) LOS objects, 21% free, 19MB/25MB, paused 128us total 119.915ms
