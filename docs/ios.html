@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BurraTV" />
   <meta name="theme-color" content="#07070A" />
-  <title>BurraTV v14.2 — Direct · Matchs · Chromecast · AirPlay · PiP</title>
+  <title>BurraTV v14.5 — Direct · Matchs · Chromecast · AirPlay · PiP</title>
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.json" />
@@ -179,6 +179,38 @@
       opacity:0; transition:0.22s; pointer-events:none; z-index:99; white-space:nowrap;
       box-shadow:0 8px 24px rgba(0,0,0,0.5);
     }
+
+    /* Tiroir de Zapping Rapide translucide (sans couper la vidéo) */
+    .zap-backdrop { position:fixed; inset:0; z-index:85; background:rgba(0,0,0,0.48); opacity:0; pointer-events:none; transition:opacity 0.18s ease; }
+    .zap-backdrop.open { opacity:1; pointer-events:auto; }
+    .zap-drawer {
+      position:fixed; top:0; left:0; bottom:0; z-index:86; width:min(340px, 84vw);
+      background:rgba(10,10,18,0.93); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+      border-right:1px solid var(--border-strong);
+      padding:calc(12px + var(--sat)) 12px calc(14px + var(--sab)) calc(12px + var(--sal));
+      display:flex; flex-direction:column; gap:9px;
+      transform:translateX(-104%); transition:transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .zap-drawer.open { transform:translateX(0); }
+    .zap-list { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:6px; -webkit-overflow-scrolling:touch; }
+    .zap-row {
+      display:flex; align-items:center; gap:9px; padding:7px 9px; border-radius:11px;
+      background:rgba(20,20,31,0.72); border:1px solid var(--border); cursor:pointer;
+    }
+    .zap-row:hover { background:var(--surface-2); border-color:var(--border-strong); }
+    .zap-row.playing { background:rgba(229,9,20,0.20); border-color:var(--red); }
+    .zap-logo { width:30px; height:30px; border-radius:7px; background:#F2F4F8; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; padding:3px; color:#09090D; font-weight:900; font-size:0.65rem; }
+    .zap-logo img { max-width:100%; max-height:100%; object-fit:contain; }
+
+    .unmute-pill {
+      position:absolute; top:10px; right:10px; z-index:8;
+      background:rgba(229,9,20,0.92); color:#fff; border:1px solid rgba(255,255,255,0.28);
+      padding:6px 12px; border-radius:999px; font-weight:800; font-size:0.76rem;
+      display:none; align-items:center; gap:6px; cursor:pointer;
+      box-shadow:0 6px 20px rgba(0,0,0,0.45);
+    }
+    .unmute-pill.show { display:inline-flex; }
+    .unmute-pill .ico { stroke:#fff; width:14px; height:14px; }
   </style>
 </head>
 <body>
@@ -186,7 +218,7 @@
     <div class="brand">
       <img src="./apple-touch-icon.png" alt="BurraTV" />
       <div>BURRA<span>TV</span></div>
-      <span class="ver-tag">v14.2</span>
+      <span class="ver-tag">v14.5</span>
     </div>
     <div class="controls">
       <button class="btn icon-only" id="btnPrev" title="Chaîne précédente">
@@ -213,8 +245,12 @@
       <section class="player-wrap">
         <div class="player-card">
           <div class="stage" id="stage">
-            <div class="status-pill" id="statusPill">Sélectionne une chaîne</div>
-            <video id="videoEl" controls playsinline webkit-playsinline x-webkit-airplay="allow" preload="auto"></video>
+            <div class="status-pill" id="statusPill">Chargement du direct...</div>
+            <video id="videoEl" controls autoplay playsinline webkit-playsinline x-webkit-airplay="allow" preload="auto" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%2307070A'/%3E%3C/svg%3E"></video>
+            <button class="unmute-pill" id="btnUnmutePill" type="button">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+              Activer le son
+            </button>
             <div class="web-fallback-overlay" id="webOverlay">
               <strong id="webOverlayTitle" style="font-size:1rem">Flux web officiel</strong>
               <p id="webOverlayDesc">Cette source nécessite le portail officiel ou un flux M3U personnel dans Réglages.</p>
@@ -224,10 +260,14 @@
           <div class="player-bar">
             <div class="bar-row">
               <div style="min-width:0;flex:1">
-                <div class="now-title" id="nowTitle">BurraTV v14.2</div>
+                <div class="now-title" id="nowTitle">BurraTV v14.5</div>
                 <div class="now-sub" id="nowSub">HLS Natif · PiP · Chromecast · AirPlay</div>
               </div>
               <div class="controls">
+                <button class="btn" id="btnZapDrawer" title="Tiroir Chaînes (Zapping rapide)">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                  Chaînes
+                </button>
                 <button class="btn" id="btnPip" title="Picture-in-Picture">
                   <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.2"/><rect x="11.5" y="10.5" width="7" height="5.2" rx="1.2"/></svg>
                   PiP
@@ -308,6 +348,30 @@
     </div>
   </div>
 
+  <!-- Tiroir de Zapping Rapide (sans couper la vidéo) -->
+  <div class="zap-backdrop" id="zapBackdrop"></div>
+  <aside class="zap-drawer" id="zapDrawer" aria-label="Zapping rapide">
+    <div class="bar-row">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:1rem">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        Chaînes
+      </div>
+      <button class="btn icon-only" id="btnCloseZap" title="Fermer">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <input type="search" class="search-box" id="zapSearch" placeholder="Nom ou n°..." style="padding-left:12px" />
+    <div class="tabs" id="zapTabs">
+      <button class="btn active" data-f="ALL">Tout</button>
+      <button class="btn" data-f="FAV">Favoris</button>
+      <button class="btn" data-f="SPORT">Sport</button>
+      <button class="btn" data-f="FR">FR</button>
+      <button class="btn" data-f="ES">ES</button>
+      <button class="btn" data-f="PT">PT</button>
+    </div>
+    <div class="zap-list" id="zapList"></div>
+  </aside>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -327,6 +391,39 @@
     const videoEl = document.getElementById("videoEl");
     const stageEl = document.getElementById("stage");
     const statusPill = document.getElementById("statusPill");
+    const unmutePill = document.getElementById("btnUnmutePill");
+    unmutePill.onclick = () => {
+      videoEl.muted = false;
+      unmutePill.classList.remove("show");
+      videoEl.play().catch(() => {});
+    };
+    videoEl.addEventListener("volumechange", () => {
+      if (!videoEl.muted) unmutePill.classList.remove("show");
+    });
+
+    function startVideoPlayback(label, allowMutedFallback) {
+      unmutePill.classList.remove("show");
+      if (!allowMutedFallback) videoEl.muted = false;
+      const p = videoEl.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          statusPill.textContent = `DIRECT · ${label}`;
+          if (videoEl.muted) unmutePill.classList.add("show");
+        }).catch(() => {
+          if (allowMutedFallback) {
+            videoEl.muted = true;
+            videoEl.play().then(() => {
+              statusPill.textContent = `DIRECT · ${label}`;
+              unmutePill.classList.add("show");
+            }).catch(() => {
+              statusPill.textContent = `Appuie sur Lecture (${label})`;
+            });
+          } else {
+            statusPill.textContent = `Appuie sur Lecture (${label})`;
+          }
+        });
+      }
+    }
     const webOverlay = document.getElementById("webOverlay");
     const webOverlayTitle = document.getElementById("webOverlayTitle");
     const webOverlayDesc = document.getElementById("webOverlayDesc");
@@ -413,7 +510,58 @@
       localStorage.setItem("burra_gh_token", (document.getElementById("ghTokenInput").value || "").trim());
       localStorage.setItem("burra_ext_m3u", (document.getElementById("m3uUrlsInput").value || "").trim());
       document.getElementById("settingsModal").classList.remove("open");
-      loadCatalog();
+      // --- Tiroir de Zapping Rapide Web (sans couper la vidéo) ---
+    let zapFilter = "ALL";
+    const zapDrawer = document.getElementById("zapDrawer");
+    const zapBackdrop = document.getElementById("zapBackdrop");
+    const zapSearch = document.getElementById("zapSearch");
+    const zapList = document.getElementById("zapList");
+
+    function renderZapDrawer() {
+      const q = (zapSearch.value || "").trim().toLowerCase();
+      const sorted = [...channels].sort((a, b) => {
+        const fa = favorites.has(a.id) ? 0 : 1, fb = favorites.has(b.id) ? 0 : 1;
+        return fa !== fb ? fa - fb : (a.rank || 999) - (b.rank || 999);
+      });
+      const list = sorted.filter((ch, idx) => {
+        const c = (ch.country === "FOOT" || ch.country === "NHL") ? "SPORT" : ch.country;
+        if (zapFilter === "FAV" && !favorites.has(ch.id)) return false;
+        if (zapFilter !== "ALL" && zapFilter !== "FAV" && c !== zapFilter) return false;
+        if (q && !(ch.name.toLowerCase().includes(q) || String(idx + 1) === q)) return false;
+        return true;
+      });
+      zapList.innerHTML = "";
+      list.forEach((ch, idx) => {
+        const isPlay = activeChannel && activeChannel.id === ch.id;
+        const row = document.createElement("div");
+        row.className = "zap-row" + (isPlay ? " playing" : "");
+        row.innerHTML = `
+          <span class="badge ${isPlay ? "b-num" : "b-web"}">${idx + 1}</span>
+          <div class="zap-logo">${ch.logo ? `<img src="${ch.logo}" alt="" loading="lazy" onerror="this.remove()" />` : (ch.short_code || "TV")}</div>
+          <div style="min-width:0;flex:1">
+            <div class="ch-name">${ch.name}</div>
+            <div class="ch-region">${isPlay ? "En direct" : (ch.region || ch.country)}</div>
+          </div>`;
+        row.onclick = () => { closeZapDrawer(); openChannel(ch); };
+        zapList.appendChild(row);
+      });
+    }
+    function openZapDrawer() { renderZapDrawer(); zapDrawer.classList.add("open"); zapBackdrop.classList.add("open"); }
+    function closeZapDrawer() { zapDrawer.classList.remove("open"); zapBackdrop.classList.remove("open"); }
+    document.getElementById("btnZapDrawer").onclick = openZapDrawer;
+    document.getElementById("btnCloseZap").onclick = closeZapDrawer;
+    zapBackdrop.onclick = closeZapDrawer;
+    zapSearch.addEventListener("input", renderZapDrawer);
+    document.querySelectorAll("#zapTabs .btn").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll("#zapTabs .btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        zapFilter = b.dataset.f;
+        renderZapDrawer();
+      };
+    });
+
+    loadCatalog();
     };
 
     function showToast(msg) {
@@ -496,11 +644,12 @@
       webOverlay.classList.add("show");
     }
 
-    function playSource(idx, userClickedWeb = false) {
+    function playSource(idx, userClickedWeb = false, isAutoStart = false) {
       if (!activeChannel || !activeSources.length) return;
       activeSourceIdx = idx % activeSources.length;
       const src = activeSources[activeSourceIdx];
       stopMedia();
+      unmutePill.classList.remove("show");
       renderSourceButtons();
 
       // Ne JAMAIS ouvrir automatiquement myTF1 / un site externe lors d'un clic sur la carte chaîne !
@@ -537,30 +686,28 @@
       statusPill.textContent = `Connexion ${src.label}...`;
       if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
         videoEl.src = src.url;
-        videoEl.play().then(() => { statusPill.textContent = `DIRECT · ${src.label}`; })
-          .catch(() => { statusPill.textContent = `Appuie sur Lecture (${src.label})`; });
-        videoEl.onerror = () => tryNextSource();
+        startVideoPlayback(src.label, isAutoStart);
+        videoEl.onerror = () => tryNextSource(isAutoStart);
       } else if (window.Hls && Hls.isSupported()) {
         hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true, maxBufferLength: 20 });
         hlsInstance.loadSource(src.url);
         hlsInstance.attachMedia(videoEl);
         hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-          statusPill.textContent = `DIRECT · ${src.label}`;
-          videoEl.play().catch(() => {});
+          startVideoPlayback(src.label, isAutoStart);
         });
-        hlsInstance.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) tryNextSource(); });
+        hlsInstance.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) tryNextSource(isAutoStart); });
       } else {
         videoEl.src = src.url;
-        videoEl.play().catch(() => {});
+        startVideoPlayback(src.label, isAutoStart);
       }
       if (castSession) castCurrentHls();
     }
 
-    function tryNextSource() {
+    function tryNextSource(isAutoStart = false) {
       const nextIdx = activeSourceIdx + 1;
       if (nextIdx < activeSources.length && activeSources[nextIdx].type !== "web") {
-        showToast(`Bascule auto → ${activeSources[nextIdx].label}`);
-        playSource(nextIdx, false);
+        if (!isAutoStart) showToast(`Bascule auto → ${activeSources[nextIdx].label}`);
+        playSource(nextIdx, false, isAutoStart);
       } else {
         const webSrc = activeSources.find(s => s.type === "web");
         statusPill.textContent = "Flux bloqué (CORS/HTTP)";
@@ -572,8 +719,9 @@
       }
     }
 
-    function openChannel(ch) {
+    function openChannel(ch, isAutoStart = false) {
       activeChannel = ch;
+      try { localStorage.setItem("burra_last_ch_id", ch.id); } catch (_) {}
       activeSources = buildSourcesFor(ch);
       const hlsCount = activeSources.filter(s => s.type === "hls").length;
       nowTitle.textContent = ch.name;
@@ -581,8 +729,8 @@
       updateFavNowBtn();
       renderView();
       if (activeSources.length) {
-        playSource(0, false);
-        if (window.innerWidth < 760) window.scrollTo({ top: 0, behavior: "smooth" });
+        playSource(0, false, isAutoStart);
+        if (!isAutoStart && window.innerWidth < 760) window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         stopMedia();
         statusPill.textContent = "Aucune source directe";
@@ -900,7 +1048,7 @@
         ["FOOT_EU", "Serie A", "soccer/ita.1", ["foot_tv8_it", "foot_lequipe", "sport_sporttv_2_pt"]],
         ["FOOT_EU", "Bundesliga", "soccer/ger.1", ["sport_beinsports_fr", "foot_zdf_rtl_de"]],
         ["FOOT_EU", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "foot_canal11_pt", "rtp_1"]],
-        ["NHL", "NHL Hockey", "hockey/nhl", ["nhl_dazn_free", "sport_beinsports_fr", "nhl_ran_de", "nhl_sport_en_france"]]
+        ["NHL", "NHL Hockey", "hockey/nhl", ["nhl_network", "nhl_dazn_free", "sport_beinsports_fr", "nhl_ran_de", "nhl_sport_en_france"]]
       ];
       const d0 = new Date();
       const d1 = new Date(Date.now() + 14 * 86400000);
@@ -965,6 +1113,17 @@
 
       channels = mergeAndGroupChannels(baseChannels, syncData, extChannels);
       renderView();
+      if (!activeChannel && channels.length) {
+        const hasHttpsHls = c => (c.streams || []).some(s => (s.format === "hls" || s.format === "dash") && s.url && s.url.startsWith("https://"));
+        const hasAnyDirect = c => (c.streams || []).some(s => s.format === "hls" || s.format === "dash") || (c.youtube && c.youtube.is_live);
+        const lastId = localStorage.getItem("burra_last_ch_id");
+        const starter =
+          (lastId && channels.find(c => c.id === lastId && hasAnyDirect(c))) ||
+          channels.find(c => favorites.has(c.id) && hasHttpsHls(c)) ||
+          channels.find(c => hasHttpsHls(c)) ||
+          channels.find(c => hasAnyDirect(c));
+        if (starter) openChannel(starter, true);
+      }
       showToast(`${channels.length} chaînes prêtes`);
       if (!matches.length) fetchMatchesLiveBrowser();
     }

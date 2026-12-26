@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080C" />
-  <title>BurraTV v14.2 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
+  <title>BurraTV v14.5 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./burra_sync.js"></script>
   <style>
-    :root { --bg:#08080C; --panel:#111119; --card:#181823; --hover:#222232; --red:#E50914; --text:#F6F6FA; --muted:#9898AE; --border:#252536; }
+    :root { --bg:#07070A; --panel:#111118; --card:#171722; --hover:#222232; --red:#E50914; --text:#F5F5FA; --muted:#8D8DA3; --icon:#B4B4C8; --border:rgba(255,255,255,0.09); }
+    .ico { width:16px; height:16px; stroke:var(--icon); fill:none; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; flex-shrink:0; }
+    .btn.red .ico, .btn:hover .ico { stroke:#fff; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
     html, body { height:100%; overflow:hidden; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     .app { display:grid; grid-template-columns:365px 1fr; height:100vh; width:100vw; }
@@ -51,7 +53,7 @@
     .topbar { background:var(--panel); border-top:1px solid var(--border); padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
     .now-title { font-weight:900; font-size:1.05rem; }
     .now-sub { color:var(--muted); font-size:0.82rem; }
-    .btn { background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 12px; border-radius:10px; font-weight:800; font-size:0.85rem; cursor:pointer; text-decoration:none; }
+    .btn { background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 12px; border-radius:999px; font-weight:700; font-size:0.83rem; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
     .btn.red { background:var(--red); border-color:var(--red); }
     .float-toggle { position:absolute; top:12px; left:12px; z-index:20; background:rgba(8,8,12,0.8); border:1px solid var(--border); color:#fff; padding:8px 13px; border-radius:10px; font-weight:800; cursor:pointer; }
     .clock-pill { position:absolute; top:12px; right:12px; z-index:20; background:rgba(8,8,12,0.75); border:1px solid var(--border); color:#fff; padding:7px 11px; border-radius:10px; font-weight:900; font-size:0.92rem; }
@@ -67,18 +69,18 @@
   <div class="app" id="appRoot">
     <aside class="sidebar">
       <div class="side-head">
-        <div class="brand"><img src="./icon.svg" alt="BurraTV" />BURRA<span>TV</span></div>
+        <div class="brand"><img src="./apple-touch-icon.png" alt="BurraTV" />BURRA<span>TV</span></div>
         <div style="display:flex;gap:4px;">
-          <a class="btn red" href="https://www.youtube.com/tv" target="_blank" style="padding:7px 9px;font-size:0.78rem;">▶️ YT</a>
-          <button class="btn" id="voiceBtn" style="padding:7px 9px;">🎙️</button>
-          <button class="btn" id="syncBtn" style="padding:7px 9px;">☁️</button>
+          <a class="btn" href="https://www.youtube.com/tv" target="_blank" title="YouTube TV" style="padding:7px 10px;font-size:0.78rem;"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>YT</a>
+          <button class="btn" id="voiceBtn" title="Commande vocale" style="padding:7px 9px;"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 19v3M8 22h8"/></svg></button>
+          <button class="btn" id="syncBtn" title="Sync GitHub" style="padding:7px 9px;"><svg class="ico" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg></button>
           <button class="btn" id="frBtn" style="padding:7px 9px;font-size:0.78rem;">🇫🇷 FR</button>
           <button class="btn" id="langBtn" style="padding:7px 9px;">🇫🇷</button>
         </div>
       </div>
       <div class="search-box">
         <input id="searchEl" type="search" />
-        <button class="btn red" id="addBtn" style="padding:8px 11px;">➕</button>
+        <button class="btn red" id="addBtn" title="Ajouter une chaîne" style="padding:8px 11px;"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
       <div class="pills" id="pillsEl"></div>
       <div class="list" id="listEl"></div>
@@ -86,18 +88,18 @@
 
     <section class="stage-col">
       <div class="video-wrap" id="videoWrap">
-        <button class="float-toggle" id="theaterBtn">⛶ Plein écran</button>
+        <button class="float-toggle" id="theaterBtn" style="display:inline-flex;align-items:center;gap:6px;"><svg class="ico" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>Plein écran</button>
         <div class="clock-pill" id="clockPill">--:--</div>
 
         <div class="slot audio-on" id="slotA" onclick="focusSlot(0)">
-          <video id="vidA" controls playsinline autoplay></video>
+          <video id="vidA" controls playsinline autoplay poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%2307070A'/%3E%3C/svg%3E"></video>
           <iframe id="ytA" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
           <div class="web-fb" id="webFbA"></div>
           <div class="slot-badge" id="badgeA">Écran A</div>
         </div>
 
         <div class="slot" id="slotB" style="display:none;" onclick="focusSlot(1)">
-          <video id="vidB" controls playsinline autoplay muted></video>
+          <video id="vidB" controls playsinline autoplay muted poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%2307070A'/%3E%3C/svg%3E"></video>
           <iframe id="ytB" style="display:none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
           <div class="web-fb" id="webFbB"></div>
           <div class="slot-badge" id="badgeB">Écran B (clique une chaîne)</div>
@@ -106,7 +108,7 @@
 
       <div class="topbar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v14.2 — Tesla 15"</div>
+          <div class="now-title" id="nowTitle">BurraTV v14.5 — Tesla 15"</div>
           <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>
@@ -116,9 +118,9 @@
 
   <div class="modal-bg" id="addModal">
     <div class="modal">
-      <h3>➕ Ajouter une chaîne (Sync TV / Mobile / Tesla)</h3>
+      <h3>Ajouter une chaîne (Sync TV / Mobile / Tesla)</h3>
       <input id="tName" placeholder="Nom de la chaîne *" />
-      <select id="tCountry"><option value="ES">🇪🇸 ES</option><option value="PT">🇵🇹 PT</option><option value="FR">🇫🇷 FR</option><option value="SPORT">⚽ SPORT</option></select>
+      <select id="tCountry"><option value="ES">🇪🇸 ES</option><option value="PT">🇵🇹 PT</option><option value="FR">🇫🇷 FR</option><option value="SPORT">SPORT</option></select>
       <input id="tHls" placeholder="URL Flux HLS (.m3u8)" />
       <input id="tYt" placeholder="URL YouTube Live (optionnel)" />
       <input id="tLogo" placeholder="URL Logo (auto si vide)" />
@@ -131,11 +133,11 @@
 
   <div class="modal-bg" id="syncModal">
     <div class="modal">
-      <h3>☁️ Sync GitHub (SupperFredo/BurraTV)</h3>
+      <h3>Sync GitHub (SupperFredo/BurraTV)</h3>
       <input id="tsToken" type="password" placeholder="Token GitHub PAT (pour envoyer depuis Tesla)" />
       <div style="display:flex;gap:8px;">
         <button class="btn red" id="tsSave" style="flex:1;">Enregistrer</button>
-        <button class="btn" id="tsPull" style="flex:1;">⬇️ Sync</button>
+        <button class="btn" id="tsPull" style="flex:1;">Synchroniser</button>
         <button class="btn" onclick="document.getElementById('syncModal').classList.remove('open')">OK</button>
       </div>
     </div>
@@ -169,7 +171,7 @@
       slots[1].classList.toggle("audio-on", idx === 1);
       vids[0].muted = (idx !== 0);
       vids[1].muted = (idx !== 1);
-      showToast(idx === 0 ? "🔊 Son sur Écran A" : "🔊 Son sur Écran B");
+      showToast(idx === 0 ? "Son sur Écran A" : "Son sur Écran B");
     }
 
     function toggleDualMode() {
@@ -184,7 +186,7 @@
       } else {
         activeSlot = 1;
         focusSlot(1);
-        showToast("📺 Mode 2 Flux activé — clique une 2ᵉ chaîne !");
+        showToast("Mode 2 Flux activé — choisis une 2ᵉ chaîne");
       }
       renderSourceBar();
     }
@@ -193,7 +195,7 @@
       const tr = BurraStore.t();
       document.getElementById("langBtn").textContent = tr.flag;
       document.getElementById("searchEl").placeholder = tr.search;
-      document.getElementById("frBtn").textContent = frOnly ? "🇫🇷 FR" : "🌍 VPN";
+      document.getElementById("frBtn").textContent = frOnly ? "FR" : "+ VPN";
       theaterBtn.textContent = appRoot.classList.contains("theater") ? tr.showList : tr.theater;
       renderPills(); renderList();
     }
@@ -217,7 +219,7 @@
     document.getElementById("tsPull").onclick = async () => {
       userSync = await BurraStore.pullSyncFromGitHub();
       channels = BurraStore.mergeCatalog(rawCatalog, userSync);
-      renderList(); showToast("☁️ Synchronisé !");
+      renderList(); showToast("Synchronisé");
     };
     document.getElementById("tSaveBtn").onclick = async () => {
       const name = document.getElementById("tName").value.trim(); if (!name) return;
@@ -236,7 +238,7 @@
         ytObj = { video_id: vidId, watch_url: ytU, embed_url: vidId ? `https://www.youtube.com/embed/${vidId}?autoplay=1&playsinline=1` : ytU, is_live: true };
         streams.push({ url: ytU, format: "youtube", source: "Tesla-YT", verified: true });
       }
-      userSync.custom_channels = [{ id, rank: 1, country, name, short_code: name.slice(0, 4).toUpperCase(), category: `➕ Perso (${country})`, region: country, epg_id: sug.epg, logo, works_in_france: true, streams, youtube: ytObj, is_priority: true, is_custom: true }, ...(userSync.custom_channels || [])];
+      userSync.custom_channels = [{ id, rank: 1, country, name, short_code: name.slice(0, 4).toUpperCase(), category: `Perso (${country})`, region: country, epg_id: sug.epg, logo, works_in_france: true, streams, youtube: ytObj, is_priority: true, is_custom: true }, ...(userSync.custom_channels || [])];
       userSync.custom_order = [id, ...(userSync.custom_order || [])];
       document.getElementById("addModal").classList.remove("open");
       channels = BurraStore.mergeCatalog(rawCatalog, userSync);
@@ -254,8 +256,8 @@
           const clean = s.replace(/\b(mets|met|lance|chaine|poe|canal|pon)\b/g, "").trim();
           target = channels.find(c => c.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(clean));
         }
-        if (target) { openChannel(target); showToast(`🎙️ ${target.name}`); }
-        else showToast(`🎙️ ? "${spoken}"`);
+        if (target) { openChannel(target); showToast(target.name); }
+        else showToast(`Introuvable : "${spoken}"`);
       }, showToast);
     };
 
@@ -282,10 +284,10 @@
       const ytBtn = (ch.youtube && ch.youtube.embed_url)
         ? `<button class="btn" id="fbYt_${idx}">▶ YouTube Live</button>` : "";
       const repBtn = ch.replay_url
-        ? `<a class="btn" href="${ch.replay_url}" target="_blank" rel="noopener">🎬 Replays</a>` : "";
+        ? `<a class="btn" href="${ch.replay_url}" target="_blank" rel="noopener">Replays</a>` : "";
       const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
       const retryBtn = hlsList.length
-        ? `<button class="btn" id="fbRetry_${idx}">🔄 Réessayer HLS</button>` : "";
+        ? `<button class="btn" id="fbRetry_${idx}">Réessayer HLS</button>` : "";
 
       box.innerHTML = `
         ${logoImg}
@@ -363,12 +365,12 @@
       const bar = document.getElementById("srcBtns"); bar.innerHTML = "";
       const mv = document.createElement("button");
       mv.className = "btn" + (dualMode ? " red" : "");
-      mv.textContent = dualMode ? "📺 2 Flux ON" : "📺 2 Flux";
+      mv.textContent = dualMode ? "2 Flux ON" : "2 Flux";
       mv.onclick = toggleDualMode;
       bar.appendChild(mv);
 
       if (dualMode) {
-        const sw = document.createElement("button"); sw.className = "btn"; sw.textContent = activeSlot === 0 ? "🔊 Son A" : "🔊 Son B";
+        const sw = document.createElement("button"); sw.className = "btn"; sw.textContent = activeSlot === 0 ? "Son A" : "Son B";
         sw.onclick = () => focusSlot(activeSlot === 0 ? 1 : 0); bar.appendChild(sw);
       }
 

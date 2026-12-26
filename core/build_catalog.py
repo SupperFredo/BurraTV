@@ -97,7 +97,7 @@ ESPN_MATCH_FEEDS = [
     ("FOOT_EU", "Serie A", "soccer/ita.1", ["foot_tv8_it", "foot_lequipe", "sport_sporttv_2_pt"]),
     ("FOOT_EU", "Bundesliga", "soccer/ger.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_zdf_rtl_de"]),
     ("FOOT_EU", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt", "rtp_1", "rtp_internacional"]),
-    ("NHL", "NHL Hockey", "hockey/nhl", ["nhl_dazn_free", "sport_beinsports_fr", "sport_beinsports_2_fr", "nhl_ran_de", "nhl_tva_sports_fr", "nhl_rds_fr", "nhl_sport_en_france"]),
+    ("NHL", "NHL Hockey", "hockey/nhl", ["nhl_network", "nhl_dazn_free", "sport_beinsports_fr", "sport_beinsports_2_fr", "nhl_ran_de", "nhl_tva_sports_fr", "nhl_rds_fr", "nhl_sport_en_france"]),
 ]
 
 def fetch_upcoming_sports_matches(channels_index: Dict[str, Dict[str, Any]], days_ahead: int = 14) -> List[Dict[str, Any]]:
@@ -1445,7 +1445,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "14.2.0",
+        "version": "14.5.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

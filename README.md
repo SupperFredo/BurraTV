@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="116" alt="Logo BurraTV" />
 </p>
 
-<h1 align="center">BurraTV v14.2 — Double Édition (Ultime & Light) · Android TV · Mobile · iPhone · iPad · Web · Tesla</h1>
+<h1 align="center">BurraTV v14.5 — Double Édition (Ultime & Light) · Android TV · Mobile · iPhone · iPad · Web · Tesla</h1>
 
 <p align="center">
   <strong>Direct · Guide EPG &amp; Matchs Sport 7j · Replays Hors Ligne · Playlists M3U Auto-Rafraîchies · YouTube Sans Pub · Auto-VPN · Traduction &amp; Doublage IA</strong><br/>
@@ -49,7 +49,7 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ## 📑 Table des matières
 
-1. [Nouveautés majeures de la v14.2](#1-nouveautés-majeures-de-la-v142)
+1. [Nouveautés majeures de la v14.5](#1-nouveautés-majeures-de-la-v145)
 2. [Guide complet de la télécommande Android TV (Codes couleurs · Retour 2 temps · P+/P-)](#2-guide-complet-de-la-télécommande-android-tv-codes-couleurs--retour-2-temps--pp-)
 3. [Commandes tactiles Smartphone, PiP instantané (image 0), Mini-Lecteur & Chromecast](#3-commandes-tactiles-smartphone-pip-instantané-image-0-mini-lecteur--chromecast)
 4. [iPhone, iPad & Web PWA : Raccourci Écran d'accueil, AirPlay & Web PiP](#4-iphone-ipad--web-pwa--raccourci-écran-daccueil-airplay--web-pip)
@@ -65,8 +65,13 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ---
 
-## 1. Nouveautés majeures de la v14.2
+## 1. Nouveautés majeures de la v14.5
 
+* **Design Monochrome Gris (`#B4B4C8`) 100 % unifié (Android · TV · Réglages · Web · iPhone/iPad · Tesla 15") :** suppression de **tous** les vieux emojis et icônes colorées dépareillées (y compris le double cadenas `🔒 🔒` du lecteur, les réglages, la recherche vocale, YouTube TV et `tesla.html`) au profit d'icônes vectorielles épurées de nouvelle génération.
+* **Démarrage vidéo instantané sur l'interface Web (`ios.html` & `index.html`) :** lance automatiquement au démarrage la **dernière chaîne regardée** (ou le premier favori / flux HLS direct disponible), avec fond noir OLED propre (fini l'icône d'image cassée) et bouton 1-clic **`Activer le son`** si le navigateur impose le démarrage muet.
+* **Chaîne dédiée `NHL Network` restaurée :** séparée proprement de `DAZN NHL` pour qu'elle ne soit plus jamais absorbée dans le catalogue et directement reliée en #1 dans le guide **Matchs NHL**.
+* **Tiroir de Zapping Rapide (`Chaînes`, style FNL-TV) sans couper la vidéo :** nouveau bouton **`Chaînes`** dans l'OSD du lecteur plein écran (et raccourci **`◀ Gauche`** sur télécommande Android TV quand l'OSD est masqué) ouvrant un panneau latéral translucide ultra-fluide (60 FPS sur Android TV sans blur lourd) avec **recherche instantanée**, filtres **Tout / Favoris / Sport / FR / ES / PT**, logos, numéros et zapping en **1 clic** sans quitter le direct (disponible aussi sur la Web App `ios.html` / `index.html`).
+* **Bouton rapide `Muet` / `Son` dans l'OSD :** coupe ou rétablit instantanément le son du direct en 1 appui.
 * **Design uniforme nouvelle génération (Android & Web) :** tous les icônes (AirPlay, Chromecast, PiP, Cast, Micro, IA, Réglages, Clé, Bouclier) passent au **gris métallisé monochrome uniforme (`#B4B4C8`)**, les parenthèses descriptives `(LDC ...)`, `(SAT)`, `(Équipe ...)` sont supprimées sur 100 % des chaînes, et **Chromecast** est intégré directement dans l'interface Web (`ios.html` & `index.html`).
 * **Fix Guide Matchs Sport 14j (ESPN parallèle + secours TheSportsDB) :** correction du moteur qui restait à 0 match — les matchs LDC, Europa, Conference, Ligue 1, Premier League, LaLiga, Serie A, Bundesliga, Liga Portugal et NHL chargent en ~1,5 s automatiquement au démarrage et sur `Actualiser`.
 * **Fix Mini-PiP → PiP Système & Web App adaptative :** passer du Mini-Lecteur intégré vers le PiP extérieur affiche désormais la vidéo immédiatement sans écran noir ; la Web App fusionne tous les doublons (`TF1`, `M6`, `beIN`, `RMC`, `NHL`, `user_sync`, M3U externes) avec choix de flux sans jamais ouvrir automatiquement `myTF1`.
@@ -101,7 +106,7 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 | **RETOUR (`BACK`)** | **Quitte la vidéo** → grille des chaînes *(retour sur la même chaîne)* | **1er appui : masque uniquement la barre** *(2e appui : quitte la vidéo)* | Page précédente / double-appui = quitter |
 | **`P+` / `P-` (`CH+` / `CH-`)** | Chaîne suivante / précédente | Chaîne suivante / précédente | **Chaîne suivante / précédente** *(zapping direct)* |
 | **`OK` / Centre** | Affiche la barre horizontale + focus | **1 appui simple** active immédiatement le bouton sélectionné | Clic à l'emplacement du curseur virtuel |
-| **`◀` Gauche / `▶` Droite** | Affiche la barre horizontale | Navigue sur tous les boutons (`Trad IA`, `CC`, `Multi-Vue`, `Veille`, `Replay`, sources…) | Déplace le curseur virtuel |
+| **`◀` Gauche / `▶` Droite** | **`◀` ouvre le Tiroir Chaînes** · `▶` ouvre la barre horizontale | Navigue sur tous les boutons (`Trad IA`, `CC`, `Multi-Vue`, `Veille`, `Replay`, sources…) | Déplace le curseur virtuel |
 | **`▲` Haut / `▼` Bas** | Zappe chaîne suivante / précédente | Navigue entre la barre haute et le dock bas | Déplace le curseur virtuel |
 | **`MENU`** | Affiche la barre horizontale | Masque la barre horizontale | Active / désactive la souris virtuelle TV |
 | **`0` à `9` (Pavé numérique)** | Zapping direct par numéro de chaîne | Zapping direct par numéro de chaîne | — |
@@ -144,6 +149,11 @@ L'onglet **Guide** propose 4 vues rapides :
 
 ## 6. Playlists M3U Auto-Rafraîchies, Scan Quotidien (4×/jour), Regroupement & Zéro Faux YouTube Live
 
+* **Design Monochrome Gris (`#B4B4C8`) 100 % unifié (Android · TV · Réglages · Web · iPhone/iPad · Tesla 15") :** suppression de **tous** les vieux emojis et icônes colorées dépareillées (y compris le double cadenas `🔒 🔒` du lecteur, les réglages, la recherche vocale, YouTube TV et `tesla.html`) au profit d'icônes vectorielles épurées de nouvelle génération.
+* **Démarrage vidéo instantané sur l'interface Web (`ios.html` & `index.html`) :** lance automatiquement au démarrage la **dernière chaîne regardée** (ou le premier favori / flux HLS direct disponible), avec fond noir OLED propre (fini l'icône d'image cassée) et bouton 1-clic **`Activer le son`** si le navigateur impose le démarrage muet.
+* **Chaîne dédiée `NHL Network` restaurée :** séparée proprement de `DAZN NHL` pour qu'elle ne soit plus jamais absorbée dans le catalogue et directement reliée en #1 dans le guide **Matchs NHL**.
+* **Tiroir de Zapping Rapide (`Chaînes`, style FNL-TV) sans couper la vidéo :** nouveau bouton **`Chaînes`** dans l'OSD du lecteur plein écran (et raccourci **`◀ Gauche`** sur télécommande Android TV quand l'OSD est masqué) ouvrant un panneau latéral translucide ultra-fluide (60 FPS sur Android TV sans blur lourd) avec **recherche instantanée**, filtres **Tout / Favoris / Sport / FR / ES / PT**, logos, numéros et zapping en **1 clic** sans quitter le direct (disponible aussi sur la Web App `ios.html` / `index.html`).
+* **Bouton rapide `Muet` / `Son` dans l'OSD :** coupe ou rétablit instantanément le son du direct en 1 appui.
 * **Design uniforme nouvelle génération (Android & Web) :** tous les icônes (AirPlay, Chromecast, PiP, Cast, Micro, IA, Réglages, Clé, Bouclier) passent au **gris métallisé monochrome uniforme (`#B4B4C8`)**, les parenthèses descriptives `(LDC ...)`, `(SAT)`, `(Équipe ...)` sont supprimées sur 100 % des chaînes, et **Chromecast** est intégré directement dans l'interface Web (`ios.html` & `index.html`).
 * **Fix Guide Matchs Sport 14j (ESPN parallèle + secours TheSportsDB) :** correction du moteur qui restait à 0 match — les matchs LDC, Europa, Conference, Ligue 1, Premier League, LaLiga, Serie A, Bundesliga, Liga Portugal et NHL chargent en ~1,5 s automatiquement au démarrage et sur `Actualiser`.
 * **Fix Mini-PiP → PiP Système & Web App adaptative :** passer du Mini-Lecteur intégré vers le PiP extérieur affiche désormais la vidéo immédiatement sans écran noir ; la Web App fusionne tous les doublons (`TF1`, `M6`, `beIN`, `RMC`, `NHL`, `user_sync`, M3U externes) avec choix de flux sans jamais ouvrir automatiquement `myTF1`.

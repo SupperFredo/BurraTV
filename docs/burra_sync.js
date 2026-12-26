@@ -1,40 +1,40 @@
-// BurraTV v14.2 Shared Web & Tesla Engine (I18N FR/PT/ES + GitHub Sync + CRUD + Voice)
+// BurraTV v14.5 Shared Web & Tesla Engine (I18N FR/PT/ES + GitHub Sync + CRUD + Voice)
 const BURRA_I18N = {
   fr: {
     flag: "🇫🇷", name: "Français", speech: "fr-FR",
-    all: "Tout", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", foot: "⚽ Foot EU", nhl: "🏒 NHL", fav: "★ Fav", custom: "➕ Perso", replay: "🎬 Replay",
-    frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "➕ Chaîne", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
+    all: "Tout", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", foot: "Foot EU", nhl: "NHL", fav: "Favoris", custom: "Perso", replay: "Replay",
+    frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "+ Chaîne", syncBtn: "Sync", voiceBtn: "Voix",
     search: "Nom ou n° (1, Extremadura, RTP, Foot, NHL...)",
-    ready: "BurraTV v14.2 — Prêt",
-    theater: "⛶ Plein écran", showList: "☰ Chaînes",
-    save: "Enregistrer", close: "Fermer", del: "Masquer / Suppr.", autoMeta: "✨ Auto Logo & Guide EPG",
-    syncPull: "⬇️ Synchroniser", syncPush: "⬆️ Envoyer sur GitHub",
+    ready: "BurraTV v14.5 — Prêt",
+    theater: "Plein écran", showList: "Chaînes",
+    save: "Enregistrer", close: "Fermer", del: "Masquer / Suppr.", autoMeta: "Auto Logo & Guide EPG",
+    syncPull: "Synchroniser", syncPush: "Envoyer sur GitHub",
     editorAdd: "Ajouter une chaîne", editorEdit: "Modifier la chaîne",
-    voiceListening: "🎙️ Parle maintenant (ex: 'TV Galicia', 'Chaîne 3', 'RTP 1')..."
+    voiceListening: "Parle maintenant (ex: 'TV Galicia', 'Chaîne 3', 'RTP 1')..."
   },
   pt: {
     flag: "🇵🇹", name: "Português", speech: "pt-PT",
-    all: "Tudo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "⚽ Desporto", fav: "★ Fav", custom: "➕ Meus", replay: "🎬 Replay",
-    frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "➕ Canal", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
+    all: "Tudo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "Desporto", fav: "Favoritos", custom: "Meus", replay: "Replay",
+    frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "+ Canal", syncBtn: "Sync", voiceBtn: "Voz",
     search: "Nome ou n.º (1, RTP, SIC, TVG, Futebol...)",
-    ready: "BurraTV v14.2 — Pronto",
+    ready: "BurraTV v14.5 — Pronto",
     theater: "⛶ Ecrã inteiro", showList: "☰ Canais",
-    save: "Guardar", close: "Fechar", del: "Ocultar / Apagar", autoMeta: "✨ Auto Logótipo & Guia EPG",
-    syncPull: "⬇️ Sincronizar", syncPush: "⬆️ Enviar para GitHub",
+    save: "Guardar", close: "Fechar", del: "Ocultar / Apagar", autoMeta: "Auto Logótipo & Guia EPG",
+    syncPull: "Sincronizar", syncPush: "Enviar para GitHub",
     editorAdd: "Adicionar canal", editorEdit: "Editar canal",
-    voiceListening: "🎙️ Fala agora (ex: 'RTP 1', 'Canal 2', 'SIC')..."
+    voiceListening: "Fala agora (ex: 'RTP 1', 'Canal 2', 'SIC')..."
   },
   es: {
     flag: "🇪🇸", name: "Español", speech: "es-ES",
-    all: "Todo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "⚽ Deportes", fav: "★ Fav", custom: "➕ Míos", replay: "🎬 Replay",
-    frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "➕ Canal", syncBtn: "☁️ Sync", voiceBtn: "🎙️",
+    all: "Todo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "Deportes", fav: "Favoritos", custom: "Míos", replay: "Replay",
+    frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "+ Canal", syncBtn: "Sync", voiceBtn: "Voz",
     search: "Nombre o n.º (1, Extremadura, TVG, Sur...)",
-    ready: "BurraTV v14.2 — Listo",
+    ready: "BurraTV v14.5 — Listo",
     theater: "⛶ Pantalla completa", showList: "☰ Canales",
-    save: "Guardar", close: "Cerrar", del: "Ocultar / Borrar", autoMeta: "✨ Auto Logo y Guía EPG",
-    syncPull: "⬇️ Sincronizar", syncPush: "⬆️ Subir a GitHub",
+    save: "Guardar", close: "Cerrar", del: "Ocultar / Borrar", autoMeta: "Auto Logo y Guía EPG",
+    syncPull: "Sincronizar", syncPush: "Subir a GitHub",
     editorAdd: "Añadir canal", editorEdit: "Editar canal",
-    voiceListening: "🎙️ Habla ahora (ej: 'Extremadura', 'Canal 3')..."
+    voiceListening: "Habla ahora (ej: 'Extremadura', 'Canal 3')..."
   }
 };
 
@@ -99,7 +99,7 @@ const BurraStore = {
   async pushSyncToGitHub(data) {
     this.saveLocalSync(data);
     const cfg = this.getSyncCfg();
-    if (!cfg.token) return { ok: false, msg: "Sauvegardé en local (ajoute ton Token GitHub dans ☁️ Sync pour TV/Mobile/Tesla)" };
+    if (!cfg.token) return { ok: false, msg: "Sauvegardé en local (ajoute ton Token GitHub dans Sync pour TV/Mobile/Tesla)" };
     try {
       const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/docs/data/user_sync.json`;
       let sha = null;
@@ -116,7 +116,7 @@ const BurraStore = {
         body: JSON.stringify(body)
       });
       if (!p.ok) return { ok: false, msg: `Erreur GitHub HTTP ${p.status}` };
-      return { ok: true, msg: `☁️ Synchronisé sur ${cfg.owner}/${cfg.repo} !` };
+      return { ok: true, msg: `Synchronisé sur ${cfg.owner}/${cfg.repo} !` };
     } catch (e) {
       return { ok: false, msg: String(e) };
     }

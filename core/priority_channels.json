@@ -1709,11 +1709,43 @@
     "works_in_france": true
   },
   {
+    "id": "nhl_network",
+    "rank": 69,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "NHL Network",
+    "short_code": "NHL",
+    "category": "NHL — Hockey",
+    "region": "USA / International",
+    "epg_id": "NHLNetwork.us",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nhl-network-us.png",
+    "match_keywords": [
+      "nhl network",
+      "nhl tv",
+      "nhl channel"
+    ],
+    "exclude_keywords": [
+      "antenaplay",
+      "antena"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": "@NHL",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.nhl.com/info/nhl-network",
+    "replay_url": "https://www.nhl.com/video/",
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/05_NHL_Shield.svg/512px-05_NHL_Shield.svg.png",
+      "https://www.google.com/s2/favicons?sz=128&domain=nhl.com"
+    ]
+  },
+  {
     "id": "nhl_dazn_free",
     "rank": 70,
     "country": "SPORT",
     "required_vpn": null,
-    "name": "NHL / DAZN",
+    "name": "DAZN NHL",
     "short_code": "NHL",
     "category": "🏒 NHL — Hockey Gratuit",
     "region": "NHL · Direct FR",
@@ -1723,9 +1755,7 @@
       "dazn",
       "dazn 1",
       "dazn france",
-      "dazn nhl",
-      "nhl network",
-      "nhl tv"
+      "dazn nhl"
     ],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -1736,6 +1766,10 @@
     "works_in_france": true,
     "logo_fallbacks": [
       "https://www.google.com/s2/favicons?sz=128&domain=dazn.com"
+    ],
+    "exclude_keywords": [
+      "nhl network",
+      "nhl tv"
     ]
   },
   {
