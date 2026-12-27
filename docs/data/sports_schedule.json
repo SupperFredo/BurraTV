@@ -1,31 +1,6 @@
 {
-  "updated_at": "2026-12-27T19:46:13Z",
+  "updated_at": "2026-12-27T21:08:19Z",
   "matches": [
-    {
-      "id": "pl_401878735",
-      "group": "PL",
-      "competition": "Premier League",
-      "home": "C Palace",
-      "away": "Arsenal",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-      "home_score": "0",
-      "away_score": "0",
-      "live_clock": "45'+1'",
-      "kickoff_iso": "2026-12-27T19:00Z",
-      "is_live": true,
-      "score": "0-0 (45'+1')",
-      "broadcasters": [
-        "Canal+ Foot",
-        "Canal+ Sport"
-      ],
-      "channel_ids": [
-        "foot_canal_foot",
-        "foot_bbc_one_uk",
-        "foot_canal_yt",
-        "sport_sporttv_pt"
-      ]
-    },
     {
       "id": "nhl_401893005",
       "group": "NHL",
@@ -34,12 +9,12 @@
       "away": "Flyers",
       "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/chi.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
+      "home_score": "0",
+      "away_score": "0",
+      "live_clock": "18:24 - 2nd",
       "kickoff_iso": "2026-12-27T20:00Z",
-      "is_live": false,
-      "score": "",
+      "is_live": true,
+      "score": "0-0 (18:24)",
       "broadcasters": [
         "CHSN"
       ],
