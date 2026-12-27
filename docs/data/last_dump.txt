@@ -1,17 +1,17 @@
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-27 15:29:41
-App: BurraTV v16.0.0 Light (code=65) | Mode=Android TV
+Date: 2026-12-27 15:41:01
+App: BurraTV v16.1.0 Light (code=66) | Mode=Android TV
 Device: Sony BRAVIA 4K GB ATV3 | Android 9 (SDK 28)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=893 Mo libres / 1946 Mo total (lowMem=false)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=683 Mo libres / 1946 Mo total (lowMem=false)
 
 --- ACTIVE PLAYER & TRANSLATION ---
-Active channel: Andalucía TV (id=andalucia_tv, country=ES, region=Andalucía)
-Source: HLS #1 (HLS_DASH) | Video=720p | Audio=48 kHz Stéréo
-TranslationMode=auto | Target=fr | ChunkSec=3 | ChunksSent=0
+Active channel: France 5 (id=fr_france_5, country=FR, region=France)
+Source: HLS #1 (HLS_DASH) | Video=1080p | Audio=48 kHz Stéréo
+TranslationMode=live | Target=fr | ChunkSec=8 | ChunksSent=0
 VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.2
-SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=true
+SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=false
 GeminiKeyPresent=true | SelectedModel=auto | ActiveModel= | Anti429=true ()
-LiveStatus: 🚫 Chaîne exclue auto (ES/PT/FR) · active « Forcer » si besoin
+LiveStatus: ⏸️ Traduction auto désactivée
 GeminiLive: connected=false | active=false | sentFrames=0 | receivedTurns=0 | status=
 ML Kit Offline Packs: (aucun)
 
@@ -35,75 +35,48 @@ Installed Android voices (top 12 of 473):
   - pt-pt-x-jfb-network (loc=pt_PT, q=400, net=true)
 
 --- RECENT BURRATV EVENTS ---
-[15:24:05.084][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[15:38:20.674][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[15:40:03.219][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[15:40:34.072][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[15:40:37.657][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-27 15:23:20.878  5279  5333 I com.burratv.ap: Caused by: java.lang.ClassNotFoundException: Didn't find class "java.lang.ClassValue" on path: DexPathList[[zip file "/data/app/com.burratv.app-JQnhne-thssSZj6D9uZ5HA==/base.apk"],nativeLibraryDirectories=[/data/app/com.burratv.app-JQnhne-thssSZj6D9uZ5HA==/lib/arm, /data/app/com.burratv.app-JQnhne-thssSZj6D9uZ5HA==/base.apk!/lib/armeabi-v7a, /system/lib, /system/vendor/lib]]
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:134)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at boolean okio.NioSystemFileSystem$$ExternalSyntheticApiModelOutline0.m(java.nio.file.attribute.BasicFileAttributes) (D8$$SyntheticClass:0)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at okio.FileMetadata okio.NioSystemFileSystem.metadataOrNull(java.nio.file.Path) (NioSystemFileSystem.kt:51)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at okio.FileMetadata okio.NioSystemFileSystem.metadataOrNull(okio.Path) (NioSystemFileSystem.kt:35)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at okio.FileMetadata okio.ForwardingFileSystem.metadataOrNull(okio.Path) (ForwardingFileSystem.kt:155)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at boolean okio.internal.-FileSystem.commonExists(okio.FileSystem, okio.Path) (FileSystem.kt:41)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at boolean okio.FileSystem.exists(okio.Path) (FileSystem.kt:39)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at void coil.disk.DiskLruCache.initialize() (DiskLruCache.kt:179)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at coil.disk.DiskLruCache$Snapshot coil.disk.DiskLruCache.get(java.lang.String) (DiskLruCache.kt:365)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at coil.disk.DiskCache$Snapshot coil.disk.RealDiskCache.openSnapshot(java.lang.String) (RealDiskCache.kt:29)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at coil.disk.DiskCache$Snapshot coil.fetch.HttpUriFetcher.readFromDiskCache() (HttpUriFetcher.kt:127)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at java.lang.Object coil.fetch.HttpUriFetcher.fetch(kotlin.coroutines.Continuation) (HttpUriFetcher.kt:40)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at java.lang.Object coil.intercept.EngineInterceptor.fetch(coil.ComponentRegistry, coil.request.ImageRequest, java.lang.Object, coil.request.Options, coil.EventListener, kotlin.coroutines.Continuation) (EngineInterceptor.kt:169)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at java.lang.Object coil.intercept.EngineInterceptor.execute(coil.request.ImageRequest, java.lang.Object, coil.request.Options, coil.EventListener, kotlin.coroutines.Continuation) (EngineInterceptor.kt:126)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at java.lang.Object coil.intercept.EngineInterceptor.access$execute(coil.intercept.EngineInterceptor, coil.request.ImageRequest, java.lang.Object, coil.request.Options, coil.EventListener, kotlin.coroutines.Continuation) (EngineInterceptor.kt:42)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at java.lang.Object coil.intercept.EngineInterceptor$intercept$2.invokeSuspend(java.lang.Object) (EngineInterceptor.kt:77)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at void kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(java.lang.Object) (ContinuationImpl.kt:33)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at void kotlinx.coroutines.DispatchedTask.run() (DispatchedTask.kt:101)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at void kotlinx.coroutines.internal.LimitedDispatcher$Worker.run() (LimitedDispatcher.kt:113)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at void kotlinx.coroutines.scheduling.TaskImpl.run() (Tasks.kt:89)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at void kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(kotlinx.coroutines.scheduling.Task) (CoroutineScheduler.kt:589)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at void kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(kotlinx.coroutines.scheduling.Task) (CoroutineScheduler.kt:823)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at void kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker() (CoroutineScheduler.kt:720)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:   at void kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run() (CoroutineScheduler.kt:707)
-12-27 15:23:20.878  5279  5333 I com.burratv.ap:
-12-27 15:23:21.776  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 113190(4MB) AllocSpace objects, 15(1352KB) LOS objects, 50% free, 8MB/16MB, paused 1.039ms total 346.240ms
-12-27 15:23:22.751  5279  5284 I com.burratv.ap: JIT allocated 101KB for stack maps of void com.burratv.app.ui.BurraAppKt.BurraApp(com.burratv.app.ui.BurraViewModel, com.burratv.app.cast.CastManager, boolean, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
-12-27 15:23:22.764  5279  5284 I com.burratv.ap: Compiler allocated 9MB to compile void com.burratv.app.ui.BurraAppKt.BurraApp(com.burratv.app.ui.BurraViewModel, com.burratv.app.cast.CastManager, boolean, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
-12-27 15:23:27.714  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 115568(5MB) AllocSpace objects, 40(1036KB) LOS objects, 50% free, 9MB/18MB, paused 546us total 190.864ms
-12-27 15:23:40.735  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 185718(7MB) AllocSpace objects, 18(488KB) LOS objects, 49% free, 11MB/23MB, paused 370us total 382.251ms
-12-27 15:23:42.107  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 162342(11MB) AllocSpace objects, 4(80KB) LOS objects, 49% free, 12MB/25MB, paused 241us total 222.812ms
-12-27 15:23:44.260  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 193818(12MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 14MB/29MB, paused 186us total 247.691ms
-12-27 15:23:46.780  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 225141(16MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 14MB/28MB, paused 345us total 211.532ms
-12-27 15:23:48.335  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 214596(14MB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 14MB/29MB, paused 252us total 198.773ms
-12-27 15:24:00.691  5279  5284 I com.burratv.ap: Compiler allocated 4MB to compile void com.burratv.app.ui.BurraAppKt$HomeScreen$3$1.invoke(androidx.compose.runtime.Composer, int)
-12-27 15:24:01.611  5279  5284 I com.burratv.ap: JIT allocated 129KB for stack maps of void com.burratv.app.ui.BurraAppKt.PlayerScreen(com.burratv.app.model.Channel, int, com.burratv.app.model.ChannelEpg, com.burratv.app.ui.BurraUiState, com.burratv.app.i18n.BurraStrings, com.burratv.app.vpn.VpnUiState, com.burratv.app.ai.AiUiState, com.burratv.app.adblock.AdBlockEngine, com.burratv.app.accounts.BroadcasterAccountsManager, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, com.burratv.app.vpn.FastestProxyConfig, com.burratv.app.cast.CastState, coil.ImageLoader, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0
-12-27 15:24:01.627  5279  5284 I com.burratv.ap: Compiler allocated 10MB to compile void com.burratv.app.ui.BurraAppKt.PlayerScreen(com.burratv.app.model.Channel, int, com.burratv.app.model.ChannelEpg, com.burratv.app.ui.BurraUiState, com.burratv.app.i18n.BurraStrings, com.burratv.app.vpn.VpnUiState, com.burratv.app.ai.AiUiState, com.burratv.app.adblock.AdBlockEngine, com.burratv.app.accounts.BroadcasterAccountsManager, boolean, boolean, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, com.burratv.app.vpn.FastestProxyConfig, com.burratv.app.cast.CastState, coil.ImageLoader, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function0, k
-12-27 15:24:01.992  5279  5284 I com.burratv.ap: Compiler allocated 4MB to compile void com.burratv.app.ui.BurraAppKt$PlayerScreen$13$4$11.invoke(androidx.compose.animation.AnimatedVisibilityScope, androidx.compose.runtime.Composer, int)
-12-27 15:24:02.766  5279  5957 W AudioCapabilities: Unsupported mime audio/x-adpcm-ima
-12-27 15:24:02.769  5279  5957 W AudioCapabilities: Unsupported mime audio/x-adpcm-ms
-12-27 15:24:02.779  5279  5957 W AudioCapabilities: Unsupported mime audio/ape
-12-27 15:24:02.783  5279  5957 W AudioCapabilities: Unsupported mime audio/vnd.dts
-12-27 15:24:02.786  5279  5957 W AudioCapabilities: Unsupported mime audio/vnd.dts.hd;profile=lbr
-12-27 15:24:02.788  5279  5957 W AudioCapabilities: Unsupported mime audio/vnd.dts.hd
-12-27 15:24:02.817  5279  5957 W AudioCapabilities: Unsupported mime audio/mpeg-L1
-12-27 15:24:02.821  5279  5957 W AudioCapabilities: Unsupported mime audio/mpeg-L2
-12-27 15:24:02.835  5279  5957 W AudioCapabilities: Unsupported mime audio/x-ms-wma
-12-27 15:24:02.838  5279  5957 W AudioCapabilities: Unsupported mime audio/x-ms-wmapro
-12-27 15:24:02.922  5279  5957 W VideoCapabilities: Unrecognized profile 4 for video/hevc
-12-27 15:24:02.930  5279  5957 W VideoCapabilities: Unsupported mime video/mjpeg
-12-27 15:24:02.933  5279  5957 W VideoCapabilities: Unrecognized profile/level 0/3 for video/mpeg2
-12-27 15:24:02.939  5279  5957 W VideoCapabilities: Unrecognized profile/level 0/3 for video/mpeg2
-12-27 15:24:03.000  5279  5957 W VideoCapabilities: Unsupported mime video/x-ms-wmv
-12-27 15:24:04.606  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 171311(12MB) AllocSpace objects, 5(1580KB) LOS objects, 50% free, 16MB/32MB, paused 5.681ms total 1.014s
-12-27 15:24:04.611  5279  5999 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
-12-27 15:24:52.394  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 151819(15MB) AllocSpace objects, 10(928KB) LOS objects, 50% free, 16MB/32MB, paused 383us total 301.431ms
-12-27 15:25:32.692  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 114800(15MB) AllocSpace objects, 8(352KB) LOS objects, 50% free, 17MB/34MB, paused 242us total 267.115ms
-12-27 15:26:12.340  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 73099(16MB) AllocSpace objects, 8(352KB) LOS objects, 50% free, 18MB/37MB, paused 180us total 267.651ms
-12-27 15:27:02.235  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 89673(19MB) AllocSpace objects, 10(440KB) LOS objects, 50% free, 17MB/35MB, paused 763us total 247.681ms
-12-27 15:28:23.508  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 142062(16MB) AllocSpace objects, 18(792KB) LOS objects, 50% free, 17MB/34MB, paused 195us total 250.852ms
-12-27 15:29:22.397  5279  5290 I com.burratv.ap: Background concurrent copying GC freed 101775(16MB) AllocSpace objects, 10(440KB) LOS objects, 49% free, 19MB/38MB, paused 193us total 457.496ms
-12-27 15:29:30.941  5279  5284 I com.burratv.ap: JIT allocated 101KB for stack maps of void com.burratv.app.ui.BurraAppKt.BurraApp(com.burratv.app.ui.BurraViewModel, com.burratv.app.cast.CastManager, boolean, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
-12-27 15:29:30.956  5279  5284 I com.burratv.ap: Compiler allocated 9MB to compile void com.burratv.app.ui.BurraAppKt.BurraApp(com.burratv.app.ui.BurraViewModel, com.burratv.app.cast.CastManager, boolean, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
-12-27 15:29:31.582  5279  5284 I com.burratv.ap: JIT allocated 104KB for stack maps of void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
-12-27 15:29:31.599  5279  5284 I com.burratv.ap: Compiler allocated 8MB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
-12-27 15:29:41.869  5279  5335 W libEGL  : EGLNativeWindowType 0x83590008 disconnect failed
+12-27 15:39:12.483 13411 13421 I com.burratv.ap: Background concurrent copying GC freed 440074(17MB) AllocSpace objects, 40(3MB) LOS objects, 50% free, 18MB/37MB, paused 337us total 540.256ms
+12-27 15:39:12.706 13411 13418 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: WV.VW
+12-27 15:39:12.707 13411 13418 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: WV.VW
+12-27 15:39:12.843 13411 14253 W cr_MediaCodecBridge: Releasing: OMX.MTK.VIDEO.DECODER.AVC
+12-27 15:39:13.037 13411 13411 E chromium: [ERROR:android_webview/browser/aw_browser_terminator.cc:165] Renderer process (14237) crash detected (code -1).
+12-27 15:39:13.104 13411 14253 W cr_MediaCodecBridge: Codec released
+12-27 15:39:22.393 13411 14429 E ExoPlayerImplInternal: Playback error
+12-27 15:39:22.393 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
+12-27 15:39:25.468 13411 14429 E ExoPlayerImplInternal: Playback error
+12-27 15:39:25.468 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
+12-27 15:39:28.541 13411 14429 E ExoPlayerImplInternal: Playback error
+12-27 15:39:28.541 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
+12-27 15:39:41.087 13411 14429 E ExoPlayerImplInternal: Playback error
+12-27 15:39:41.087 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
+12-27 15:39:44.143 13411 14429 E ExoPlayerImplInternal: Playback error
+12-27 15:39:44.143 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
+12-27 15:39:47.211 13411 14429 I chatty  : uid=10201(com.burratv.app) ExoPlayer:Playb identical 1 line
+12-27 15:39:50.269 13411 14429 E ExoPlayerImplInternal: Playback error
+12-27 15:39:50.269 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
+12-27 15:40:02.796 13411 15122 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-27 15:40:03.619 13411 13421 I com.burratv.ap: Background concurrent copying GC freed 451509(17MB) AllocSpace objects, 11(436KB) LOS objects, 49% free, 23MB/47MB, paused 1.602ms total 801.883ms
+12-27 15:40:16.319 13411 13416 I com.burratv.ap: JIT allocated 60KB for stack maps of void com.burratv.app.ui.BurraAppKt$ChannelEditorDialog$6.invoke(androidx.compose.runtime.Composer, int)
+12-27 15:40:16.330 13411 13416 I com.burratv.ap: Compiler allocated 5MB to compile void com.burratv.app.ui.BurraAppKt$ChannelEditorDialog$6.invoke(androidx.compose.runtime.Composer, int)
+12-27 15:40:17.480 13411 13411 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-27 15:40:17.592 13411 13411 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-27 15:40:17.647 13411 13411 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-27 15:40:17.670 13411 13411 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-27 15:40:17.816 13411 13411 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-27 15:40:23.606 13411 13520 W libEGL  : EGLNativeWindowType 0x7d516808 disconnect failed
+12-27 15:40:32.353 13411 15121 I chatty  : uid=10201(com.burratv.app) identical 18 lines
+12-27 15:40:33.810 13411 15483 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-27 15:40:34.833 13411 13421 I com.burratv.ap: Background concurrent copying GC freed 397190(18MB) AllocSpace objects, 100(6MB) LOS objects, 47% free, 26MB/50MB, paused 367us total 948.731ms
+12-27 15:40:36.401 13411 15474 I chatty  : uid=10201(com.burratv.app) identical 18 lines
+12-27 15:40:37.492 13411 15541 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-27 15:40:43.568 13411 13421 I com.burratv.ap: Background concurrent copying GC freed 246020(12MB) AllocSpace objects, 75(4MB) LOS objects, 41% free, 34MB/58MB, paused 236us total 970.659ms
+12-27 15:40:55.242 13411 13416 I com.burratv.ap: JIT allocated 104KB for stack maps of void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
+12-27 15:40:55.290 13411 13416 I com.burratv.ap: Compiler allocated 8MB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
+12-27 15:41:01.635 13411 13520 W libEGL  : EGLNativeWindowType 0x7d516808 disconnect failed
+12-27 15:41:02.090 13411 13520 I chatty  : uid=10201(com.burratv.app) RenderThread identical 1 line
