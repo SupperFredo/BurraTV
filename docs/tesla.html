@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080C" />
-  <title>BurraTV v15.6 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
+  <title>BurraTV v16.0 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./burra_sync.js"></script>
@@ -112,7 +112,7 @@
 
       <div class="topbar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v15.6 — Tesla 15"</div>
+          <div class="now-title" id="nowTitle">BurraTV v16.0 — Tesla 15"</div>
           <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>
@@ -337,11 +337,11 @@
           playHlsSlot(idx, url, onFail, true);
           return;
         }
-        if (onFail) onFail();
+        if (localStorage.getItem("burra_auto_failover") !== "0" && onFail) onFail(); else showToast("Mode Manuel : flux lent");
       };
       hlsTimers[idx] = setTimeout(() => {
         if (vids[idx].readyState < 2) failOnce();
-      }, 8500);
+      }, (parseInt(localStorage.getItem("burra_failover_sec") || "20", 10) || 20) * 1000);
       vids[idx].onplaying = () => {
         if (hlsTimers[idx]) { clearTimeout(hlsTimers[idx]); hlsTimers[idx] = null; }
       };
@@ -478,6 +478,16 @@
           document.getElementById("addLinkModal").classList.add("open");
         };
         bar.appendChild(al);
+        const isAutoF = localStorage.getItem("burra_auto_failover") !== "0";
+        const mf = document.createElement("button");
+        mf.className = "btn" + (!isAutoF ? " red" : "");
+        mf.textContent = isAutoF ? "Flux Auto" : "Flux Manuel";
+        mf.onclick = () => {
+          localStorage.setItem("burra_auto_failover", isAutoF ? "0" : "1");
+          showToast(isAutoF ? "Changement flux : Manuel" : "Changement flux : Auto");
+          renderSourceBar();
+        };
+        bar.appendChild(mf);
       }
       const fs = document.createElement("a"); fs.className = "btn"; fs.href = "https://www.youtube.com/redirect?q=" + encodeURIComponent(window.location.href); fs.textContent = "Theater"; bar.appendChild(fs);
     }
