@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T19:34:18Z",
+  "updated_at": "2026-12-27T19:46:13Z",
   "matches": [
     {
       "id": "pl_401878735",
@@ -11,10 +11,10 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
       "home_score": "0",
       "away_score": "0",
-      "live_clock": "34'",
+      "live_clock": "45'+1'",
       "kickoff_iso": "2026-12-27T19:00Z",
       "is_live": true,
-      "score": "0-0 (34')",
+      "score": "0-0 (45'+1')",
       "broadcasters": [
         "Canal+ Foot",
         "Canal+ Sport"
@@ -422,6 +422,31 @@
       ]
     },
     {
+      "id": "laliga_401882754",
+      "group": "LALIGA",
+      "competition": "LaLiga",
+      "home": "Espanyol",
+      "away": "Barcelona",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-02T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "beIN SPORTS 2"
+      ],
+      "channel_ids": [
+        "foot_rmtv_es",
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr",
+        "la1_rtve_es"
+      ]
+    },
+    {
       "id": "ligue1_401876363",
       "group": "LIGUE1",
       "competition": "Ligue 1",
@@ -519,31 +544,6 @@
         "foot_lequipe",
         "foot_canal_foot",
         "sport_beinsports_fr"
-      ]
-    },
-    {
-      "id": "laliga_401882754",
-      "group": "LALIGA",
-      "competition": "LaLiga",
-      "home": "Espanyol",
-      "away": "Barcelona",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2027-01-02T20:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "beIN SPORTS 2"
-      ],
-      "channel_ids": [
-        "foot_rmtv_es",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr",
-        "la1_rtve_es"
       ]
     }
   ]
