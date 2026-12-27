@@ -406,11 +406,17 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/rtp-internacional-pt.png",
     "match_keywords": [
       "rtp internacional",
+      "rtp internacional europa",
+      "rtp internacional asia",
+      "rtp internacional america",
       "rtpi",
       "rtp int"
     ],
     "fallback_hls": [
       "https://streaming-live.rtp.pt/liverepeater/smil:rtpi.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/liverepeater/smil:rtpiEU.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/liverepeater/smil:rtpiNA.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/liverepeater/rtpi.smil/playlist.m3u8",
       "https://streaming-live.rtp.pt/livetvhlsDVR/rtpi.smil/playlist.m3u8",
       "https://streaming-live.rtp.pt/liverepeater/smil:rtpiHD.smil/playlist.m3u8"
     ],

@@ -366,13 +366,19 @@ def check_hls_status(url: str, timeout: int = 7) -> str:
         if code not in (200, 206):
             r.close()
             return "TIMEOUT"
-        chunk = next(r.iter_content(chunk_size=1024), b"")
+        ctype = (r.headers.get("Content-Type") or "").lower()
+        if "text/html" in ctype or "application/xhtml" in ctype:
+            r.close()
+            return "DEAD"
+        chunk = next(r.iter_content(chunk_size=4096), b"")
         r.close()
         text = chunk.decode("utf-8", errors="ignore").lstrip()
+        if text.startswith("<") and "<MPD" not in text.upper():
+            return "DEAD"
         up = text.upper()
         if "SAMPLE-AES" in up or "WIDEVINE" in up:
             return "DEAD"
-        if ("#EXTM3U" in text) or ("<MPD" in text) or ("#EXT-X-" in text):
+        if ("#EXTM3U" in text) or ("<MPD" in up):
             return "ALIVE"
         return "DEAD"
     except Exception:
@@ -1068,26 +1074,46 @@ def fetch_official_page_hls(channel_id: str) -> List[Dict[str, Any]]:
             rtp_headers = dict(HEADERS)
             rtp_headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0"
             rtp_headers["Referer"] = "https://www.rtp.pt/play/"
-            r = requests.get(f"https://www.rtp.pt/play/direto/{slug}", headers=rtp_headers, timeout=10)
-            if r.status_code == 200:
+
+            def _try_decode_rtp(raw_val: str) -> None:
+                if not raw_val:
+                    return
+                u0 = unquote(raw_val.replace("\\/", "/")).strip()
+                if u0.startswith("http") and ".m3u8" in u0.lower():
+                    urls.append(u0)
+                    return
+                try:
+                    dec = unquote(base64.b64decode(raw_val.strip()).decode("utf-8", errors="ignore")).strip()
+                    if dec.startswith("http") and ".m3u8" in dec.lower():
+                        urls.append(dec)
+                except Exception:
+                    pass
+
+            for rtp_page in (f"https://www.rtp.pt/play/direto/{slug}", f"https://www.rtp.pt/play/direto/{slug}?mobile=1"):
+                r = requests.get(rtp_page, headers=rtp_headers, timeout=10)
+                if r.status_code != 200:
+                    continue
                 html = r.text
                 urls.extend(_extract_m3u8_urls(html))
-                # Obfuscation atob(["...","..."].join(""))
-                for m in re.finditer(r'atob\s*\(\s*\[([^\]]+)\]\s*\.join\s*\(\s*["\']{2}\s*\)\s*\)', html):
-                    joined = "".join(re.findall(r'["\']([^"\']+)["\']', m.group(1)))
-                    try:
-                        dec = unquote(base64.b64decode(joined).decode("utf-8", errors="ignore")).strip()
-                        if dec.startswith("http") and ".m3u8" in dec.lower():
-                            urls.append(dec)
-                    except Exception:
-                        pass
-                for m in re.finditer(r'atob\s*\(\s*["\']([A-Za-z0-9+/=%_-]{24,})["\']\s*\)', html):
-                    try:
-                        dec = unquote(base64.b64decode(m.group(1)).decode("utf-8", errors="ignore")).strip()
-                        if dec.startswith("http") and ".m3u8" in dec.lower():
-                            urls.append(dec)
-                    except Exception:
-                        pass
+                for m in re.finditer(r'atob\s*\(\s*(?:decodeURIComponent\s*\(\s*)?\[([^\]]+)\]\s*\.join\s*\(\s*["\']([^"\']*)["\']\s*\)\s*\)?\s*\)', html):
+                    joined = m.group(2).join(re.findall(r'["\']([^"\']*)["\']', m.group(1)))
+                    _try_decode_rtp(joined)
+                for m in re.finditer(r'decodeURIComponent\s*\(\s*\[([^\]]+)\]\s*\.join\s*\(\s*["\']([^"\']*)["\']\s*\)\s*\)', html):
+                    joined = m.group(2).join(re.findall(r'["\']([^"\']*)["\']', m.group(1)))
+                    _try_decode_rtp(joined)
+                for m in re.finditer(r'atob\s*\(\s*(?:decodeURIComponent\s*\(\s*)?["\']([A-Za-z0-9+/=%_-]{20,})["\']\s*\)?\s*\)', html):
+                    _try_decode_rtp(m.group(1))
+                for m in re.finditer(r'(?:hls|hls_url|file)\s*[:=]\s*(?:decodeURIComponent\s*\(\s*)?(?:atob\s*\(\s*)?\[([^\]]+)\](?:\s*\.join\s*\(\s*["\']([^"\']*)["\']\s*\))?', html):
+                    parts = re.findall(r'["\']([^"\']*)["\']', m.group(1))
+                    sep = m.group(2) or ""
+                    if parts:
+                        _try_decode_rtp(sep.join(parts))
+                        if not sep:
+                            _try_decode_rtp("/".join(parts))
+                for m in re.finditer(r'(?:hls|hls_url|file)\s*[:=]\s*["\']([^"\']{16,})["\']', html):
+                    _try_decode_rtp(m.group(1))
+                if urls:
+                    break
         elif channel_id == "aragon_tv_int":
             for page in ("https://www.cartv.es/aragonnoticias/directo", "https://www.aragontelevision.es/directo"):
                 r = requests.get(page, headers=HEADERS, timeout=10)
@@ -1498,7 +1524,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "16.3.0",
+        "version": "16.4.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
