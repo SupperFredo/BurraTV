@@ -93,9 +93,9 @@ ESPN_MATCH_FEEDS = [
     ("LDC", "UEFA Champions League", "soccer/uefa.champions", ["foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "foot_rte2_ie", "tvi_pt", "foot_canal_foot", "foot_canal_yt", "sport_sporttv_pt", "m6_fr"]),
     ("EUROPA", "UEFA Europa League", "soccer/uefa.europa", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_sic_uel_pt", "foot_tv8_it", "m6_fr", "foot_canal_foot", "foot_canal_yt", "sport_sporttv_pt"]),
     ("CONF", "UEFA Conference League", "soccer/uefa.europa.conf", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_canal_foot", "foot_canal_yt", "sport_sporttv_pt"]),
-    ("LIGUE1", "Ligue 1", "soccer/fra.1", ["nhl_dazn_free", "sport_beinsports_fr", "foot_lequipe"]),
+    ("LIGUE1", "Ligue 1", "soccer/fra.1", ["foot_canal_foot", "sport_beinsports_fr", "foot_lequipe"]),
     ("LALIGA", "LaLiga", "soccer/esp.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es", "foot_rmtv_es", "la1_rtve_es"]),
-    ("PL", "Premier League", "soccer/eng.1", ["foot_canal_foot", "foot_canal_yt", "nhl_dazn_free", "sport_sporttv_pt", "foot_bbc_one_uk"]),
+    ("PL", "Premier League", "soccer/eng.1", ["foot_canal_foot", "foot_canal_yt", "sport_sporttv_pt", "foot_bbc_one_uk"]),
     ("SERIEA", "Serie A", "soccer/ita.1", ["foot_tv8_it", "foot_lequipe", "sport_sporttv_2_pt"]),
     ("BUNDES", "Bundesliga", "soccer/ger.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_zdf_rtl_de"]),
     ("LIGAPT", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt", "rtp_1", "rtp_internacional"]),
@@ -1480,7 +1480,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "16.1.0",
+        "version": "16.2.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

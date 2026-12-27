@@ -2,7 +2,7 @@
   <img src="docs/icon.svg" width="116" alt="Logo BurraTV" />
 </p>
 
-<h1 align="center">BurraTV v16.1 — Double Édition (Ultime & Light) · Android TV · Mobile · iPhone · iPad · Web · Tesla</h1>
+<h1 align="center">BurraTV v16.2 — Double Édition (Ultime & Light) · Android TV · Mobile · iPhone · iPad · Web · Tesla</h1>
 
 <p align="center">
   <strong>Direct · Guide EPG &amp; Matchs Sport 7j · Replays Hors Ligne · Playlists M3U Auto-Rafraîchies · YouTube Sans Pub · Auto-VPN · Traduction &amp; Doublage IA</strong><br/>
@@ -49,7 +49,7 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ## 📑 Table des matières
 
-1. [Nouveautés majeures de la v16.1](#1-nouveautés-majeures-de-la-v161)
+1. [Nouveautés majeures de la v16.2](#1-nouveautés-majeures-de-la-v162)
 2. [Guide complet de la télécommande Android TV (Codes couleurs · Retour 2 temps · P+/P-)](#2-guide-complet-de-la-télécommande-android-tv-codes-couleurs--retour-2-temps--pp-)
 3. [Commandes tactiles Smartphone, PiP instantané (image 0), Mini-Lecteur & Chromecast](#3-commandes-tactiles-smartphone-pip-instantané-image-0-mini-lecteur--chromecast)
 4. [iPhone, iPad & Web PWA : Raccourci Écran d'accueil, AirPlay & Web PiP](#4-iphone-ipad--web-pwa--raccourci-écran-daccueil-airplay--web-pip)
@@ -65,9 +65,9 @@ Les deux éditions Android partagent la **même signature (`debug.keystore`)** :
 
 ---
 
-## 1. Nouveautés majeures de la v16.1
+## 1. Nouveautés majeures de la v16.2
 
-* **Scores Sportifs Vraiment en Direct (style FNL-TV) & Rechargement des Guides (`v16.1`) :**
+* **Scores Sportifs Vraiment en Direct (style FNL-TV) & Rechargement des Guides (`v16.2`) :**
   * **Mises à jour temps réel sans cache (`FORCE_NETWORK`) :** ouverture de **Guide → Matchs Sports** interroge instantanément ESPN en direct (plus jamais bloqué sur l'ancien snapshot 6h GitHub) + **rafraîchissement automatique toutes les 30 secondes** tant que l'onglet est ouvert (sur Android, TV et Web).
   * **Affichage Tableau de Score Pro :** logos officiels des deux équipes, score centré en grand (`0 - 1` / `VS`), chronomètre/mi-temps exact (`EN DIRECT · HT`, `67'`, `2nd 14:20`), diffuseurs, **11 filtres compétitions** (`Tous · LDC · Europa · Conférence · Ligue 1 · LaLiga · Premier L. · Serie A · Bundesliga · Liga PT · NHL`), chaînes directes en 1 clic et bouton **`Rappel`**.
   * **Rechargement manuel de TOUS les guides :** bouton **`Direct HH:mm`** / **`Actualiser`** sur Matchs Sports + bouton **`Recharger EPG`** sur `En cours / Ce soir / Demain` + actualisation globale via le bouton `↻` en haut.
@@ -164,7 +164,7 @@ L'onglet **Guide** propose 4 vues rapides :
 
 ## 6. Playlists M3U Auto-Rafraîchies, Scan Quotidien (4×/jour), Regroupement & Zéro Faux YouTube Live
 
-* **Scores Sportifs Vraiment en Direct (style FNL-TV) & Rechargement des Guides (`v16.1`) :**
+* **Scores Sportifs Vraiment en Direct (style FNL-TV) & Rechargement des Guides (`v16.2`) :**
   * **Mises à jour temps réel sans cache (`FORCE_NETWORK`) :** ouverture de **Guide → Matchs Sports** interroge instantanément ESPN en direct (plus jamais bloqué sur l'ancien snapshot 6h GitHub) + **rafraîchissement automatique toutes les 30 secondes** tant que l'onglet est ouvert (sur Android, TV et Web).
   * **Affichage Tableau de Score Pro :** logos officiels des deux équipes, score centré en grand (`0 - 1` / `VS`), chronomètre/mi-temps exact (`EN DIRECT · HT`, `67'`, `2nd 14:20`), diffuseurs, **11 filtres compétitions** (`Tous · LDC · Europa · Conférence · Ligue 1 · LaLiga · Premier L. · Serie A · Bundesliga · Liga PT · NHL`), chaînes directes en 1 clic et bouton **`Rappel`**.
   * **Rechargement manuel de TOUS les guides :** bouton **`Direct HH:mm`** / **`Actualiser`** sur Matchs Sports + bouton **`Recharger EPG`** sur `En cours / Ce soir / Demain` + actualisation globale via le bouton `↻` en haut.
