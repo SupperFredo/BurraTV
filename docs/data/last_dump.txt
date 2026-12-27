@@ -1,14 +1,14 @@
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-27 15:41:01
-App: BurraTV v16.1.0 Light (code=66) | Mode=Android TV
-Device: Sony BRAVIA 4K GB ATV3 | Android 9 (SDK 28)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=683 Mo libres / 1946 Mo total (lowMem=false)
+Date: 2026-12-27 16:35:35
+App: BurraTV v16.2.0 Light (code=67) | Mode=Android TV
+Device: Hisense HiSmart 2K ATV4 | Android 11 (SDK 30)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=301 Mo libres / 907 Mo total (lowMem=false)
 
 --- ACTIVE PLAYER & TRANSLATION ---
-Active channel: France 5 (id=fr_france_5, country=FR, region=France)
-Source: HLS #1 (HLS_DASH) | Video=1080p | Audio=48 kHz Stéréo
-TranslationMode=live | Target=fr | ChunkSec=8 | ChunksSent=0
-VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.2
+Active channel: AXN Movies (id=pt_axn_movies, country=PT, region=Movies)
+Source: HLS #1 (HLS_DASH) | Video=720p | Audio=48 kHz Stéréo
+TranslationMode=live | Target=fr | ChunkSec=5 | ChunksSent=0
+VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.45
 SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=false
 GeminiKeyPresent=true | SelectedModel=auto | ActiveModel= | Anti429=true ()
 LiveStatus: ⏸️ Traduction auto désactivée
@@ -19,64 +19,45 @@ ML Kit Offline Packs: (aucun)
 Packs hors ligne (Sherpa-ONNX / Piper / Kokoro / Whisper / ML Kit) exclus pour un APK ultra-léger.
 
 --- ANDROID TTS ENGINE ---
-Android TTS ready=true | hasHighQualityLocal=true | profile=auto | status=Voix Naturelle prête (FR · Neuronale HD)
+Android TTS ready=true | hasHighQualityLocal=false | profile=auto | status=Voix prête (FR · Hybride Cloud/TV)
 Installed Android voices (top 12 of 473):
-  - fr-fr-x-frc-local (loc=fr_FR, q=400, net=false)
-  - pt-pt-x-pmj-local (loc=pt_PT, q=400, net=false)
-  - fr-ca-x-cad-local (loc=fr_CA, q=400, net=false)
   - en-us-x-tpf-local (loc=en_US, q=400, net=false)
-  - pt-br-x-afs-network (loc=pt_BR, q=400, net=true)
-  - fr-ca-x-caa-network (loc=fr_CA, q=400, net=true)
-  - pt-pt-x-sfs-network (loc=pt_PT, q=400, net=true)
   - en-us-x-sfg-network (loc=en_US, q=400, net=true)
-  - pt-pt-x-sfs-local (loc=pt_PT, q=400, net=false)
-  - fr-ca-x-cac-network (loc=fr_CA, q=400, net=true)
-  - pt-PT-language (loc=pt_PT, q=400, net=false)
-  - pt-pt-x-jfb-network (loc=pt_PT, q=400, net=true)
+  - en-us-x-sfg-local (loc=en_US, q=400, net=false)
+  - en-us-x-iob-local (loc=en_US, q=400, net=false)
+  - en-us-x-tpd-network (loc=en_US, q=400, net=true)
+  - en-us-x-tpc-network (loc=en_US, q=400, net=true)
+  - en-us-x-iob-network (loc=en_US, q=400, net=true)
+  - en-us-x-iol-network (loc=en_US, q=400, net=true)
+  - en-us-x-iom-network (loc=en_US, q=400, net=true)
+  - en-us-x-iom-local (loc=en_US, q=400, net=false)
+  - en-US-language (loc=en_US, q=400, net=false)
+  - en-us-x-tpd-local (loc=en_US, q=400, net=false)
 
 --- RECENT BURRATV EVENTS ---
-[15:38:20.674][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
-[15:40:03.219][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
-[15:40:34.072][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
-[15:40:37.657][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[16:34:34.856][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[16:35:09.736][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[16:35:16.594][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[16:35:21.521][AUDIO_TAP] onConfigure sr=44100 ch=2 enc=2 ok=true
+[16:35:26.687][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-27 15:39:12.483 13411 13421 I com.burratv.ap: Background concurrent copying GC freed 440074(17MB) AllocSpace objects, 40(3MB) LOS objects, 50% free, 18MB/37MB, paused 337us total 540.256ms
-12-27 15:39:12.706 13411 13418 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: WV.VW
-12-27 15:39:12.707 13411 13418 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: WV.VW
-12-27 15:39:12.843 13411 14253 W cr_MediaCodecBridge: Releasing: OMX.MTK.VIDEO.DECODER.AVC
-12-27 15:39:13.037 13411 13411 E chromium: [ERROR:android_webview/browser/aw_browser_terminator.cc:165] Renderer process (14237) crash detected (code -1).
-12-27 15:39:13.104 13411 14253 W cr_MediaCodecBridge: Codec released
-12-27 15:39:22.393 13411 14429 E ExoPlayerImplInternal: Playback error
-12-27 15:39:22.393 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
-12-27 15:39:25.468 13411 14429 E ExoPlayerImplInternal: Playback error
-12-27 15:39:25.468 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
-12-27 15:39:28.541 13411 14429 E ExoPlayerImplInternal: Playback error
-12-27 15:39:28.541 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
-12-27 15:39:41.087 13411 14429 E ExoPlayerImplInternal: Playback error
-12-27 15:39:41.087 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
-12-27 15:39:44.143 13411 14429 E ExoPlayerImplInternal: Playback error
-12-27 15:39:44.143 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
-12-27 15:39:47.211 13411 14429 I chatty  : uid=10201(com.burratv.app) ExoPlayer:Playb identical 1 line
-12-27 15:39:50.269 13411 14429 E ExoPlayerImplInternal: Playback error
-12-27 15:39:50.269 13411 14429 E ExoPlayerImplInternal:   UnknownHostException (no network)
-12-27 15:40:02.796 13411 15122 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
-12-27 15:40:03.619 13411 13421 I com.burratv.ap: Background concurrent copying GC freed 451509(17MB) AllocSpace objects, 11(436KB) LOS objects, 49% free, 23MB/47MB, paused 1.602ms total 801.883ms
-12-27 15:40:16.319 13411 13416 I com.burratv.ap: JIT allocated 60KB for stack maps of void com.burratv.app.ui.BurraAppKt$ChannelEditorDialog$6.invoke(androidx.compose.runtime.Composer, int)
-12-27 15:40:16.330 13411 13416 I com.burratv.ap: Compiler allocated 5MB to compile void com.burratv.app.ui.BurraAppKt$ChannelEditorDialog$6.invoke(androidx.compose.runtime.Composer, int)
-12-27 15:40:17.480 13411 13411 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
-12-27 15:40:17.592 13411 13411 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-12-27 15:40:17.647 13411 13411 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-12-27 15:40:17.670 13411 13411 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
-12-27 15:40:17.816 13411 13411 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
-12-27 15:40:23.606 13411 13520 W libEGL  : EGLNativeWindowType 0x7d516808 disconnect failed
-12-27 15:40:32.353 13411 15121 I chatty  : uid=10201(com.burratv.app) identical 18 lines
-12-27 15:40:33.810 13411 15483 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
-12-27 15:40:34.833 13411 13421 I com.burratv.ap: Background concurrent copying GC freed 397190(18MB) AllocSpace objects, 100(6MB) LOS objects, 47% free, 26MB/50MB, paused 367us total 948.731ms
-12-27 15:40:36.401 13411 15474 I chatty  : uid=10201(com.burratv.app) identical 18 lines
-12-27 15:40:37.492 13411 15541 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
-12-27 15:40:43.568 13411 13421 I com.burratv.ap: Background concurrent copying GC freed 246020(12MB) AllocSpace objects, 75(4MB) LOS objects, 41% free, 34MB/58MB, paused 236us total 970.659ms
-12-27 15:40:55.242 13411 13416 I com.burratv.ap: JIT allocated 104KB for stack maps of void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
-12-27 15:40:55.290 13411 13416 I com.burratv.ap: Compiler allocated 8MB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
-12-27 15:41:01.635 13411 13520 W libEGL  : EGLNativeWindowType 0x7d516808 disconnect failed
-12-27 15:41:02.090 13411 13520 I chatty  : uid=10201(com.burratv.app) RenderThread identical 1 line
+12-27 16:35:26.216  5084  5455 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 16:35:26.216  5084  5455 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 16:35:26.216  5084  5455 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 16:35:26.289  5084  5455 I chatty  : uid=10144(com.burratv.app) identical 2 lines
+12-27 16:35:26.520  5084  5471 E ACodec  : [OMX.MS.AVC.Decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-27 16:35:26.603  5084  5471 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 11 failed: -22
+12-27 16:35:26.604  5084  5471 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 10 failed: -22
+12-27 16:35:26.628  5084  5478 W Codec2Client: query -- param skipped: index = 1107298332.
+12-27 16:35:26.631  5084  5478 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 16:35:26.631  5084  5478 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 16:35:26.631  5084  5478 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 16:35:26.634  5084  5478 E FMQ     : grantorIdx must be less than 3
+12-27 16:35:26.634  5084  5478 E FMQ     : grantorIdx must be less than 3
+12-27 16:35:26.643  5084  5478 E FMQ     : grantorIdx must be less than 3
+12-27 16:35:26.658  5084  5327 E FMQ     : grantorIdx must be less than 3
+12-27 16:35:26.969  5084  5097 I com.burratv.ap: Background young concurrent copying GC freed 106914(3789KB) AllocSpace objects, 8(224KB) LOS objects, 16% free, 20MB/24MB, paused 293us total 141.289ms
+12-27 16:35:32.529  5084  5096 I com.burratv.ap: Compiler allocated 8778KB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
+12-27 16:35:32.936  5084  5097 I com.burratv.ap: Background concurrent copying GC freed 98678(3600KB) AllocSpace objects, 45(2868KB) LOS objects, 24% free, 18MB/24MB, paused 177us total 467.358ms
+12-27 16:35:33.047  5084  5096 I com.burratv.ap: Compiler allocated 8507KB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
