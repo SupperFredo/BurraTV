@@ -94,10 +94,30 @@ jobs:
           if [ -f "docs/data/burratv_catalog.json" ]; then
             cp -f docs/data/burratv_catalog.json _build/android/app/src/main/assets/burratv_fallback.json
           fi
+          mkdir -p _build/android/keystore
           if [ -f "debug.keystore" ]; then
-            mkdir -p _build/android/keystore
             cp -f debug.keystore _build/android/keystore/debug.keystore
             cp -f debug.keystore _build/debug.keystore
+            echo "Keystore persistant chargé depuis debug.keystore"
+          elif [ -f "debug_keystore.zip" ]; then
+            rm -rf _ks_tmp && mkdir -p _ks_tmp
+            unzip -qo debug_keystore.zip -d _ks_tmp
+            KS_FILE=$(find _ks_tmp -type f \( -name "*.keystore" -o -name "*.jks" \) | head -n 1)
+            if [ -n "$KS_FILE" ]; then
+              cp -f "$KS_FILE" _build/android/keystore/debug.keystore
+              cp -f "$KS_FILE" _build/debug.keystore
+              echo "Keystore persistant extrait depuis debug_keystore.zip ($KS_FILE)"
+            else
+              echo "ERREUR : aucun fichier .keystore ou .jks trouvé dans debug_keystore.zip !"
+              exit 1
+            fi
+          elif [ -f "android/keystore/debug.keystore" ]; then
+            cp -f android/keystore/debug.keystore _build/android/keystore/debug.keystore
+            cp -f android/keystore/debug.keystore _build/debug.keystore
+            echo "Keystore persistant chargé depuis android/keystore/debug.keystore"
+          else
+            echo "ERREUR : debug.keystore / debug_keystore.zip introuvable à la racine du dépôt !"
+            exit 1
           fi
           # Fix bug connu AGP 8.7.3 + Kotlin 2.0.21 (crash lintVitalAnalyze*Release sur NonNullableMutableLiveDataDetector)
           if [ -f "_build/android/app/build.gradle.kts" ]; then
