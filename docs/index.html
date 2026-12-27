@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BurraTV" />
   <meta name="theme-color" content="#07070A" />
-  <title>BurraTV v16.0 — Direct · Matchs · Chromecast · AirPlay · PiP</title>
+  <title>BurraTV v16.1 — Direct · Matchs · Chromecast · AirPlay · PiP</title>
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.json" />
@@ -247,7 +247,7 @@
     <div class="brand">
       <img src="./apple-touch-icon.png" alt="BurraTV" />
       <div>BURRA<span>TV</span></div>
-      <span class="ver-tag">v16.0</span>
+      <span class="ver-tag">v16.1</span>
     </div>
     <div class="controls">
       <button class="btn icon-only" id="btnPrev" title="Chaîne précédente">
@@ -293,7 +293,7 @@
           <div class="player-bar">
             <div class="bar-row">
               <div style="min-width:0;flex:1">
-                <div class="now-title" id="nowTitle">BurraTV v16.0</div>
+                <div class="now-title" id="nowTitle">BurraTV v16.1</div>
                 <div class="now-sub" id="nowSub">HLS Natif · PiP · Chromecast · AirPlay</div>
               </div>
               <div class="controls">
@@ -395,7 +395,7 @@
   <!-- Modal Manuel d'utilisation Web / iPhone / iPad -->
   <div class="modal-bg" id="webManualModal">
     <div class="modal">
-      <h3>Manuel BurraTV v16.0</h3>
+      <h3>Manuel BurraTV v16.1</h3>
       <p><strong>Favoris (★) en premier :</strong> touche l'étoile grise sur une chaîne pour l'épingler tout en haut.</p>
       <p><strong>Organiser :</strong> appuie sur <strong>Organiser</strong> pour déplacer tes chaînes (◀ ▶ #1, ou touche 2 chaînes) ou les modifier.</p>
       <p><strong>Tiroir Chaînes &amp; PiP :</strong> change de chaîne sans couper la vidéo via <strong>Chaînes</strong> ; détache le direct avec <strong>PiP</strong>, <strong>Cast</strong> ou <strong>AirPlay</strong>.</p>
@@ -470,6 +470,13 @@
             <option value="45">45 secondes</option>
           </select>
         </div>
+      </div>
+      <div>
+        <label>Ouverture auto des sites Web (si aucun flux HLS)</label>
+        <select id="webAutoOpenSiteInput" style="width:100%;background:var(--bg);border:1px solid var(--border-strong);color:#fff;padding:9px;border-radius:10px;font-size:13px">
+          <option value="0">Désactivée — toujours demander avant (défaut)</option>
+          <option value="1">Activée — ouvrir le site officiel automatiquement</option>
+        </select>
       </div>
       <div>
         <label>Playlists M3U externes (1 URL par ligne, fusionnées en priorité #1)</label>
@@ -664,6 +671,7 @@
       document.getElementById("hlsProxyInput").value = BurraWebEngine.getProxyUrl();
       document.getElementById("webAutoFailoverInput").value = localStorage.getItem("burra_auto_failover") === "0" ? "0" : "1";
       document.getElementById("webFailoverSecInput").value = localStorage.getItem("burra_failover_sec") || "20";
+      document.getElementById("webAutoOpenSiteInput").value = localStorage.getItem("burra_auto_web_fallback") === "1" ? "1" : "0";
       document.getElementById("settingsModal").classList.add("open");
     };
     document.getElementById("btnCloseSettings").onclick = () => document.getElementById("settingsModal").classList.remove("open");
@@ -675,6 +683,7 @@
       BurraWebEngine.setProxyUrl(document.getElementById("hlsProxyInput").value || "");
       localStorage.setItem("burra_auto_failover", document.getElementById("webAutoFailoverInput").value);
       localStorage.setItem("burra_failover_sec", document.getElementById("webFailoverSecInput").value);
+      localStorage.setItem("burra_auto_web_fallback", document.getElementById("webAutoOpenSiteInput").value);
       document.getElementById("settingsModal").classList.remove("open");
       loadCatalog();
     };
@@ -778,7 +787,7 @@
       // Ne JAMAIS ouvrir automatiquement myTF1 / un site externe lors d'un clic sur la carte chaîne !
       if (src.type === "web") {
         statusPill.textContent = "Site Officiel";
-        if (userClickedWeb) {
+        if (userClickedWeb || localStorage.getItem("burra_auto_web_fallback") === "1") {
           window.open(src.url, "_blank", "noopener");
         }
         showWebOverlay(

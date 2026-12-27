@@ -90,12 +90,12 @@ def clean_display_name(name: str) -> str:
     return s or name.strip()
 
 ESPN_MATCH_FEEDS = [
-    ("LDC", "UEFA Champions League", "soccer/uefa.champions", ["foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "foot_rte2_ie", "tvi_pt", "foot_canal_yt", "sport_sporttv_pt", "m6_fr"]),
-    ("EUROPA", "UEFA Europa League", "soccer/uefa.europa", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_sic_uel_pt", "foot_tv8_it", "m6_fr", "foot_canal_yt", "sport_sporttv_pt"]),
-    ("CONF", "UEFA Conference League", "soccer/uefa.europa.conf", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_canal_yt", "sport_sporttv_pt"]),
+    ("LDC", "UEFA Champions League", "soccer/uefa.champions", ["foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "foot_rte2_ie", "tvi_pt", "foot_canal_foot", "foot_canal_yt", "sport_sporttv_pt", "m6_fr"]),
+    ("EUROPA", "UEFA Europa League", "soccer/uefa.europa", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_sic_uel_pt", "foot_tv8_it", "m6_fr", "foot_canal_foot", "foot_canal_yt", "sport_sporttv_pt"]),
+    ("CONF", "UEFA Conference League", "soccer/uefa.europa.conf", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_canal_foot", "foot_canal_yt", "sport_sporttv_pt"]),
     ("LIGUE1", "Ligue 1", "soccer/fra.1", ["nhl_dazn_free", "sport_beinsports_fr", "foot_lequipe"]),
     ("LALIGA", "LaLiga", "soccer/esp.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es", "foot_rmtv_es", "la1_rtve_es"]),
-    ("PL", "Premier League", "soccer/eng.1", ["foot_canal_yt", "nhl_dazn_free", "sport_sporttv_pt", "foot_bbc_one_uk"]),
+    ("PL", "Premier League", "soccer/eng.1", ["foot_canal_foot", "foot_canal_yt", "nhl_dazn_free", "sport_sporttv_pt", "foot_bbc_one_uk"]),
     ("SERIEA", "Serie A", "soccer/ita.1", ["foot_tv8_it", "foot_lequipe", "sport_sporttv_2_pt"]),
     ("BUNDES", "Bundesliga", "soccer/ger.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_zdf_rtl_de"]),
     ("LIGAPT", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt", "rtp_1", "rtp_internacional"]),
@@ -341,12 +341,9 @@ def check_hls_status(url: str, timeout: int = 7) -> str:
             req_headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0"
             req_headers["Origin"] = "https://www.rtp.pt"
             req_headers["Referer"] = "https://www.rtp.pt/play/"
-        elif "cartv.es" in low_u or "aranova.es" in low_u or "aragontv" in low_u:
+        elif "cartv.es" in low_u and "aranova.es" not in low_u and "netplus.ch" not in low_u:
             req_headers["Origin"] = "https://www.cartv.es"
             req_headers["Referer"] = "https://www.cartv.es/"
-        elif "telemadrid" in low_u or "cross-media.es" in low_u:
-            req_headers["Origin"] = "https://www.telemadrid.es"
-            req_headers["Referer"] = "https://www.telemadrid.es/emision-en-directo-telemadrid-int/"
         elif "rtve.es" in low_u:
             req_headers["Origin"] = "https://www.rtve.es"
             req_headers["Referer"] = "https://www.rtve.es/play/"
@@ -1071,7 +1068,7 @@ def fetch_official_page_hls(channel_id: str) -> List[Dict[str, Any]]:
             for page in ("https://www.cartv.es/aragonnoticias/directo", "https://www.aragontelevision.es/directo"):
                 r = requests.get(page, headers=HEADERS, timeout=10)
                 if r.status_code == 200:
-                    urls.extend([u for u in _extract_m3u8_urls(r.text) if "netplus.ch" not in u.lower()])
+                    urls.extend(_extract_m3u8_urls(r.text))
                     if urls:
                         break
         elif channel_id == "telemadrid_int":
@@ -1455,7 +1452,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "16.0.0",
+        "version": "16.1.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

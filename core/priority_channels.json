@@ -166,7 +166,9 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/telemadrid-es.png",
     "match_keywords": [
       "telemadrid int",
-      "telemadrid internacional"
+      "telemadrid internacional",
+      "telemadrid",
+      "telemadrid hd"
     ],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -182,7 +184,8 @@
     ],
     "exclude_url_patterns": [
       "secure2.footprint.net"
-    ]
+    ],
+    "strict_alive_hls_only": false
   },
   {
     "id": "aragon_tv_int",
@@ -2051,6 +2054,36 @@
     "web_player": "https://www.servustv.com/aktuelles/v/aa-1q859591s1w11/",
     "replay_url": "https://www.servustv.com/sport/",
     "works_in_france": true
+  },
+  {
+    "id": "foot_canal_foot",
+    "rank": 59,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "Canal+ Foot",
+    "short_code": "C+FT",
+    "category": "⚽ Sport — Foot & Chaînes Sport",
+    "region": "France · Foot Direct",
+    "epg_id": "CanalPlusFoot.fr",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-foot-fr.png",
+    "match_keywords": [
+      "canal+ foot",
+      "canal plus foot",
+      "canal+foot",
+      "c+ foot",
+      "canal foot"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": "@CANALPLUSSport",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.canalplus.com/",
+    "replay_url": "https://www.canalplus.com/sport/",
+    "works_in_france": true,
+    "logo_fallbacks": [
+      "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-sport-fr.png",
+      "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-fr.png"
+    ]
   },
   {
     "id": "foot_canal_yt",
