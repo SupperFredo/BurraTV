@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "updated_at": "2026-12-27T00:34:05Z",
+    "updated_at": "2026-12-27T00:36:11Z",
     "custom_channels": [],
     "channel_overrides": {
         "telemadrid_int": {
@@ -26,6 +26,7 @@
         }
     },
     "custom_order": [
+        "foot_rts2_ch",
         "sport_teledeporte_es",
         "sport_canal_foot",
         "tvi_pt",
@@ -64,7 +65,6 @@
         "sport_beinsports_2_fr",
         "sport_beinsports_3_fr",
         "foot_uefa_tv",
-        "foot_rts2_ch",
         "sport_sporttv_pt",
         "sport_sporttv_2_pt",
         "sport_sporttv_5_pt",
@@ -1815,6 +1815,7 @@
         "sport_sportitalia_motori"
     ],
     "favorites": [
+        "foot_rts2_ch",
         "sport_teledeporte_es",
         "sport_canal_foot",
         "tvi_pt",
