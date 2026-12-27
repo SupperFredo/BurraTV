@@ -144,7 +144,9 @@
       "tve 24h"
     ],
     "fallback_hls": [
-      "https://ztnr.rtve.es/ztnr/1694255.m3u8"
+      "https://ztnr.rtve.es/ztnr/1694255.m3u8",
+      "https://d27yz2f6x62f4q.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5572329596566/index.m3u8",
+      "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8"
     ],
     "youtube_channel_id": "UC7QZIf0dta-XPXsp9Hv4dTw",
     "youtube_handle": "@RTVENoticias",
@@ -166,9 +168,15 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/telemadrid-es.png",
     "match_keywords": [
       "telemadrid int",
-      "telemadrid internacional"
+      "telemadrid internacional",
+      "telemadrid sat",
+      "telemadrid",
+      "telemadrid hd"
     ],
-    "fallback_hls": [],
+    "fallback_hls": [
+      "https://telemadridhls2-live-hls.secure2.footprint.net/egress/chandler/telemadrid/telemadrid_2/index.m3u8",
+      "https://telemadridhls2-live-hls.secure2.footprint.net/egress/chandler/telemadrid/telemadrid_1/index.m3u8"
+    ],
     "youtube_channel_id": null,
     "youtube_handle": null,
     "youtube_exclude_keywords": [],
@@ -177,11 +185,9 @@
     "works_in_france": true,
     "exclude_keywords": [
       "laotra",
+      "la otra",
       "onda madrid",
       "radio"
-    ],
-    "exclude_url_patterns": [
-      "secure2.footprint.net"
     ]
   },
   {
@@ -236,7 +242,9 @@
       "3cat"
     ],
     "fallback_hls": [
-      "https://directes-tv-int.ccma.cat/live-origin/tvi-hls/master.m3u8"
+      "https://directes-tv-int.ccma.cat/live-origin/tvi-hls/master.m3u8",
+      "https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8",
+      "https://directes-tv-int.ccma.cat/int/ngrp:tv3_web/playlist.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": null,
@@ -262,7 +270,8 @@
       "etb"
     ],
     "fallback_hls": [
-      "https://multimedia.eitb.eus/live-content/etbbasque-hls/master.m3u8"
+      "https://multimedia.eitb.eus/live-content/etbbasque-hls/master.m3u8",
+      "https://etbvnogeo-lh.akamaihd.net/i/ETB_1@101901/master.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": null,
@@ -837,7 +846,8 @@
       "arte français"
     ],
     "fallback_hls": [
-      "https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8"
+      "https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8",
+      "https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/master_v720.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": "@arte",
@@ -862,7 +872,8 @@
       "bfmtv"
     ],
     "fallback_hls": [
-      "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?start=LIVE&end=END"
+      "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TV/index.m3u8?start=LIVE&end=END",
+      "https://live-cdn-stream-euw1.bfmtv.b-cdn.net/b1/index.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": "@BFMTV",
@@ -886,7 +897,9 @@
       "cnews"
     ],
     "fallback_hls": [
-      "https://viamotionhsi.netplus.ch/live/eds/itele/browser-HLS8/itele.m3u8"
+      "https://viamotionhsi.netplus.ch/live/eds/itele/browser-HLS8/itele.m3u8",
+      "https://hls-m010-live-aka-canalplus.akamaized.net/live/disk/cnews-clair-hd/hls-v3-hd-clair/cnews-clair-hd.m3u8",
+      "https://shls-live-enc.edgenextcdn.net/out/v1/664d563f1307432a9992524312d4455d/index.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": "@CNEWS",
@@ -913,7 +926,9 @@
     ],
     "fallback_hls": [
       "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8",
-      "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master.m3u8"
+      "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master.m3u8",
+      "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8",
+      "https://cdn.klowdtv.net/803B48A/n1.klowdtv.net/live1/france24_720p/chunks.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": "@FRANCE24",
@@ -1037,6 +1052,82 @@
     ]
   },
   {
+    "id": "sport_canal_foot_fr",
+    "rank": 44,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "Canal+ Foot",
+    "short_code": "C+FT",
+    "category": "Sport — Foot & Chaînes Sport",
+    "region": "France · LDC · Premier League",
+    "epg_id": "CanalPlusFoot.fr",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-foot-fr.png",
+    "logo_fallbacks": [
+      "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-fr.png"
+    ],
+    "match_keywords": [
+      "canal+ foot",
+      "canal plus foot",
+      "canal foot",
+      "c+ foot"
+    ],
+    "exclude_keywords": [
+      "afrique",
+      "poland",
+      "pologne"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": "@CANALPLUSSport",
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.canalplus.com/live/",
+    "replay_url": "https://www.canalplus.com/sport/",
+    "works_in_france": true
+  },
+  {
+    "id": "sport_canal_plus_fr",
+    "rank": 44,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "Canal+",
+    "short_code": "C+",
+    "category": "Sport — Foot & Chaînes Sport",
+    "region": "France · LDC · Affiches",
+    "epg_id": "CanalPlus.fr",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-fr.png",
+    "match_keywords": [
+      "canal+",
+      "canal plus",
+      "canal+ hd",
+      "canal+ fhd",
+      "canal+ france",
+      "canal+ fr"
+    ],
+    "exclude_keywords": [
+      "sport",
+      "foot",
+      "360",
+      "cinema",
+      "cinéma",
+      "series",
+      "séries",
+      "kids",
+      "docs",
+      "grand ecran",
+      "decal",
+      "afrique",
+      "poland",
+      "live"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.canalplus.com/live/",
+    "replay_url": "https://www.canalplus.com/",
+    "works_in_france": true
+  },
+  {
     "id": "foot_lequipe",
     "rank": 45,
     "country": "SPORT",
@@ -1061,6 +1152,76 @@
     "youtube_exclude_keywords": [],
     "web_player": "https://www.lequipe.fr/tv/",
     "replay_url": "https://www.lequipe.fr/tv/replay/",
+    "works_in_france": true
+  },
+  {
+    "id": "sport_canal_sport_360_fr",
+    "rank": 45,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "Canal+ Sport 360",
+    "short_code": "C360",
+    "category": "Sport — Foot & Chaînes Sport",
+    "region": "France · Foot · F1 · MotoGP",
+    "epg_id": "CanalPlusSport360.fr",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-sport-360-fr.png",
+    "logo_fallbacks": [
+      "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-sport-fr.png"
+    ],
+    "match_keywords": [
+      "canal+ sport 360",
+      "canal plus sport 360",
+      "canal+ 360",
+      "c+ sport 360"
+    ],
+    "exclude_keywords": [
+      "afrique",
+      "poland"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.canalplus.com/live/",
+    "replay_url": "https://www.canalplus.com/sport/",
+    "works_in_france": true
+  },
+  {
+    "id": "sport_dazn1_fr",
+    "rank": 45,
+    "country": "SPORT",
+    "required_vpn": null,
+    "name": "DAZN 1",
+    "short_code": "DAZN",
+    "category": "Sport — Foot & Chaînes Sport",
+    "region": "France · Ligue 1 · Sport",
+    "epg_id": "DAZN1.fr",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/dazn-int.png",
+    "match_keywords": [
+      "dazn 1",
+      "dazn 1 fr",
+      "dazn 1 france",
+      "dazn1",
+      "dazn ligue 1"
+    ],
+    "exclude_keywords": [
+      "de",
+      "germany",
+      "deutsch",
+      "es",
+      "spain",
+      "espana",
+      "it",
+      "italy",
+      "uk",
+      "nhl"
+    ],
+    "fallback_hls": [],
+    "youtube_channel_id": null,
+    "youtube_handle": null,
+    "youtube_exclude_keywords": [],
+    "web_player": "https://www.dazn.com/fr-FR/",
+    "replay_url": "https://www.dazn.com/fr-FR/",
     "works_in_france": true
   },
   {
@@ -2059,10 +2220,15 @@
     "name": "Canal+ Sport",
     "short_code": "C+FR",
     "category": "⚽ Sport — Foot & Chaînes Sport",
-    "region": "France · YouTube Officiel",
-    "epg_id": "",
+    "region": "France · LDC & Premier League",
+    "epg_id": "CanalPlusSport.fr",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-sport-fr.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "canal+ sport",
+      "canal plus sport",
+      "canal+ sport hd",
+      "c+ sport"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@CANALPLUSSport",
@@ -2073,6 +2239,14 @@
     "logo_fallbacks": [
       "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-fr.png",
       "https://www.google.com/s2/favicons?sz=128&domain=canalplus.com"
+    ],
+    "exclude_keywords": [
+      "360",
+      "foot",
+      "afrique",
+      "poland",
+      "pologne",
+      "es"
     ]
   },
   {
@@ -2171,9 +2345,14 @@
     "short_code": "TVAS",
     "category": "🏒 NHL — Hockey Gratuit",
     "region": "Québec · Français",
-    "epg_id": "",
+    "epg_id": "TVASports.ca",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/tva-sports-ca.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "tva sports",
+      "tva sports 1",
+      "tva sports 2",
+      "tva sport"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@TVASports",
@@ -2183,6 +2362,10 @@
     "works_in_france": true,
     "logo_fallbacks": [
       "https://www.google.com/s2/favicons?sz=128&domain=tvasports.ca"
+    ],
+    "exclude_keywords": [
+      "tva nouvelles",
+      "lcn"
     ]
   },
   {
@@ -2190,13 +2373,19 @@
     "rank": 72,
     "country": "SPORT",
     "required_vpn": null,
-    "name": "RDS Hockey",
+    "name": "RDS",
     "short_code": "RDS",
     "category": "🏒 NHL — Hockey Gratuit",
     "region": "Québec · Français",
-    "epg_id": "",
+    "epg_id": "RDS.ca",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/canada/rds-ca.png",
-    "match_keywords": [],
+    "match_keywords": [
+      "rds",
+      "rds 1",
+      "rds 2",
+      "rds info",
+      "rds hockey"
+    ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@RDS",
@@ -2206,6 +2395,11 @@
     "works_in_france": true,
     "logo_fallbacks": [
       "https://www.google.com/s2/favicons?sz=128&domain=rds.ca"
+    ],
+    "exclude_keywords": [
+      "rds social",
+      "rds relax",
+      "radiords"
     ]
   },
   {
@@ -2217,18 +2411,30 @@
     "short_code": "RAN",
     "category": "🏒 NHL — Hockey Gratuit",
     "region": "Allemagne · Auto-VPN DE",
-    "epg_id": "",
-    "logo": "https://www.google.com/s2/favicons?sz=128&domain=ran.de",
+    "epg_id": "ProSiebenMAXX.de",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/prosieben-maxx-de.png",
     "match_keywords": [
-      "prosieben maxx"
+      "prosieben maxx",
+      "prosiebenmaxx",
+      "pro7 maxx",
+      "pro 7 maxx"
     ],
     "fallback_hls": [],
     "youtube_channel_id": null,
     "youtube_handle": "@ransport",
     "youtube_exclude_keywords": [],
-    "web_player": "https://www.ran.de/sports/eishockey/nhl",
+    "web_player": "https://www.joyn.de/play/live-tv",
     "replay_url": "https://www.ran.de/sports/eishockey/nhl/videos",
-    "works_in_france": false
+    "works_in_france": false,
+    "logo_fallbacks": [
+      "https://www.google.com/s2/favicons?sz=128&domain=joyn.de",
+      "https://www.google.com/s2/favicons?sz=128&domain=ran.de"
+    ],
+    "exclude_keywords": [
+      "prosieben fun",
+      "austria",
+      "schweiz"
+    ]
   },
   {
     "id": "nhl_sport_en_france",

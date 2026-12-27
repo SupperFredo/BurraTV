@@ -90,16 +90,16 @@ def clean_display_name(name: str) -> str:
     return s or name.strip()
 
 ESPN_MATCH_FEEDS = [
-    ("LDC", "UEFA Champions League", "soccer/uefa.champions", ["foot_rts2_ch", "foot_rtl_club_be", "foot_zdf_rtl_de", "foot_rte2_ie", "tvi_pt", "foot_canal_yt", "sport_sporttv_pt", "m6_fr"]),
-    ("EUROPA", "UEFA Europa League", "soccer/uefa.europa", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_sic_uel_pt", "foot_tv8_it", "m6_fr", "foot_canal_yt", "sport_sporttv_pt"]),
-    ("CONF", "UEFA Conference League", "soccer/uefa.europa.conf", ["foot_rtbf_tipik_be", "foot_rts2_ch", "foot_canal_yt", "sport_sporttv_pt"]),
-    ("LIGUE1", "Ligue 1", "soccer/fra.1", ["nhl_dazn_free", "sport_beinsports_fr", "foot_lequipe"]),
-    ("LALIGA", "LaLiga", "soccer/esp.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_gol_play_es", "foot_rmtv_es", "la1_rtve_es"]),
-    ("PL", "Premier League", "soccer/eng.1", ["foot_canal_yt", "nhl_dazn_free", "sport_sporttv_pt", "foot_bbc_one_uk"]),
-    ("SERIEA", "Serie A", "soccer/ita.1", ["foot_tv8_it", "foot_lequipe", "sport_sporttv_2_pt"]),
-    ("BUNDES", "Bundesliga", "soccer/ger.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_zdf_rtl_de"]),
-    ("LIGAPT", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt", "rtp_1", "rtp_internacional"]),
-    ("NHL", "NHL Hockey", "hockey/nhl", ["nhl_network", "nhl_dazn_free", "sport_beinsports_fr", "sport_beinsports_2_fr", "nhl_ran_de", "nhl_tva_sports_fr", "nhl_rds_fr", "nhl_sport_en_france"]),
+    ("LDC", "UEFA Champions League", "soccer/uefa.champions", ["sport_canal_foot_fr", "sport_canal_plus_fr", "foot_canal_yt", "sport_canal_sport_360_fr", "sport_sporttv_pt", "foot_rts2_ch", "foot_rtl_club_be", "tvi_pt"]),
+    ("EUROPA", "UEFA Europa League", "soccer/uefa.europa", ["sport_canal_foot_fr", "sport_canal_plus_fr", "foot_canal_yt", "sport_canal_sport_360_fr", "sport_sporttv_pt", "foot_rtbf_tipik_be", "foot_rts2_ch"]),
+    ("CONF", "UEFA Conference League", "soccer/uefa.europa.conf", ["sport_canal_foot_fr", "foot_canal_yt", "sport_canal_sport_360_fr", "sport_sporttv_pt", "foot_rtbf_tipik_be"]),
+    ("LIGUE1", "Ligue 1", "soccer/fra.1", ["sport_dazn1_fr", "sport_beinsports_fr", "sport_beinsports_2_fr", "sport_canal_foot_fr"]),
+    ("LALIGA", "LaLiga", "soccer/esp.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "sport_beinsports_3_fr", "foot_gol_play_es", "sport_dazn1_fr"]),
+    ("PL", "Premier League", "soccer/eng.1", ["sport_canal_foot_fr", "sport_canal_plus_fr", "sport_canal_sport_360_fr", "foot_canal_yt", "sport_sporttv_pt"]),
+    ("SERIEA", "Serie A", "soccer/ita.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "sport_dazn1_fr", "sport_sporttv_2_pt", "foot_tv8_it"]),
+    ("BUNDES", "Bundesliga", "soccer/ger.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "sport_beinsports_3_fr", "sport_ard_de", "foot_zdf_rtl_de"]),
+    ("LIGAPT", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "sport_sporttv_2_pt", "sport_beinsports_fr", "foot_canal11_pt", "rtp_1"]),
+    ("NHL", "NHL Hockey", "hockey/nhl", ["sport_beinsports_fr", "sport_beinsports_2_fr", "nhl_network", "nhl_dazn_free", "nhl_tva_sports_fr", "nhl_rds_fr"]),
 ]
 
 def fetch_upcoming_sports_matches(channels_index: Dict[str, Dict[str, Any]], days_ahead: int = 14) -> List[Dict[str, Any]]:
@@ -1455,7 +1455,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "15.5.0",
+        "version": "15.6.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
