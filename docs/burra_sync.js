@@ -1,11 +1,11 @@
-// BurraTV v16.2 Shared Web & Tesla Engine (I18N FR/PT/ES + GitHub Sync + CRUD + Voice)
+// BurraTV v16.3 Shared Web & Tesla Engine (I18N FR/PT/ES + GitHub Sync + CRUD + Voice)
 const BURRA_I18N = {
   fr: {
     flag: "🇫🇷", name: "Français", speech: "fr-FR",
     all: "Tout", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", foot: "Foot EU", nhl: "NHL", fav: "Favoris", custom: "Perso", replay: "Replay",
     frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "+ Chaîne", syncBtn: "Sync", voiceBtn: "Voix",
     search: "Nom ou n° (1, Extremadura, RTP, Foot, NHL...)",
-    ready: "BurraTV v16.2 — Prêt",
+    ready: "BurraTV v16.3 — Prêt",
     theater: "Plein écran", showList: "Chaînes",
     save: "Enregistrer", close: "Fermer", del: "Masquer / Suppr.", autoMeta: "Auto Logo & Guide EPG",
     syncPull: "Synchroniser", syncPush: "Envoyer sur GitHub",
@@ -17,7 +17,7 @@ const BURRA_I18N = {
     all: "Tudo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "Desporto", fav: "Favoritos", custom: "Meus", replay: "Replay",
     frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "+ Canal", syncBtn: "Sync", voiceBtn: "Voz",
     search: "Nome ou n.º (1, RTP, SIC, TVG, Futebol...)",
-    ready: "BurraTV v16.2 — Pronto",
+    ready: "BurraTV v16.3 — Pronto",
     theater: "⛶ Ecrã inteiro", showList: "☰ Canais",
     save: "Guardar", close: "Fechar", del: "Ocultar / Apagar", autoMeta: "Auto Logótipo & Guia EPG",
     syncPull: "Sincronizar", syncPush: "Enviar para GitHub",
@@ -29,7 +29,7 @@ const BURRA_I18N = {
     all: "Todo", es: "🇪🇸 ES", pt: "🇵🇹 PT", fr: "🇫🇷 FR", sport: "Deportes", fav: "Favoritos", custom: "Míos", replay: "Replay",
     frOk: "🇫🇷 FR OK", withVpn: "+ VPN", addCh: "+ Canal", syncBtn: "Sync", voiceBtn: "Voz",
     search: "Nombre o n.º (1, Extremadura, TVG, Sur...)",
-    ready: "BurraTV v16.2 — Listo",
+    ready: "BurraTV v16.3 — Listo",
     theater: "⛶ Pantalla completa", showList: "☰ Canales",
     save: "Guardar", close: "Cerrar", del: "Ocultar / Borrar", autoMeta: "Auto Logo y Guía EPG",
     syncPull: "Sincronizar", syncPush: "Subir a GitHub",

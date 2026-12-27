@@ -321,6 +321,8 @@ def is_likely_geo_blocked(name: str, country: str, explicit_geo: bool = False) -
 DEAD_STREAM_PATTERNS = (
     "telemadridhls2-live-hls.secure2.footprint.net",
     "telemadrid-23.secure2.footprint.net",
+    "cartv.streaming.aranova.es",
+    "aranova.es",
     "rbmn-live.akamaized.net/hls/live/590964/borb-at/master.m3u8",
 )
 
@@ -344,8 +346,7 @@ def check_hls_status(url: str, timeout: int = 7) -> str:
         elif "cartv.es" in low_u and "aranova.es" not in low_u and "netplus.ch" not in low_u:
             req_headers["Origin"] = "https://www.cartv.es"
             req_headers["Referer"] = "https://www.cartv.es/"
-        elif "rtve.es" in low_u:
-            req_headers["Origin"] = "https://www.rtve.es"
+        elif "rtve.es" in low_u or "rtvelivestream" in low_u:
             req_headers["Referer"] = "https://www.rtve.es/play/"
         elif "netplus.ch" in low_u:
             req_headers["Origin"] = "https://www.netplus.ch"
@@ -1064,7 +1065,10 @@ def fetch_official_page_hls(channel_id: str) -> List[Dict[str, Any]]:
     try:
         if channel_id in rtp_map:
             slug = rtp_map[channel_id]
-            r = requests.get(f"https://www.rtp.pt/play/direto/{slug}", headers=HEADERS, timeout=10)
+            rtp_headers = dict(HEADERS)
+            rtp_headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0"
+            rtp_headers["Referer"] = "https://www.rtp.pt/play/"
+            r = requests.get(f"https://www.rtp.pt/play/direto/{slug}", headers=rtp_headers, timeout=10)
             if r.status_code == 200:
                 html = r.text
                 urls.extend(_extract_m3u8_urls(html))
@@ -1095,6 +1099,20 @@ def fetch_official_page_hls(channel_id: str) -> List[Dict[str, Any]]:
             r = requests.get("https://www.telemadrid.es/emision-en-directo-telemadrid-int/", headers=HEADERS, timeout=10)
             if r.status_code == 200:
                 urls.extend(_extract_m3u8_urls(r.text))
+        elif channel_id in ("sport_teledeporte_es", "la1_rtve_es", "tve_24h"):
+            rtve_pages = {
+                "sport_teledeporte_es": ("https://www.rtve.es/play/videos/directo/deportes/tdp/", "https://ztnr.rtve.es/ztnr/1712295.m3u8"),
+                "la1_rtve_es": ("https://www.rtve.es/play/videos/directo/canales-lineales/la-1/", "https://ztnr.rtve.es/ztnr/1688877.m3u8"),
+                "tve_24h": ("https://www.rtve.es/play/videos/directo/canales-lineales/24h/", "https://ztnr.rtve.es/ztnr/1694255.m3u8"),
+            }
+            page_url, fallback_ztnr = rtve_pages[channel_id]
+            rtve_headers = dict(HEADERS)
+            rtve_headers["Referer"] = "https://www.rtve.es/play/"
+            r = requests.get(page_url, headers=rtve_headers, timeout=10)
+            if r.status_code == 200:
+                urls.extend(_extract_m3u8_urls(r.text))
+            if fallback_ztnr not in urls:
+                urls.append(fallback_ztnr)
     except Exception:
         pass
     seen = set()
@@ -1480,7 +1498,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "16.2.0",
+        "version": "16.3.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

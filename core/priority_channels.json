@@ -185,7 +185,8 @@
       "radio"
     ],
     "exclude_url_patterns": [
-      "secure2.footprint.net"
+      "secure2.footprint.net",
+      "aranova.es"
     ],
     "strict_alive_hls_only": false
   },
@@ -221,7 +222,9 @@
       "deporte"
     ],
     "exclude_url_patterns": [
-      "cartv.streaming.aranova.es"
+      "aranova.es",
+      "cartv.streaming.aranova.es",
+      "secure2.footprint.net"
     ],
     "strict_alive_hls_only": false
   },
@@ -465,7 +468,8 @@
     ],
     "fallback_hls": [
       "https://streaming-live.rtp.pt/liverepeater/smil:rtp2HD.smil/playlist.m3u8",
-      "https://streaming-live.rtp.pt/livetvhlsDVR/rtp2HD.smil/playlist.m3u8"
+      "https://streaming-live.rtp.pt/livetvhlsDVR/rtp2HD.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/liverepeater/smil:rtp2.smil/playlist.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": null,
@@ -493,7 +497,8 @@
     "fallback_hls": [
       "https://streaming-live.rtp.pt/liverepeater/smil:rtp3HD.smil/playlist.m3u8",
       "https://streaming-live.rtp.pt/livetvhlsDVR/rtp3HD.smil/playlist.m3u8",
-      "https://streaming-live.rtp.pt/liverepeater/rtpnHD.smil/playlist.m3u8"
+      "https://streaming-live.rtp.pt/liverepeater/rtpnHD.smil/playlist.m3u8",
+      "https://streaming-live.rtp.pt/liverepeater/smil:rtp3.smil/playlist.m3u8"
     ],
     "youtube_channel_id": null,
     "youtube_handle": "@RTPNoticias",
@@ -1689,7 +1694,9 @@
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/teledeporte-es.png",
     "match_keywords": [
       "teledeporte",
-      "tdp"
+      "tdp",
+      "teledeporte hd",
+      "rtve teledeporte"
     ],
     "fallback_hls": [
       "https://ztnr.rtve.es/ztnr/1712295.m3u8"
