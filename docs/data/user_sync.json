@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "updated_at": "2026-12-27T12:00:21Z",
+    "updated_at": "2026-12-27T14:05:48Z",
     "custom_channels": [],
     "channel_overrides": {
         "telemadrid_int": {
@@ -1841,6 +1841,7 @@
         "tvi_pt": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI.m3u8",
         "sport_teledeporte_es": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=15601&avod=1&coppa=0&td=6&is_lat=[LMT]&dnt=[DNS]&us_privacy=[US_PRIVACY]&did=[DEVICE_ID]&ip=[IP]&ua=[UA]&ifa_type=[IFA_TYPE]&app_bundle=[APP_BUNDLE]",
         "cnn_portugal": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/CNN_Portugal.m3u8",
-        "rtp_1": "https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8"
+        "rtp_1": "https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/playlist.m3u8",
+        "france_3": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_3/live.livx/playlist.m3u8"
     }
 }
