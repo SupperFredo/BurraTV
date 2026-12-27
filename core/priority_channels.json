@@ -11,14 +11,12 @@
     "epg_id": "CanalExtremadura.es",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png",
     "match_keywords": [
-      "canal extremadura sat",
-      "extremadura sat",
       "canal extremadura",
+      "canal extremadura tv",
       "extremadura tv"
     ],
     "fallback_hls": [
-      "https://hlstv.canalextremadura.es/livetv/smil:multistream.smil/playlist.m3u8",
-      "https://canalextremadura-live.flumotion.cloud/canalextremadura/live_all/playlist.m3u8"
+      "https://hlstv.canalextremadura.es/livetv/smil:multistream.smil/playlist.m3u8"
     ],
     "youtube_channel_id": "UC7kKUci4lTpIim4LHki10vA",
     "youtube_handle": "@CanalExtremadura",
@@ -27,7 +25,16 @@
     ],
     "web_player": "https://www.canalextremadura.es/directo-tv",
     "replay_url": "https://www.canalextremadura.es/a-la-carta/tv",
-    "works_in_france": true
+    "works_in_france": true,
+    "exclude_keywords": [
+      "sat",
+      "satelite",
+      "satélite",
+      "internacional",
+      "radio",
+      "infantil",
+      "peques"
+    ]
   },
   {
     "id": "tv_galicia",
@@ -934,8 +941,14 @@
       "tf1",
       "tf1 hd",
       "tf1 fhd",
+      "tf1 uhd",
       "tf1 france",
-      "tf1+"
+      "tf1 fr",
+      "tf1+",
+      "tf1 suisse",
+      "tf1 ch",
+      "tf1 belgique",
+      "tf1 be"
     ],
     "fallback_hls": [],
     "youtube_channel_id": null,
@@ -947,10 +960,10 @@
     "exclude_keywords": [
       "tf1 series",
       "tf1 séries",
+      "tf1 info",
       "tfx",
       "tmc",
-      "suisse",
-      "belgique"
+      "lci"
     ]
   },
   {

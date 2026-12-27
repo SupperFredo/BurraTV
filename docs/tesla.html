@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#08080C" />
-  <title>BurraTV v15.3 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
+  <title>BurraTV v15.5 — Mode Tesla 15" (Multi-Vue · Sync · Voix)</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <script src="./burra_sync.js"></script>
@@ -112,7 +112,7 @@
 
       <div class="topbar">
         <div>
-          <div class="now-title" id="nowTitle">BurraTV v15.3 — Tesla 15"</div>
+          <div class="now-title" id="nowTitle">BurraTV v15.5 — Tesla 15"</div>
           <div class="now-sub" id="nowSub">Sync GitHub · Mode Multi-Vue 2 chaînes</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" id="srcBtns"></div>
@@ -145,6 +145,17 @@
         <button class="btn red" id="tsSave" style="flex:1;">Enregistrer</button>
         <button class="btn" id="tsPull" style="flex:1;">Synchroniser</button>
         <button class="btn" onclick="document.getElementById('syncModal').classList.remove('open')">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="addLinkModal">
+    <div class="modal">
+      <h3 id="addLinkTitle">Ajouter des liens sur cette chaîne</h3>
+      <textarea id="tExtraLinks" rows="4" placeholder="Colle un ou plusieurs liens .m3u8 / .mpd (1 par ligne)" style="width:100%;background:var(--bg);border:1px solid var(--border);color:#fff;padding:10px;border-radius:10px;font-size:0.9rem;resize:vertical"></textarea>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" onclick="document.getElementById('addLinkModal').classList.remove('open')" style="flex:1;">Fermer</button>
+        <button class="btn red" id="tSaveExtraLinks" style="flex:1;">Ajouter lien(s)</button>
       </div>
     </div>
   </div>
@@ -269,6 +280,7 @@
 
     const fbs = [document.getElementById("webFbA"), document.getElementById("webFbB")];
     const hlsTimers = [null, null];
+    const slotActiveUrls = ["", ""];
 
     function stopSlot(idx) {
       if (hlsTimers[idx]) { clearTimeout(hlsTimers[idx]); hlsTimers[idx] = null; }
@@ -309,7 +321,7 @@
     }
 
     function playHlsSlot(idx, url, onFail, useProxy = false) {
-      stopSlot(idx); vids[idx].style.display = "block";
+      stopSlot(idx); slotActiveUrls[idx] = url; vids[idx].style.display = "block";
       vids[idx].muted = dualMode && (idx !== activeSlot);
       const hasProxy = !!BurraWebEngine.getProxyUrl();
       const forceProxy = useProxy || (hasProxy && location.protocol === "https:" && url.startsWith("http://")) || (hasProxy && idx === 0 && window._teslaAi && window._teslaAi.active);
@@ -354,7 +366,18 @@
         : `#${ch._num} · ${ch.name}`;
       document.getElementById("nowSub").textContent = `${ch.region || ch.country} · ${ch.works_in_france ? "FR OK" : "VPN " + (ch.required_vpn || ch.country)}`;
 
-      const hlsList = (ch.streams || []).filter(s => s.format === "hls" || s.format === "dash");
+      const prefMap = JSON.parse(localStorage.getItem("burra_preferred_sources") || "{}");
+      const extraMap = JSON.parse(localStorage.getItem("burra_tesla_extra_streams") || "{}");
+      const syncExtra = (userSync.channel_overrides && userSync.channel_overrides[ch.id] && userSync.channel_overrides[ch.id].extra_streams) || [];
+      const localExtra = extraMap[ch.id] || [];
+      const prefUrl = prefMap[ch.id] || (userSync.preferred_sources && userSync.preferred_sources[ch.id]) || "";
+      const seenU = new Set();
+      const hlsList = [...localExtra, ...syncExtra, ...(ch.streams || [])]
+        .filter(s => s && s.url && (s.format === "hls" || s.format === "dash") && !seenU.has(s.url) && seenU.add(s.url));
+      if (prefUrl) {
+        const pi = hlsList.findIndex(s => s.url === prefUrl);
+        if (pi > 0) { const [p] = hlsList.splice(pi, 1); hlsList.unshift(p); }
+      }
       let i = 0;
       const tryNext = () => {
         if (i < hlsList.length) {
@@ -429,6 +452,33 @@
           const a = document.createElement("a"); a.className = "btn"; a.href = ch.replay_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Replay"; bar.appendChild(a);
         }
       }
+      if (ch && slotActiveUrls[dualMode ? activeSlot : 0]) {
+        const curUrl = slotActiveUrls[dualMode ? activeSlot : 0];
+        const prefMap = JSON.parse(localStorage.getItem("burra_preferred_sources") || "{}");
+        const isDef = prefMap[ch.id] === curUrl;
+        const db = document.createElement("button");
+        db.className = "btn" + (isDef ? " red" : "");
+        db.textContent = isDef ? "Défaut ★" : "Défaut";
+        db.onclick = () => {
+          if (isDef) delete prefMap[ch.id]; else prefMap[ch.id] = curUrl;
+          localStorage.setItem("burra_preferred_sources", JSON.stringify(prefMap));
+          showToast(isDef ? "Lien par défaut retiré" : "Lien défini par défaut");
+          renderSourceBar();
+        };
+        bar.appendChild(db);
+      }
+      if (ch) {
+        const al = document.createElement("button");
+        al.className = "btn";
+        al.textContent = "+ Lien";
+        al.onclick = () => {
+          window._teslaLinkTarget = ch;
+          document.getElementById("addLinkTitle").textContent = `+ Lien · ${ch.name}`;
+          document.getElementById("tExtraLinks").value = "";
+          document.getElementById("addLinkModal").classList.add("open");
+        };
+        bar.appendChild(al);
+      }
       const fs = document.createElement("a"); fs.className = "btn"; fs.href = "https://www.youtube.com/redirect?q=" + encodeURIComponent(window.location.href); fs.textContent = "Theater"; bar.appendChild(fs);
     }
 
@@ -496,6 +546,20 @@
       applyLang();
       if (channels.length) openChannel(channels[0]);
     });
+    document.getElementById("tSaveExtraLinks").onclick = () => {
+      const ch = window._teslaLinkTarget;
+      if (!ch) return;
+      const urls = (document.getElementById("tExtraLinks").value || "").split(/\r?\n/).map(s => s.trim()).filter(s => s.startsWith("http://") || s.startsWith("https://"));
+      if (!urls.length) { showToast("Colle une URL http:// ou https://"); return; }
+      const extraMap = JSON.parse(localStorage.getItem("burra_tesla_extra_streams") || "{}");
+      const prev = extraMap[ch.id] || [];
+      const added = urls.map(u => ({ url: u, format: u.toLowerCase().includes(".mpd") ? "dash" : "hls", source: "Perso", verified: true }));
+      extraMap[ch.id] = [...added, ...prev].filter((v, i, a) => a.findIndex(x => x.url === v.url) === i);
+      localStorage.setItem("burra_tesla_extra_streams", JSON.stringify(extraMap));
+      document.getElementById("addLinkModal").classList.remove("open");
+      showToast(`+${added.length} lien(s) ajouté(s) sur ${ch.name}`);
+      openChannel(ch);
+    };
     BurraWebEngine.registerFreshSw();
     const teslaAiSub = document.getElementById("teslaAiSub");
     window._teslaAi = new BurraWebEngine.WebAiTranslator(

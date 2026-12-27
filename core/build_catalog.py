@@ -1195,7 +1195,8 @@ def build() -> None:
             nkw = normalize(kw)
             for key, item in merged_map.items():
                 item_country, item_nname = key.split(":", 1)
-                if item_country != country and country != "SPORT":
+                # Autoriser les chaînes FR (ex: TF1) à capter leurs flux HLS depuis les listes CH/BE (taguées SPORT)
+                if item_country != country and country != "SPORT" and not (country == "FR" and item_country == "SPORT"):
                     continue
                 if excl_kw and any(ek in item_nname for ek in excl_kw):
                     continue
@@ -1209,7 +1210,7 @@ def build() -> None:
                         found_epg = item["epg_id"]
                     if item.get("logo"):
                         logo_candidates.append(item["logo"])
-                    if nkw == item_nname or (len(nkw) >= 4 and nkw == canonical_channel_group_key(item["name"])):
+                    if nkw == item_nname or nkw == canonical_channel_group_key(item["name"]) or (len(nkw) >= 5 and nkw in item_nname):
                         consumed_keys.add(key)
 
             for irow in intl_priority_pool:
@@ -1454,7 +1455,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "15.3.0",
+        "version": "15.5.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
