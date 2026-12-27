@@ -405,14 +405,17 @@ def resolve_youtube_live(
     }
 
     streams_urls = []
-    if handle:
-        streams_urls.append(f"https://www.youtube.com/{handle}/streams")
     if channel_id:
-        streams_urls.append(f"https://www.youtube.com/channel/{channel_id}/streams")
+        streams_urls.append(f"https://www.youtube.com/channel/{channel_id}/live?ucbcb=1")
+    if handle:
+        streams_urls.append(f"https://www.youtube.com/{handle}/live?ucbcb=1")
+        streams_urls.append(f"https://www.youtube.com/{handle}/streams?ucbcb=1")
+    if channel_id:
+        streams_urls.append(f"https://www.youtube.com/channel/{channel_id}/streams?ucbcb=1")
 
     for url in streams_urls:
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=10)
+            resp = requests.get(url, headers=YT_HEADERS, timeout=10)
             if resp.status_code != 200:
                 continue
             html = resp.text
@@ -423,6 +426,20 @@ def resolve_youtube_live(
                     result["embed_url"] = (
                         f"https://www.youtube.com/embed/live_stream?channel={result['channel_id']}&autoplay=1&playsinline=1"
                     )
+            # Détection directe sur /live?ucbcb=1 (canonical watch?v=... + isLiveNow/isLive)
+            if "/live" in url and ('"isLive":true' in html or '"isLiveNow":true' in html):
+                m_can = re.search(r'<link[^>]+rel="canonical"[^>]+href="https://www\.youtube\.com/watch\?v=([a-zA-Z0-9_-]{11})"', html)
+                if m_can:
+                    vid = m_can.group(1)
+                    title_m = re.search(r'<title>([^<]{1,180})</title>', html)
+                    nt = normalize(title_m.group(1) if title_m else "")
+                    if not any(ex in nt for ex in exclude):
+                        result["video_id"] = vid
+                        result["watch_url"] = f"https://www.youtube.com/watch?v={vid}"
+                        result["embed_url"] = f"https://www.youtube.com/embed/{vid}?autoplay=1&playsinline=1"
+                        result["is_live"] = True
+                        return result
+
             candidates = re.findall(
                 r'"videoId":"([a-zA-Z0-9_-]{11})".{0,1200}?"title":\{"runs":\[\{"text":"([^"]{1,180})".{0,1500}?"LIVE"',
                 html
@@ -984,14 +1001,17 @@ def enrich_beira_baixa_channel(p: Dict[str, Any], yt_info: Optional[Dict[str, An
                 m_yt = re.search(r'(?:youtube\.com/embed/|youtu\.be/|youtube\.com/watch\?v=)([a-zA-Z0-9_-]{11})', content_html)
                 if m_yt:
                     vid = m_yt.group(1)
-                    yt_info = {
-                        "channel_id": (yt_info or {}).get("channel_id"),
-                        "video_id": vid,
-                        "watch_url": f"https://www.youtube.com/watch?v={vid}",
-                        "embed_url": f"https://www.youtube.com/embed/{vid}?autoplay=1&playsinline=1",
-                        "is_live": True,
-                    }
-                    yt_streams = [{"url": yt_info["watch_url"], "format": "youtube", "source": "BeiraBaixa-Direct", "verified": True}]
+                    # Ne jamais marquer un ancien replay WordPress (ex: Missa do Galo) comme "YouTube Live" si la chaîne n'est pas en direct !
+                    is_actually_live = bool(yt_info and yt_info.get("is_live") and yt_info.get("video_id") == vid)
+                    if not (yt_info and yt_info.get("is_live")):
+                        yt_info = {
+                            "channel_id": (yt_info or {}).get("channel_id"),
+                            "video_id": vid,
+                            "watch_url": f"https://www.youtube.com/watch?v={vid}",
+                            "embed_url": f"https://www.youtube.com/embed/{vid}?autoplay=1&playsinline=1",
+                            "is_live": is_actually_live,
+                        }
+                        yt_streams = [{"url": yt_info["watch_url"], "format": "youtube", "source": "BeiraBaixa-VOD", "verified": is_actually_live}]
                     return yt_info, yt_streams, web_url
     except Exception:
         pass
@@ -1242,6 +1262,14 @@ def build() -> None:
                 p.get("youtube_handle"),
                 p.get("youtube_exclude_keywords")
             )
+            if cand_yt and p.get("always_youtube_live") and (cand_yt.get("channel_id") or p.get("youtube_channel_id")):
+                cid = cand_yt.get("channel_id") or p.get("youtube_channel_id")
+                cand_yt["channel_id"] = cid
+                cand_yt["is_live"] = True
+                if not cand_yt.get("embed_url"):
+                    cand_yt["embed_url"] = f"https://www.youtube.com/embed/live_stream?channel={cid}&autoplay=1&playsinline=1"
+                if not cand_yt.get("watch_url"):
+                    cand_yt["watch_url"] = f"https://www.youtube.com/channel/{cid}/live"
             if cand_yt and cand_yt.get("is_live") and (cand_yt.get("video_id") or cand_yt.get("channel_id")):
                 yt_info = cand_yt
                 if yt_info.get("watch_url"):

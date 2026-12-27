@@ -13,6 +13,9 @@
 | **Packs hors ligne (ML Kit + Piper Jessica/Pierre & Kokoro + ASR Whisper)** | ✅ | ❌ *(exclus)* | ❌ |
 
 ### Nouveautés majeures v{{VERSION}}
+- **Fix crashs aléatoires & écran vert Sony BRAVIA Android TV (`TripleEnginePlayer.kt`, `TvCursorWebBrowser.kt`, `YouTubeTvScreen.kt`)** : gestion complète de `onRenderProcessGone` sur TOUS les WebViews (y compris `YouTubePlayerView` interne — l'application ne se fait plus jamais tuer par Android en cas de crash du renderer Chromium), destruction propre des WebViews à la fermeture, et protection codec H.264 sur Android 8/9 TV (évite le crash `OMX.MTK.VIDEO.DECODER.VP9`).
+- **Andalucía TV — YouTube Live permanent ajouté** : flux direct YouTube officiel `@canalsur` toujours proposé en source complémentaire sur Android, Android TV, Web/iOS & Tesla.
+- **Beira Baixa TV assainie** : détection réelle du direct YouTube (cookie `YT_HEADERS` + `/live`), distinction claire entre direct et replay, et lecture protégée contre l'écran vert.
 - **Backup `.zip` 100 % fonctionnel sur Android TV (`BackupManager.kt`, `MainActivity.kt`, `BurraApp.kt`)** : sauvegarde locale directe (`Placement` ou `Complet`) dans `BurraTV_Backups` + liste intégrée des sauvegardes locales restaurables en 1 clic au D-Pad + garde `resolveActivity` (zéro message « Aucune application disponible » sur Sony/Hisense).
 - **Zéro ouverture de site Web sans accord + réglage dédié** : nouveau réglage **`Ouverture auto des sites Web`** (désactivé par défaut) dans **Réglages** (Android, Android TV & Web). S'il n'y a pas de flux direct actif, le lecteur demande toujours confirmation (`Ouvrir le site Web`, `+ Ajouter un lien` ou `Retour`) au lieu de renvoyer vers une page web.
 - **Focus TV haute visibilité dans `Diagnostic & Logs` et `Backup`** : tous les boutons (`Envoyer GitHub`, `Lire GitHub`, `Copier`, `Refaire`, `Fermer`) utilisent désormais `TvFocusDialogButton` / `TvFocusTextButton` avec bordure blanche nette `2,5 dp`.

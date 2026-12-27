@@ -726,6 +726,8 @@
       if (ch.youtube && ch.youtube.is_live && (ch.youtube.embed_url || ch.youtube.video_id)) {
         const em = ch.youtube.embed_url || `https://www.youtube.com/embed/${ch.youtube.video_id}?autoplay=1&playsinline=1`;
         opts.push({ label: "YouTube Live", type: "iframe", url: em });
+      } else if (ch.id === "andalucia_tv") {
+        opts.push({ label: "YouTube Live", type: "iframe", url: "https://www.youtube.com/embed/live_stream?channel=UChtLgH7ZJLqLGWJpBnzy9Lg&autoplay=1&playsinline=1" });
       }
       if (ch.web_player) {
         opts.push({ label: "Site Officiel", type: "web", url: ch.web_player });
