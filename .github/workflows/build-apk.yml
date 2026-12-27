@@ -1,269 +1,154 @@
-name: BurraTV — Pipeline 100 % Autonome (Auto-README · Catalogue 6h · Double APK Ultime + Light · Auto-Release)
+name: BurraTV — Pipeline 100 % Autonome (Auto-README · Catalogue 6h · Double APK Release Ultime + Light · Auto-Release)
 
 on:
-  schedule:
-    - cron: "0 */6 * * *"
-  workflow_dispatch:
-    inputs:
-      mode:
-        description: "Action à exécuter"
-        type: choice
-        default: "all"
-        options:
-          - all
-          - apk_only
-          - catalog_only
-      version_name:
-        description: "Numéro de version APK (vide = auto depuis latest.zip)"
-        required: false
-        default: ""
   push:
-    branches: [main, master]
+    branches: [ main, master ]
     paths:
-      - "latest.zip"
-      - "debug.keystore"
-      - "debug_keystore.zip"
-      - "core/**"
-      - "docs/data/user_sync.json"
-      - ".github/workflows/**"
-
-concurrency:
-  group: burratv-${{ github.ref }}
-  cancel-in-progress: true
+      - 'latest.zip'
+      - 'core/**'
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: burratv-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   update-catalog:
-    name: 1. Auto-Update README.md, Catalogue Chaînes (Toutes les 6h) & M3U
-    if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'apk_only'
+    name: 1. Mise à jour Catalogue, Web App (iOS/Tesla) & Auto-README
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout dépôt
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
-      - name: Extraire core/, docs/ et README.md depuis latest.zip (préserve user_sync.json & last_dump.txt)
+      - name: Extraction autonome de latest.zip (si présent)
         run: |
           if [ -f "latest.zip" ]; then
-            if [ -f "docs/data/user_sync.json" ]; then
-              cp docs/data/user_sync.json /tmp/user_sync_backup.json
+            echo "Extraction de latest.zip..."
+            rm -rf _unzip && mkdir -p _unzip
+            unzip -qo latest.zip -d _unzip
+            [ -f "_unzip/README.md" ] && cp -f "_unzip/README.md" README.md
+            [ -f "_unzip/RELEASE_NOTES.md" ] && cp -f "_unzip/RELEASE_NOTES.md" RELEASE_NOTES.md
+            if [ -d "_unzip/core" ]; then
+              rm -rf core && cp -r _unzip/core core
             fi
-            if [ -f "docs/data/last_dump.txt" ]; then
-              cp docs/data/last_dump.txt /tmp/last_dump_backup.txt
+            if [ -d "_unzip/cloudflare" ]; then
+              rm -rf cloudflare && cp -r _unzip/cloudflare cloudflare
             fi
-
-            unzip -oq latest.zip "core/*" "docs/*" -d .
-            unzip -oq latest.zip "README.md" -d . 2>/dev/null || true
-
-            if [ -f "/tmp/user_sync_backup.json" ]; then
-              cp /tmp/user_sync_backup.json docs/data/user_sync.json
-            fi
-            if [ -f "/tmp/last_dump_backup.txt" ]; then
-              cp /tmp/last_dump_backup.txt docs/data/last_dump.txt
+            if [ -d "_unzip/docs" ]; then
+              mkdir -p docs/data
+              [ -f "docs/data/user_sync.json" ] && cp -f docs/data/user_sync.json /tmp/keep_user_sync.json
+              [ -f "docs/data/last_dump.txt" ] && cp -f docs/data/last_dump.txt /tmp/keep_last_dump.txt
+              cp -rf _unzip/docs/* docs/
+              [ -f "/tmp/keep_user_sync.json" ] && cp -f /tmp/keep_user_sync.json docs/data/user_sync.json
+              [ -f "/tmp/keep_last_dump.txt" ] && cp -f /tmp/keep_last_dump.txt docs/data/last_dump.txt
             fi
           fi
 
-      - name: Setup Python 3.11
+      - name: Installer Python & dépendances
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
-      - name: Installer requests
-        run: pip install --quiet requests
-
-      - name: Générer burratv_catalog.json & burratv.m3u
-        run: python core/build_catalog.py
-
-      - name: Publier README.md, docs/ et core/ sur GitHub
+      - name: Construire le catalogue en direct
         run: |
-          git config user.name "BurraTV Bot"
-          git config user.email "bot@burratv.local"
-          git add docs/ core/
-          if [ -f "README.md" ]; then
-            git add README.md
-          fi
-          if ! git diff --staged --quiet; then
-            AUTO_VER=$(grep -oE '"version":\s*"[0-9]+\.[0-9]+\.[0-9]+"' docs/data/burratv_catalog.json | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 || echo "latest")
-            git commit -m "chore: update BurraTV v${AUTO_VER} README, catalog & M3U"
-            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
+          pip install -q requests
+          python core/build_catalog.py
+
+      - name: Pousser README, Catalogue & Web App (docs/)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md RELEASE_NOTES.md core/ docs/ cloudflare/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(auto): MAJ BurraTV catalogue, Web App & README [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
             git push origin "HEAD:${GITHUB_REF_NAME}"
-          else
-            echo "Aucun changement à publier."
           fi
 
   build-apk:
-    name: 2. Build Double APK Universel (Édition Ultime + Édition Light) & Auto-Release
-    needs: [update-catalog]
-    if: |
-      always() &&
-      (needs.update-catalog.result == 'success' || needs.update-catalog.result == 'skipped') &&
-      github.event_name != 'schedule' &&
-      !contains(github.event.head_commit.message, 'sync:') &&
-      (github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'catalog_only')
+    name: 2. Build Double APK Release Rapide (Ultime + Light · même signature)
+    needs: update-catalog
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout dépôt à jour
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
 
-      - name: Setup JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: "temurin"
-          java-version: "17"
-
-      - name: Setup Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.9"
-
-      - name: Décompresser latest.zip dans _build/ & détecter la version exacte
-        env:
-          INPUT_VER: ${{ github.event.inputs.version_name }}
+      - name: Préparer l'environnement de build depuis latest.zip
         run: |
           rm -rf _build && mkdir -p _build
           if [ -f "latest.zip" ]; then
-            unzip -oq latest.zip -d _build
-          elif [ -d "android" ]; then
-            cp -r android _build/android
+            unzip -qo latest.zip -d _build
           else
-            echo "ERREUR : latest.zip introuvable !"
-            exit 1
+            cp -r android core docs README.md RELEASE_NOTES.md _build/ 2>/dev/null || true
           fi
-          AUTO_VER=$(grep -oE 'BURRA_VERSION_NAME.*"[0-9]+\.[0-9]+\.[0-9]+"' _build/android/app/build.gradle.kts | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 || true)
-          FINAL_VER="${INPUT_VER:-${AUTO_VER:-1.0.0}}"
-          echo "RESOLVED_VER=${FINAL_VER}" >> "$GITHUB_ENV"
-          echo "Version APK détectée : ${FINAL_VER}"
-
-      - name: Synchroniser le catalogue frais (prioritaires + 150 replays natifs) dans l'APK
-        run: |
           if [ -f "docs/data/burratv_catalog.json" ]; then
-            python3 - <<'PY'
-          import json
-          from pathlib import Path
-          data = json.loads(Path("docs/data/burratv_catalog.json").read_text(encoding="utf-8"))
-          prios = [c for c in data.get("channels", []) if c.get("is_priority")]
-          data["channels"] = prios[:75] if prios else data.get("channels", [])[:75]
-          data["replay_videos"] = data.get("replay_videos", [])[:150]
-          out = Path("_build/android/app/src/main/assets/burratv_fallback.json")
-          out.parent.mkdir(parents=True, exist_ok=True)
-          out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-          PY
+            cp -f docs/data/burratv_catalog.json _build/android/app/src/main/assets/burratv_fallback.json
           fi
+          if [ -f "debug.keystore" ]; then
+            mkdir -p _build/android/keystore
+            cp -f debug.keystore _build/android/keystore/debug.keystore
+            cp -f debug.keystore _build/debug.keystore
+          fi
+          chmod +x _build/android/gradlew 2>/dev/null || true
 
-      - name: Préparer le debug.keystore séparé
+      - name: Installer JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurer Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Lire versionName dynamiquement depuis build.gradle.kts
+        id: ver
         run: |
-          mkdir -p _build/android/keystore
-          FOUND_KS=""
-          for candidate in "debug.keystore" "keystore/debug.keystore" "android/keystore/debug.keystore"; do
-            if [ -f "$candidate" ]; then FOUND_KS="$candidate"; break; fi
-          done
-          if [ -z "$FOUND_KS" ] && [ -f "debug_keystore.zip" ]; then
-            unzip -oq debug_keystore.zip -d _build/android/keystore
-            FOUND_KS="_build/android/keystore/debug.keystore"
-          fi
-          if [ -n "$FOUND_KS" ]; then
-            if [ "$FOUND_KS" != "_build/android/keystore/debug.keystore" ]; then
-              cp "$FOUND_KS" _build/android/keystore/debug.keystore
-            fi
-          else
-            keytool -genkeypair -v -keystore _build/android/keystore/debug.keystore -storetype PKCS12 \
-              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass android -keypass android -dname "CN=BurraTV Debug, OU=BurraTV, O=BurraTV, C=FR"
-          fi
+          V=$(grep -oE '\?: "[0-9]+\.[0-9]+(\.[0-9]+)?"' _build/android/app/build.gradle.kts | head -n1 | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?')
+          [ -z "$V" ] && V="16.0.0"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Detected BurraTV version: $V"
 
-          if keytool -list -keystore _build/android/keystore/debug.keystore -storepass android >/dev/null 2>&1; then
-            echo "KS_PASS=android" >> "$GITHUB_ENV"
-            echo "KEY_PASS=android" >> "$GITHUB_ENV"
-            ALIAS=$(keytool -list -keystore _build/android/keystore/debug.keystore -storepass android | awk -F',' '/PrivateKeyEntry|keyEntry/{print $1; exit}')
-            echo "KS_ALIAS=${ALIAS:-androiddebugkey}" >> "$GITHUB_ENV"
-          elif keytool -list -keystore _build/android/keystore/debug.keystore -storepass burratv123 >/dev/null 2>&1; then
-            echo "KS_PASS=burratv123" >> "$GITHUB_ENV"
-            echo "KEY_PASS=burratv123" >> "$GITHUB_ENV"
-            echo "KS_ALIAS=burratvdebug" >> "$GITHUB_ENV"
-          else
-            echo "ERREUR : mot de passe keystore inconnu"
-            exit 1
-          fi
-
-      - name: Compiler les 2 APK Universels (Édition Ultime + Édition Light)
+      - name: Compiler les 2 APK RELEASE (Ultime + Light · AOT ART 3x-5x plus rapide sur Android TV !)
         working-directory: _build/android
-        env:
-          OWNER: ${{ github.repository_owner }}
-          REPO: ${{ github.event.repository.name }}
-          BRANCH: ${{ github.ref_name }}
-          VER: ${{ env.RESOLVED_VER }}
         run: |
-          PAGES_URL="https://${OWNER}.github.io/${REPO}/data/burratv_catalog.json"
-          RAW_URL="https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/docs/data/burratv_catalog.json"
-          gradle assembleFullDebug assembleLightDebug \
-            -PBURRA_CATALOG_URL="${PAGES_URL}" \
-            -PBURRA_RAW_CATALOG_URL="${RAW_URL}" \
-            -PBURRA_VERSION_NAME="${VER}" \
-            -PBURRA_KS_ALIAS="${KS_ALIAS}" \
-            -PBURRA_KS_PASS="${KS_PASS}" \
-            -PBURRA_KEY_PASS="${KEY_PASS}" \
-            --no-daemon --stacktrace
+          gradle assembleFullRelease assembleLightRelease --no-daemon -PBURRA_VERSION="${{ steps.ver.outputs.version }}"
 
-      - name: Auto-Release Double Édition (Ultime + Light) via gh release create
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OWNER: ${{ github.repository_owner }}
-          REPO: ${{ github.event.repository.name }}
-          VER: ${{ env.RESOLVED_VER }}
+      - name: Préparer les artefacts & notes de release
         run: |
-          mkdir -p dist
-          FULL_APK="_build/android/app/build/outputs/apk/full/debug/app-full-debug.apk"
-          LIGHT_APK="_build/android/app/build/outputs/apk/light/debug/app-light-debug.apk"
+          V="${{ steps.ver.outputs.version }}"
+          mkdir -p _release
+          cp _build/android/app/build/outputs/apk/full/release/app-full-release.apk "_release/BurraTV-v${V}.apk"
+          cp _build/android/app/build/outputs/apk/full/release/app-full-release.apk "_release/BurraTV-latest.apk"
+          cp _build/android/app/build/outputs/apk/light/release/app-light-release.apk "_release/BurraTV-light-v${V}.apk"
+          cp _build/android/app/build/outputs/apk/light/release/app-light-release.apk "_release/BurraTV-light-latest.apk"
+          if [ -f "_build/RELEASE_NOTES.md" ]; then
+            sed "s/{{VERSION}}/${V}/g" _build/RELEASE_NOTES.md > _release/notes.md
+          else
+            echo "BurraTV v${V} (Édition Ultime + Édition Light · Build Release Rapide)" > _release/notes.md
+          fi
+          ls -lh _release/
 
-          cp "${FULL_APK}" "dist/BurraTV-latest.apk"
-          cp "${FULL_APK}" "dist/BurraTV-v${VER}-ultime.apk"
-          cp "${LIGHT_APK}" "dist/BurraTV-light-latest.apk"
-          cp "${LIGHT_APK}" "dist/BurraTV-v${VER}-light.apk"
-
-          export FULL_MB=$(awk "BEGIN {printf \"%.1f\", $(stat -c%s "${FULL_APK}") / 1048576}")
-          export LIGHT_MB=$(awk "BEGIN {printf \"%.1f\", $(stat -c%s "${LIGHT_APK}") / 1048576}")
-
-          FILES=(
-            "dist/BurraTV-latest.apk"
-            "dist/BurraTV-v${VER}-ultime.apk"
-            "dist/BurraTV-light-latest.apk"
-            "dist/BurraTV-v${VER}-light.apk"
-          )
-          if [ -f "docs/burratv.m3u" ]; then FILES+=("docs/burratv.m3u"); elif [ -f "_build/docs/burratv.m3u" ]; then FILES+=("_build/docs/burratv.m3u"); fi
-
-          python3 - <<'PY'
-          import os
-          from pathlib import Path
-
-          ver = os.environ["VER"]
-          full_mb = os.environ["FULL_MB"]
-          light_mb = os.environ["LIGHT_MB"]
-          tpl = Path("_build/RELEASE_NOTES.md")
-
-          if tpl.exists():
-              txt = (tpl.read_text(encoding="utf-8")
-                  .replace("{{VERSION}}", ver)
-                  .replace("{{FULL_MB}}", full_mb)
-                  .replace("{{LIGHT_MB}}", light_mb))
-          else:
-              txt = (
-                  f"## 🫏📺 BurraTV v{ver} — Double Édition (Ultime + Light)\n\n"
-                  f"- **🔥 Édition Ultime (`BurraTV-latest.apk` · ~{full_mb} Mo)** : complète avec packs hors ligne (ML Kit, Piper/Kokoro, Whisper/Zipformer).\n"
-                  f"- **⚡ Édition Light (`BurraTV-light-latest.apk` · ~{light_mb} Mo)** : ultra-légère sans packs hors ligne (idéale TV Hisense / Mi Box).\n"
-              )
-          Path("release_notes.md").write_text(txt, encoding="utf-8")
-          PY
-
-          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-          git push origin :refs/tags/latest 2>/dev/null || true
-
-          gh release create latest "${FILES[@]}" \
-            --title "BurraTV v${VER} — Édition Ultime (${FULL_MB} Mo) + Édition Light (${LIGHT_MB} Mo)" \
-            --notes-file release_notes.md \
-            --latest
+      - name: Publier la Release GitHub v${{ steps.ver.outputs.version }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: BurraTV v${{ steps.ver.outputs.version }} (Ultime + Light · Release Rapide)
+          body_path: _release/notes.md
+          make_latest: true
+          files: |
+            _release/BurraTV-v${{ steps.ver.outputs.version }}.apk
+            _release/BurraTV-latest.apk
+            _release/BurraTV-light-v${{ steps.ver.outputs.version }}.apk
+            _release/BurraTV-light-latest.apk
