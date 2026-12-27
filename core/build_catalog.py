@@ -180,7 +180,7 @@ def fetch_upcoming_sports_matches(channels_index: Dict[str, Dict[str, Any]], day
                 "kickoff_iso": date_iso,
                 "is_live": is_live,
                 "score": score_txt,
-                "broadcasters": tv_names[:5],
+                "broadcasters": filter_fr_eu_broadcasters(tv_names, group_code),
                 "channel_ids": mapped_ids,
             })
         return out
@@ -225,7 +225,7 @@ def fetch_upcoming_sports_matches(channels_index: Dict[str, Dict[str, Any]], day
                             "kickoff_iso": ts,
                             "is_live": False,
                             "score": "",
-                            "broadcasters": [],
+                            "broadcasters": filter_fr_eu_broadcasters([], group_code),
                             "channel_ids": mapped_ids,
                         })
                     if out2:
@@ -251,8 +251,319 @@ def fetch_upcoming_sports_matches(channels_index: Dict[str, Dict[str, Any]], day
             seen.add(m["id"])
             uniq.append(m)
     uniq.sort(key=lambda m: (0 if m.get("is_live") else 1, m.get("kickoff_iso") or "9999"))
-    print(f"[MATCHS-14J] {len(uniq)} matchs a venir (ESPN + TheSportsDB) recuperes !")
+    fr_bcast_map = scrape_fr_sports_tv_broadcasters()
+    if fr_bcast_map:
+        for m in uniq:
+            hn = normalize(m.get("home") or "")
+            an = normalize(m.get("away") or "")
+            for pair_k, b_list in fr_bcast_map.items():
+                p1, p2 = pair_k.split("|", 1)
+                if ((len(hn) >= 4 and (hn in p1 or p1 in hn)) and (len(an) >= 4 and (an in p2 or p2 in an))) or (
+                    (len(hn) >= 4 and (hn in p2 or p2 in hn)) and (len(an) >= 4 and (an in p1 or p1 in an))
+                ):
+                    m["broadcasters"] = list(dict.fromkeys(b_list + (m.get("broadcasters") or [])))[:5]
+                    break
+    print(f"[MATCHS-14J] {len(uniq)} matchs a venir (ESPN + TheSportsDB + TV FR) recuperes !")
     return uniq[:180]
+
+
+US_ONLY_BROADCASTER_TOKENS = (
+    "usa net", "usa network", "peacock", "espn+", "espn plus", "espn deportes",
+    "paramount+", "paramount plus", "fubo", "telemundo", "universo", "tudn",
+    "vix", "fs1", "fs2", "fox sports", "nbc", "cbs", "abc", "tnt", "trutv",
+    "tru tv", "tele", "sirius", "max", "golazo", "nesn", "msg", "bally",
+    "sportsnet", "tsn", "nhl network"
+)
+
+FR_DEFAULT_BROADCASTERS_BY_GROUP = {
+    "LDC": ["Canal+ Foot", "Canal+ Sport", "RTS 2", "RTL Club"],
+    "EUROPA": ["Canal+ Foot", "Canal+ Sport", "M6", "RTS 2"],
+    "CONF": ["Canal+ Foot", "Canal+ Sport", "RTS 2"],
+    "LIGUE1": ["DAZN", "beIN SPORTS 1", "Canal+ Foot"],
+    "LALIGA": ["beIN SPORTS 1", "beIN SPORTS 2"],
+    "PL": ["Canal+ Foot", "Canal+ Sport"],
+    "SERIEA": ["L'Équipe", "DAZN"],
+    "BUNDES": ["beIN SPORTS 1", "beIN SPORTS 2"],
+    "LIGAPT": ["beIN SPORTS 1", "Sport TV 1", "Sport TV 2"],
+    "NHL": ["beIN SPORTS 1", "beIN SPORTS 2", "DAZN"],
+}
+
+
+def filter_fr_eu_broadcasters(raw_names: List[str], group_code: str) -> List[str]:
+    clean: List[str] = []
+    for nm in (raw_names or []):
+        low = normalize(nm)
+        if not low or len(low) < 3:
+            continue
+        if any(bad == low or bad in low for bad in US_ONLY_BROADCASTER_TOKENS):
+            continue
+        if nm not in clean:
+            clean.append(nm)
+    if not clean:
+        clean = list(FR_DEFAULT_BROADCASTERS_BY_GROUP.get(group_code, []))
+    return clean[:5]
+
+
+def scrape_fr_sports_tv_broadcasters() -> Dict[str, List[str]]:
+    """Récupère quotidiennement les vrais diffuseurs TV FR (Canal+ Foot, beIN, DAZN, RMC, M6, TF1, RTS 2, RTL Club)."""
+    mapping: Dict[str, List[str]] = {}
+    known_fr = [
+        ("canal+ foot", "Canal+ Foot"),
+        ("canal plus foot", "Canal+ Foot"),
+        ("canal+ sport", "Canal+ Sport"),
+        ("canal+", "Canal+"),
+        ("bein sports 1", "beIN SPORTS 1"),
+        ("bein sports 2", "beIN SPORTS 2"),
+        ("bein sports 3", "beIN SPORTS 3"),
+        ("bein sports", "beIN SPORTS"),
+        ("dazn 1", "DAZN 1"),
+        ("dazn", "DAZN"),
+        ("rmc sport 1", "RMC Sport 1"),
+        ("rmc sport 2", "RMC Sport 2"),
+        ("rmc sport", "RMC Sport"),
+        ("eurosport 1", "Eurosport 1"),
+        ("eurosport 2", "Eurosport 2"),
+        ("m6", "M6"),
+        ("tf1", "TF1"),
+        ("rts 2", "RTS 2"),
+        ("rtl club", "RTL Club"),
+        ("l'equipe", "L'Équipe"),
+    ]
+    sources = [
+        "https://www.footao.tv/",
+        "https://www.programme-tv.net/programme/sport.html",
+    ]
+    for url in sources:
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=9)
+            if r.status_code != 200:
+                continue
+            html = re.sub(r"<[^>]+>", " ", r.text)
+            html = re.sub(r"\s+", " ", html)
+            for m in re.finditer(r"([A-ZÀ-Ü][A-Za-zÀ-ÿ0-9'. ]{2,28})\s*(?:-|vs|–|/)\s*([A-ZÀ-Ü][A-Za-zÀ-ÿ0-9'. ]{2,28})(.{0,160})", html):
+                t1 = normalize(m.group(1))
+                t2 = normalize(m.group(2))
+                tail = normalize(m.group(3))
+                if len(t1) < 3 or len(t2) < 3:
+                    continue
+                found_b = [lbl for (kw, lbl) in known_fr if kw in tail]
+                if found_b:
+                    key = f"{t1}|{t2}"
+                    prev = mapping.get(key, [])
+                    for b in found_b:
+                        if b not in prev:
+                            prev.append(b)
+                    mapping[key] = prev[:4]
+        except Exception:
+            continue
+    return mapping
+
+
+WEB_HARVEST_EXCLUDE_TOKENS = (
+    ".ru/", "russia", "rutube", "vk.com", "ok.ru", "arabic", "bein_ar",
+    "/ar/", "mbc", "rotana", "al-jazeera", "turk", ".tr/", "trt", "atv.com.tr",
+    "sample-aes", "widevine", "aranova.es", "secure2.footprint.net"
+)
+
+WEB_HARVEST_TARGETS: Dict[str, Tuple[List[str], List[str]]] = {
+    "foot_canal_foot": (["canal+ foot", "canal plus foot", "canal+foot", "c+ foot", "canal foot"], ["radio", "cinema", "kids", "series", "pluto"]),
+    "foot_canal_yt": (["canal+ sport", "canal plus sport", "c+ sport"], ["360", "radio", "cinema", "kids", "pluto", "africa"]),
+    "sport_beinsports_fr": (["bein sports 1", "bein sport 1", "beinsports 1", "beinsport 1"], ["ar", "arabic", "tr", "turk", "usa", "en", "max", "xtra"]),
+    "sport_beinsports_2_fr": (["bein sports 2", "bein sport 2", "beinsports 2", "beinsport 2"], ["ar", "arabic", "tr", "turk", "usa", "en", "max"]),
+    "sport_beinsports_3_fr": (["bein sports 3", "bein sport 3", "beinsports 3", "beinsport 3"], ["ar", "arabic", "tr", "turk", "usa", "en", "max"]),
+    "sport_rmcsport_fr": (["rmc sport 1", "rmc sports 1", "rmcsport 1"], ["radio", "story", "decouverte", "bfm"]),
+    "sport_rmcsport_2_fr": (["rmc sport 2", "rmc sports 2", "rmcsport 2"], ["radio", "story", "decouverte"]),
+    "sport_rmcsport_3_fr": (["rmc sport 3", "rmc sports 3", "rmcsport 3"], ["radio", "story", "decouverte"]),
+    "sport_sporttv_pt": (["sport tv 1", "sporttv 1", "sport tv1"], ["radio", "nba", "golf", "plus", "+"]),
+    "sport_sporttv_2_pt": (["sport tv 2", "sporttv 2", "sport tv2"], ["radio"]),
+    "sport_sporttv_3_pt": (["sport tv 3", "sporttv 3", "sport tv3"], ["radio"]),
+    "sport_sporttv_4_pt": (["sport tv 4", "sporttv 4", "sport tv4"], ["radio"]),
+    "sport_sporttv_5_pt": (["sport tv 5", "sporttv 5", "sport tv5"], ["radio"]),
+    "sport_sporttv_6_pt": (["sport tv 6", "sporttv 6", "sport tv6"], ["radio"]),
+    "sport_sporttv_plus_pt": (["sport tv+", "sport tv +", "sporttv+", "sport tv plus"], ["radio"]),
+    "nhl_dazn_free": (["dazn 1", "dazn1", "dazn france"], ["radio", "de", "it", "es", "jp"]),
+    "sport_eurosport_fr": (["eurosport 1", "eurosport1"], ["ru", "tr", "ar", "pl", "ro"]),
+    "sport_eurosport_2_fr": (["eurosport 2", "eurosport2"], ["ru", "tr", "ar", "pl", "ro"]),
+    "sport_teledeporte_es": (["teledeporte", "tdp", "rtve teledeporte"], ["radio"]),
+    "rtp_1": (["rtp 1", "rtp1"], ["radio", "madeira", "acores", "internacional", "africa", "memoria", "rtp 2", "rtp 3"]),
+    "rtp_2": (["rtp 2", "rtp2"], ["radio", "rtp 1", "rtp 3"]),
+    "rtp_3": (["rtp 3", "rtp3", "rtp noticias"], ["radio", "rtp 1", "rtp 2"]),
+    "rtp_internacional": (["rtp internacional", "rtpi", "rtp int"], ["radio"]),
+}
+
+
+def scrape_streamtest_logs(pages: int = 4) -> List[Tuple[str, str]]:
+    """Scrape les pages 1 à 4 de streamtest.in/logs pour récupérer des flux .m3u8 récemment testés."""
+    pairs: List[Tuple[str, str]] = []
+    seen = set()
+    for page in range(1, pages + 1):
+        url = "https://streamtest.in/logs" if page == 1 else f"https://streamtest.in/logs?page={page}"
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=8)
+            if r.status_code != 200:
+                continue
+            html = r.text
+            for m in re.finditer(r'(https?://[^\s"\'<>\\]+\.m3u8(?:\?[^\s"\'<>\\]*)?)', html, flags=re.IGNORECASE):
+                u = m.group(1).rstrip(",;)]")
+                low_u = u.lower()
+                if u in seen or any(b in low_u for b in WEB_HARVEST_EXCLUDE_TOKENS):
+                    continue
+                seen.add(u)
+                ctx_start = max(0, m.start() - 180)
+                ctx_end = min(len(html), m.end() + 120)
+                ctx = normalize(re.sub(r"<[^>]+>", " ", html[ctx_start:ctx_end]))
+                pairs.append((ctx, u))
+        except Exception:
+            continue
+    return pairs
+
+
+def discover_github_public_m3u_urls(max_playlists: int = 12) -> List[str]:
+    """Découvre automatiquement des playlists .m3u / .m3u8 publiques récemment mises à jour sur GitHub (FR, PT, ES, Sports)."""
+    found: List[str] = []
+    seen = set()
+    queries = [
+        "iptv france sports m3u8",
+        "iptv portugal sporttv m3u",
+        "iptv spain tdt m3u8",
+        "iptv canal bein rmc m3u",
+    ]
+    gh_headers = {
+        "User-Agent": "BurraTV-Harvester/16.5",
+        "Accept": "application/vnd.github+json",
+    }
+    for q in queries:
+        try:
+            r = requests.get(
+                "https://api.github.com/search/repositories",
+                params={"q": q, "sort": "updated", "order": "desc", "per_page": 4},
+                headers=gh_headers,
+                timeout=8,
+            )
+            if r.status_code != 200:
+                continue
+            for repo in (r.json().get("items") or []):
+                full_name = repo.get("full_name") or ""
+                branch = repo.get("default_branch") or "main"
+                if not full_name:
+                    continue
+                tr = requests.get(
+                    f"https://api.github.com/repos/{full_name}/git/trees/{branch}?recursive=1",
+                    headers=gh_headers,
+                    timeout=7,
+                )
+                if tr.status_code != 200:
+                    continue
+                for node in (tr.json().get("tree") or []):
+                    path = node.get("path") or ""
+                    low_p = path.lower()
+                    if not (low_p.endswith(".m3u") or low_p.endswith(".m3u8")):
+                        continue
+                    if any(x in low_p for x in ("adult", "xxx", "porn", "rus", "arab", "turk")):
+                        continue
+                    if any(k in low_p for k in ("fr", "pt", "es", "sport", "foot", "france", "portugal", "spain", "iptv", "playlist", "index")):
+                        raw_u = f"https://raw.githubusercontent.com/{full_name}/{branch}/{path}"
+                        if raw_u not in seen:
+                            seen.add(raw_u)
+                            found.append(raw_u)
+                            if len(found) >= max_playlists:
+                                return found
+        except Exception:
+            continue
+    return found
+
+
+def harvest_web_mirrors_for_channels(final_channels: List[Dict[str, Any]]) -> int:
+    """
+    Collecteur Web Automatique (toutes les 6h) :
+    - Scrape streamtest.in/logs (pages 1..4) + playlists GitHub publiques fraîchement mises à jour.
+    - Teste en parallèle (12 threads, check_hls_status == 'ALIVE'), exclut RU/AR/TR/HTML/DRM.
+    - Fusionne en source 'Web-Auto' sans jamais écraser les flux officiels/existants (ni Défaut ★ / + Lien côté utilisateur).
+    """
+    raw_pairs: List[Tuple[str, str]] = []
+    raw_pairs.extend(scrape_streamtest_logs(pages=4))
+
+    gh_playlists = discover_github_public_m3u_urls(max_playlists=10)
+    for pl_url in gh_playlists:
+        try:
+            r = requests.get(pl_url, headers=HEADERS, timeout=8)
+            if r.status_code != 200 or "#EXTINF" not in r.text[:2000]:
+                continue
+            last_title = ""
+            for line in r.text.splitlines():
+                ln = line.strip()
+                if not ln:
+                    continue
+                if ln.startswith("#EXTINF"):
+                    last_title = normalize(ln.rsplit(",", 1)[-1] if "," in ln else ln)
+                elif not ln.startswith("#") and last_title:
+                    if ln.startswith(("http://", "https://")) and ".m3u8" in ln.lower():
+                        raw_pairs.append((last_title, ln))
+                    last_title = ""
+        except Exception:
+            continue
+
+    by_id = {c["id"]: c for c in final_channels}
+    candidates_by_ch: Dict[str, List[str]] = {}
+    unique_urls_to_check: set = set()
+
+    for title_ctx, u in raw_pairs:
+        low_u = u.lower()
+        if is_known_dead_url(u) or any(b in low_u for b in WEB_HARVEST_EXCLUDE_TOKENS):
+            continue
+        if any(b in title_ctx for b in ("russia", "arabic", "turk", "turkiye", "beinsport ar", "bein ar")):
+            continue
+        for cid, (inc_kws, exc_kws) in WEB_HARVEST_TARGETS.items():
+            if cid not in by_id:
+                continue
+            if any(ex in title_ctx for ex in exc_kws):
+                continue
+            if any(kw in title_ctx for kw in inc_kws):
+                existing_urls = {s.get("url") for s in (by_id[cid].get("streams") or [])}
+                if u in existing_urls:
+                    continue
+                lst = candidates_by_ch.setdefault(cid, [])
+                if u not in lst and len(lst) < 6:
+                    lst.append(u)
+                    unique_urls_to_check.add(u)
+
+    if not unique_urls_to_check:
+        print("[WEB-AUTO] 0 nouveau candidat Web-Auto à vérifier.")
+        return 0
+
+    print(f"[WEB-AUTO] Vérification parallèle (12 threads) de {len(unique_urls_to_check)} flux sur {len(candidates_by_ch)} chaînes cibles...")
+    alive_urls: set = set()
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futs = {pool.submit(check_hls_status, u, 5): u for u in unique_urls_to_check}
+        for fut in as_completed(futs):
+            u = futs[fut]
+            try:
+                if fut.result() == "ALIVE":
+                    alive_urls.add(u)
+            except Exception:
+                pass
+
+    added_count = 0
+    for cid, cand_list in candidates_by_ch.items():
+        ch = by_id[cid]
+        existing_urls = {s.get("url") for s in (ch.get("streams") or [])}
+        new_streams = []
+        for u in cand_list:
+            if u in alive_urls and u not in existing_urls:
+                new_streams.append({
+                    "url": u,
+                    "format": "hls",
+                    "source": "Web-Auto",
+                    "verified": True,
+                })
+                existing_urls.add(u)
+                added_count += 1
+        if new_streams:
+            ch["streams"] = (ch.get("streams") or []) + new_streams
+            ch["works_in_france"] = True
+
+    print(f"[WEB-AUTO] {added_count} flux ALIVE fusionnés (source Web-Auto) !")
+    return added_count
 
 EPG_URLS = {
     "ES": "https://www.tdtchannels.com/epg/TV.xml.gz",
@@ -1484,6 +1795,8 @@ def build() -> None:
             return 2  # Flux MAYBE_GEO (403 depuis US, potentiellement OK en EU/VPN)
         return 3      # Page web uniquement en dernier
 
+    harvest_web_mirrors_for_channels(final_channels)
+
     country_order = {"ES": 0, "PT": 1, "FR": 2, "SPORT": 3}
     final_channels.sort(
         key=lambda c: (
@@ -1522,16 +1835,22 @@ def build() -> None:
         encoding="utf-8",
     )
 
+    upcoming_matches = fetch_upcoming_sports_matches({c["id"]: c for c in final_channels}, days_ahead=7)
+    (DATA_DIR / "sports_schedule.json").write_text(
+        json.dumps({"updated_at": now_iso, "matches": upcoming_matches}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
     catalog = {
         "app": "BurraTV",
-        "version": "16.4.0",
+        "version": "16.5.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
         "stats": counts,
         "replays": replays,
         "replay_videos": replay_videos,
-        "upcoming_matches": fetch_upcoming_sports_matches({c["id"]: c for c in final_channels}, days_ahead=7),
+        "upcoming_matches": upcoming_matches,
         "channels": final_channels,
     }
 

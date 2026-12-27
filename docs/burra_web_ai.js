@@ -1,4 +1,4 @@
-// BurraTV v16.4 — Module partagé Web/iOS/Tesla : Cache Network-First, Proxy HLS & Traduction IA en direct
+// BurraTV v16.5 — Module partagé Web/iOS/Tesla : Cache Network-First, Proxy HLS & Traduction IA en direct
 window.BurraWebEngine = (function () {
   const GEMINI_MODELS = [
     "gemini-2.5-flash-lite",
@@ -110,6 +110,8 @@ window.BurraWebEngine = (function () {
       this.inFlight = false;
       this.apiCalls = 0;
       this.modelIdx = 0;
+      this.keyCooldowns = {};
+      this.keyCursor = 0;
       this.zeroRmsStreak = 0;
       this.lastSpoken = "";
       this.attachedTracks = new WeakSet();
@@ -242,41 +244,80 @@ window.BurraWebEngine = (function () {
       this.emitStatus("Trad IA désactivée");
     }
 
-    async callGemini(parts) {
-      const cfg = this.getConfig();
-      if (!cfg.apiKey) return null;
+    getAllApiKeys() {
+      const raw = this.getConfig().apiKey || "";
+      const seen = new Set();
+      return raw.split(/[\r\n,; ]+/)
+        .map((k) => k.trim())
+        .filter((k) => k.length >= 16 && !seen.has(k) && seen.add(k));
+    }
 
-      for (let attempt = 0; attempt < GEMINI_MODELS.length; attempt++) {
-        const idx = (this.modelIdx + attempt) % GEMINI_MODELS.length;
-        const model = GEMINI_MODELS[idx];
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
-        try {
-          this.apiCalls++;
-          const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts }],
-              generationConfig: { temperature: 0.1, maxOutputTokens: 90 }
-            })
-          });
-          if (res.status === 429 || res.status === 503 || res.status === 404) {
+    pickActiveApiKey(excludeSet) {
+      const keys = this.getAllApiKeys().filter((k) => !excludeSet || !excludeSet.has(k));
+      if (!keys.length) return null;
+      const now = Date.now();
+      const ready = keys.filter((k) => (this.keyCooldowns[k] || 0) <= now);
+      if (ready.length) {
+        const picked = ready[this.keyCursor % ready.length];
+        this.keyCursor = (this.keyCursor + 1) % ready.length;
+        return picked;
+      }
+      keys.sort((a, b) => (this.keyCooldowns[a] || 0) - (this.keyCooldowns[b] || 0));
+      return keys[0];
+    }
+
+    markApiKeyRateLimited(key, cooldownSec = 62) {
+      if (key) this.keyCooldowns[key] = Date.now() + cooldownSec * 1000;
+    }
+
+    async callGemini(parts) {
+      const allKeys = this.getAllApiKeys();
+      if (!allKeys.length) return null;
+      const triedKeys = new Set();
+
+      while (triedKeys.size < allKeys.length) {
+        const activeKey = this.pickActiveApiKey(triedKeys);
+        if (!activeKey) break;
+        triedKeys.add(activeKey);
+
+        for (let attempt = 0; attempt < GEMINI_MODELS.length; attempt++) {
+          const idx = (this.modelIdx + attempt) % GEMINI_MODELS.length;
+          const model = GEMINI_MODELS[idx];
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(activeKey)}`;
+          try {
+            this.apiCalls++;
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts }],
+                generationConfig: { temperature: 0.1, maxOutputTokens: 90 }
+              })
+            });
+            if (res.status === 429) {
+              this.markApiKeyRateLimited(activeKey, 62);
+              this.modelIdx = (idx + 1) % GEMINI_MODELS.length;
+              if (allKeys.length > 1) break;
+              continue;
+            }
+            if (res.status === 503 || res.status === 404) {
+              this.modelIdx = (idx + 1) % GEMINI_MODELS.length;
+              continue;
+            }
+            if (!res.ok) {
+              this.emitStatus(`Erreur Gemini HTTP ${res.status} (vérifie ta clé API)`);
+              return null;
+            }
+            const data = await res.json();
+            this.modelIdx = idx;
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            return text.trim();
+          } catch (_) {
             this.modelIdx = (idx + 1) % GEMINI_MODELS.length;
-            continue;
           }
-          if (!res.ok) {
-            this.emitStatus(`Erreur Gemini HTTP ${res.status} (vérifie ta clé API)`);
-            return null;
-          }
-          const data = await res.json();
-          this.modelIdx = idx;
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-          return text.trim();
-        } catch (_) {
-          this.modelIdx = (idx + 1) % GEMINI_MODELS.length;
         }
       }
-      this.emitStatus("Quota Gemini saturé (429) — pause automatique");
+      this.emitStatus("Quota Gemini saturé (429) — pause automatique 62s");
       return null;
     }
 

@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BurraTV" />
   <meta name="theme-color" content="#07070A" />
-  <title>BurraTV v16.4 — Direct · Matchs · Chromecast · AirPlay · PiP</title>
+  <title>BurraTV v16.5 — Direct · Matchs · Chromecast · AirPlay · PiP</title>
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.json" />
@@ -247,7 +247,7 @@
     <div class="brand">
       <img src="./apple-touch-icon.png" alt="BurraTV" />
       <div>BURRA<span>TV</span></div>
-      <span class="ver-tag">v16.4</span>
+      <span class="ver-tag">v16.5</span>
     </div>
     <div class="controls">
       <button class="btn icon-only" id="btnPrev" title="Chaîne précédente">
@@ -293,7 +293,7 @@
           <div class="player-bar">
             <div class="bar-row">
               <div style="min-width:0;flex:1">
-                <div class="now-title" id="nowTitle">BurraTV v16.4</div>
+                <div class="now-title" id="nowTitle">BurraTV v16.5</div>
                 <div class="now-sub" id="nowSub">HLS Natif · PiP · Chromecast · AirPlay</div>
               </div>
               <div class="controls">
@@ -359,8 +359,8 @@
       <h3>Traduction IA en direct (Web)</h3>
       <p id="aiDiagText">Traduit l'audio du direct en sous-titres (Éco API) ou avec voix doublée gratuite. Pour les chaînes protégées CORS, renseigne ton Proxy HLS Cloudflare dans Réglages.</p>
       <div>
-        <label>Clé API Gemini (aistudio.google.com/apikey)</label>
-        <input type="password" id="aiGeminiKeyInput" placeholder="AIza..." />
+        <label>Clés API Gemini — 1 par ligne (rotation auto Anti-429 · aistudio.google.com/apikey)</label>
+        <textarea id="aiGeminiKeyInput" rows="2" placeholder="AIza... (1 clé par ligne pour multiplier les quotas)" style="width:100%;background:var(--bg);border:1px solid var(--border-strong);color:#fff;padding:9px;border-radius:10px;font-size:12px;font-family:monospace"></textarea>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <div>
@@ -395,7 +395,7 @@
   <!-- Modal Manuel d'utilisation Web / iPhone / iPad -->
   <div class="modal-bg" id="webManualModal">
     <div class="modal">
-      <h3>Manuel BurraTV v16.4</h3>
+      <h3>Manuel BurraTV v16.5</h3>
       <p><strong>Favoris (★) en premier :</strong> touche l'étoile grise sur une chaîne pour l'épingler tout en haut.</p>
       <p><strong>Organiser :</strong> appuie sur <strong>Organiser</strong> pour déplacer tes chaînes (◀ ▶ #1, ou touche 2 chaînes) ou les modifier.</p>
       <p><strong>Tiroir Chaînes &amp; PiP :</strong> change de chaîne sans couper la vidéo via <strong>Chaînes</strong> ; détache le direct avec <strong>PiP</strong>, <strong>Cast</strong> ou <strong>AirPlay</strong>.</p>
