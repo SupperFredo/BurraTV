@@ -99,6 +99,10 @@ jobs:
             cp -f debug.keystore _build/android/keystore/debug.keystore
             cp -f debug.keystore _build/debug.keystore
           fi
+          # Fix bug connu AGP 8.7.3 + Kotlin 2.0.21 (crash lintVitalAnalyze*Release sur NonNullableMutableLiveDataDetector)
+          if [ -f "_build/android/app/build.gradle.kts" ]; then
+            printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n}\n' >> _build/android/app/build.gradle.kts
+          fi
           chmod +x _build/android/gradlew 2>/dev/null || true
 
       - name: Installer JDK 17
