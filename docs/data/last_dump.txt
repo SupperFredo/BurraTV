@@ -1,11 +1,11 @@
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-27 16:35:35
+Date: 2026-12-27 16:48:05
 App: BurraTV v16.2.0 Light (code=67) | Mode=Android TV
 Device: Hisense HiSmart 2K ATV4 | Android 11 (SDK 30)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=301 Mo libres / 907 Mo total (lowMem=false)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=302 Mo libres / 907 Mo total (lowMem=false)
 
 --- ACTIVE PLAYER & TRANSLATION ---
-Active channel: AXN Movies (id=pt_axn_movies, country=PT, region=Movies)
+Active channel: TVI (id=tvi_pt, country=PT, region=Portugal)
 Source: HLS #1 (HLS_DASH) | Video=720p | Audio=48 kHz Stéréo
 TranslationMode=live | Target=fr | ChunkSec=5 | ChunksSent=0
 VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.45
@@ -35,29 +35,24 @@ Installed Android voices (top 12 of 473):
   - en-us-x-tpd-local (loc=en_US, q=400, net=false)
 
 --- RECENT BURRATV EVENTS ---
-[16:34:34.856][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
-[16:35:09.736][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
-[16:35:16.594][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
-[16:35:21.521][AUDIO_TAP] onConfigure sr=44100 ch=2 enc=2 ok=true
-[16:35:26.687][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[16:47:16.673][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-27 16:35:26.216  5084  5455 W Codec2Client: query -- param skipped: index = 1342179345.
-12-27 16:35:26.216  5084  5455 W Codec2Client: query -- param skipped: index = 2415921170.
-12-27 16:35:26.216  5084  5455 W Codec2Client: query -- param skipped: index = 1610614798.
-12-27 16:35:26.289  5084  5455 I chatty  : uid=10144(com.burratv.app) identical 2 lines
-12-27 16:35:26.520  5084  5471 E ACodec  : [OMX.MS.AVC.Decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
-12-27 16:35:26.603  5084  5471 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 11 failed: -22
-12-27 16:35:26.604  5084  5471 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 10 failed: -22
-12-27 16:35:26.628  5084  5478 W Codec2Client: query -- param skipped: index = 1107298332.
-12-27 16:35:26.631  5084  5478 W Codec2Client: query -- param skipped: index = 1342179345.
-12-27 16:35:26.631  5084  5478 W Codec2Client: query -- param skipped: index = 2415921170.
-12-27 16:35:26.631  5084  5478 W Codec2Client: query -- param skipped: index = 1610614798.
-12-27 16:35:26.634  5084  5478 E FMQ     : grantorIdx must be less than 3
-12-27 16:35:26.634  5084  5478 E FMQ     : grantorIdx must be less than 3
-12-27 16:35:26.643  5084  5478 E FMQ     : grantorIdx must be less than 3
-12-27 16:35:26.658  5084  5327 E FMQ     : grantorIdx must be less than 3
-12-27 16:35:26.969  5084  5097 I com.burratv.ap: Background young concurrent copying GC freed 106914(3789KB) AllocSpace objects, 8(224KB) LOS objects, 16% free, 20MB/24MB, paused 293us total 141.289ms
-12-27 16:35:32.529  5084  5096 I com.burratv.ap: Compiler allocated 8778KB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
-12-27 16:35:32.936  5084  5097 I com.burratv.ap: Background concurrent copying GC freed 98678(3600KB) AllocSpace objects, 45(2868KB) LOS objects, 24% free, 18MB/24MB, paused 177us total 467.358ms
-12-27 16:35:33.047  5084  5096 I com.burratv.ap: Compiler allocated 8507KB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
+12-27 16:47:14.639  9597  9661 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.burratv.app/shared_prefs/burratv_prefs.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 1, <32: 0, <64: 0, <128: 0, <256: 0, <512: 0, <1024: 0, <2048: 1, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-27 16:47:15.215  9597  9610 I com.burratv.ap: Background concurrent copying GC freed 153889(7298KB) AllocSpace objects, 9(1160KB) LOS objects, 24% free, 17MB/23MB, paused 1.025ms total 1.669s
+12-27 16:47:15.326  9597  9661 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.burratv.app/shared_prefs/burratv_live_resolver_cache.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 0, <1024: 1, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-27 16:47:15.684  9597  9810 E ACodec  : [OMX.MS.AVC.Decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-27 16:47:15.886  9597  9810 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 11 failed: -22
+12-27 16:47:15.888  9597  9810 W ACodec  : [OMX.MS.AVC.Decoder] setting nBufferCountActual to 10 failed: -22
+12-27 16:47:16.595  9597  9820 W Codec2Client: query -- param skipped: index = 1107298332.
+12-27 16:47:16.604  9597  9820 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 16:47:16.604  9597  9820 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 16:47:16.604  9597  9820 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 16:47:16.608  9597  9820 E FMQ     : grantorIdx must be less than 3
+12-27 16:47:16.608  9597  9820 E FMQ     : grantorIdx must be less than 3
+12-27 16:47:16.616  9597  9820 E ion     : ioctl c0044901 failed with code -1: Invalid argument
+12-27 16:47:16.628  9597  9820 E FMQ     : grantorIdx must be less than 3
+12-27 16:47:16.641  9597  9811 E FMQ     : grantorIdx must be less than 3
+12-27 16:48:00.233  9597  9610 I com.burratv.ap: Background concurrent copying GC freed 55125(2022KB) AllocSpace objects, 5(808KB) LOS objects, 24% free, 20MB/27MB, paused 264us total 329.691ms
+12-27 16:48:02.483  9597  9609 I com.burratv.ap: Compiler allocated 8848KB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
+12-27 16:48:02.858  9597  9609 I com.burratv.ap: Compiler allocated 8504KB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
