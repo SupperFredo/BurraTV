@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "updated_at": "2026-12-26T18:16:46Z",
+    "updated_at": "2026-12-27T00:17:07Z",
     "custom_channels": [],
     "channel_overrides": {
         "telemadrid_int": {
@@ -21,6 +21,7 @@
                     "verified": true
                 }
             ],
+            "extra_streams": [],
             "youtube": null
         }
     },
@@ -1830,5 +1831,8 @@
         "es_la_2"
     ],
     "hidden_ids": [],
-    "external_m3u_urls": []
+    "external_m3u_urls": [],
+    "preferred_sources": {
+        "extremadura_tv": "https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8"
+    }
 }
