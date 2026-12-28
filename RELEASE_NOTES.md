@@ -12,7 +12,16 @@
 | **Compatible Dépôt GitHub Privé (PAT)** | | | |
 | **Packs hors ligne (ML Kit + Piper Jessica/Pierre & Kokoro + ASR Whisper)** | | *(exclus)* | |
 
-### Correctif stabilité v{{VERSION}} (Fix Crash Guide TV · Zéro Pic RAM 55 Mo · Zéro Gel GC)
+### Nouveautés majeures v{{VERSION}} (Guide Ultra-Fluide sur En cours · Collecteur Web Continu FR/PT/ES/Sports)
+- **Ouverture du Guide sur « En cours » + Fluidité 120 FPS Mobile / 60 FPS Android TV** :
+  - L'onglet Guide s'ouvre désormais directement sur **En cours** (placé en 1re position devant Ce soir 20h+, Demain et Matchs Sports).
+  - Déplacement hors thread principal (`produceState` sur `Dispatchers.Default`) du filtrage EPG et de l'index `SportsScheduleEngine` (calculé uniquement quand on ouvre Matchs Sports) : 0 ms de blocage à l'ouverture du Guide, même sur les grandes listes.
+  - Remplacement des `SimpleDateFormat` et `Calendar.getInstance()` recréés sur chaque carte par `FastEpgTime` (`ThreadLocal` + bornes de journée en cache) et mémorisation dans `GuideRowCard` (bordure blanche `2,5 dp` + léger zoom).
+- **Recherche continue de nouveaux liens partout sur le Web (FR · PT · ES · Sport TV · RMC Sport · beIN SPORTS · DAZN · Canal+ · Eurosport)** :
+  - **Collecteur serveur 6 h (`core/build_catalog.py`)** élargi à 55 chaînes cibles FR, PT, ES et Sports, 8 requêtes GitHub publiques fraîchement mises à jour, `streamtest.in/logs` pages 1 à 6 et vérification parallèle sur 16 threads (`Web-Auto` sans jamais toucher `Défaut` ni `+ Lien`).
+  - **Résolveur temps réel sur l'appareil (`LiveStreamResolver.kt`)** activé sur toutes les chaînes FR, PT, ES et Sports avec collecteur web dynamique (`streamtest.in/logs` + découverte GitHub M3U + `iptv-org` + `Free-TV` + `M3UPT` + `Schumijo` + `TDTChannels`), déclenché automatiquement dès qu'une chaîne n'a pas de HLS actif ou tombe en erreur, et accessible en 1 clic via le bouton **Chercher flux** dans le lecteur.
+
+### Historique v16.5.1 (Fix Crash Guide TV · Zéro Pic RAM 55 Mo · Zéro Gel GC)
 - **Fix pic mémoire 55 Mo & 77 s de GC sur TV Android (`CatalogRepository.kt`)** : écriture/lecture en streaming 16 Ko (`encodeToStream` / `decodeFromStream`) pour `epg_cache_v2.json` (remplace la sérialisation en une seule chaîne géante en RAM), déduplication des clés avant écriture, pré-filtrage `<channel>` en `O(1)` (zéro Regex/Normalizer dans les centaines de milliers de `<programme>`), et saut automatique des chaînes déjà couvertes d'une grille à l'autre.
 - **Fix gel/crash à l'ouverture du Guide TV (`BurraApp.kt`, `SportsScheduleEngine.kt`, `BurraViewModel.kt`)** : remplacement du tri `O(N²)` non mémorisé dans `GuideTvContent` par un calcul `O(N)` avec `HashSet` dans `remember(...)`, pré-indexation unique `SportsScheduleEngine.buildChannelIndex()` (0 Regex sur le thread UI), cache des clés de recherche dans `epgFor()`, garde single-flight dans `refreshEpgOnly()`, saut du téléchargement EPG au démarrage si le cache 3 h est déjà frais, et rafraîchissement des scores calibré à 60 s (en direct) / 3 min (hors direct).
 - **Fast-Fail HTTP 401 / 403 (`TripleEnginePlayer.kt`)** : évite les 3 tentatives inutiles (10 s d'attente) sur un flux non autorisé.

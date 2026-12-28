@@ -366,14 +366,15 @@ WEB_HARVEST_EXCLUDE_TOKENS = (
 )
 
 WEB_HARVEST_TARGETS: Dict[str, Tuple[List[str], List[str]]] = {
+    # --- SPORTS PREMIUM (FR, PT, ES, EU) ---
     "foot_canal_foot": (["canal+ foot", "canal plus foot", "canal+foot", "c+ foot", "canal foot"], ["radio", "cinema", "kids", "series", "pluto"]),
-    "foot_canal_yt": (["canal+ sport", "canal plus sport", "c+ sport"], ["360", "radio", "cinema", "kids", "pluto", "africa"]),
+    "foot_canal_yt": (["canal+ sport", "canal plus sport", "c+ sport", "canal+ live"], ["360", "radio", "cinema", "kids", "pluto", "africa"]),
     "sport_beinsports_fr": (["bein sports 1", "bein sport 1", "beinsports 1", "beinsport 1"], ["ar", "arabic", "tr", "turk", "usa", "en", "max", "xtra"]),
     "sport_beinsports_2_fr": (["bein sports 2", "bein sport 2", "beinsports 2", "beinsport 2"], ["ar", "arabic", "tr", "turk", "usa", "en", "max"]),
     "sport_beinsports_3_fr": (["bein sports 3", "bein sport 3", "beinsports 3", "beinsport 3"], ["ar", "arabic", "tr", "turk", "usa", "en", "max"]),
-    "sport_rmcsport_fr": (["rmc sport 1", "rmc sports 1", "rmcsport 1"], ["radio", "story", "decouverte", "bfm"]),
-    "sport_rmcsport_2_fr": (["rmc sport 2", "rmc sports 2", "rmcsport 2"], ["radio", "story", "decouverte"]),
-    "sport_rmcsport_3_fr": (["rmc sport 3", "rmc sports 3", "rmcsport 3"], ["radio", "story", "decouverte"]),
+    "sport_rmcsport_fr": (["rmc sport 1", "rmc sports 1", "rmcsport 1", "rmc sport live 1"], ["radio", "story", "decouverte", "bfm"]),
+    "sport_rmcsport_2_fr": (["rmc sport 2", "rmc sports 2", "rmcsport 2", "rmc sport live 2"], ["radio", "story", "decouverte"]),
+    "sport_rmcsport_3_fr": (["rmc sport 3", "rmc sports 3", "rmcsport 3", "rmc sport live 3"], ["radio", "story", "decouverte"]),
     "sport_sporttv_pt": (["sport tv 1", "sporttv 1", "sport tv1"], ["radio", "nba", "golf", "plus", "+"]),
     "sport_sporttv_2_pt": (["sport tv 2", "sporttv 2", "sport tv2"], ["radio"]),
     "sport_sporttv_3_pt": (["sport tv 3", "sporttv 3", "sport tv3"], ["radio"]),
@@ -381,14 +382,51 @@ WEB_HARVEST_TARGETS: Dict[str, Tuple[List[str], List[str]]] = {
     "sport_sporttv_5_pt": (["sport tv 5", "sporttv 5", "sport tv5"], ["radio"]),
     "sport_sporttv_6_pt": (["sport tv 6", "sporttv 6", "sport tv6"], ["radio"]),
     "sport_sporttv_plus_pt": (["sport tv+", "sport tv +", "sporttv+", "sport tv plus"], ["radio"]),
-    "nhl_dazn_free": (["dazn 1", "dazn1", "dazn france"], ["radio", "de", "it", "es", "jp"]),
-    "sport_eurosport_fr": (["eurosport 1", "eurosport1"], ["ru", "tr", "ar", "pl", "ro"]),
+    "nhl_dazn_free": (["dazn 1", "dazn1", "dazn france", "dazn ligue 1"], ["radio", "de", "it", "es", "jp"]),
+    "sport_eurosport_fr": (["eurosport 1", "eurosport1", "eurosport france"], ["ru", "tr", "ar", "pl", "ro"]),
     "sport_eurosport_2_fr": (["eurosport 2", "eurosport2"], ["ru", "tr", "ar", "pl", "ro"]),
     "sport_teledeporte_es": (["teledeporte", "tdp", "rtve teledeporte"], ["radio"]),
+    "foot_lequipe": (["l'equipe", "la chaine l'equipe", "lequipe tv"], ["radio"]),
+    "foot_canal11_pt": (["canal 11", "canal11"], ["radio", "mexico", "once"]),
+    "foot_rts2_ch": (["rts 2", "rts deux"], ["radio", "serbia", "srbija"]),
+    "foot_rtl_club_be": (["rtl club", "club rtl"], ["radio"]),
+    "foot_rtbf_tipik_be": (["tipik", "rtbf tipik"], ["radio"]),
+    # --- FRANCE TNT ---
+    "tf1_fr": (["tf1", "tf1 hd", "tf1 france", "tf1 suisse"], ["series", "films", "tfx", "radio", "info", "lci"]),
+    "france_2": (["france 2", "france2", "fr2"], ["radio", "info", "24"]),
+    "france_3": (["france 3", "france3", "fr3"], ["radio", "noa"]),
+    "m6_fr": (["m6", "m6 hd", "m6 france", "m6 suisse"], ["music", "boutique", "radio", "kid"]),
+    "w9_fr": (["w9", "w9 hd", "w9 france"], ["radio"]),
+    "arte_fr": (["arte fr", "arte francais", "arte hd", "arte"], ["radio", "de", "deutsch", "concert"]),
+    "bfmtv_fr": (["bfm tv", "bfmtv"], ["radio", "business", "paris", "lyon", "grand", "dici", "alsace", "normandie"]),
+    "cnews_fr": (["cnews", "c news"], ["radio"]),
+    "france24_fr": (["france 24 fr", "france 24 francais", "france 24"], ["en", "english", "es", "espanol", "ar", "arabic", "radio"]),
+    # --- PORTUGAL ---
     "rtp_1": (["rtp 1", "rtp1"], ["radio", "madeira", "acores", "internacional", "africa", "memoria", "rtp 2", "rtp 3"]),
     "rtp_2": (["rtp 2", "rtp2"], ["radio", "rtp 1", "rtp 3"]),
     "rtp_3": (["rtp 3", "rtp3", "rtp noticias"], ["radio", "rtp 1", "rtp 2"]),
     "rtp_internacional": (["rtp internacional", "rtpi", "rtp int"], ["radio"]),
+    "rtp_acores": (["rtp acores", "rtp açores"], ["radio"]),
+    "rtp_madeira": (["rtp madeira"], ["radio"]),
+    "sic_pt": (["sic", "sic hd", "sic portugal"], ["noticias", "mulher", "radical", "caras", "k", "internacional", "radio"]),
+    "sic_noticias": (["sic noticias", "sic notícias"], ["radio"]),
+    "tvi_pt": (["tvi", "tvi hd", "tvi portugal"], ["ficcao", "reality", "internacional", "africa", "24", "cnn", "radio"]),
+    "cnn_portugal": (["cnn portugal", "cnn pt"], ["radio"]),
+    "porto_canal": (["porto canal"], ["radio"]),
+    # --- ESPAGNE ---
+    "la1_rtve_es": (["la 1", "la1", "tve 1", "rtve la 1"], ["radio", "catalunya", "canarias", "la 2"]),
+    "la2_rtve_es": (["la 2", "la2", "tve 2", "rtve la 2"], ["radio", "catalunya", "canarias"]),
+    "tve_24h": (["24h", "canal 24 horas", "tve 24h"], ["radio"]),
+    "antena3_es": (["antena 3", "antena3"], ["radio", "internacional", "mega", "neox", "nova"]),
+    "lasexta_es": (["lasexta", "la sexta"], ["radio"]),
+    "andalucia_tv": (["canal sur andalucia", "andalucia tv", "canal sur 1", "canal sur tv"], ["sur 2", "radio", "flamenco", "accesible", "mas"]),
+    "extremadura_tv": (["canal extremadura", "extremadura tv"], ["sat", "satelite", "internacional", "radio"]),
+    "tv_galicia": (["tv galicia", "tvg", "galicia tv"], ["radio", "tvg 2", "g2"]),
+    "aragon_tv_int": (["aragon tv", "aragontv", "aragon tv int"], ["radio", "deporte"]),
+    "telemadrid_int": (["telemadrid int", "telemadrid internacional", "telemadrid"], ["laotra", "la otra", "onda madrid", "radio"]),
+    "tv3_cat": (["tv3", "3cat", "tv3 cat"], ["radio", "324", "esport3", "sx3"]),
+    "etb_basque": (["etb 1", "etb 2", "etb basque", "eitb"], ["radio"]),
+    "foot_gol_play_es": (["gol play", "gol tv", "gol television"], ["radio", "peru", "colombia"]),
 }
 
 
@@ -424,9 +462,13 @@ def discover_github_public_m3u_urls(max_playlists: int = 12) -> List[str]:
     seen = set()
     queries = [
         "iptv france sports m3u8",
-        "iptv portugal sporttv m3u",
-        "iptv spain tdt m3u8",
-        "iptv canal bein rmc m3u",
+        "iptv france tnt tf1 m6 m3u",
+        "iptv canal bein rmc dazn m3u",
+        "iptv portugal sporttv rtp m3u",
+        "iptv spain tdt teledeporte m3u8",
+        "live tv french sport m3u8",
+        "m3u8 bein sports rmc sport canal foot",
+        "iptv eurosport sport tv portugal m3u8",
     ]
     gh_headers = {
         "User-Agent": "BurraTV-Harvester/16.5",
@@ -481,9 +523,9 @@ def harvest_web_mirrors_for_channels(final_channels: List[Dict[str, Any]]) -> in
     - Fusionne en source 'Web-Auto' sans jamais écraser les flux officiels/existants (ni Défaut ★ / + Lien côté utilisateur).
     """
     raw_pairs: List[Tuple[str, str]] = []
-    raw_pairs.extend(scrape_streamtest_logs(pages=4))
+    raw_pairs.extend(scrape_streamtest_logs(pages=6))
 
-    gh_playlists = discover_github_public_m3u_urls(max_playlists=10)
+    gh_playlists = discover_github_public_m3u_urls(max_playlists=18)
     for pl_url in gh_playlists:
         try:
             r = requests.get(pl_url, headers=HEADERS, timeout=8)
@@ -533,7 +575,7 @@ def harvest_web_mirrors_for_channels(final_channels: List[Dict[str, Any]]) -> in
 
     print(f"[WEB-AUTO] Vérification parallèle (12 threads) de {len(unique_urls_to_check)} flux sur {len(candidates_by_ch)} chaînes cibles...")
     alive_urls: set = set()
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         futs = {pool.submit(check_hls_status, u, 5): u for u in unique_urls_to_check}
         for fut in as_completed(futs):
             u = futs[fut]
@@ -1843,7 +1885,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "16.5.1",
+        "version": "16.6.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
