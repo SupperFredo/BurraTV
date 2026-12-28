@@ -1,5 +1,5 @@
-// BurraTV v16.7 — Service Worker Network-First (toujours la dernière version, purge auto des anciens caches)
-const CACHE = "burratv-pwa-v16-7";
+// BurraTV v17.0 — Service Worker Network-First (toujours la dernière version, purge auto des anciens caches)
+const CACHE = "burratv-pwa-v17-0";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
