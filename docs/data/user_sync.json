@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "updated_at": "2026-12-27T22:21:12Z",
+    "updated_at": "2026-12-28T17:45:53Z",
     "custom_channels": [],
     "channel_overrides": {
         "telemadrid_int": {
@@ -26,6 +26,7 @@
         }
     },
     "custom_order": [
+        "tf1_fr",
         "foot_canal_foot",
         "sport_nhl_antenaplay",
         "foot_rts2_ch",
@@ -60,7 +61,6 @@
         "bfmtv_fr",
         "cnews_fr",
         "france24_fr",
-        "tf1_fr",
         "m6_fr",
         "foot_lequipe",
         "sport_beinsports_fr",
@@ -1816,6 +1816,7 @@
         "sport_sportitalia_motori"
     ],
     "favorites": [
+        "tf1_fr",
         "foot_canal_foot",
         "sport_nhl_antenaplay",
         "foot_rts2_ch",
@@ -1833,7 +1834,8 @@
         "sport_rmc_sport_1",
         "sport_nhl_network",
         "es_la_2",
-        "fr_france_5"
+        "fr_france_5",
+        "rtp_1"
     ],
     "hidden_ids": [],
     "external_m3u_urls": [],
