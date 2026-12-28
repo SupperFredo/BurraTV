@@ -12,7 +12,13 @@
 | **Compatible Dépôt GitHub Privé (PAT)** | | | |
 | **Packs hors ligne (ML Kit + Piper Jessica/Pierre & Kokoro + ASR Whisper)** | | *(exclus)* | |
 
-### Nouveautés majeures v{{VERSION}} (Guide Ultra-Fluide sur En cours · Collecteur Web Continu FR/PT/ES/Sports)
+### Nouveautés majeures v{{VERSION}} (Freebox RTSP Local · Free TV Optionnel · SIC Temps Réel · Sport TV 1–6 & Sport TV+)
+- **TNT Freebox Multiposte local sans compte (`media3-exoplayer-rtsp`, `CatalogRepository.kt`, `BurraApp.kt`)** : support natif du protocole RTSP dans ExoPlayer + bouton 1-clic **+ TNT Freebox (Local RTSP · Sans compte)** dans Réglages (`http://mafreebox.freebox.fr/freeboxtv/playlist.m3u`), avec délai court de 2,5 s sur réseau local (zéro blocage en 4G ou hors Freebox) et nettoyage automatique des noms pour fusionner les flux RTSP directement sur les cartes France 2, France 3, ARTE, BFM TV, CNEWS, L'Équipe, etc.
+- **Compte Free TV / Freebox optionnel (`BroadcasterAccountsManager.kt`)** : ajout de **Free TV (`tv.free.fr`)** dans Comptes Diffuseurs (100 % facultatif, uniquement si tu souhaites un jour ouvrir la TNT complète via le lecteur Widevine intégré).
+- **SIC & SIC Notícias réparées en temps réel (`LiveStreamResolver.kt`, `TripleEnginePlayer.kt`, `core/build_catalog.py`)** : nouveau résolveur `resolveSic()` + scraping 6 h (`sicnoticias.pt/direto/`, `sic.pt/direto/`, `opto.sic.pt` + secours Cloudfront/Impresa + `M3UPT`) avec repli d'en-têtes sur HTTP 401/403/406.
+- **Pack complet Sport TV Portugal (Sport TV 1 à 6 + Sport TV+)** : ajout des fiches `Sport TV 6 Portugal` et `Sport TV+ Portugal` reliées au collecteur `Web-Auto` 6 h, au bouton **Chercher flux** (avec recherche dédiée `iptv portugal sporttv` sur GitHub), à l'EPG portugais (`SportTV6.pt` / `SportTVPlus.pt`) et à la Liga Portugal.
+
+### Historique v16.6 (Guide Ultra-Fluide sur En cours · Collecteur Web Continu FR/PT/ES/Sports)
 - **Ouverture du Guide sur « En cours » + Fluidité 120 FPS Mobile / 60 FPS Android TV** :
   - L'onglet Guide s'ouvre désormais directement sur **En cours** (placé en 1re position devant Ce soir 20h+, Demain et Matchs Sports).
   - Déplacement hors thread principal (`produceState` sur `Dispatchers.Default`) du filtrage EPG et de l'index `SportsScheduleEngine` (calculé uniquement quand on ouvre Matchs Sports) : 0 ms de blocage à l'ouverture du Guide, même sur les grandes listes.

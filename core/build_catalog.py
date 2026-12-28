@@ -98,7 +98,7 @@ ESPN_MATCH_FEEDS = [
     ("PL", "Premier League", "soccer/eng.1", ["foot_canal_foot", "foot_canal_yt", "sport_sporttv_pt", "foot_bbc_one_uk"]),
     ("SERIEA", "Serie A", "soccer/ita.1", ["foot_tv8_it", "foot_lequipe", "sport_sporttv_2_pt"]),
     ("BUNDES", "Bundesliga", "soccer/ger.1", ["sport_beinsports_fr", "sport_beinsports_2_fr", "foot_zdf_rtl_de"]),
-    ("LIGAPT", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "sport_sporttv_2_pt", "foot_canal11_pt", "rtp_1", "rtp_internacional"]),
+    ("LIGAPT", "Liga Portugal", "soccer/por.1", ["sport_sporttv_pt", "sport_sporttv_2_pt", "sport_sporttv_3_pt", "sport_sporttv_plus_pt", "foot_canal11_pt", "rtp_1", "rtp_internacional"]),
     ("NHL", "NHL Hockey", "hockey/nhl", ["nhl_network", "nhl_dazn_free", "sport_beinsports_fr", "sport_beinsports_2_fr", "nhl_ran_de", "nhl_tva_sports_fr", "nhl_rds_fr", "nhl_sport_en_france"]),
 ]
 
@@ -1492,6 +1492,20 @@ def fetch_official_page_hls(channel_id: str) -> List[Dict[str, Any]]:
                 urls.extend(_extract_m3u8_urls(r.text))
             if fallback_ztnr not in urls:
                 urls.append(fallback_ztnr)
+        elif channel_id in ("sic_pt", "sic_noticias", "foot_sic_uel_pt"):
+            sic_pages = (
+                ("https://sicnoticias.pt/direto/", "https://opto.sic.pt/")
+                if channel_id == "sic_noticias"
+                else ("https://sic.pt/direto/", "https://opto.sic.pt/")
+            )
+            sic_headers = dict(HEADERS)
+            sic_headers["Referer"] = "https://opto.sic.pt/"
+            for sp in sic_pages:
+                r = requests.get(sp, headers=sic_headers, timeout=9)
+                if r.status_code == 200:
+                    urls.extend(_extract_m3u8_urls(r.text))
+                    if urls:
+                        break
     except Exception:
         pass
     seen = set()
@@ -1885,7 +1899,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "16.6.0",
+        "version": "16.7.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
