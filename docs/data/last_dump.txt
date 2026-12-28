@@ -1,12 +1,13 @@
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-27 21:18:48
-App: BurraTV v16.5.0 Light (code=70) | Mode=Android TV
+Date: 2026-12-28 18:46:30
+Appareil: Sony BRAVIA 4K GB ATV3 (TV) (id=dev_bravia_4k_gb_a_1d555a)
+App: BurraTV v17.0.0 Light (code=74) | Mode=Android TV
 Device: Sony BRAVIA 4K GB ATV3 | Android 9 (SDK 28)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=532 Mo libres / 1946 Mo total (lowMem=false)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=524 Mo libres / 1946 Mo total (lowMem=false)
 
 --- ACTIVE PLAYER & TRANSLATION ---
-Active channel: Canal+ Foot (id=foot_canal_foot, country=SPORT, region=France · Foot Direct)
-Source: Web Officiel (WEB) | Video= | Audio=
+Active channel: TF1 (id=tf1_fr, country=FR, region=France)
+Source: HLS #1 (HLS_DASH) | Video=1080p | Audio=48 kHz Stéréo
 TranslationMode=live | Target=fr | ChunkSec=8 | ChunksSent=0
 VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.2
 SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=false
@@ -35,103 +36,52 @@ Installed Android voices (top 12 of 473):
   - pt-pt-x-jfb-network (loc=pt_PT, q=400, net=true)
 
 --- RECENT BURRATV EVENTS ---
-(aucun événement enregistré)
+[18:43:04.757][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[18:43:49.560][AUDIO_TAP] onConfigure sr=44100 ch=2 enc=2 ok=true
+[18:45:49.899][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-27 21:12:31.703  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 300654(23MB) AllocSpace objects, 3(176KB) LOS objects, 40% free, 35MB/59MB, paused 334us total 332.569ms
-12-27 21:12:35.684  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 335266(29MB) AllocSpace objects, 5(276KB) LOS objects, 43% free, 31MB/55MB, paused 297us total 279.278ms
-12-27 21:12:39.696  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 343720(27MB) AllocSpace objects, 0(0B) LOS objects, 45% free, 29MB/53MB, paused 213us total 293.030ms
-12-27 21:12:43.462  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 406337(26MB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 29MB/53MB, paused 304us total 341.305ms
-12-27 21:12:46.315  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 345071(26MB) AllocSpace objects, 1(20KB) LOS objects, 45% free, 29MB/53MB, paused 207us total 329.606ms
-12-27 21:12:49.813  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 325550(24MB) AllocSpace objects, 0(0B) LOS objects, 34% free, 46MB/70MB, paused 599us total 1.330s
-12-27 21:12:52.179  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 651834(34MB) AllocSpace objects, 39(5MB) LOS objects, 42% free, 32MB/56MB, paused 345us total 375.886ms
-12-27 21:12:54.799  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 412096(26MB) AllocSpace objects, 2(36KB) LOS objects, 40% free, 34MB/58MB, paused 305us total 493.245ms
-12-27 21:12:56.404  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 431622(28MB) AllocSpace objects, 4(80KB) LOS objects, 39% free, 36MB/60MB, paused 260us total 393.369ms
-12-27 21:12:58.167  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 567607(30MB) AllocSpace objects, 1(20KB) LOS objects, 42% free, 32MB/56MB, paused 202us total 404.816ms
-12-27 21:13:01.878  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 656652(25MB) AllocSpace objects, 0(0B) LOS objects, 41% free, 33MB/57MB, paused 222us total 549.401ms
-12-27 21:13:04.092  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 648478(26MB) AllocSpace objects, 0(0B) LOS objects, 36% free, 41MB/65MB, paused 338us total 639.779ms
-12-27 21:13:06.306  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 712642(31MB) AllocSpace objects, 5(100KB) LOS objects, 38% free, 39MB/63MB, paused 263us total 562.811ms
-12-27 21:13:08.562  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 638527(30MB) AllocSpace objects, 0(0B) LOS objects, 38% free, 38MB/62MB, paused 215us total 546.175ms
-12-27 21:13:10.379  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 648623(28MB) AllocSpace objects, 1(20KB) LOS objects, 36% free, 42MB/66MB, paused 265us total 512.005ms
-12-27 21:13:12.582  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 602538(29MB) AllocSpace objects, 0(0B) LOS objects, 36% free, 42MB/66MB, paused 254us total 493.869ms
-12-27 21:13:14.220  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 594668(30MB) AllocSpace objects, 0(0B) LOS objects, 35% free, 44MB/68MB, paused 215us total 444.291ms
-12-27 21:13:16.066  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 594770(31MB) AllocSpace objects, 4(80KB) LOS objects, 37% free, 40MB/64MB, paused 769us total 554.582ms
-12-27 21:13:19.916  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 504116(30MB) AllocSpace objects, 1(20KB) LOS objects, 38% free, 37MB/61MB, paused 275us total 420.660ms
-12-27 21:13:21.938  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 473431(25MB) AllocSpace objects, 1(16KB) LOS objects, 36% free, 41MB/65MB, paused 267us total 452.361ms
-12-27 21:13:24.095  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 591611(30MB) AllocSpace objects, 0(0B) LOS objects, 37% free, 40MB/64MB, paused 341us total 505.887ms
-12-27 21:13:25.992  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 605850(28MB) AllocSpace objects, 1(20KB) LOS objects, 36% free, 41MB/65MB, paused 206us total 471.258ms
-12-27 21:13:28.035  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 635400(31MB) AllocSpace objects, 0(0B) LOS objects, 36% free, 41MB/65MB, paused 283us total 479.248ms
-12-27 21:13:29.877  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 692645(31MB) AllocSpace objects, 1(20KB) LOS objects, 35% free, 44MB/68MB, paused 259us total 546.733ms
-12-27 21:13:31.813  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 684924(33MB) AllocSpace objects, 0(0B) LOS objects, 37% free, 40MB/64MB, paused 251us total 489.376ms
-12-27 21:13:34.608  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 711335(29MB) AllocSpace objects, 1(20KB) LOS objects, 36% free, 42MB/66MB, paused 318us total 567.601ms
-12-27 21:13:37.136  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 669683(30MB) AllocSpace objects, 0(0B) LOS objects, 36% free, 41MB/65MB, paused 263us total 524.616ms
-12-27 21:13:39.482  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 702793(29MB) AllocSpace objects, 0(0B) LOS objects, 34% free, 45MB/69MB, paused 306us total 578.246ms
-12-27 21:13:41.322  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 607709(26MB) AllocSpace objects, 7(7MB) LOS objects, 28% free, 60MB/84MB, paused 284us total 469.767ms
-12-27 21:13:41.773  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 149837(5MB) AllocSpace objects, 2(22MB) LOS objects, 22% free, 84MB/108MB, paused 380us total 442.231ms
-12-27 21:13:48.308  3163  3183 I com.burratv.ap: Compiler allocated 4MB to compile void com.burratv.app.ui.BurraAppKt$HomeScreen$3$1.invoke(androidx.compose.runtime.Composer, int)
-12-27 21:13:48.899  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 527991(17MB) AllocSpace objects, 41(55MB) LOS objects, 39% free, 36MB/60MB, paused 1.075ms total 584.614ms
-12-27 21:14:18.787  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 522920(17MB) AllocSpace objects, 38(5MB) LOS objects, 36% free, 40MB/64MB, paused 489us total 586.601ms
-12-27 21:14:48.206  3163  3200 I com.burratv.ap: Waiting for a blocking GC ProfileSaver
-12-27 21:14:48.730  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 621114(20MB) AllocSpace objects, 39(5MB) LOS objects, 36% free, 41MB/65MB, paused 854us total 592.983ms
-12-27 21:14:48.731  3163  3200 I com.burratv.ap: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 524.380ms
-12-27 21:15:18.753  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 680216(22MB) AllocSpace objects, 35(5MB) LOS objects, 37% free, 39MB/63MB, paused 764us total 556.210ms
-12-27 21:18:25.375  3163  3192 I com.burratv.ap: Background concurrent copying GC freed 757079(25MB) AllocSpace objects, 15(1056KB) LOS objects, 38% free, 38MB/62MB, paused 206us total 618.203ms
-12-27 21:18:31.802  3163  3183 I com.burratv.ap: JIT allocated 76KB for stack maps of void com.burratv.app.ui.BurraAppKt$PlayerScreen$16$4$13.invoke(androidx.compose.animation.AnimatedVisibilityScope, androidx.compose.runtime.Composer, int)
-12-27 21:18:31.812  3163  3183 I com.burratv.ap: Compiler allocated 6MB to compile void com.burratv.app.ui.BurraAppKt$PlayerScreen$16$4$13.invoke(androidx.compose.animation.AnimatedVisibilityScope, androidx.compose.runtime.Composer, int)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal: Playback error
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:737)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:709)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:193)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:65)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:   Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 401
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.okhttp.OkHttpDataSource.open(OkHttpDataSource.java:310)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:87)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.DataSourceInputStream.checkOpened(DataSourceInputStream.java:101)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.DataSourceInputStream.open(DataSourceInputStream.java:64)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.ParsingLoadable.load(ParsingLoadable.java:182)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:450)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-27 21:18:36.070  3163  6950 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:764)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal: Playback error
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:737)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:709)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:193)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:65)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:   Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 401
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.okhttp.OkHttpDataSource.open(OkHttpDataSource.java:310)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:87)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.DataSourceInputStream.checkOpened(DataSourceInputStream.java:101)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.DataSourceInputStream.open(DataSourceInputStream.java:64)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.ParsingLoadable.load(ParsingLoadable.java:182)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:450)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-27 21:18:39.454  3163  6950 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:764)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal: Playback error
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:737)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:709)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:193)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:65)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:   Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 401
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.okhttp.OkHttpDataSource.open(OkHttpDataSource.java:310)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:87)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.DataSourceInputStream.checkOpened(DataSourceInputStream.java:101)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.datasource.DataSourceInputStream.open(DataSourceInputStream.java:64)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.ParsingLoadable.load(ParsingLoadable.java:182)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:450)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
-12-27 21:18:42.896  3163  6950 E ExoPlayerImplInternal:       at java.lang.Thread.run(Thread.java:764)
-12-27 21:18:43.313  3163  3183 I com.burratv.ap: JIT allocated 85KB for stack maps of void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
-12-27 21:18:43.326  3163  3183 I com.burratv.ap: Compiler allocated 7MB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
-12-27 21:18:45.040  3163  3183 I com.burratv.ap: JIT allocated 74KB for stack maps of void com.burratv.app.ui.BurraAppKt.BurraDialogsHost(com.burratv.app.ui.BurraDialogState, com.burratv.app.ui.BurraViewModel, com.burratv.app.ui.BurraUiState, com.burratv.app.i18n.BurraStrings, com.burratv.app.vpn.VpnUiState, com.burratv.app.ai.AiUiState, com.burratv.app.accounts.AccountsUiState, com.burratv.app.adblock.AdBlockState, com.burratv.app.update.AppUpdateState, boolean, java.lang.String, java.util.Set, java.util.Set, java.lang.String, com.burratv.app.ai.SherpaPacksState, coil.ImageLoader, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
-12-27 21:18:45.051  3163  3183 I com.burratv.ap: Compiler allocated 8MB to compile void com.burratv.app.ui.BurraAppKt.BurraDialogsHost(com.burratv.app.ui.BurraDialogState, com.burratv.app.ui.BurraViewModel, com.burratv.app.ui.BurraUiState, com.burratv.app.i18n.BurraStrings, com.burratv.app.vpn.VpnUiState, com.burratv.app.ai.AiUiState, com.burratv.app.accounts.AccountsUiState, com.burratv.app.adblock.AdBlockState, com.burratv.app.update.AppUpdateState, boolean, java.lang.String, java.util.Set, java.util.Set, java.lang.String, com.burratv.app.ai.SherpaPacksState, coil.ImageLoader, kotlin.jvm.functions.Function0, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int, int)
-12-27 21:18:48.224  3163  3313 W libEGL  : EGLNativeWindowType 0x8f7e8808 disconnect failed
-12-27 21:18:48.545  3163  3313 I chatty  : uid=10201(com.burratv.app) RenderThread identical 1 line
+12-28 18:43:59.704 26763 26763 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-28 18:43:59.772 26763 26763 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-28 18:43:59.804 26763 26763 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-28 18:43:59.856 26763 26763 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-28 18:44:00.455 26763 26763 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-28 18:44:03.403 26763 26773 I com.burratv.ap: Background concurrent copying GC freed 211500(14MB) AllocSpace objects, 23(2MB) LOS objects, 49% free, 22MB/44MB, paused 218us total 574.394ms
+12-28 18:44:19.000 26763 26834 W libEGL  : EGLNativeWindowType 0x8f83c808 disconnect failed
+12-28 18:44:26.078 26763 27898 I chatty  : uid=10201(com.burratv.app) identical 18 lines
+12-28 18:44:32.758 26763 26768 I com.burratv.ap: JIT allocated 119KB for stack maps of void com.burratv.app.ui.BurraAppKt$SettingsAndSyncDialog$13.invoke(androidx.compose.runtime.Composer, int)
+12-28 18:44:32.772 26763 26768 I com.burratv.ap: Compiler allocated 8MB to compile void com.burratv.app.ui.BurraAppKt$SettingsAndSyncDialog$13.invoke(androidx.compose.runtime.Composer, int)
+12-28 18:44:44.623 26763 26763 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-28 18:44:44.673 26763 26763 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-28 18:44:44.738 26763 26763 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-28 18:44:44.785 26763 26763 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-28 18:44:44.872 26763 26763 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-28 18:44:44.987 26763 26763 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-28 18:44:45.037 26763 26763 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-28 18:44:45.051 26763 26763 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-28 18:44:45.068 26763 26763 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-28 18:44:45.086 26763 26763 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-28 18:44:45.213 26763 26763 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-28 18:45:02.300 26763 26834 W libEGL  : EGLNativeWindowType 0x7efc2008 disconnect failed
+12-28 18:45:02.660 26763 26834 I chatty  : uid=10201(com.burratv.app) RenderThread identical 1 line
+12-28 18:45:03.190 26763 26773 I com.burratv.ap: Background concurrent copying GC freed 395330(18MB) AllocSpace objects, 55(3MB) LOS objects, 48% free, 25MB/49MB, paused 410us total 754.516ms
+12-28 18:45:05.274 26763 26834 W libEGL  : EGLNativeWindowType 0x7efc2008 disconnect failed
+12-28 18:45:16.950 26763 26834 W libEGL  : EGLNativeWindowType 0x86610008 disconnect failed
+12-28 18:45:43.716 26763 26834 W libEGL  : EGLNativeWindowType 0x86610008 disconnect failed
+12-28 18:45:49.614 26763 28932 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-28 18:45:50.867 26763 26773 I com.burratv.ap: Background concurrent copying GC freed 666609(27MB) AllocSpace objects, 24(1104KB) LOS objects, 50% free, 23MB/46MB, paused 547us total 549.221ms
+12-28 18:46:02.561 26763 26763 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-28 18:46:02.595 26763 26763 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-28 18:46:02.652 26763 26763 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-28 18:46:02.678 26763 26763 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-28 18:46:02.848 26763 26763 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-28 18:46:08.363 26763 26763 W IInputConnectionWrapper: getExtractedText on inactive InputConnection
+12-28 18:46:08.411 26763 26763 W IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+12-28 18:46:08.454 26763 26763 W IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+12-28 18:46:08.495 26763 26763 W IInputConnectionWrapper: getSelectedText on inactive InputConnection
+12-28 18:46:08.617 26763 26763 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-28 18:46:08.743 26763 26763 W IInputConnectionWrapper: requestCursorAnchorInfo on inactive InputConnection
+12-28 18:46:12.653 26763 26834 W libEGL  : EGLNativeWindowType 0x865f5008 disconnect failed
+12-28 18:46:15.815 26763 26773 I com.burratv.ap: Background concurrent copying GC freed 423023(16MB) AllocSpace objects, 68(4MB) LOS objects, 49% free, 24MB/48MB, paused 307us total 406.208ms
+12-28 18:46:25.313 26763 26768 I com.burratv.ap: JIT allocated 84KB for stack maps of void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
+12-28 18:46:30.999 26763 26834 W libEGL  : EGLNativeWindowType 0x865f5008 disconnect failed
