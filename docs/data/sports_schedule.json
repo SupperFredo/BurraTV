@@ -1,181 +1,6 @@
 {
-  "updated_at": "2026-12-27T21:57:48Z",
+  "updated_at": "2026-12-28T04:55:17Z",
   "matches": [
-    {
-      "id": "nhl_401893005",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Blackhawks",
-      "away": "Flyers",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/chi.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
-      "home_score": "0",
-      "away_score": "0",
-      "live_clock": "End of 2nd",
-      "kickoff_iso": "2026-12-27T20:00Z",
-      "is_live": true,
-      "score": "0-0 (0:00)",
-      "broadcasters": [
-        "CHSN"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "nhl_dazn_free",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
-      ]
-    },
-    {
-      "id": "nhl_401893007",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Blues",
-      "away": "Rangers",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/stl.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2026-12-27T22:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "Blues App",
-        "BN+"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "nhl_dazn_free",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
-      ]
-    },
-    {
-      "id": "nhl_401893006",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Blue Jackets",
-      "away": "Oilers",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cbj.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/edm.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2026-12-27T23:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "CBJNHL"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "nhl_dazn_free",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
-      ]
-    },
-    {
-      "id": "nhl_401893008",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Canadiens",
-      "away": "Stars",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/dal.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2026-12-28T00:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "Prime Video (Local)"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "nhl_dazn_free",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
-      ]
-    },
-    {
-      "id": "nhl_401893009",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Devils",
-      "away": "Bruins",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/bos.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2026-12-28T00:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "beIN SPORTS 2",
-        "DAZN"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "nhl_dazn_free",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
-      ]
-    },
-    {
-      "id": "nhl_401893010",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Islanders",
-      "away": "Senators",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyi.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ott.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2026-12-28T00:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "beIN SPORTS 2",
-        "DAZN"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "nhl_dazn_free",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
-      ]
-    },
-    {
-      "id": "nhl_401893011",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Ducks",
-      "away": "Avalanche",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ana.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/col.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2026-12-28T01:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "KTTV",
-        "Prime Video (Local)",
-        "Altitude 2 Sports"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "nhl_dazn_free",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
-      ]
-    },
     {
       "id": "seriea_401875057",
       "group": "SERIEA",
@@ -220,9 +45,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
-        "sport_beinsports_fr",
         "sport_beinsports_2_fr",
-        "la1_rtve_es"
+        "la1_rtve_es",
+        "sport_beinsports_fr"
       ]
     },
     {
@@ -293,9 +118,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
-        "sport_beinsports_fr",
         "sport_beinsports_2_fr",
-        "la1_rtve_es"
+        "la1_rtve_es",
+        "sport_beinsports_fr"
       ]
     },
     {
@@ -367,9 +192,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
-        "sport_beinsports_fr",
         "sport_beinsports_2_fr",
-        "la1_rtve_es"
+        "la1_rtve_es",
+        "sport_beinsports_fr"
       ]
     },
     {
@@ -394,6 +219,31 @@
         "foot_lequipe",
         "foot_tv8_it",
         "sport_sporttv_2_pt"
+      ]
+    },
+    {
+      "id": "laliga_401882754",
+      "group": "LALIGA",
+      "competition": "LaLiga",
+      "home": "Espanyol",
+      "away": "Barcelona",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-02T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "beIN SPORTS 2"
+      ],
+      "channel_ids": [
+        "foot_rmtv_es",
+        "sport_beinsports_2_fr",
+        "la1_rtve_es",
+        "sport_beinsports_fr"
       ]
     },
     {
@@ -494,31 +344,6 @@
         "foot_lequipe",
         "foot_canal_foot",
         "sport_beinsports_fr"
-      ]
-    },
-    {
-      "id": "laliga_401882754",
-      "group": "LALIGA",
-      "competition": "LaLiga",
-      "home": "Espanyol",
-      "away": "Barcelona",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2027-01-02T20:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "beIN SPORTS 2"
-      ],
-      "channel_ids": [
-        "foot_rmtv_es",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr",
-        "la1_rtve_es"
       ]
     }
   ]
