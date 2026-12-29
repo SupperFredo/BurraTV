@@ -1,6 +1,32 @@
 {
-  "updated_at": "2026-12-29T06:26:54Z",
+  "updated_at": "2026-12-29T14:38:31Z",
   "matches": [
+    {
+      "id": "ligapt_401885357",
+      "group": "LIGAPT",
+      "competition": "Liga Portugal",
+      "home": "Casa Pia",
+      "away": "FC Famalicao",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-29T18:45Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "Sport TV 1",
+        "Sport TV 2"
+      ],
+      "channel_ids": [
+        "foot_canal11_pt",
+        "rtp_internacional",
+        "rtp_1",
+        "sport_sporttv_pt"
+      ]
+    },
     {
       "id": "pl_401879190",
       "group": "PL",
@@ -77,6 +103,32 @@
       ]
     },
     {
+      "id": "ligapt_401885350",
+      "group": "LIGAPT",
+      "competition": "Liga Portugal",
+      "home": "Benfica",
+      "away": "Sporting",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-29T20:45Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "Sport TV 1",
+        "Sport TV 2"
+      ],
+      "channel_ids": [
+        "foot_canal11_pt",
+        "rtp_internacional",
+        "rtp_1",
+        "sport_sporttv_pt"
+      ]
+    },
+    {
       "id": "seriea_401875057",
       "group": "SERIEA",
       "competition": "Serie A",
@@ -120,9 +172,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
-        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -193,9 +245,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
-        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -267,9 +319,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
-        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -416,9 +468,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
-        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     }
   ]
