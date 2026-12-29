@@ -1,109 +1,6 @@
 {
-  "updated_at": "2026-12-28T18:08:45Z",
+  "updated_at": "2026-12-29T01:34:28Z",
   "matches": [
-    {
-      "id": "ligapt_401885354",
-      "group": "LIGAPT",
-      "competition": "Liga Portugal",
-      "home": "Maritimo",
-      "away": "Braga",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-      "home_score": "0",
-      "away_score": "0",
-      "live_clock": "10'",
-      "kickoff_iso": "2026-12-28T18:00Z",
-      "is_live": true,
-      "score": "0-0 (10')",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "Sport TV 1",
-        "Sport TV 2"
-      ],
-      "channel_ids": [
-        "foot_canal11_pt",
-        "rtp_1",
-        "rtp_internacional",
-        "sport_sporttv_pt"
-      ]
-    },
-    {
-      "id": "ligapt_401885355",
-      "group": "LIGAPT",
-      "competition": "Liga Portugal",
-      "home": "Gil Vicente",
-      "away": "Arouca",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2026-12-28T18:45Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "Sport TV 1",
-        "Sport TV 2"
-      ],
-      "channel_ids": [
-        "foot_canal11_pt",
-        "rtp_1",
-        "rtp_internacional",
-        "sport_sporttv_pt"
-      ]
-    },
-    {
-      "id": "nhl_401893012",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Wild",
-      "away": "Golden Knights",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/min.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/vgk.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2026-12-28T19:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "Scripps Sports",
-        "MINNHL"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "sport_beinsports_2_fr",
-        "nhl_sport_en_france",
-        "nhl_dazn_free"
-      ]
-    },
-    {
-      "id": "ligapt_401885352",
-      "group": "LIGAPT",
-      "competition": "Liga Portugal",
-      "home": "FC Porto",
-      "away": "Nacional",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3472.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2026-12-28T20:45Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "Sport TV 1",
-        "Sport TV 2"
-      ],
-      "channel_ids": [
-        "foot_canal11_pt",
-        "rtp_1",
-        "rtp_internacional",
-        "sport_sporttv_pt"
-      ]
-    },
     {
       "id": "nhl_401893013",
       "group": "NHL",
@@ -112,12 +9,12 @@
       "away": "Red Wings",
       "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/buf.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
+      "home_score": "1",
+      "away_score": "0",
+      "live_clock": "6:37 - 2nd",
       "kickoff_iso": "2026-12-29T00:00Z",
-      "is_live": false,
-      "score": "",
+      "is_live": true,
+      "score": "1-0 (6:37)",
       "broadcasters": [
         "DSN"
       ],
@@ -136,12 +33,12 @@
       "away": "Predators",
       "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
+      "home_score": "0",
+      "away_score": "1",
+      "live_clock": "5:57 - 2nd",
       "kickoff_iso": "2026-12-29T00:00Z",
-      "is_live": false,
-      "score": "",
+      "is_live": true,
+      "score": "0-1 (5:57)",
       "broadcasters": [
         "Scripps Sports"
       ],
@@ -160,12 +57,12 @@
       "away": "Oilers",
       "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wsh.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/edm.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
+      "home_score": "2",
+      "away_score": "2",
+      "live_clock": "6:03 - 2nd",
       "kickoff_iso": "2026-12-29T00:00Z",
-      "is_live": false,
-      "score": "",
+      "is_live": true,
+      "score": "2-2 (6:03)",
       "broadcasters": [
         "MNMT"
       ],
@@ -184,12 +81,12 @@
       "away": "Lightning",
       "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
+      "home_score": "5",
+      "away_score": "0",
+      "live_clock": "5:49 - 2nd",
       "kickoff_iso": "2026-12-29T00:00Z",
-      "is_live": false,
-      "score": "",
+      "is_live": true,
+      "score": "5-0 (5:49)",
       "broadcasters": [
         "The Spot - MTN",
         "CARNHL"
@@ -209,12 +106,12 @@
       "away": "Sharks",
       "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
+      "home_score": "0",
+      "away_score": "5",
+      "live_clock": "5:40 - 2nd",
       "kickoff_iso": "2026-12-29T01:00Z",
-      "is_live": false,
-      "score": "",
+      "is_live": true,
+      "score": "0-5 (5:40)",
       "broadcasters": [
         "beIN SPORTS 1",
         "beIN SPORTS 2",
