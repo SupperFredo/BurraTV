@@ -1,153 +1,6 @@
 {
-  "updated_at": "2026-12-29T01:34:28Z",
+  "updated_at": "2026-12-29T06:26:54Z",
   "matches": [
-    {
-      "id": "nhl_401893013",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Sabres",
-      "away": "Red Wings",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/buf.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png",
-      "home_score": "1",
-      "away_score": "0",
-      "live_clock": "6:37 - 2nd",
-      "kickoff_iso": "2026-12-29T00:00Z",
-      "is_live": true,
-      "score": "1-0 (6:37)",
-      "broadcasters": [
-        "DSN"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "sport_beinsports_2_fr",
-        "nhl_sport_en_france",
-        "nhl_dazn_free"
-      ]
-    },
-    {
-      "id": "nhl_401893014",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Panthers",
-      "away": "Predators",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png",
-      "home_score": "0",
-      "away_score": "1",
-      "live_clock": "5:57 - 2nd",
-      "kickoff_iso": "2026-12-29T00:00Z",
-      "is_live": true,
-      "score": "0-1 (5:57)",
-      "broadcasters": [
-        "Scripps Sports"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "sport_beinsports_2_fr",
-        "nhl_sport_en_france",
-        "nhl_dazn_free"
-      ]
-    },
-    {
-      "id": "nhl_401893015",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Capitals",
-      "away": "Oilers",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wsh.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/edm.png",
-      "home_score": "2",
-      "away_score": "2",
-      "live_clock": "6:03 - 2nd",
-      "kickoff_iso": "2026-12-29T00:00Z",
-      "is_live": true,
-      "score": "2-2 (6:03)",
-      "broadcasters": [
-        "MNMT"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "sport_beinsports_2_fr",
-        "nhl_sport_en_france",
-        "nhl_dazn_free"
-      ]
-    },
-    {
-      "id": "nhl_401893016",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Hurricanes",
-      "away": "Lightning",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png",
-      "home_score": "5",
-      "away_score": "0",
-      "live_clock": "5:49 - 2nd",
-      "kickoff_iso": "2026-12-29T00:00Z",
-      "is_live": true,
-      "score": "5-0 (5:49)",
-      "broadcasters": [
-        "The Spot - MTN",
-        "CARNHL"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "sport_beinsports_2_fr",
-        "nhl_sport_en_france",
-        "nhl_dazn_free"
-      ]
-    },
-    {
-      "id": "nhl_401893017",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Jets",
-      "away": "Sharks",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
-      "home_score": "0",
-      "away_score": "5",
-      "live_clock": "5:40 - 2nd",
-      "kickoff_iso": "2026-12-29T01:00Z",
-      "is_live": true,
-      "score": "0-5 (5:40)",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "beIN SPORTS 2",
-        "DAZN"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "sport_beinsports_2_fr",
-        "nhl_sport_en_france",
-        "nhl_dazn_free"
-      ]
-    },
-    {
-      "id": "nhl_401893018",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Canucks",
-      "away": "Kings",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/van.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/la.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2026-12-29T02:30Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "ABTV"
-      ],
-      "channel_ids": [
-        "nhl_network",
-        "sport_beinsports_2_fr",
-        "nhl_sport_en_france",
-        "nhl_dazn_free"
-      ]
-    },
     {
       "id": "pl_401879190",
       "group": "PL",
@@ -444,31 +297,6 @@
       ]
     },
     {
-      "id": "laliga_401882754",
-      "group": "LALIGA",
-      "competition": "LaLiga",
-      "home": "Espanyol",
-      "away": "Barcelona",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2027-01-02T20:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "beIN SPORTS 2"
-      ],
-      "channel_ids": [
-        "foot_rmtv_es",
-        "sport_beinsports_2_fr",
-        "la1_rtve_es",
-        "sport_beinsports_fr"
-      ]
-    },
-    {
       "id": "ligue1_401876363",
       "group": "LIGUE1",
       "competition": "Ligue 1",
@@ -565,6 +393,31 @@
       "channel_ids": [
         "foot_lequipe",
         "foot_canal_foot",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "laliga_401882754",
+      "group": "LALIGA",
+      "competition": "LaLiga",
+      "home": "Espanyol",
+      "away": "Barcelona",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-02T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "beIN SPORTS 2"
+      ],
+      "channel_ids": [
+        "foot_rmtv_es",
+        "sport_beinsports_2_fr",
+        "la1_rtve_es",
         "sport_beinsports_fr"
       ]
     }

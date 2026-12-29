@@ -1243,6 +1243,89 @@ def fetch_rtve_native_replays() -> List[Dict[str, Any]]:
     print(f"[RTVE VOD] {len(out)} replays directs RTVE ajoutés")
     return out
 
+
+def build_foot_highlights_feed() -> List[Dict[str, Any]]:
+    """Génère docs/data/foot_highlights.json (résumés foot français récents, 30j max) toutes les 6h."""
+    sources = [
+        ("@CANALPLUSSport", "Canal+ Sport", "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-sport-fr.png", "UCL"),
+        ("@CANALPLUSFoot", "Canal+ Foot", "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-foot-fr.png", "UCL"),
+        ("@beINSPORTSFrance", "beIN SPORTS FR", "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bein-sports-1-fr.png", "L1"),
+        ("@RMCSport", "RMC Sport", "https://www.google.com/s2/favicons?sz=128&domain=rmcsport.bfmtv.com", "UCL"),
+        ("@Telefoot", "Téléfoot", "https://www.google.com/s2/favicons?sz=128&domain=tf1.fr", "INTL"),
+        ("@equipedefrance", "Équipe de France", "https://www.google.com/s2/favicons?sz=128&domain=fff.fr", "INTL"),
+        ("@lequipe", "L'Équipe", "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/la-chaine-lequipe-fr.png", "L1"),
+        ("@Ligue1", "Ligue 1 Officiel", "https://www.google.com/s2/favicons?sz=128&domain=ligue1.fr", "L1"),
+        ("@DAZNFrance", "DAZN France", "https://www.google.com/s2/favicons?sz=128&domain=dazn.com", "L1"),
+    ]
+    excl = ("#short", "shorts", "ea fc", "fc 25", "fc 26", "fifa 2", "efootball", "pronostic", "rugby", "top 14", "formule 1", "motogp", "nba", "ufc", "mma", "tennis", "cyclisme", "nhl", "hockey")
+    pos = ("resume", "highlights", "buts", "match", "ligue des champions", "champions league", "europa", "conference", "premier league", "ligue 1", "coupe de france", "equipe de france", "bleus", "mondial", "nations", "psg", "marseille", "lyon", "monaco", "lille", "lens", "arsenal", "liverpool", "chelsea", "manchester", "real madrid", "barcelone", "bayern", "inter", "juventus", "benfica", "porto", "sporting")
+    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+    cutoff_ms = now_ms - 30 * 24 * 3600 * 1000
+    items: List[Dict[str, Any]] = []
+    seen = set()
+
+    def _classify(t_norm: str, default_c: str) -> str:
+        if any(k in t_norm for k in ("ligue des champions", "champions league", "ucl", "ldc")):
+            return "UCL"
+        if any(k in t_norm for k in ("europa league", "conference league", "uel")):
+            return "UEL"
+        if any(k in t_norm for k in ("premier league", "arsenal", "liverpool", "chelsea", "manchester", "tottenham")):
+            return "PL"
+        if any(k in t_norm for k in ("equipe de france", "les bleus", "coupe du monde", "mondial", "nations", "euro 20")):
+            return "INTL"
+        if any(k in t_norm for k in ("ligue 1", "coupe de france", "psg", "marseille", "lyon", "monaco", "lille")):
+            return "L1"
+        return default_c
+
+    ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
+    for handle, name, logo, def_c in sources:
+        cid = resolve_yt_channel_id(handle)
+        if not cid:
+            continue
+        try:
+            r = requests.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", headers=YT_HEADERS, timeout=10)
+            if r.status_code != 200:
+                continue
+            root = ET.fromstring(r.content)
+            for entry in root.findall("atom:entry", ns)[:12]:
+                vid_el = entry.find("yt:videoId", ns)
+                title_el = entry.find("atom:title", ns)
+                pub_el = entry.find("atom:published", ns)
+                vid = (vid_el.text or "").strip() if vid_el is not None else ""
+                title = (title_el.text or "").strip() if title_el is not None else ""
+                pub = (pub_el.text or "").strip() if pub_el is not None else ""
+                if len(vid) != 11 or vid in seen or not title:
+                    continue
+                tn = normalize(title)
+                if any(e in tn for e in excl):
+                    continue
+                if not any(p in tn for p in pos):
+                    continue
+                try:
+                    dt = datetime.fromisoformat(pub.replace("Z", "+00:00"))
+                    pub_ms = int(dt.timestamp() * 1000)
+                except Exception:
+                    pub_ms = now_ms
+                if pub_ms < cutoff_ms:
+                    continue
+                seen.add(vid)
+                items.append({
+                    "id": f"fh_{vid}",
+                    "videoId": vid,
+                    "title": title,
+                    "channelName": name,
+                    "channelLogo": logo,
+                    "competition": _classify(tn, def_c),
+                    "publishedAtMs": pub_ms,
+                    "publishedIso": pub,
+                    "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                    "durationSeconds": 180,
+                })
+        except Exception:
+            continue
+    items.sort(key=lambda x: x["publishedAtMs"], reverse=True)
+    return items[:100]
+
 def fetch_all_native_replays() -> Dict[str, Any]:
     if not REPLAY_SOURCES_FILE.exists():
         return {"videos": [], "resolved_sources": []}
@@ -1878,6 +1961,13 @@ def build() -> None:
 
     replay_bundle = fetch_all_native_replays()
     replay_videos = replay_bundle["videos"]
+    foot_hl_items = build_foot_highlights_feed()
+    (DATA_DIR / "foot_highlights.json").write_text(
+        json.dumps({"updated_at": now_iso, "items": foot_hl_items}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"[FOOT-HIGHLIGHTS] {len(foot_hl_items)} résumés foot français exportés dans foot_highlights.json !")
+
     (DATA_DIR / "replays_feed.json").write_text(
         json.dumps(
             {
@@ -1899,7 +1989,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "17.1.0",
+        "version": "17.2.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
