@@ -1,131 +1,279 @@
 {
-  "updated_at": "2026-12-29T14:38:31Z",
+  "updated_at": "2026-12-29T23:09:44Z",
   "matches": [
     {
-      "id": "ligapt_401885357",
-      "group": "LIGAPT",
-      "competition": "Liga Portugal",
-      "home": "Casa Pia",
-      "away": "FC Famalicao",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+      "id": "nhl_401893019",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Canadiens",
+      "away": "Blue Jackets",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cbj.png",
       "home_score": "",
       "away_score": "",
       "live_clock": "",
-      "kickoff_iso": "2026-12-29T18:45Z",
+      "kickoff_iso": "2026-12-30T00:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "CBJNHL"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "nhl_401893020",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Senators",
+      "away": "Stars",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ott.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/dal.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T00:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Prime Video (Local)"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "nhl_401893021",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Lightning",
+      "away": "Predators",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T00:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Scripps Sports",
+        "The Spot - MTN"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "nhl_401893022",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Rangers",
+      "away": "Red Wings",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T00:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "DSN"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "nhl_401893023",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Penguins",
+      "away": "Hurricanes",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/pit.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T00:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "CARNHL"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "nhl_401893024",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Blackhawks",
+      "away": "Golden Knights",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/chi.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/vgk.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T01:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "CHSN",
+        "Scripps Sports"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "nhl_401893025",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Flames",
+      "away": "Sharks",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T01:00Z",
       "is_live": false,
       "score": "",
       "broadcasters": [
         "beIN SPORTS 1",
-        "Sport TV 1",
-        "Sport TV 2"
+        "beIN SPORTS 2",
+        "DAZN"
       ],
       "channel_ids": [
-        "foot_canal11_pt",
-        "rtp_internacional",
-        "rtp_1",
-        "sport_sporttv_pt"
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
       ]
     },
     {
-      "id": "pl_401879190",
-      "group": "PL",
-      "competition": "Premier League",
-      "home": "Hull",
-      "away": "Leeds",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+      "id": "nhl_401893026",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Avalanche",
+      "away": "Blues",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/col.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/stl.png",
       "home_score": "",
       "away_score": "",
       "live_clock": "",
-      "kickoff_iso": "2026-12-29T19:30Z",
+      "kickoff_iso": "2026-12-30T02:00Z",
       "is_live": false,
       "score": "",
       "broadcasters": [
-        "Canal+ Foot",
-        "Canal+ Sport"
+        "Blues App",
+        "BN+",
+        "Altitude Sports",
+        "KTVD-TV (My20)"
       ],
       "channel_ids": [
-        "foot_bbc_one_uk",
-        "foot_canal_foot",
-        "foot_canal_yt",
-        "sport_sporttv_pt"
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
       ]
     },
     {
-      "id": "pl_401879186",
-      "group": "PL",
-      "competition": "Premier League",
-      "home": "Spurs",
-      "away": "Brighton",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      "id": "nhl_401893027",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Mammoth",
+      "away": "Devils",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/uta.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png",
       "home_score": "",
       "away_score": "",
       "live_clock": "",
-      "kickoff_iso": "2026-12-29T19:30Z",
+      "kickoff_iso": "2026-12-30T02:00Z",
       "is_live": false,
       "score": "",
       "broadcasters": [
-        "Canal+ Foot",
-        "Canal+ Sport"
+        "Utah 16",
+        "Mammoth+"
       ],
       "channel_ids": [
-        "foot_bbc_one_uk",
-        "foot_canal_foot",
-        "foot_canal_yt",
-        "sport_sporttv_pt"
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
       ]
     },
     {
-      "id": "pl_401879192",
-      "group": "PL",
-      "competition": "Premier League",
-      "home": "Everton",
-      "away": "Man City",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "id": "nhl_401893028",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Kraken",
+      "away": "Flyers",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sea.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
       "home_score": "",
       "away_score": "",
       "live_clock": "",
-      "kickoff_iso": "2026-12-29T20:15Z",
+      "kickoff_iso": "2026-12-30T02:40Z",
       "is_live": false,
       "score": "",
       "broadcasters": [
-        "Canal+ Foot",
-        "Canal+ Sport"
+        "KONG",
+        "Prime Video (Local)"
       ],
       "channel_ids": [
-        "foot_bbc_one_uk",
-        "foot_canal_foot",
-        "foot_canal_yt",
-        "sport_sporttv_pt"
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
       ]
     },
     {
-      "id": "ligapt_401885350",
-      "group": "LIGAPT",
-      "competition": "Liga Portugal",
-      "home": "Benfica",
-      "away": "Sporting",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+      "id": "nhl_401893029",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Ducks",
+      "away": "Maple Leafs",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ana.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tor.png",
       "home_score": "",
       "away_score": "",
       "live_clock": "",
-      "kickoff_iso": "2026-12-29T20:45Z",
+      "kickoff_iso": "2026-12-30T03:00Z",
       "is_live": false,
       "score": "",
       "broadcasters": [
-        "beIN SPORTS 1",
-        "Sport TV 1",
-        "Sport TV 2"
+        "KCOP",
+        "Prime Video (Local)",
+        "Fox 11 Plus"
       ],
       "channel_ids": [
-        "foot_canal11_pt",
-        "rtp_internacional",
-        "rtp_1",
-        "sport_sporttv_pt"
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
       ]
     },
     {
