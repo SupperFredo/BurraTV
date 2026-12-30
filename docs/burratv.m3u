@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/CNN_Portugal.m3u8
 #EXTINF:-1 tvg-id="PortoCanal.pt" tvg-name="Porto Canal" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/porto-canal-pt.png" group-title="🇵🇹 Portugal — Direct FR",Porto Canal
 https://pull-live-156-1.global.ssl.fastly.net/pc5865dc25400thmb-ea6bf03b14fa318f7133/smil:pc1-jhrgyuoqe5865db-68tkgb14fa318f7133f03.smil/manifest.mpd
 #EXTINF:-1 tvg-id="RTPAcores.pt" tvg-name="RTP Açores" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/rtp-acores-pt.png" group-title="🇵🇹 Portugal — Direct FR",RTP Açores
-https://streaming-live.rtp.pt/liverepeater/smil:rtpacoresHD.smil/playlist.m3u8
+https://streaming-live.rtp.pt/liverepeater/rtpacoresHD.smil/manifest.mpd
 #EXTINF:-1 tvg-id="RTPMemoria.pt" tvg-name="RTP Memória" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/rtp-memoria-pt.png" group-title="Portugal",RTP Memória
 https://streaming-live.rtp.pt/liverepeater/rtpmem.smil/manifest.mpd
 #EXTINF:-1 tvg-id="RTPMadeira.pt" tvg-name="RTP Madeira" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/rtp-madeira-pt.png" group-title="🇵🇹 Portugal — Direct FR",RTP Madeira
@@ -62,7 +62,7 @@ https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8
 #EXTINF:-1 tvg-id="TF1.fr" tvg-name="TF1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tf1-fr.png" group-title="🇫🇷 France — TNT & Infos",TF1
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tf1/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="M6.fr" tvg-name="M6" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/m6-fr.png" group-title="🇫🇷 France — TNT & Infos",M6
-https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/m6_fr/live.livx/playlist.m3u8
+http://99.27.51.147:8080/M6/index.m3u8
 #EXTINF:-1 tvg-id="W9.fr" tvg-name="W9" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/w9-fr.png" group-title="France — TNT & Infos",W9
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/w9_fr/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="LEquipe.fr" tvg-name="La chaîne L'Équipe" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/L%27%C3%89quipe_wordmark.svg/500px-L%27%C3%89quipe_wordmark.svg.png" group-title="⚽ Foot Européen — Direct FR",La chaîne L'Équipe
@@ -107,8 +107,6 @@ https://sp1564435593.mytvchain.info/live/sp1564435593/index.m3u8
 https://886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-957-WORBLATAMESFAST-WHALETVPLUS/957/whaletvplus/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="+24" tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="📍 Eventuales",+24
 https://ztnr.rtve.es/ztnr/6108696.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="+tdp" tvg-logo="https://graph.facebook.com/teledeporteRTVE/picture?width=200&height=200" group-title="📍 Eventuales",+tdp
-https://ztnr.rtve.es/ztnr/6712432.m3u8
 #EXTINF:-1 tvg-id="12tvAlicante.es@SD" tvg-name="12TV Alicante" tvg-logo="https://graph.facebook.com/12tv.es/picture?width=200&height=200" group-title="📍 C. Valenciana",12TV Alicante
 https://stream-us-east-1.getpublica.com/playlist.m3u8?cb=[CACHEBUSTER]&network_id=16126&live=1&avod=0&hls_marker=1&position=preroll&pod_duration=120&app_bundle=com.streamingconnect.viva&ssai_enabled=1&content_channel=12tv&app_domain=mirametv.live&app_category=linear_tv&content_cat=IAB1&content_genre=tv_broadcaster&content_network=streamingconnect&content_rating=TV-G&us_privacy=[US_PRIVACY]&gdpr=[GDPR]&ifa_type=[IFA_TYPE]&min_ad_duration=6&max_ad_duration=120&content_id=mirametv_live
 #EXTINF:-1 tvg-id="24Horas.es@SD" tvg-name="24 Horas" tvg-logo="https://i.ibb.co/21sXZ3GT/24h.png" group-title="📍 News;Public",24 Horas
@@ -275,8 +273,6 @@ https://canalcoin.garjim.es/hls/directo.m3u8
 https://canalcoin.garjim.es/hls/directo.m3u8
 #EXTINF:-1 tvg-id="CanalDiocesano.es@SD" tvg-name="Canal Diocesano" tvg-logo="https://i.imgur.com/uWhVKL3.png" group-title="📍 Religious",Canal Diocesano
 https://nlb2-live.emitstream.com/hls/5i3pxfuz4az356yu22ij/master.m3u8
-#EXTINF:-1 tvg-id="CanalDonana.es@SD" tvg-name="Canal Doñana" tvg-logo="https://graph.facebook.com/donanacomunica/picture?width=200&height=200" group-title="📍 Andalucía",Canal Doñana
-https://secure5.todostreaming.es/live/division-alm.m3u8
 #EXTINF:-1 tvg-id="CanalMalaga.TV" tvg-name="Canal Málaga" tvg-logo="https://graph.facebook.com/CanalMalagaRTVMunicipal/picture?width=200&height=200" group-title="📍 Andalucía",Canal Málaga
 https://canalmalaga-tv-live.flumotion.com/playlist.m3u8
 #EXTINF:-1 tvg-id="CanalMalagaRTV.es@SD" tvg-name="Canal Malaga RTV" tvg-logo="https://i.imgur.com/QSUOxtM.png" group-title="🇪🇸 Espagne — Direct FR",Canal Malaga RTV
@@ -435,16 +431,10 @@ https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=12689&live=1
 https://streaming.ukt.eus/hls/test.m3u8
 #EXTINF:-1 tvg-id="Historia.es@SD" tvg-name="Historia" tvg-logo="https://i.imgur.com/VUy8xIG.png" group-title="📍 Entertainment",Historia
 https://d1k3vzh2ivy22k.cloudfront.net/Historia.m3u8
-#EXTINF:-1 tvg-id="HistoriaYVida.es@SD" tvg-name="Historia Y Vida" tvg-logo="https://i.imgur.com/56ZtCA1.png" group-title="📍 Documentary",Historia Y Vida
-https://jmp2.uk/plu-67517f923a61d40008c451f0.m3u8
 #EXTINF:-1 tvg-id="Horse.TV" tvg-name="Horse TV" tvg-logo="https://graph.facebook.com/horsetvES/picture?width=200&height=200" group-title="⚽ Sport ES",Horse TV
 https://squirrel.cdn.plenitas.pro/hprse-es/hls/master.m3u8
 #EXTINF:-1 tvg-id="HuelvaTV.TV" tvg-name="Huelva TV" tvg-logo="https://graph.facebook.com/huelvatv/picture?width=200&height=200" group-title="📍 Andalucía",Huelva TV
 https://directo.huelvatv.com/memfs/fea7d645-d064-45ca-ae1e-31e4fdde255c.m3u8
-#EXTINF:-1 tvg-id="Imas.TV" tvg-name="Imás TV" tvg-logo="https://graph.facebook.com/television.imas/picture?width=200&height=200" group-title="📍 Castilla-La Mancha",Imás TV
-https://secure3.todostreaming.es/live/imastv-livestream.m3u8
-#EXTINF:-1 tvg-id="ImasTVCiudadReal.es@SD" tvg-name="Imas TV Ciudad Real" tvg-logo="https://i.imgur.com/a9hgTmM.png" group-title="🇪🇸 Espagne — Direct FR",Imas TV Ciudad Real
-https://secure3.todostreaming.es/live/imastv-livestream.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Infantil" tvg-logo="https://graph.facebook.com/CanalExtremadura/picture?width=200&height=200" group-title="📍 Infantiles",Infantil
 https://cdn-canalextremadura.watchity.net/fast2/master.m3u8
 #EXTINF:-1 tvg-id="InterAlmeria.TV" tvg-name="Interalmería TV" tvg-logo="https://graph.facebook.com/Interalmeriatv/picture?width=200&height=200" group-title="📍 Andalucía",Interalmería TV
@@ -491,8 +481,6 @@ https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=13696&live=1
 https://51-170-59-73.sslip.io/tv/mixiatv.m3u8
 #EXTINF:-1 tvg-id="MrBeanAnimated.uk@ES" tvg-name="Mr Bean Animated ES" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png" group-title="📍 Animation;Kids",Mr Bean Animated ES
 https://amg00627-amg00627c30-rakuten-es-3990.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanescc-rakutenes/playlist.m3u8
-#EXTINF:-1 tvg-id="MTVVerguenzaajena.de@ES" tvg-name="MTV Verguenza ajena" tvg-logo="https://images.pluto.tv/channels/63eb9495a8b227000841bf64/colorLogoPNG.png" group-title="📍 Entertainment",MTV Verguenza ajena
-https://jmp2.uk/plu-63eb9495a8b227000841bf64.m3u8
 #EXTINF:-1 tvg-id="MyTimeMovieNetwork.es@SD" tvg-name="MyTime Movie Network" tvg-logo="https://i.imgur.com/pw4NZK1.png" group-title="📍 Movies",MyTime Movie Network
 https://appletree-mytimespain-rakuten.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="NatureTime.ca@ES" tvg-name="NatureTime ES" tvg-logo="https://i.imgur.com/72JmyjM.png" group-title="📍 Documentary",NatureTime ES
@@ -533,8 +521,8 @@ https://broadcasting.parlamentodenavarra.es/live/canal1/playlist.m3u8?DVR
 https://5d776b1861da1.streamlock.net/piera/smil:piera.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="PlatziTV.es@SD" tvg-name="Platzi TV" tvg-logo="https://i.imgur.com/vEzeqHP.png" group-title="📍 Education",Platzi TV
 https://mdstrm.com/live-stream-playlist/629a63ae8df27c082901f78b.m3u8
-#EXTINF:-1 tvg-id="PlutoTVGasolina.de@ES" tvg-name="Pluto TV Gasolina" tvg-logo="https://images.pluto.tv/channels/65bd0f53dc10a40008e68b96/colorLogoPNG_1747382175081.png" group-title="📍 Entertainment",Pluto TV Gasolina
-https://jmp2.uk/plu-65bd0f53dc10a40008e68b96.m3u8
+#EXTINF:-1 tvg-id="PlutoTVCocina.de@ES" tvg-name="Pluto TV Cocina" tvg-logo="https://images.pluto.tv/channels/5f1acdaa8ba90f0007d5e760/colorLogoPNG.png" group-title="📍 Cooking;Lifestyle",Pluto TV Cocina
+https://jmp2.uk/plu-5f1acdaa8ba90f0007d5e760.m3u8
 #EXTINF:-1 tvg-id="PopularTV_S.TV" tvg-name="Popular TV Cantabria" tvg-logo="https://graph.facebook.com/populartvcantabria/picture?width=200&height=200" group-title="📍 Cantabria",Popular TV Cantabria
 https://limited12.todostreaming.es/live/ptvcantabria-livestream.m3u8
 #EXTINF:-1 tvg-id="PopularMU.TV" tvg-name="Popular TV Murcia" tvg-logo="https://pbs.twimg.com/profile_images/2116849690226380800/JoFN9Vgz_200x200.jpg" group-title="📍 R. de Murcia",Popular TV Murcia
@@ -551,6 +539,8 @@ https://common01.todostreaming.es/live/ribera-livestream.m3u8
 https://ztnr.rtve.es/ztnr/6688753.m3u8
 #EXTINF:-1 tvg-id="RNE.es" tvg-name="RNE para todos" tvg-logo="https://graph.facebook.com/radionacionalrne/picture?width=200&height=200" group-title="🇪🇸 Espagne — Direct FR",RNE para todos
 https://rtvelivestream.rtve.es/rtvesec/rne/rne_para_todos_main.m3u8
+#EXTINF:-1 tvg-id="ROTVValencia.es@SD" tvg-name="ROTV Valencia" tvg-logo="https://i.imgur.com/0TDnVQ4.png" group-title="📍 Entertainment",ROTV Valencia
+https://rotv.romediavalencia.com:3839/live/rotvlive.m3u8
 #EXTINF:-1 tvg-id="RTenEspanol.ru@SD" tvg-name="RT en Espanol" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RT.ru.png" group-title="📍 News",RT en Espanol
 https://rt-esp.rttv.com/dvr/rtesp/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="RTV Mogán" tvg-logo="https://graph.facebook.com/radiotelevisionmogan/picture?width=200&height=200" group-title="📍 Canarias",RTV Mogán
@@ -571,6 +561,8 @@ https://senadolive.akamaized.net/hls/live/2006551/punto1/master.m3u8
 https://video-auth1.iol.pt/beachcam/bcigreja/playlist.m3u8
 #EXTINF:-1 tvg-id="RTVE_SomosCine.TV" tvg-name="Somos Cine" tvg-logo="https://graph.facebook.com/rtveplay/picture?width=200&height=200" group-title="📍 Eventuales",Somos Cine
 https://ztnr.rtve.es/ztnr/6909845.m3u8
+#EXTINF:-1 tvg-id="SouthParkVersionOriginal.de@ES" tvg-name="South Park Version Original" tvg-logo="https://images.pluto.tv/channels/63d7a8e5a9957100086bfc23/colorLogoPNG.png" group-title="📍 Animation;Comedy",South Park Version Original
+https://jmp2.uk/plu-63d7a8e5a9957100086bfc23.m3u8
 #EXTINF:-1 tvg-id="Squirrel.TV" tvg-name="Squirrel" tvg-logo="https://pbs.twimg.com/profile_images/1868605710218514432/98bLWAHa_200x200.jpg" group-title="🇪🇸 Espagne — Direct FR",Squirrel
 https://squirrel.cdn.plenitas.pro/squirrel-es/hls/master.m3u8
 #EXTINF:-1 tvg-id="Squirrel2.es@SD" tvg-name="Squirrel 2" tvg-logo="https://i.imgur.com/BDv4ubA.png" group-title="📍 Series",Squirrel 2
@@ -605,8 +597,6 @@ https://live.emitstream.com/hls/5z6oj7ziwxzfnj78vg2m/master.m3u8
 https://telegranada.es/hls/stream.m3u8
 #EXTINF:-1 tvg-id="Telemino.es@SD" tvg-name="Telemiño" tvg-logo="https://graph.facebook.com/teleminho/picture?width=200&height=200" group-title="📍 Galicia",Telemiño
 https://laregionlive.flumotion.cloud/laregionlive/smil:channel1.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="Telemotril.TV" tvg-name="Telemotril" tvg-logo="https://graph.facebook.com/telemotriltv/picture?width=200&height=200" group-title="📍 Andalucía",Telemotril
-https://video.telemotril.com/telemotril-channel-1/index.m3u8
 #EXTINF:-1 tvg-id="Teleonuba.TV" tvg-name="Teleonuba" tvg-logo="https://graph.facebook.com/Teleonuba/picture?width=200&height=200" group-title="📍 Andalucía",Teleonuba
 https://5f71743aa95e4.streamlock.net:1936/Teleonuba/endirecto/playlist.m3u8
 #EXTINF:-1 tvg-id="TeleVigo.TV" tvg-name="TeleVigo" tvg-logo="https://graph.facebook.com/televigo/picture?width=200&height=200" group-title="📍 Galicia",TeleVigo
@@ -723,8 +713,6 @@ https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/playlist/amg
 https://streaming.mediacast.pro/live/xaloa/playlist.m3u8
 #EXTINF:-1 tvg-id="XPTVUS.es@SD" tvg-name="XPTV US" tvg-logo="https://i.imgur.com/1m7kDmc.png" group-title="📍 Series",XPTV US
 https://janus.xpbroadcasting.com:8443/hls/xptvUS.m3u8
-#EXTINF:-1 tvg-id="XPTV2.es@SD" tvg-name="XPTV2" tvg-logo="https://i.imgur.com/74Z8ATB.png" group-title="📍 Entertainment",XPTV2
-https://janus.xpbroadcasting.com:8443/hls/xptv2.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Xunta de Galicia" tvg-logo="https://graph.facebook.com/xuntadegalicia/picture?width=200&height=200" group-title="📍 Galicia",Xunta de Galicia
 https://xuntalive.akamaized.net/hls/live/2032287/streamxunta/master.m3u8
 #EXTINF:-1 tvg-id="HOLA_Play.TV" tvg-name="¡HOLA! Play" tvg-logo="https://yt3.ggpht.com/ytc/AMLnZu_Hd2WYs49wYCBMAphVpvvpBzd-EJFU8XFQgccPIw=s200" group-title="📍 Eventuales",¡HOLA! Play
@@ -915,6 +903,8 @@ https://video-auth1.iol.pt/beachcam/arrifana/playlist.m3u8
 https://video04.logicahost.com.br/assimeportugal/assimeportugal/playlist.m3u8
 #EXTINF:-1 tvg-id="AXNMovies.pt@SD" tvg-name="AXN Movies" tvg-logo="https://i.imgur.com/tJQckal.png" group-title="🇵🇹 Portugal — Direct FR",AXN Movies
 http://50.7.120.34:8080/AXN_BLACK/index.m3u8
+#EXTINF:-1 tvg-id="AXNWhite.us@Portugal" tvg-name="AXN White Portugal" tvg-logo="https://i.imgur.com/47IKxmt.png" group-title="🇵🇹 Portugal — Direct FR",AXN White Portugal
+https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F328698532772b83e8ca83a
 #EXTINF:-1 tvg-id="AztecaInternacional.mx" tvg-name="Azteca Internacional" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/AztecaInternacional.mx.png" group-title="🇵🇹 Portugal — Direct FR",Azteca Internacional
 https://azt-mun.otteravision.com/azt/mun/mun.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Bafureira | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Bafureira | Estática
@@ -953,6 +943,8 @@ https://video-auth1.iol.pt/beachcam/bccarvalhalodemira/playlist.m3u8
 https://video-auth1.iol.pt/beachcam/carvoeiro/playlist.m3u8
 #EXTINF:-1 tvg-id="CBSNews247.us" tvg-name="CBS News" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/CBSNews247.us.png" group-title="🇵🇹 Portugal — Direct FR",CBS News
 https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
+#EXTINF:-1 tvg-id="CinePlusClassic.fr@SD" tvg-name="Cine+ Classic" tvg-logo="https://i.imgur.com/y2zeLS3.jpeg" group-title="🇵🇹 Portugal — Direct FR",Cine+ Classic
+https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fgeil.to%2Flive%2Fplay%2F1398934027
 #EXTINF:-1 tvg-id="CNAInternational.sg" tvg-name="CNA International" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/CNAInternational.sg.png" group-title="🇵🇹 Portugal — Direct FR",CNA International
 https://mediacorp-nca-prod-videos-bclive.akamaized.net/6379472319112/ap-southeast-1/6057994443001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoicGE2ODB1LmVncmVzcy5wcHRpOHciLCJhY2NvdW50X2lkIjoiNjA1Nzk5NDQ0MzAwMSIsImVobiI6Im1lZGlhY29ycC1uY2EtcHJvZC12aWRlb3MtYmNsaXZlLmFrYW1haXplZC5uZXQiLCJpc3MiOiJibGl2ZS1wbGF5YmFjay1zb3VyY2UtYXBpIiwic3ViIjoicGF0aG1hcHRva2VuIiwiYXVkIjpbIjYwNTc5OTQ0NDMwMDEiXSwianRpIjoiNjM3OTQ3MjMxOTExMiJ9.Cw77amOc6efNO32Sw9nD0SOhjQUc5ewKN8ZWJOPt15Y/playlist-hls.m3u8
 #EXTINF:-1 tvg-id="CNNInternational.us" tvg-name="CNN" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/CNNInternational.us.png" group-title="🇵🇹 Portugal — Direct FR",CNN
@@ -1259,8 +1251,6 @@ https://ventdelnord.tv:8080/mola/directe.m3u8
 https://video-auth1.iol.pt/beachcam/bcmonteclerigo/playlist.m3u8
 #EXTINF:-1 tvg-id="MovieSphere.us" tvg-name="MovieSphere" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/MovieSphere.us.png" group-title="🇵🇹 Portugal — Direct FR",MovieSphere
 https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="MTVCLASSICS.de@FR" tvg-name="MTV CLASSICS" tvg-logo="https://images.pluto.tv/channels/5f92b56a367e170007cd43f4/colorLogoPNG.png" group-title="🇵🇹 Portugal — Direct FR",MTV CLASSICS
-https://jmp2.uk/stvp-FRAJ3800004CC
 #EXTINF:-1 tvg-id="" tvg-name="Murtinheira" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Murtinheira
 https://video-auth1.iol.pt/beachcam/bcmurtinheira/playlist.m3u8
 #EXTINF:-1 tvg-id="MusicTVGranada.es@SD" tvg-name="Music TV Granada" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoBxvKI5aUExkO9mNDloNQ8ADAvcaRNMvPSzD2J81vIdO6oqZ1N7R-yWKK&s=10" group-title="🇵🇹 Portugal — Direct FR",Music TV Granada
@@ -1423,8 +1413,8 @@ https://video-auth1.iol.pt/beachcam/bcloule3/playlist.m3u8
 https://video-auth1.iol.pt/beachcam/bcloule2/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Praia Sesimbra" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Sesimbra
 https://video-auth1.iol.pt/beachcam/sesimbra/playlist.m3u8
-#EXTINF:-1 tvg-id="PressTV.ir" tvg-name="Press TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/PressTV.ir.png" group-title="🇵🇹 Portugal — Direct FR",Press TV
-https://live.presstv.co.uk/hls/presstv.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Praia Verde | Castro Marim" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Verde | Castro Marim
+https://video-auth1.iol.pt/beachcam/bcpraiaverde/playlist.m3u8
 #EXTINF:-1 tvg-id="QwestTVJazzBeyond.fr@SD" tvg-name="Qwest TV Jazz & Beyond" tvg-logo="https://i.imgur.com/89yWH5L.png" group-title="🇵🇹 Portugal — Direct FR",Qwest TV Jazz & Beyond
 https://samsungau-qwestjazz-samsungtv-zw2jc.amagi.tv/playlist/samsungau-qwestjazz-samsungtv/playlist.m3u8
 #EXTINF:-1 tvg-id="RaiNews24.it" tvg-name="Rai News 24" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RaiNews24.it.png" group-title="🇵🇹 Portugal — Direct FR",Rai News 24
@@ -1553,8 +1543,6 @@ https://tvbrasilinternacional-stream.ebc.com.br/index.m3u8
 https://stream3.camara.gov.br/tv1/manifest.m3u8
 #EXTINF:-1 tvg-id="TVCultura.br" tvg-name="TV Cultura" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVCultura.br.png" group-title="🇵🇹 Portugal — Direct FR",TV Cultura
 https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
-#EXTINF:-1 tvg-id="TVMaanaim.br@SD" tvg-name="TV Maanaim" tvg-logo="https://i.imgur.com/PZhdHvf.png" group-title="🇵🇹 Portugal — Direct FR",TV Maanaim
-https://cpbr.appflux.com.br:2000/hls/maranatalive1/maranatalive1.m3u8
 #EXTINF:-1 tvg-id="TVMana1.pt" tvg-name="TV Maná 1" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVMana1.pt.png" group-title="🇵🇹 Portugal — Direct FR",TV Maná 1
 https://w1.manasat.com/tvmana-1/smil:tvmana-1.smil/manifest.mpd
 #EXTINF:-1 tvg-id="TVMana2.pt" tvg-name="TV Maná 2" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVMana2.pt.png" group-title="🇵🇹 Portugal — Direct FR",TV Maná 2
@@ -1641,6 +1629,8 @@ https://streaming-vod.rtp.pt/hls/nas2.share,/pt/h264/512x384/p13613/p13613_1_202
 https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8
 #EXTINF:-1 tvg-id="XITE.nl" tvg-name="XITE" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/XITE.nl.png" group-title="🇵🇹 Portugal — Direct FR",XITE
 https://xite-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="FR3600003DS" tvg-name="100% Comedy" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3600003DS_20260127T040232SQUARE.png" group-title="🇫🇷 France — TNT & Infos",100% Comedy
+https://jmp2.uk/stvp-FR3600003DS
 #EXTINF:-1 tvg-id="6ter.fr" tvg-name="6ter" tvg-logo="https://i.imgur.com/2nd5Cox.png" group-title="🇫🇷 France — TNT & Infos",6ter
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/6ter_fr/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="AB1.fr@SD" tvg-name="AB1" tvg-logo="https://i.imgur.com/9C7UsOe.png" group-title="🇫🇷 France — TNT & Infos",AB1
@@ -1681,30 +1671,32 @@ https://d1ib1gsg71oarf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 https://hls-biptv.archistream.live/hls/master.m3u8
 #EXTINF:-1 tvg-id="Boomerang.fr@HD" tvg-name="Boomerang HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Boomerang_2014_logo.svg/960px-Boomerang_2014_logo.svg.png" group-title="🇫🇷 France — TNT & Infos",Boomerang HD
 http://41.205.93.154/BOOMERANG/index.m3u8
-#EXTINF:-1 tvg-id="FRBA1000009KO" tvg-name="Brefcinema" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBA1000009KO_20241106T142654SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Brefcinema
-https://jmp2.uk/stvp-FRBA1000009KO
+#EXTINF:-1 tvg-id="FR370000288" tvg-name="Box Office Action" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR370000288_20261006T034039SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Box Office Action
+https://jmp2.uk/stvp-FR370000288
 #EXTINF:-1 tvg-id="BrionnaisTV.fr@SD" tvg-name="Brionnais TV" tvg-logo="https://i.imgur.com/y94bhqX.jpg" group-title="🇫🇷 France — TNT & Infos",Brionnais TV
 https://stream2.mandarine.media/brionnaistv/brionnaistv/playlist.m3u8
-#EXTINF:-1 tvg-id="FR700007HY" tvg-name="Brut." tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR700007HY_20260804T051433SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Brut.
-https://jmp2.uk/stvp-FR700007HY
 #EXTINF:-1 tvg-id="CStar.fr@SD" tvg-name="C Star" tvg-logo="https://i.imgur.com/w4kAX1V.png" group-title="🇫🇷 France — TNT & Infos",C Star
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cstar/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="FR2600010LM" tvg-name="C'est pas sorcier" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2600010LM_20260929T041436SQUARE.png" group-title="🇫🇷 France — TNT & Infos",C'est pas sorcier
-https://jmp2.uk/stvp-FR2600010LM
 #EXTINF:-1 tvg-id="Caillou.fr@SD" tvg-name="Caillou" tvg-logo="https://i.imgur.com/RgKaoe4.png" group-title="🇫🇷 France — TNT & Infos",Caillou
 https://do7nccdsswstc.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1aso0bc668saa/a5233c83-f772-4a81-959a-45ec7877ef61/5.m3u8
 #EXTINF:-1 tvg-id="Canal32.fr@SD" tvg-name="Canal 32" tvg-logo="https://i.imgur.com/lAsE6kN.png" group-title="🇫🇷 France — TNT & Infos",Canal 32
 https://canal32-lineaire.b-cdn.net/master.m3u8
+#EXTINF:-1 tvg-id="CanalJ.fr@SD" tvg-name="Canal J" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Canal_J_2019_Logo.png/960px-Canal_J_2019_Logo.png" group-title="🇫🇷 France — TNT & Infos",Canal J
+https://vuvuu-geil-m3u8.yaskar661.workers.dev/?url=https%3A%2F%2Fvavoo.to%2Fvavoo-iptv%2Fplay%2F3860888136d301b247640b
 #EXTINF:-1 tvg-id="CanalPlus.fr" tvg-name="CANAL+ EN CLAIR" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-fr.png" group-title="🇫🇷 France — TNT & Infos",CANAL+ EN CLAIR
 https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/canalplus/canalplusclair-hd.m3u8
 #EXTINF:-1 tvg-id="CannesLerinsTV.fr@SD" tvg-name="Cannes Lerins TV" tvg-logo="https://i.imgur.com/atlgnum.png" group-title="🇫🇷 France — TNT & Infos",Cannes Lerins TV
 https://vdo2.pro-fhi.net:3628/live/uppodsfqlive.m3u8
 #EXTINF:-1 tvg-id="CGTNFrench.cn" tvg-name="CGTN Français" tvg-logo="https://i.imgur.com/fMsJYzl.png" group-title="🇫🇷 France — TNT & Infos",CGTN Français
 https://news.cgtn.com/resource/live/french/cgtn-f.m3u8
+#EXTINF:-1 tvg-id="FRBD1900012T7" tvg-name="Charlotte aux Fraises" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD1900012T7_20260901T054432SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Charlotte aux Fraises
+https://jmp2.uk/stvp-FRBD1900012T7
 #EXTINF:-1 tvg-id="ChassePeche.fr@SD" tvg-name="Chasse & Peche" tvg-logo="https://i.imgur.com/ZIS2ZQ1.png" group-title="🇫🇷 France — TNT & Infos",Chasse & Peche
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/chasse_et_peche/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="CineNanar.fr@SD" tvg-name="Cine Nanar" tvg-logo="https://i.imgur.com/YnUZd3W.png" group-title="🇫🇷 France — TNT & Infos",Cine Nanar
 https://zylo-cinenanar-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="CineRetrobyPlutoTV.de@FR" tvg-name="Cine Retro by Pluto TV" tvg-logo="https://images.pluto.tv/channels/5f8ed168f72fcd0007e56269/colorLogoPNG_1751272859383.png" group-title="🇫🇷 France — TNT & Infos",Cine Retro by Pluto TV
+https://jmp2.uk/plu-5f8ed168f72fcd0007e56269.m3u8
 #EXTINF:-1 tvg-id="CineWestern.fr@SD" tvg-name="Cine Western" tvg-logo="https://i.imgur.com/tteOFkL.png" group-title="🇫🇷 France — TNT & Infos",Cine Western
 https://amg00711-zylo-amg00711c8-rakuten-uk-2686.playouts.now.amagi.tv/playlist/amg00711-zylofast-cinewestern-rakutenuk/playlist.m3u8
 #EXTINF:-1 tvg-id="FRBD19000095S" tvg-name="CINE WESTERN" tvg-logo="https://static.wixstatic.com/media/6ba705_157c0663b69041e0a7c5b543e83f53e0~mv2.png" group-title="🇫🇷 France — TNT & Infos",CINE WESTERN
@@ -1715,10 +1707,14 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/comedy_central/live.livx/playli
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/crime_district/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="CStar.fr" tvg-name="CStar" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/c-star-fr.png" group-title="🇫🇷 France — TNT & Infos",CStar
 https://raw.githubusercontent.com/Paradise-91/ParaTV/refs/heads/main/streams/canalplus/cstar-dm.m3u8
+#EXTINF:-1 tvg-id="FR2600005LH" tvg-name="Drames - Rakuten TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2600005LH_20260707T051651SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Drames - Rakuten TV
+https://jmp2.uk/stvp-FR2600005LH
 #EXTINF:-1 tvg-id="EmotionL.fr@SD" tvg-name="Emotion L" tvg-logo="https://i.imgur.com/MP34aaj.png" group-title="🇫🇷 France — TNT & Infos",Emotion L
 https://rakutenaa-zylo-emotional-rakuten-r1zkm.amagi.tv/playlist/rakutenAA-zylo-emotional-rakuten/playlist.m3u8
 #EXTINF:-1 tvg-id="FRBB340000115" tvg-name="EMOTION'L" tvg-logo="https://static.wixstatic.com/media/6ba705_5193d9a37da44d3898aed28bb9177835~mv2.png" group-title="🇫🇷 France — TNT & Infos",EMOTION'L
 https://amg00711-zylo-france-zylo-emotional-rakuten-frukp.amagi.tv/hls/amagi_hls_data_rakutenAA-zylo-emotional-rakuten/CDN/master.m3u8
+#EXTINF:-1 tvg-id="FRBC90000220" tvg-name="EnquÃªtes de Choc" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBC90000220_20250819T032502SQUARE.png" group-title="🇫🇷 France — TNT & Infos",EnquÃªtes de Choc
+https://jmp2.uk/stvp-FRBC90000220
 #EXTINF:-1 tvg-id="enquetes-de-choc-fast-media" tvg-name="ENQUÊTES DE CHOC" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_E02656638_HHSEUK_007310_Flag_A_Overlay_Home_Screen_1_1_Sq_1000x1000px_Template_v02_copie_8aaa923ce1.jpg" group-title="🇫🇷 France — TNT & Infos",ENQUÊTES DE CHOC
 https://fastmedia-enquetesdechoc-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-fastmedia-enquetesdechoc-rakuten/CDN/playlist.m3u8
 #EXTINF:-1 tvg-id="EuronewsFrench.fr@SD" tvg-name="Euronews French" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="🇫🇷 France — TNT & Infos",Euronews French
@@ -1757,6 +1753,8 @@ https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/series.m
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_info/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="FrequenceNovelas.fr@SD" tvg-name="Frequence Novelas" tvg-logo="https://i.imgur.com/fEjNAps.png" group-title="🇫🇷 France — TNT & Infos",Frequence Novelas
 https://d20oth1416y9a1.cloudfront.net/playlist/amg00711-zylofast-frequencenovelas-rakutenus/playlist.m3u8
+#EXTINF:-1 tvg-id="FRBC4700001XG" tvg-name="Génération Sitcoms" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBC4700001XG_20260901T112228SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Génération Sitcoms
+https://jmp2.uk/stvp-FRBC4700001XG
 #EXTINF:-1 tvg-id="GenerationsTV.fr@SD" tvg-name="Generations TV" tvg-logo="https://i.imgur.com/NgBrDMe.png" group-title="🇫🇷 France — TNT & Infos",Generations TV
 https://event.vedge.infomaniak.com/livecast/ik:generation-tv/manifest.m3u8
 #EXTINF:-1 tvg-id="Gong.fr@SD" tvg-name="Gong" tvg-logo="https://i.imgur.com/lA9UFMG.png" group-title="🇫🇷 France — TNT & Infos",Gong
@@ -1765,16 +1763,12 @@ https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/1080p-vtt/index.m3u8
 http://99.27.51.147:8080/Gulli/index.m3u8
 #EXTINF:-1 tvg-id="HandicapTV.fr" tvg-name="Handicap TV" tvg-logo="https://i.imgur.com/vXbAeD0.png" group-title="🇫🇷 France — TNT & Infos",Handicap TV
 https://srv.webtvmanager.fr:3697/stream/play.m3u8
-#EXTINF:-1 tvg-id="Heleneetlesgarcons.us@France" tvg-name="Helene et les garcons" tvg-logo="https://i.imgur.com/EjjzjF9.png" group-title="🇫🇷 France — TNT & Infos",Helene et les garcons
-https://jmp2.uk/plu-604f8de01b479400078fb1e7.m3u8
 #EXTINF:-1 tvg-id="HistoireTV.fr@SD" tvg-name="Histoire TV" tvg-logo="https://i.imgur.com/hxuJXll.png" group-title="🇫🇷 France — TNT & Infos",Histoire TV
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/histoire/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="INA" tvg-logo="" group-title="🇫🇷 France — TNT & Infos",INA
 https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/ina.m3u8
 #EXTINF:-1 tvg-id="IntoCrime.fr@SD" tvg-name="Into Crime" tvg-logo="https://i.imgur.com/43at4M2.png" group-title="🇫🇷 France — TNT & Infos",Into Crime
 https://amg00711-zylo-amg00711c10-rakuten-fr-6731.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="InvestigationbyPlutoTV.de@FR" tvg-name="Investigation by Pluto TV" tvg-logo="https://images.pluto.tv/channels/6683cd2fca74680008772545/colorLogoPNG_1747399523793.png" group-title="🇫🇷 France — TNT & Infos",Investigation by Pluto TV
-https://jmp2.uk/plu-6683cd2fca74680008772545.m3u8
 #EXTINF:-1 tvg-id="LCI.fr" tvg-name="LCI" tvg-logo="https://i.imgur.com/DED8EXs.png" group-title="🇫🇷 France — TNT & Infos",LCI
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/lci/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="LCP.fr" tvg-name="LCP" tvg-logo="https://i.imgur.com/k7UImOJ.png" group-title="🇫🇷 France — TNT & Infos",LCP
@@ -1785,8 +1779,8 @@ https://static.lefigaro.fr/secom/tnt.m3u8
 https://figarotv-live.freecaster.com/live/freecaster/figarotv.m3u8
 #EXTINF:-1 tvg-id="le-meilleur-d-arthur" tvg-name="LE MEILLEUR D'ARTHUR" tvg-logo="https://freebox.cdn.scw.iliad.fr/large_Logo_Le_Meilleurd_Arthur_colored_3f4b333562.png" group-title="🇫🇷 France — TNT & Infos",LE MEILLEUR D'ARTHUR
 https://amg02393-awpg-amg02393c2-rakuten-uk-2464.playouts.now.amagi.tv/playlist/amg02393-awpg-lemeilleurdarthur-rakutenuk/playlist.m3u8
-#EXTINF:-1 tvg-id="FRBD3900005MB" tvg-name="Le Meilleur de la TV Réalité" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD3900005MB_20250805T005519SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Le Meilleur de la TV Réalité
-https://jmp2.uk/stvp-FRBD3900005MB
+#EXTINF:-1 tvg-id="FR3100005MK" tvg-name="Les Routes du Paradis" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3100005MK_20260505T035842SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Les Routes du Paradis
+https://jmp2.uk/stvp-FR3100005MK
 #EXTINF:-1 tvg-id="" tvg-name="LG 1" tvg-logo="https://lge-static.ottera.tv/prod/lge/linear_channel/logo/1600x400/lg1_800x200_white_5.png" group-title="🇫🇷 France — TNT & Infos",LG 1
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=12782
 #EXTINF:-1 tvg-id="" tvg-name="LG 1:FILM" tvg-logo="https://lge-static.ottera.tv/prod/lge/linear_channel/logo/1600x400/lg1film_epg_white_2.png" group-title="🇫🇷 France — TNT & Infos",LG 1:FILM
@@ -1803,16 +1797,12 @@ http://tv.mondeduloisir.fr:1935/tixtv/smil:web.smil/playlist.m3u8
 https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/mieux.m3u8
 #EXTINF:-1 tvg-id="MotorvisionPlus.de@SD" tvg-name="Motorvision+" tvg-logo="https://i.imgur.com/5cs5GkJ.png" group-title="🇫🇷 France — TNT & Infos",Motorvision+
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/motorvision_en/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="FRBB490000412" tvg-name="Motus" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBB490000412_20241015T042740SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Motus
-https://jmp2.uk/stvp-FRBB490000412
 #EXTINF:-1 tvg-id="MrBeanAnimated.uk@FR" tvg-name="Mr Bean Animated FR" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png" group-title="🇫🇷 France — TNT & Infos",Mr Bean Animated FR
 https://amg00627-amg00627c31-rakuten-fr-3991.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanfrcc-rakutenfr/playlist.m3u8
 #EXTINF:-1 tvg-id="MTV.fr@SD" tvg-name="MTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/MTV_2021_%28brand_version%29.svg/960px-MTV_2021_%28brand_version%29.svg.png" group-title="🇫🇷 France — TNT & Infos",MTV
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mtv/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="MyZenTV.fr@SD" tvg-name="MyZen TV" tvg-logo="https://i.imgur.com/fIi8o0C.png" group-title="🇫🇷 France — TNT & Infos",MyZen TV
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/myzen_tv/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="FRBB4900002D4" tvg-name="NatureTime" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBB4900002D4_20241015T042746SQUARE.png" group-title="🇫🇷 France — TNT & Infos",NatureTime
-https://jmp2.uk/stvp-FRBB4900002D4
 #EXTINF:-1 tvg-id="NatureTime.ca@France" tvg-name="NatureTime France" tvg-logo="https://i.imgur.com/72JmyjM.png" group-title="🇫🇷 France — TNT & Infos",NatureTime France
 https://bamusa-naturetime-emea-fra-rakuten.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="Nickelodeon.fr@SD" tvg-name="Nickelodeon" tvg-logo="https://i.imgur.com/E84jnP8.png" group-title="🇫🇷 France — TNT & Infos",Nickelodeon
@@ -1825,16 +1815,20 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/nicktoons/live.livx/playlist.m3
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/novo_19/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="ParisPremiere.fr@SD" tvg-name="Paris Premiere" tvg-logo="https://i.imgur.com/ily4bEm.png" group-title="🇫🇷 France — TNT & Infos",Paris Premiere
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/paris_premiere/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="PlutoTVFrenchCollection.de@FR" tvg-name="Pluto TV French Collection" tvg-logo="https://images.pluto.tv/channels/62f3e0522443200008c567d7/colorLogoPNG.png" group-title="🇫🇷 France — TNT & Infos",Pluto TV French Collection
-https://jmp2.uk/plu-62f3e0522443200008c567d7.m3u8
+#EXTINF:-1 tvg-id="PlutoTVBrigadeCriminelle.de@FR" tvg-name="Pluto TV Brigade Criminelle" tvg-logo="https://images.pluto.tv/channels/684bf01df7d8b74b625b7dd1/colorLogoPNG_1753890939606.png" group-title="🇫🇷 France — TNT & Infos",Pluto TV Brigade Criminelle
+https://jmp2.uk/plu-684bf01df7d8b74b625b7dd1.m3u8
+#EXTINF:-1 tvg-id="PlutoTVComedie.de@FR" tvg-name="Pluto TV Comedie" tvg-logo="https://images.pluto.tv/channels/5f8eb91bb9b9e7000817e67f/colorLogoPNG.png" group-title="🇫🇷 France — TNT & Infos",Pluto TV Comedie
+https://jmp2.uk/plu-5f8eb91bb9b9e7000817e67f.m3u8
+#EXTINF:-1 tvg-id="PlutoTVInside.de@FR" tvg-name="Pluto TV Inside" tvg-logo="https://images.pluto.tv/channels/5f8ed3892ed7bb000741a1d2/colorLogoPNG.png" group-title="🇫🇷 France — TNT & Infos",Pluto TV Inside
+https://jmp2.uk/plu-5f8ed3892ed7bb000741a1d2.m3u8
+#EXTINF:-1 tvg-id="PlutoTVTelerealiteFrance.de@FR" tvg-name="Pluto TV Telerealite France" tvg-logo="https://images.pluto.tv/channels/699865ccac36b147e74619fe/colorLogoPNG_1779788356699.png" group-title="🇫🇷 France — TNT & Infos",Pluto TV Telerealite France
+https://jmp2.uk/plu-699865ccac36b147e74619fe.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="POPCORN" tvg-logo="https://freebox.cdn.scw.iliad.fr/large_POPCORN_emission_Logo_Reproduction_8ad41ad83b.png" group-title="🇫🇷 France — TNT & Infos",POPCORN
 https://dyc8bdiow0oz1.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-qique82ecf5q8/pcorn.m3u8
 #EXTINF:-1 tvg-id="PublicSenat2424.fr" tvg-name="PUBLIC-SÉNAT 24H" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/public-senat-fr.png" group-title="🇫🇷 France — TNT & Infos",PUBLIC-SÉNAT 24H
 https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/publicsenat/publicsenat-dm.m3u8
 #EXTINF:-1 tvg-id="PuissanceTV.fr@SD" tvg-name="Puissance TV" tvg-logo="https://pbs.twimg.com/profile_images/1274572654016675842/A6v8Qo_X_400x400.jpg" group-title="🇫🇷 France — TNT & Infos",Puissance TV
 https://event.vedge.infomaniak.com/livecast/ik:puissancetelevision/manifest.m3u8
-#EXTINF:-1 tvg-id="FR1800007VM" tvg-name="Rainy Day Vibes" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1800007VM_20260528T055433SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Rainy Day Vibes
-https://jmp2.uk/stvp-FR1800007VM
 #EXTINF:-1 tvg-id="RMCDecouverte.fr@SD" tvg-name="RMC Decouverte" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-decouverte-fr.png" group-title="🇫🇷 France — TNT & Infos",RMC Decouverte
 https://d16zzycxcd0m0r.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-hixvx5kymecr9/RMC_Decouverte_FR.m3u8
 #EXTINF:-1 tvg-id="RMCLife.fr@SD" tvg-name="RMC Life" tvg-logo="https://img1.dc2.oqee.net/channel_pictures/3606/w512" group-title="🇫🇷 France — TNT & Infos",RMC Life
@@ -1849,8 +1843,6 @@ https://d75bm5ggq4k1o.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a
 https://rt-fra.rttv.com/dvr/rtfrance/playlist.m3u8
 #EXTINF:-1 tvg-id="RTL9.lu@SD" tvg-name="RTL9" tvg-logo="https://i.imgur.com/nFqjVNW.png" group-title="🇫🇷 France — TNT & Infos",RTL9
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rtl_9/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="FR4100001D0" tvg-name="Sci-Fi - Rakuten TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR4100001D0_20251125T101552SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Sci-Fi - Rakuten TV
-https://jmp2.uk/stvp-FR4100001D0
 #EXTINF:-1 tvg-id="ScienceVieTV.fr@SD" tvg-name="Science & Vie TV" tvg-logo="https://i.imgur.com/9ELsSMI.png" group-title="🇫🇷 France — TNT & Infos",Science & Vie TV
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/science_et_vie/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="SciFi.fr@HD" tvg-name="SciFi" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d1/SciFi_2026.svg" group-title="🇫🇷 France — TNT & Infos",SciFi
@@ -1861,6 +1853,10 @@ https://zylo-screamin-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-zylo-screami
 https://rakutenaa-zylo-screamin-rakuten-p11ej.amagi.tv/playlist/rakutenAA-zylo-screamin-rakuten/playlist.m3u8
 #EXTINF:-1 tvg-id="SerieClub.fr@SD" tvg-name="Serie Club" tvg-logo="https://i.imgur.com/V8wRRg5.png" group-title="🇫🇷 France — TNT & Infos",Serie Club
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/serie_club/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="SeriesbyPlutoTV.de@FR" tvg-name="Series by Pluto TV" tvg-logo="https://images.pluto.tv/channels/5f8ed2d1c34c2300073bf02c/colorLogoPNG_1775048963457.png" group-title="🇫🇷 France — TNT & Infos",Series by Pluto TV
+https://jmp2.uk/plu-5f8ed2d1c34c2300073bf02c.m3u8
+#EXTINF:-1 tvg-id="FR1800003VF" tvg-name="Shadowz" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1800003VF_20260707T051611SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Shadowz
+https://jmp2.uk/stvp-FR1800003VF
 #EXTINF:-1 tvg-id="SonyOneBlacklist.fr@HD" tvg-name="Sony One Blacklist" tvg-logo="https://i.imgur.com/uJC8rXr.png" group-title="🇫🇷 France — TNT & Infos",Sony One Blacklist
 https://06cb85ad6ccb4a6b97f561e62d16ad3f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-822-FR-SONYONETHEBLACKLIST-LG_FR/playlist.m3u8
 #EXTINF:-1 tvg-id="SonyOneFavoris.fr@HD" tvg-name="Sony One Favoris" tvg-logo="https://i.imgur.com/RO4AM4b.png" group-title="🇫🇷 France — TNT & Infos",Sony One Favoris
@@ -1875,8 +1871,6 @@ https://06cb85ad6ccb4a6b97f561e62d16ad3f.mediatailor.us-west-2.amazonaws.com/v1/
 https://raw.githubusercontent.com/pinkisso/mored/refs/heads/main/res/ytbe/sqool.m3u8
 #EXTINF:-1 tvg-id="Sud1ere.fr@SD" tvg-name="Sud1ere" tvg-logo="https://i.imgur.com/kBlGH1K.png" group-title="🇫🇷 France — TNT & Infos",Sud1ere
 https://edge20.vedge.infomaniak.com/livecast/ik:33dm08/manifest.m3u8
-#EXTINF:-1 tvg-id="FRBD5100002NL" tvg-name="SuperToons TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD5100002NL_20250729T045525SQUARE.png" group-title="🇫🇷 France — TNT & Infos",SuperToons TV
-https://jmp2.uk/stvp-FRBD5100002NL
 #EXTINF:-1 tvg-id="T18.fr@HD" tvg-name="T18" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/t18-fr.png" group-title="🇫🇷 France — TNT & Infos",T18
 https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/t18/t18-dm.m3u8
 #EXTINF:-1 tvg-id="TebeoTV.fr@SD" tvg-name="Tebeo TV" tvg-logo="https://i.imgur.com/WdZWBEd.png" group-title="🇫🇷 France — TNT & Infos",Tebeo TV
@@ -1887,8 +1881,6 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/teva/live.livx/playlist.m3u8
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tfx/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="TMC.fr" tvg-name="TMC" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tmc-fr.png" group-title="🇫🇷 France — TNT & Infos",TMC
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tmc_fr/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="FR1200001N2" tvg-name="Top Action" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1200001N2_20261006T034053SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Top Action
-https://jmp2.uk/stvp-FR1200001N2
 #EXTINF:-1 tvg-id="ToutelHistoire.fr@SD" tvg-name="Toute l'Histoire" tvg-logo="https://i.imgur.com/xRfyQYn.png" group-title="🇫🇷 France — TNT & Infos",Toute l'Histoire
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/toute_lhistoire/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="TRACE BRASIL" tvg-logo="" group-title="🇫🇷 France — TNT & Infos",TRACE BRASIL
@@ -1919,12 +1911,16 @@ https://srv.webtvmanager.fr:3970/live/viatelepaeselive.m3u8
 https://vosgestv.live-kd.com/live/vosgestv/vosgestv/playlist.m3u8
 #EXTINF:-1 tvg-id="Weo.fr" tvg-name="WÉO TV" tvg-logo="https://freebox.cdn.scw.iliad.fr/large_WEO_LA_VOIX_DU_NORD_66b319c9a9.jpg" group-title="🇫🇷 France — TNT & Infos",WÉO TV
 https://lives.digiteka.com/stream/c58028c2-a58b-4526-9ec8-389cad4a71e8/index.m3u8
+#EXTINF:-1 tvg-id="Yaquelaveritequicompte.us@France" tvg-name="Y'a que la verite qui compte" tvg-logo="https://i.imgur.com/MDHN2Vc.png" group-title="🇫🇷 France — TNT & Infos",Y'a que la verite qui compte
+https://jmp2.uk/plu-612e044c970e6f00083bcf3b.m3u8
 #EXTINF:-1 tvg-id="ZeeOne.uk@French" tvg-name="Zee One French" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/24/Zee_One_Logo_2025.png" group-title="🇫🇷 France — TNT & Infos",Zee One French
 https://7689426c.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1mcl9aZWVNYWdpY19ITFM/playlist.m3u8
 #EXTINF:-1 tvg-id="zenith.fr@HD" tvg-name="zenith" tvg-logo="https://znth.tv/images/logo.png" group-title="🇫🇷 France — TNT & Infos",zenith
 https://live.azenagroup.com/zenith/index.ll.m3u8
 #EXTINF:-1 tvg-id="ARTEFrench.fr" tvg-name="Arte Ⓖ" tvg-logo="https://api-cdn.arte.tv/img/v2/image/j4EoSJjX26uySVWdmt3EmS/1920x1080" group-title="🇫🇷 France — TNT & Infos",Arte Ⓖ
 https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8
+#EXTINF:-1 tvg-id="FR1400001VU" tvg-name="Beyblade" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1400001VU_20260421T125702SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Beyblade
+https://jmp2.uk/stvp-FR1400001VU
 #EXTINF:-1 tvg-id="BFMAlsace.fr@SD" tvg-name="BFM Alsace" tvg-logo="https://i.imgur.com/iRsbEpg.png" group-title="🇫🇷 France — TNT & Infos",BFM Alsace
 https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?end=END&start=LIVE
 #EXTINF:-1 tvg-id="BFMBusiness.fr@SD" tvg-name="BFM Business" tvg-logo="https://i.imgur.com/psqIHn4.png" group-title="🇫🇷 France — TNT & Infos",BFM Business
@@ -1959,12 +1955,12 @@ https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8
 https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="LEspritSorcier.fr" tvg-name="L'ÉSPRIT SORCIER TV" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_220_Esprit_sorcier_alpha_orange_800x400_8e6009c26d.png" group-title="🇫🇷 France — TNT & Infos",L'ÉSPRIT SORCIER TV
 https://edge17.vedge.infomaniak.com/livecast/ik:bazikafrica/manifest.m3u8
+#EXTINF:-1 tvg-id="FR44000015M" tvg-name="Metal.Rocks" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR44000015M_20260609T043411SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Metal.Rocks
+https://jmp2.uk/stvp-FR44000015M
 #EXTINF:-1 tvg-id="MoselleTV.fr@SD" tvg-name="Moselle TV" tvg-logo="https://i.imgur.com/hrm5QnU.png" group-title="🇫🇷 France — TNT & Infos",Moselle TV
 https://live.creacast.com/mirabelletv/smil:mirabelletv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="RMCLife.fr" tvg-name="RMC Life" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Ch%C3%A9rie_25_2015_logo.svg/500px-Ch%C3%A9rie_25_2015_logo.svg.png" group-title="🇫🇷 France — TNT & Infos",RMC Life
 http://145.239.5.177/333/index.m3u8
-#EXTINF:-1 tvg-id="Syfy.fr@SD" tvg-name="Syfy" tvg-logo="https://i.imgur.com/gUOXdjv.png" group-title="🇫🇷 France — TNT & Infos",Syfy
-http://99.27.51.147:8080/SYFY/index.m3u8
 #EXTINF:-1 tvg-id="01TV.fr" tvg-name="TECH&CO" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_logo_TECH_and_Co_fondblanc_freebox_1000x1000_dbcd77195a.png" group-title="🇫🇷 France — TNT & Infos",TECH&CO
 https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TECHANDCO/index.m3u8?start=LIVE&end=END
 #EXTINF:-1 tvg-id="TiVi5Monde.fr@SD" tvg-name="TiVi5 Monde" tvg-logo="https://i.imgur.com/fVVKpmk.png" group-title="🇫🇷 France — TNT & Infos",TiVi5 Monde
@@ -2037,8 +2033,6 @@ https://live-evg10.tv360.bitel.com.pe/bitel/bicolorpremium2_abr/playlist.m3u8
 https://live-evg10.tv360.bitel.com.pe/bitel/bicolorpremium3_abr/playlist.m3u8
 #EXTINF:-1 tvg-id="BigTenNetwork.us@SD" tvg-name="Big Ten Network" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/3/39/Big_Ten_Network_Logo.svg/960px-Big_Ten_Network_Logo.svg.png" group-title="⚽ Sport",Big Ten Network
 http://23.237.104.106:8080/USA_BTN/index.m3u8
-#EXTINF:-1 tvg-id="BrondbyTV.se@DK" tvg-name="Brondby TV" tvg-logo="https://images.pluto.tv/channels/685029cda1e091e16ff57fc8/colorLogoPNG_1750246109707.png" group-title="⚽ Sport",Brondby TV
-https://jmp2.uk/plu-685029cda1e091e16ff57fc8.m3u8
 #EXTINF:-1 tvg-id="CanalShowsport.ar@SD" tvg-name="Canal Showsport" tvg-logo="https://i.imgur.com/0L9tW3Z.png" group-title="⚽ Sport",Canal Showsport
 https://livestream.lumpentv.com.ar/hls/lumpen.m3u8
 #EXTINF:-1 tvg-id="CBSSportsGolazoNetwork.us@SD" tvg-name="CBS Sports Golazo Network" tvg-logo="https://i.imgur.com/eMjutHS.png" group-title="⚽ Sport",CBS Sports Golazo Network
@@ -2067,10 +2061,14 @@ https://stmv2.voxtvhd.com.br/crtvchile/crtvchile/playlist.m3u8
 https://live1.acangroup.org:1929/publiclive/crtv_sport/playlist.m3u8
 #EXTINF:-1 tvg-id="CTSport.cz@SD" tvg-name="CT Sport" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/%C4%8CT_sport_logo.png/960px-%C4%8CT_sport_logo.png" group-title="⚽ Sport",CT Sport
 http://88.212.15.50/live/test_ctsport_25p/playlist.m3u8
-#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-name="DAZN Heldinnen x Pluto TV" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="⚽ Sport",DAZN Heldinnen x Pluto TV
-https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
+#EXTINF:-1 tvg-id="DAZNCombat.uk@SD" tvg-name="DAZN Combat" tvg-logo="https://i.postimg.cc/VsW3Jsrz/logo-DAZN-Combat.png" group-title="⚽ Sport",DAZN Combat
+https://jmp2.uk/plu-64d626ac9b414d000820e2fc.m3u8
 #EXTINF:-1 tvg-id="DDSports.in@SD" tvg-name="DD Sports" tvg-logo="https://dtil.tmsimg.com/assets/s158255_ld_h15_aa.png?lock=720x540" group-title="⚽ Sport",DD Sports
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8
+#EXTINF:-1 tvg-id="DiemaSport.bg@SD" tvg-name="Diema Sport" tvg-logo="https://i.imgur.com/NFsWTVp.png" group-title="⚽ Sport",Diema Sport
+https://cdn.bulgariatv.workers.dev/diemasport.m3u8
+#EXTINF:-1 tvg-id="DongNaiTV2.vn@SD" tvg-name="Dong Nai TV 2" tvg-logo="https://i.imgur.com/tNKPSkO.png" group-title="⚽ Sport",Dong Nai TV 2
+https://vtvgolive-ott3.vtvdigital.vn/live/dongnai2tv/chunklist_2.m3u8
 #EXTINF:-1 tvg-id="DraftKingsNetwork.us@SD" tvg-name="DraftKings Network" tvg-logo="https://i.imgur.com/SFYhgrt.png" group-title="⚽ Sport",DraftKings Network
 https://na.linear.zype.com/e0bd0e23-a958-4e43-8164-4f2fef8876a8/fd3614bd-90bf-4530-a277-65ae3a1720c8-zype/live.m3u8
 #EXTINF:-1 tvg-id="DSportsUruguayPremium.uy@SD" tvg-name="DSports Uruguay Premium" tvg-logo="https://i.imgur.com/d2ZVpVo.png" group-title="⚽ Sport",DSports Uruguay Premium
@@ -2209,8 +2207,6 @@ https://a-cdn.klowdtv.com/live3/hbcugo_720p/playlist.m3u8
 https://a-cdn.klowdtv.com/live2/horsetv_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="HTSporTV.tr@SD" tvg-name="HTSpor TV" tvg-logo="https://www.htspor.com/images/manifest/social-share-logo.png" group-title="⚽ Sport",HTSpor TV
 https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web
-#EXTINF:-1 tvg-id="InfosportPlus.fr" tvg-name="INFOSPORT+" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/infosport-plus-fr.png" group-title="⚽ Sport",INFOSPORT+
-http://212.102.60.80/Infosport/index.m3u8
 #EXTINF:-1 tvg-id="InterTV.it@SD" tvg-name="Inter TV" tvg-logo="https://i.imgur.com/FUTqh2L.png" group-title="⚽ Sport",Inter TV
 https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8
 #EXTINF:-1 tvg-id="InTrouble.nl@SD" tvg-name="InTrouble" tvg-logo="https://i.imgur.com/a40chFI.png" group-title="⚽ Sport",InTrouble
@@ -2291,8 +2287,14 @@ https://pac12-firetv.amagi.tv/playlist.m3u8
 https://fighthls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="PGATour.us@SD" tvg-name="PGA Tour" tvg-logo="https://i.imgur.com/J0TY9dG.png" group-title="⚽ Sport",PGA Tour
 https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-id="PlutoTVHandboldLive.se@DK" tvg-name="Pluto TV Handbold Live" tvg-logo="https://images.pluto.tv/channels/6618f54baec96800081525ec/colorLogoPNG_1762173655031.png" group-title="⚽ Sport",Pluto TV Handbold Live
+https://jmp2.uk/plu-6618f54baec96800081525ec.m3u8
+#EXTINF:-1 tvg-id="PlutoTVSport.se@NO" tvg-name="Pluto TV Sport NO" tvg-logo="https://images.pluto.tv/channels/6357f3de3643ba0007bc0b50/colorLogoPNG_1746816938506.png" group-title="⚽ Sport",Pluto TV Sport NO
+https://jmp2.uk/plu-6357f33cb51d2d00077927c6.m3u8
 #EXTINF:-1 tvg-id="PremierSports.ph@SD" tvg-name="Premier Sports" tvg-logo="https://i.imgur.com/BURPHzI.png" group-title="⚽ Sport",Premier Sports
 https://amg19223-amg19223c3-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c3-amgplt0351/playlist.m3u8
+#EXTINF:-1 tvg-id="PremierSports1.ie@SD" tvg-name="Premier Sports 1" tvg-logo="https://i.imgur.com/eOybZMU.png" group-title="⚽ Sport",Premier Sports 1
+http://94.130.33.171:8089/160/index.m3u8
 #EXTINF:-1 tvg-id="PrimaSport1.ro@SD" tvg-name="Prima Sport 1" tvg-logo="https://static.wikia.nocookie.net/tvfanon6528/images/5/52/Prima_Sport_1_%282022-.n.v.%29.png/revision/latest/scale-to-width-down/1000?cb=20240205121905" group-title="⚽ Sport",Prima Sport 1
 http://91.235.165.117:8001/play/a07x/index.m3u8
 #EXTINF:-1 tvg-id="PrimaSport2.ro@SD" tvg-name="Prima Sport 2" tvg-logo="https://i.imgur.com/hROcepe.png" group-title="⚽ Sport",Prima Sport 2
@@ -2327,6 +2329,8 @@ http://85.117.61.84/setanta3/index.m3u8
 http://85.117.61.84/setanta2/index.m3u8
 #EXTINF:-1 tvg-id="SkyRacing1.au@SD" tvg-name="Sky Racing 1" tvg-logo="https://i.imgur.com/Hf0EiaW.png" group-title="⚽ Sport",Sky Racing 1
 https://636ffd31f0e12.streamlock.net/RacingStream1/RacingStream1/playlist.m3u8
+#EXTINF:-1 tvg-id="SkySportsMainEvent.uk@SD" tvg-name="Sky Sports Main Event" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1301.png" group-title="⚽ Sport",Sky Sports Main Event
+http://94.130.33.171:8089/115/index.m3u8
 #EXTINF:-1 tvg-id="SlopesTV.us@SD" tvg-name="Slopes TV" tvg-logo="https://i.imgur.com/8bzAfgK.png" group-title="⚽ Sport",Slopes TV
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=2241
 #EXTINF:-1 tvg-id="SOSKanalPlus.rs@SD" tvg-name="SOS Kanal Plus" tvg-logo="https://i.imgur.com/9SD40uH.png" group-title="⚽ Sport",SOS Kanal Plus
@@ -2387,6 +2391,8 @@ https://af7a8b4e.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2
 https://live.msnetworks.net/ten-sports/master.m3u8
 #EXTINF:-1 tvg-id="FR5000002SW" tvg-name="TENNIS CHANNEL" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/tennis-channel-us.png" group-title="⚽ Sport",TENNIS CHANNEL
 https://raw.githubusercontent.com/Paradise-91/ParaTV/refs/heads/main/streams/lequipe/tennis-channel-dm.m3u8
+#EXTINF:-1 tvg-id="TennisChannel.us@Plus2" tvg-name="Tennis Channel +2" tvg-logo="https://i.imgur.com/tsljAnY.png" group-title="⚽ Sport",Tennis Channel +2
+https://jmp2.uk/plu-681109b688b9d85d0938c6ba.m3u8
 #EXTINF:-1 tvg-id="TennisChannel2.us@SD" tvg-name="Tennis Channel 2" tvg-logo="https://image-resizer-cloud-cdn.api.cms.amdvids.com/image/7382296F-97F6-4450-B77B-8FE331FC04F6/3-1x1.png" group-title="⚽ Sport",Tennis Channel 2
 https://mumbai-edge.smartplaytv.in/Tennis2/index.m3u8
 #EXTINF:-1 tvg-id="TF1SeriesFilms.fr@SD" tvg-name="TF1 Series Films" tvg-logo="https://i.imgur.com/4CJIDKQ.png" group-title="⚽ Sport",TF1 Series Films
@@ -2411,8 +2417,6 @@ https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8
 https://d3pnbvng3bx2nj.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-rds8g35qfqrnv/TSN_The_Ocho.m3u8
 #EXTINF:-1 tvg-id="TurfMovil.cl@SD" tvg-name="Turf Movil" tvg-logo="https://i.imgur.com/TwIe4lK.png" group-title="⚽ Sport",Turf Movil
 https://tvturf4.janus.cl/playlist/stream.m3u8?d=w&id=
-#EXTINF:-1 tvg-id="TurkmenistanSport.tm@SD" tvg-name="Turkmenistan Sport" tvg-logo="https://i.imgur.com/n6vITLu.png" group-title="⚽ Sport",Turkmenistan Sport
-https://alpha.tv.online.tm/hls/ch004.m3u8
 #EXTINF:-1 tvg-id="TVRSport.ro@SD" tvg-name="TVR Sport" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/TVR_Sport_Logo_2023.svg/960px-TVR_Sport_Logo_2023.svg.png" group-title="⚽ Sport",TVR Sport
 https://tvr-sport.lg.mncdn.com/tvrsport/smil:tvrsport.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="TVSBowlingNetwork.us@SD" tvg-name="TVS Bowling Network" tvg-logo="https://www.watchyour.tv/channels/logo/tvs-bowling-network.jpg" group-title="⚽ Sport",TVS Bowling Network
@@ -2439,14 +2443,8 @@ https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8
 https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="VinxTV.es@SD" tvg-name="Vinx TV" tvg-logo="https://i.imgur.com/6EGV2eo.png" group-title="⚽ Sport",Vinx TV
 https://live.enfoque.media:5443/live/streams/vinxtv.m3u8
-#EXTINF:-1 tvg-id="VTVPlus.uy@SD" tvg-name="VTV Plus" tvg-logo="https://i.imgur.com/nlHDv90.png" group-title="⚽ Sport",VTV Plus
-http://186.33.57.100:8000/play/a1st/index.m3u8
-#EXTINF:-1 tvg-id="VTV6.vn@HD" tvg-name="VTV6" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/4e/VTV6_new_logo_2026.webp" group-title="⚽ Sport",VTV6
-https://dethich.pw/vtv6/index.m3u8
 #EXTINF:-1 tvg-id="WSport.za@SD" tvg-name="W-Sport" tvg-logo="https://i.imgur.com/K4GDwMp.png" group-title="⚽ Sport",W-Sport
 http://88.212.7.14/live/wsport_atk/index.m3u8
-#EXTINF:-1 tvg-id="WAPATV42.pr@HD" tvg-name="WAPA-TV 4.2" tvg-logo="https://i.imgur.com/5WNBFmp.png" group-title="⚽ Sport",WAPA-TV 4.2
-https://wapa.hostless.app/WAPA-TV-4-2.m3u8
 #EXTINF:-1 tvg-id="WillowSports.us@SD" tvg-name="Willow Sports" tvg-logo="https://provider-static.plex.tv/epg/cms/production/acf3d1d8-c53e-49ca-86e9-0d9410b106b4/Willow_Sports_dark_Background_1500_1000_color.png" group-title="⚽ Sport",Willow Sports
 https://d36r8jifhgsk5j.cloudfront.net/Willow_TV1080p.m3u8
 #EXTINF:-1 tvg-id="WinSports.co@SD" tvg-name="Win Sports" tvg-logo="https://i.imgur.com/DuSSrHV.png" group-title="⚽ Sport",Win Sports
@@ -2509,6 +2507,8 @@ https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8
 https://edge59.dc.beltelecom.by/ngtrk/smil:belarus5int.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="BetisTV.es@SD" tvg-name="Betis TV" tvg-logo="https://i.imgur.com/OI7kQzs.png" group-title="⚽ Sport",Betis TV
 https://betistv-live.flumotion.com/amIKPhPFcG88HBZ85cpsVg/1797551083/betistv/live_all/playlist.m3u8
+#EXTINF:-1 tvg-id="EDGEsport.uk@SD" tvg-name="EDGEsport" tvg-logo="https://i.imgur.com/bgQ6kz7.png" group-title="⚽ Sport",EDGEsport
+https://tinyurl.com/EDGSASIA
 #EXTINF:-1 tvg-id="EQUtv.it@SD" tvg-name="EQUtv" tvg-logo="https://i.imgur.com/qGwFGQ4.png" group-title="⚽ Sport",EQUtv
 https://livestream-epiqa.akamaized.net/hls/live/2039453/EQUTV/master.m3u8
 #EXTINF:-1 tvg-id="ESPN2LatinAmerica.us@Argentina" tvg-name="ESPN 2 Latin America Argentina" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ESPN2_logo.svg/960px-ESPN2_logo.svg.png" group-title="⚽ Sport",ESPN 2 Latin America Argentina
@@ -2571,8 +2571,6 @@ https://ocshls-2-olympicchannel.akamaized.net/ocshls/OCTV_1.m3u8
 https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="SkyRacing2.au@SD" tvg-name="Sky Racing 2" tvg-logo="https://i.imgur.com/TxQvFnQ.png" group-title="⚽ Sport",Sky Racing 2
 https://skylivetab-new.akamaized.net/hls/live/2038781/sky2/index.m3u8
-#EXTINF:-1 tvg-id="SportitaliaMotori.it@SD" tvg-name="Sportitalia Motori" tvg-logo="https://i.imgur.com/hu56Ya5.png" group-title="⚽ Sport",Sportitalia Motori
-https://di-yx2saj20.vo.lswcdn.net/sportitalia/smil:simotori.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="SuspilneSport.ua@SD" tvg-name="Suspilne. Sport" tvg-logo="https://i.imgur.com/16IhU0M.png" group-title="⚽ Sport",Suspilne. Sport
 https://cdn15.live-tv.cloud/suspilne/sport-abr/playlist.m3u8
 #EXTINF:-1 tvg-id="TRTSpor.tr@SD" tvg-name="TRT Spor" tvg-logo="https://i.imgur.com/6tv0zxh.png" group-title="⚽ Sport",TRT Spor
