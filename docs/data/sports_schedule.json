@@ -1,55 +1,205 @@
 {
-  "updated_at": "2026-12-30T05:03:27Z",
+  "updated_at": "2026-12-30T13:45:11Z",
   "matches": [
     {
-      "id": "nhl_401893028",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Kraken",
-      "away": "Flyers",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sea.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
-      "home_score": "2",
-      "away_score": "0",
-      "live_clock": "5:24 - 3rd",
-      "kickoff_iso": "2026-12-30T02:40Z",
-      "is_live": true,
-      "score": "2-0 (5:24)",
+      "id": "pl_401878730",
+      "group": "PL",
+      "competition": "Premier League",
+      "home": "Coventry",
+      "away": "Brentford",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T19:30Z",
+      "is_live": false,
+      "score": "",
       "broadcasters": [
-        "KONG",
-        "Prime Video (Local)"
+        "Canal+ Foot",
+        "Canal+ Sport"
       ],
       "channel_ids": [
-        "nhl_network",
-        "nhl_sport_en_france",
-        "nhl_dazn_free",
-        "sport_beinsports_fr"
+        "foot_bbc_one_uk",
+        "foot_canal_foot",
+        "foot_canal_yt",
+        "sport_sporttv_pt"
       ]
     },
     {
-      "id": "nhl_401893029",
-      "group": "NHL",
-      "competition": "NHL Hockey",
-      "home": "Ducks",
-      "away": "Maple Leafs",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ana.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tor.png",
-      "home_score": "2",
-      "away_score": "4",
-      "live_clock": "16:13 - 3rd",
-      "kickoff_iso": "2026-12-30T03:00Z",
-      "is_live": true,
-      "score": "2-4 (16:13)",
+      "id": "pl_401879193",
+      "group": "PL",
+      "competition": "Premier League",
+      "home": "C Palace",
+      "away": "Bournemouth",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T19:30Z",
+      "is_live": false,
+      "score": "",
       "broadcasters": [
-        "KCOP",
-        "Prime Video (Local)",
-        "Fox 11 Plus"
+        "Canal+ Foot",
+        "Canal+ Sport"
       ],
       "channel_ids": [
-        "nhl_network",
-        "nhl_sport_en_france",
-        "nhl_dazn_free",
-        "sport_beinsports_fr"
+        "foot_bbc_one_uk",
+        "foot_canal_foot",
+        "foot_canal_yt",
+        "sport_sporttv_pt"
+      ]
+    },
+    {
+      "id": "pl_401879191",
+      "group": "PL",
+      "competition": "Premier League",
+      "home": "Fulham",
+      "away": "Arsenal",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T19:30Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport"
+      ],
+      "channel_ids": [
+        "foot_bbc_one_uk",
+        "foot_canal_foot",
+        "foot_canal_yt",
+        "sport_sporttv_pt"
+      ]
+    },
+    {
+      "id": "pl_401879188",
+      "group": "PL",
+      "competition": "Premier League",
+      "home": "Man Utd",
+      "away": "Sunderland",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T19:30Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport"
+      ],
+      "channel_ids": [
+        "foot_bbc_one_uk",
+        "foot_canal_foot",
+        "foot_canal_yt",
+        "sport_sporttv_pt"
+      ]
+    },
+    {
+      "id": "pl_401879187",
+      "group": "PL",
+      "competition": "Premier League",
+      "home": "Newcastle",
+      "away": "Nottm Forest",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T19:30Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport"
+      ],
+      "channel_ids": [
+        "foot_bbc_one_uk",
+        "foot_canal_foot",
+        "foot_canal_yt",
+        "sport_sporttv_pt"
+      ]
+    },
+    {
+      "id": "pl_401879194",
+      "group": "PL",
+      "competition": "Premier League",
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T20:15Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport"
+      ],
+      "channel_ids": [
+        "foot_bbc_one_uk",
+        "foot_canal_foot",
+        "foot_canal_yt",
+        "sport_sporttv_pt"
+      ]
+    },
+    {
+      "id": "pl_401879189",
+      "group": "PL",
+      "competition": "Premier League",
+      "home": "Ipswich",
+      "away": "Chelsea",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T20:15Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport"
+      ],
+      "channel_ids": [
+        "foot_bbc_one_uk",
+        "foot_canal_foot",
+        "foot_canal_yt",
+        "sport_sporttv_pt"
+      ]
+    },
+    {
+      "id": "ligapt_401885356",
+      "group": "LIGAPT",
+      "competition": "Liga Portugal",
+      "home": "Estoril",
+      "away": "Alverca",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-30T20:15Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "Sport TV 1",
+        "Sport TV 2"
+      ],
+      "channel_ids": [
+        "foot_canal11_pt",
+        "rtp_1",
+        "rtp_internacional",
+        "sport_sporttv_pt"
       ]
     },
     {
@@ -96,9 +246,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
+        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
+        "sport_beinsports_fr"
       ]
     },
     {
@@ -169,9 +319,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
+        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
+        "sport_beinsports_fr"
       ]
     },
     {
@@ -241,9 +391,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
+        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
+        "sport_beinsports_fr"
       ]
     },
     {
@@ -388,9 +538,276 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
+        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr",
-        "sport_beinsports_2_fr"
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "bundes_401884691",
+      "group": "BUNDES",
+      "competition": "Bundesliga",
+      "home": "Dortmund",
+      "away": "Mainz",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2950.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-08T19:30Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "beIN SPORTS 2"
+      ],
+      "channel_ids": [
+        "sport_beinsports_2_fr",
+        "foot_zdf_rtl_de",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "ldc_401915364",
+      "group": "LDC",
+      "competition": "UEFA Champions League",
+      "home": "Bodo/Glimt",
+      "away": "Atlético",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-19T17:45Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport",
+        "RTS 2",
+        "RTL Club"
+      ],
+      "channel_ids": [
+        "tvi_pt",
+        "m6_fr",
+        "foot_rts2_ch",
+        "foot_zdf_rtl_de"
+      ]
+    },
+    {
+      "id": "ldc_401915363",
+      "group": "LDC",
+      "competition": "UEFA Champions League",
+      "home": "Galatasaray",
+      "away": "Feyenoord",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-19T17:45Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport",
+        "RTS 2",
+        "RTL Club"
+      ],
+      "channel_ids": [
+        "tvi_pt",
+        "m6_fr",
+        "foot_rts2_ch",
+        "foot_zdf_rtl_de"
+      ]
+    },
+    {
+      "id": "ldc_401915362",
+      "group": "LDC",
+      "competition": "UEFA Champions League",
+      "home": "AEK Athens",
+      "away": "AS Roma",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-19T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport",
+        "RTS 2",
+        "RTL Club"
+      ],
+      "channel_ids": [
+        "tvi_pt",
+        "m6_fr",
+        "foot_rts2_ch",
+        "foot_zdf_rtl_de"
+      ]
+    },
+    {
+      "id": "ldc_401915279",
+      "group": "LDC",
+      "competition": "UEFA Champions League",
+      "home": "Aston Villa",
+      "away": "Dortmund",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-19T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport",
+        "RTS 2",
+        "RTL Club"
+      ],
+      "channel_ids": [
+        "tvi_pt",
+        "m6_fr",
+        "foot_rts2_ch",
+        "foot_zdf_rtl_de"
+      ]
+    },
+    {
+      "id": "ldc_401915278",
+      "group": "LDC",
+      "competition": "UEFA Champions League",
+      "home": "FC Porto",
+      "away": "Slavia Prague",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-19T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport",
+        "RTS 2",
+        "RTL Club"
+      ],
+      "channel_ids": [
+        "tvi_pt",
+        "m6_fr",
+        "foot_rts2_ch",
+        "foot_zdf_rtl_de"
+      ]
+    },
+    {
+      "id": "ldc_401915360",
+      "group": "LDC",
+      "competition": "UEFA Champions League",
+      "home": "Inter Milan",
+      "away": "Liverpool",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-19T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport",
+        "RTS 2",
+        "RTL Club"
+      ],
+      "channel_ids": [
+        "tvi_pt",
+        "m6_fr",
+        "foot_rts2_ch",
+        "foot_zdf_rtl_de"
+      ]
+    },
+    {
+      "id": "ldc_401915361",
+      "group": "LDC",
+      "competition": "UEFA Champions League",
+      "home": "Lille",
+      "away": "S Bratislava",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/521.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-19T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport",
+        "RTS 2",
+        "RTL Club"
+      ],
+      "channel_ids": [
+        "tvi_pt",
+        "m6_fr",
+        "foot_rts2_ch",
+        "foot_zdf_rtl_de"
+      ]
+    },
+    {
+      "id": "ldc_401915280",
+      "group": "LDC",
+      "competition": "UEFA Champions League",
+      "home": "Real Madrid",
+      "away": "LASK Linz",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-19T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport",
+        "RTS 2",
+        "RTL Club"
+      ],
+      "channel_ids": [
+        "tvi_pt",
+        "m6_fr",
+        "foot_rts2_ch",
+        "foot_zdf_rtl_de"
+      ]
+    },
+    {
+      "id": "ldc_401915359",
+      "group": "LDC",
+      "competition": "UEFA Champions League",
+      "home": "Stuttgart",
+      "away": "Club Brugge",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-19T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "Canal+ Foot",
+        "Canal+ Sport",
+        "RTS 2",
+        "RTL Club"
+      ],
+      "channel_ids": [
+        "tvi_pt",
+        "m6_fr",
+        "foot_rts2_ch",
+        "foot_zdf_rtl_de"
       ]
     }
   ]
