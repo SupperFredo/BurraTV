@@ -1,14 +1,14 @@
 === BURRATV DIAGNOSTIC DUMP ===
-Date: 2026-12-28 19:24:54
+Date: 2026-12-31 22:11:29
 Appareil: Sony BRAVIA 4K GB ATV3 (TV) (id=dev_bravia_4k_gb_a_1d555a)
-App: BurraTV v17.1.0 Light (code=76) | Mode=Android TV
+App: BurraTV v17.2.0 Light (code=78) | Mode=Android TV
 Device: Sony BRAVIA 4K GB ATV3 | Android 9 (SDK 28)
-ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=561 Mo libres / 1946 Mo total (lowMem=false)
+ABIs: armeabi-v7a, armeabi | CPUs=4 | RAM=635 Mo libres / 1946 Mo total (lowMem=false)
 
 --- ACTIVE PLAYER & TRANSLATION ---
-Active channel: BFM TV (id=bfmtv_fr, country=FR, region=France)
-Source: HLS #1 (HLS_DASH) | URL=https://live-cdn-stream-euw1.bfmtv.bct.nextradiotv.com/master.m3u8 | Video=540p | Audio=48 kHz Stéréo
-Freebox/M3U: AutoFreeboxLAN=true | FreeboxChannels=101 | Status=✓ Freebox détectée (381 chaînes RTSP locales)
+Active channel: Andalucía TV (id=andalucia_tv, country=ES, region=Andalucía)
+Source: HLS #3 (HLS_DASH) | URL=https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc | Video=1080p | Audio=48 kHz Stéréo
+Freebox/M3U: AutoFreeboxLAN=true | FreeboxChannels=97 | Status=✓ Freebox détectée (381 chaînes RTSP locales)
 TranslationMode=live | Target=fr | ChunkSec=8 | ChunksSent=0
 VoiceDubbing=true | Profile=auto | Rate=1.05 | DuckVol=0.2
 SubtitlesEnabled=false | ShowTranslatedSubs=false | AutoTranslate=false
@@ -37,94 +37,38 @@ Installed Android voices (top 12 of 473):
   - pt-pt-x-jfb-network (loc=pt_PT, q=400, net=true)
 
 --- RECENT BURRATV EVENTS ---
-[19:22:56.283][AUDIO_TAP] onConfigure sr=44100 ch=2 enc=2 ok=true
-[19:24:24.077][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
-[19:24:34.750][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[21:25:16.371][AUDIO_TAP] onConfigure sr=44100 ch=2 enc=2 ok=true
+[21:26:35.829][AUDIO_TAP] onConfigure sr=44100 ch=2 enc=2 ok=true
+[21:46:22.004][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
+[21:46:53.851][AUDIO_TAP] onConfigure sr=48000 ch=2 enc=2 ok=true
 
 --- NATIVE LOGCAT (SHERPA / ESPEAK / ERRORS) ---
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.handleRtspResponse(RtspClient.java:698)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.handleRtspMessage(RtspClient.java:531)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.lambda$onRtspMessageReceived$0$androidx-media3-exoplayer-rtsp-RtspClient$MessageListener(RtspClient.java:524)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at android.os.Handler.handleCallback(Handler.java:873)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:99)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       ... 2 more
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:   Caused by: androidx.media3.exoplayer.rtsp.RtspMediaSource$RtspPlaybackException: androidx.media3.common.ParserException: null {contentIsMalformed=true, dataType=4}
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       ... 8 more
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:   Caused by: androidx.media3.common.ParserException: null {contentIsMalformed=true, dataType=4}
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.SessionDescriptionParser.addMediaDescriptionToSession(SessionDescriptionParser.java:239)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.SessionDescriptionParser.parse(SessionDescriptionParser.java:222)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.handleRtspResponse(RtspClient.java:642)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       ... 7 more
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:   Caused by: java.lang.IllegalStateException: Unsupported static paylod type 33
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.MediaDescription$Builder.getRtpMapStringByPayloadType(MediaDescription.java:259)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.MediaDescription$Builder.build(MediaDescription.java:222)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.SessionDescriptionParser.addMediaDescriptionToSession(SessionDescriptionParser.java:237)
-12-28 19:24:23.041 19309 20570 E ExoPlayerImplInternal:       ... 9 more
-12-28 19:24:23.810 19309 20595 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
-12-28 19:24:33.854 19309 20594 I chatty  : uid=10201(com.burratv.app) identical 18 lines
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal: Playback error
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:737)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:713)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:193)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:65)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:   Caused by: java.io.IOException: androidx.media3.common.ParserException: null {contentIsMalformed=true, dataType=4}
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspMediaPeriod$InternalListener.onSessionTimelineRequestFailed(RtspMediaPeriod.java:697)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient.dispatchRtspError(RtspClient.java:334)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient.access$700(RtspClient.java:76)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.handleRtspResponse(RtspClient.java:698)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.handleRtspMessage(RtspClient.java:531)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.lambda$onRtspMessageReceived$0$androidx-media3-exoplayer-rtsp-RtspClient$MessageListener(RtspClient.java:524)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at android.os.Handler.handleCallback(Handler.java:873)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:99)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       ... 2 more
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:   Caused by: androidx.media3.exoplayer.rtsp.RtspMediaSource$RtspPlaybackException: androidx.media3.common.ParserException: null {contentIsMalformed=true, dataType=4}
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       ... 8 more
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:   Caused by: androidx.media3.common.ParserException: null {contentIsMalformed=true, dataType=4}
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.SessionDescriptionParser.addMediaDescriptionToSession(SessionDescriptionParser.java:239)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.SessionDescriptionParser.parse(SessionDescriptionParser.java:222)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.handleRtspResponse(RtspClient.java:642)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       ... 7 more
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:   Caused by: java.lang.IllegalStateException: Unsupported static paylod type 33
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.MediaDescription$Builder.getRtpMapStringByPayloadType(MediaDescription.java:259)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.MediaDescription$Builder.build(MediaDescription.java:222)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.SessionDescriptionParser.addMediaDescriptionToSession(SessionDescriptionParser.java:237)
-12-28 19:24:33.953 19309 20570 E ExoPlayerImplInternal:       ... 9 more
-12-28 19:24:34.009 19309 20570 I chatty  : uid=10201(com.burratv.app) ExoPlayer:Playb identical 1 line
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal: Playback error
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:   androidx.media3.exoplayer.ExoPlaybackException: Source error
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:737)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:713)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:102)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at android.os.Looper.loop(Looper.java:193)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at android.os.HandlerThread.run(HandlerThread.java:65)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:   Caused by: java.io.IOException: androidx.media3.common.ParserException: null {contentIsMalformed=true, dataType=4}
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspMediaPeriod$InternalListener.onSessionTimelineRequestFailed(RtspMediaPeriod.java:697)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient.dispatchRtspError(RtspClient.java:334)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient.access$700(RtspClient.java:76)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.handleRtspResponse(RtspClient.java:698)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.handleRtspMessage(RtspClient.java:531)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.lambda$onRtspMessageReceived$0$androidx-media3-exoplayer-rtsp-RtspClient$MessageListener(RtspClient.java:524)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at android.os.Handler.handleCallback(Handler.java:873)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at android.os.Handler.dispatchMessage(Handler.java:99)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       ... 2 more
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:   Caused by: androidx.media3.exoplayer.rtsp.RtspMediaSource$RtspPlaybackException: androidx.media3.common.ParserException: null {contentIsMalformed=true, dataType=4}
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       ... 8 more
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:   Caused by: androidx.media3.common.ParserException: null {contentIsMalformed=true, dataType=4}
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.SessionDescriptionParser.addMediaDescriptionToSession(SessionDescriptionParser.java:239)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.SessionDescriptionParser.parse(SessionDescriptionParser.java:222)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.RtspClient$MessageListener.handleRtspResponse(RtspClient.java:642)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       ... 7 more
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:   Caused by: java.lang.IllegalStateException: Unsupported static paylod type 33
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.MediaDescription$Builder.getRtpMapStringByPayloadType(MediaDescription.java:259)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.MediaDescription$Builder.build(MediaDescription.java:222)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       at androidx.media3.exoplayer.rtsp.SessionDescriptionParser.addMediaDescriptionToSession(SessionDescriptionParser.java:237)
-12-28 19:24:34.066 19309 20570 E ExoPlayerImplInternal:       ... 9 more
-12-28 19:24:34.557 19309 20710 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
-12-28 19:24:35.089 19309 19319 I com.burratv.ap: Background concurrent copying GC freed 373557(19MB) AllocSpace objects, 71(4MB) LOS objects, 49% free, 21MB/43MB, paused 478us total 608.280ms
-12-28 19:24:43.508 19309 19366 I chatty  : uid=10201(com.burratv.app) RenderThread identical 1 line
-12-28 19:24:54.324 19309 19366 W libEGL  : EGLNativeWindowType 0x7fe18808 disconnect failed
+12-31 21:45:56.694 13001 13001 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@d51e175
+12-31 21:45:56.940 13001 13001 W DynamiteModule: Local module descriptor class for com.google.android.gms.cast.framework.dynamite not found.
+12-31 21:45:57.021 13001 13001 W com.burratv.ap: Unknown chunk type '200'.
+12-31 21:45:57.021 13001 13001 I chatty  : uid=10201(com.burratv.app) identical 1 line
+12-31 21:45:57.027 13001 13001 W com.burratv.ap: Unknown chunk type '200'.
+12-31 21:45:57.647 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 6313(391KB) AllocSpace objects, 13(844KB) LOS objects, 50% free, 19MB/38MB, paused 350us total 289.119ms
+12-31 21:45:59.705 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 336197(13MB) AllocSpace objects, 35(14MB) LOS objects, 49% free, 11MB/23MB, paused 3.798ms total 503.430ms
+12-31 21:46:03.379 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 271564(10MB) AllocSpace objects, 26(1648KB) LOS objects, 40% free, 34MB/58MB, paused 307us total 423.932ms
+12-31 21:46:04.028 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 1381670(47MB) AllocSpace objects, 0(0B) LOS objects, 45% free, 28MB/52MB, paused 305us total 329.566ms
+12-31 21:46:19.317 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 1094385(39MB) AllocSpace objects, 32(1100KB) LOS objects, 39% free, 36MB/60MB, paused 908us total 451.750ms
+12-31 21:46:20.030 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 1286958(45MB) AllocSpace objects, 3(2028KB) LOS objects, 41% free, 34MB/58MB, paused 262us total 387.958ms
+12-31 21:46:21.691 13001 25716 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-31 21:46:22.049 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 1250982(44MB) AllocSpace objects, 4(72KB) LOS objects, 50% free, 20MB/41MB, paused 1.553ms total 836.892ms
+12-31 21:46:49.558 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 147877(20MB) AllocSpace objects, 5(244KB) LOS objects, 50% free, 20MB/41MB, paused 371us total 467.749ms
+12-31 21:46:49.750 13001 25715 I chatty  : uid=10201(com.burratv.app) identical 18 lines
+12-31 21:46:52.885 13001 25700 E ExoPlayerImplInternal: Playback error
+12-31 21:46:52.885 13001 25700 E ExoPlayerImplInternal:   UnknownHostException (no network)
+12-31 21:46:53.586 13001 25999 E ACodec  : [OMX.MTK.VIDEO.DECODER.AVC] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-31 21:47:06.521 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 301509(11MB) AllocSpace objects, 121(7MB) LOS objects, 35% free, 44MB/68MB, paused 317us total 467.041ms
+12-31 21:47:07.320 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 1322157(46MB) AllocSpace objects, 0(0B) LOS objects, 35% free, 43MB/67MB, paused 273us total 446.198ms
+12-31 21:47:09.660 13001 13084 W libEGL  : EGLNativeWindowType 0x81fd4008 disconnect failed
+12-31 21:47:44.806 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 1068280(37MB) AllocSpace objects, 34(3MB) LOS objects, 47% free, 26MB/50MB, paused 222us total 417.188ms
+12-31 21:54:02.862 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 558166(20MB) AllocSpace objects, 94(4MB) LOS objects, 48% free, 25MB/49MB, paused 754us total 472.889ms
+12-31 22:00:05.526 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 512578(18MB) AllocSpace objects, 93(4MB) LOS objects, 47% free, 26MB/50MB, paused 244us total 409.561ms
+12-31 22:06:31.905 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 533074(19MB) AllocSpace objects, 95(4MB) LOS objects, 47% free, 26MB/50MB, paused 216us total 429.313ms
+12-31 22:11:14.755 13001 13006 I com.burratv.ap: JIT allocated 86KB for stack maps of void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
+12-31 22:11:14.772 13001 13006 I com.burratv.ap: Compiler allocated 7MB to compile void com.burratv.app.ui.BurraAppKt$TranslationSettingsDialog$3.invoke(androidx.compose.runtime.Composer, int)
+12-31 22:11:29.530 13001 13084 W libEGL  : EGLNativeWindowType 0x81fd4008 disconnect failed
+12-31 22:11:30.549 13001 13011 I com.burratv.ap: Background concurrent copying GC freed 510506(19MB) AllocSpace objects, 75(3MB) LOS objects, 43% free, 30MB/54MB, paused 3.453ms total 986.414ms
