@@ -1,6 +1,83 @@
 {
-  "updated_at": "2026-12-31T13:58:40Z",
+  "updated_at": "2026-12-31T23:14:27Z",
   "matches": [
+    {
+      "id": "nhl_401891812",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Mammoth",
+      "away": "Avalanche",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/uta.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/col.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2026-12-31T23:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "beIN SPORTS 2",
+        "DAZN"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "nhl_401893040",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Flames",
+      "away": "Jets",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-01T01:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "beIN SPORTS 2",
+        "DAZN"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "nhl_401893041",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Stars",
+      "away": "Rangers",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/dal.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyr.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-01T02:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "KDFI",
+        "Prime Video (Local)"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
     {
       "id": "pl_401879182",
       "group": "PL",
@@ -70,9 +147,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
-        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -143,9 +220,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
-        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -215,9 +292,9 @@
       ],
       "channel_ids": [
         "foot_rmtv_es",
-        "sport_beinsports_2_fr",
         "la1_rtve_es",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -242,6 +319,31 @@
         "foot_lequipe",
         "foot_tv8_it",
         "sport_sporttv_2_pt"
+      ]
+    },
+    {
+      "id": "laliga_401882754",
+      "group": "LALIGA",
+      "competition": "LaLiga",
+      "home": "Espanyol",
+      "away": "Barcelona",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-02T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "beIN SPORTS 2"
+      ],
+      "channel_ids": [
+        "foot_rmtv_es",
+        "la1_rtve_es",
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -343,31 +445,6 @@
       ]
     },
     {
-      "id": "laliga_401882754",
-      "group": "LALIGA",
-      "competition": "LaLiga",
-      "home": "Espanyol",
-      "away": "Barcelona",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2027-01-02T20:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "beIN SPORTS 2"
-      ],
-      "channel_ids": [
-        "foot_rmtv_es",
-        "sport_beinsports_2_fr",
-        "la1_rtve_es",
-        "sport_beinsports_fr"
-      ]
-    },
-    {
       "id": "ligapt_401885340",
       "group": "LIGAPT",
       "competition": "Liga Portugal",
@@ -412,9 +489,9 @@
         "beIN SPORTS 2"
       ],
       "channel_ids": [
-        "sport_beinsports_2_fr",
         "foot_zdf_rtl_de",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
