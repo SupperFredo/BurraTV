@@ -1,29 +1,81 @@
 {
-  "updated_at": "2027-01-01T14:35:25Z",
+  "updated_at": "2027-01-01T23:19:33Z",
   "matches": [
     {
-      "id": "pl_401879182",
-      "group": "PL",
-      "competition": "Premier League",
-      "home": "Leeds",
-      "away": "Everton",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2027-01-01T20:00Z",
-      "is_live": false,
-      "score": "",
+      "id": "nhl_401893044",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Ducks",
+      "away": "Devils",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/ana.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png",
+      "home_score": "2",
+      "away_score": "1",
+      "live_clock": "8:17 - 3rd",
+      "kickoff_iso": "2027-01-01T21:00Z",
+      "is_live": true,
+      "score": "2-1 (8:17)",
       "broadcasters": [
-        "Canal+ Foot",
-        "Canal+ Sport"
+        "KCOP",
+        "Prime Video (Local)",
+        "Fox 11 Plus"
       ],
       "channel_ids": [
-        "foot_bbc_one_uk",
-        "foot_canal_foot",
-        "foot_canal_yt",
-        "sport_sporttv_pt"
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "nhl_401893045",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Sharks",
+      "away": "Flyers",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/phi.png",
+      "home_score": "1",
+      "away_score": "2",
+      "live_clock": "4:53 - 3rd",
+      "kickoff_iso": "2027-01-01T21:00Z",
+      "is_live": true,
+      "score": "1-2 (4:53)",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "beIN SPORTS 2",
+        "DAZN"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
+      "id": "nhl_401893046",
+      "group": "NHL",
+      "competition": "NHL Hockey",
+      "home": "Penguins",
+      "away": "Wild",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/pit.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/min.png",
+      "home_score": "0",
+      "away_score": "0",
+      "live_clock": "12:52 - 1st",
+      "kickoff_iso": "2027-01-01T23:00Z",
+      "is_live": true,
+      "score": "0-0 (12:52)",
+      "broadcasters": [
+        "MINNHL",
+        "NHL Net"
+      ],
+      "channel_ids": [
+        "nhl_network",
+        "nhl_sport_en_france",
+        "nhl_dazn_free",
+        "sport_beinsports_fr"
       ]
     },
     {
@@ -71,8 +123,8 @@
       "channel_ids": [
         "foot_rmtv_es",
         "la1_rtve_es",
-        "sport_beinsports_2_fr",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -144,8 +196,8 @@
       "channel_ids": [
         "foot_rmtv_es",
         "la1_rtve_es",
-        "sport_beinsports_2_fr",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -216,8 +268,8 @@
       "channel_ids": [
         "foot_rmtv_es",
         "la1_rtve_es",
-        "sport_beinsports_2_fr",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -265,8 +317,8 @@
       "channel_ids": [
         "foot_rmtv_es",
         "la1_rtve_es",
-        "sport_beinsports_2_fr",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
@@ -388,8 +440,8 @@
       ],
       "channel_ids": [
         "foot_canal11_pt",
-        "rtp_internacional",
         "rtp_1",
+        "rtp_internacional",
         "sport_sporttv_pt"
       ]
     },
@@ -412,9 +464,9 @@
         "beIN SPORTS 2"
       ],
       "channel_ids": [
-        "sport_beinsports_2_fr",
         "foot_zdf_rtl_de",
-        "sport_beinsports_fr"
+        "sport_beinsports_fr",
+        "sport_beinsports_2_fr"
       ]
     },
     {
