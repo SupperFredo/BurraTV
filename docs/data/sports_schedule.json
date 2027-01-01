@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T05:30:39Z",
+  "updated_at": "2027-01-01T14:35:25Z",
   "matches": [
     {
       "id": "pl_401879182",
@@ -245,6 +245,31 @@
       ]
     },
     {
+      "id": "laliga_401882754",
+      "group": "LALIGA",
+      "competition": "LaLiga",
+      "home": "Espanyol",
+      "away": "Barcelona",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "home_score": "",
+      "away_score": "",
+      "live_clock": "",
+      "kickoff_iso": "2027-01-02T20:00Z",
+      "is_live": false,
+      "score": "",
+      "broadcasters": [
+        "beIN SPORTS 1",
+        "beIN SPORTS 2"
+      ],
+      "channel_ids": [
+        "foot_rmtv_es",
+        "la1_rtve_es",
+        "sport_beinsports_2_fr",
+        "sport_beinsports_fr"
+      ]
+    },
+    {
       "id": "ligue1_401876363",
       "group": "LIGUE1",
       "competition": "Ligue 1",
@@ -343,31 +368,6 @@
       ]
     },
     {
-      "id": "laliga_401882754",
-      "group": "LALIGA",
-      "competition": "LaLiga",
-      "home": "Espanyol",
-      "away": "Barcelona",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-      "home_score": "",
-      "away_score": "",
-      "live_clock": "",
-      "kickoff_iso": "2027-01-02T20:00Z",
-      "is_live": false,
-      "score": "",
-      "broadcasters": [
-        "beIN SPORTS 1",
-        "beIN SPORTS 2"
-      ],
-      "channel_ids": [
-        "foot_rmtv_es",
-        "la1_rtve_es",
-        "sport_beinsports_2_fr",
-        "sport_beinsports_fr"
-      ]
-    },
-    {
       "id": "ligapt_401885340",
       "group": "LIGAPT",
       "competition": "Liga Portugal",
@@ -388,8 +388,8 @@
       ],
       "channel_ids": [
         "foot_canal11_pt",
-        "rtp_1",
         "rtp_internacional",
+        "rtp_1",
         "sport_sporttv_pt"
       ]
     },
