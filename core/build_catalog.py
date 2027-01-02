@@ -421,7 +421,9 @@ WEB_HARVEST_TARGETS: Dict[str, Tuple[List[str], List[str]]] = {
     "lasexta_es": (["lasexta", "la sexta"], ["radio"]),
     "andalucia_tv": (["canal sur andalucia", "andalucia tv", "canal sur 1", "canal sur tv"], ["sur 2", "radio", "flamenco", "accesible", "mas"]),
     "extremadura_tv": (["canal extremadura", "extremadura tv"], ["sat", "satelite", "internacional", "radio"]),
-    "tv_galicia": (["tv galicia", "tvg", "galicia tv"], ["radio", "tvg 2", "g2"]),
+    "tv_galicia": (["tvg europa", "galicia tv europa", "tv galicia europa"], ["radio", "tvg 2", "tvg2", "g2"]),
+    "tv_galicia_es": (["tvg 1", "tvg1", "tvg hd", "tv galicia 1", "television de galicia"], ["europa", "america", "internacional", "tvg 2", "tvg2", "g2", "radio"]),
+    "tvg_2_es": (["tvg 2", "tvg2", "g2", "tv galicia 2"], ["europa", "america", "radio"]),
     "aragon_tv_int": (["aragon tv", "aragontv", "aragon tv int"], ["radio", "deporte"]),
     "telemadrid_int": (["telemadrid int", "telemadrid internacional", "telemadrid"], ["laotra", "la otra", "onda madrid", "radio"]),
     "tv3_cat": (["tv3", "3cat", "tv3 cat"], ["radio", "324", "esport3", "sx3"]),
@@ -1989,7 +1991,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "17.3.0",
+        "version": "17.3.1",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,

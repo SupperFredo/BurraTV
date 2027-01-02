@@ -41,17 +41,17 @@
     "rank": 2,
     "country": "ES",
     "required_vpn": null,
-    "name": "TV Galicia",
-    "short_code": "TVG",
+    "name": "TVG Europa",
+    "short_code": "TVGE",
     "category": "⭐ Favoris BurraTV",
-    "region": "Galicia",
+    "region": "Galicia · Sans VPN",
     "epg_id": "TVGEuropa.es",
     "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png",
     "match_keywords": [
       "tvg europa",
       "galicia tv europa",
       "tv galicia europa",
-      "tvg"
+      "crtvg europa"
     ],
     "fallback_hls": [
       "https://crtvg-europa.flumotion.cloud/playlist.m3u8",
@@ -66,7 +66,95 @@
     ],
     "web_player": "https://www.agalega.gal/videos/directos",
     "replay_url": "https://www.agalega.gal/",
-    "works_in_france": true
+    "works_in_france": true,
+    "exclude_keywords": [
+      "tvg 2",
+      "tvg2",
+      "g2",
+      "radio"
+    ]
+  },
+  {
+    "id": "tv_galicia_es",
+    "rank": 2,
+    "country": "ES",
+    "required_vpn": "ES",
+    "name": "TV Galicia Espagne",
+    "short_code": "TVG1",
+    "category": "⭐ Favoris BurraTV",
+    "region": "Galicia · 1080p Auto-VPN ES",
+    "epg_id": "TVG.es",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png",
+    "match_keywords": [
+      "tvg 1",
+      "tvg1",
+      "tvg hd",
+      "tv galicia 1",
+      "television de galicia",
+      "tv galicia espagne"
+    ],
+    "exclude_keywords": [
+      "europa",
+      "america",
+      "internacional",
+      "tvg 2",
+      "tvg2",
+      "g2",
+      "radio"
+    ],
+    "fallback_hls": [
+      "https://crtvg-tvg1.flumotion.cloud/playlist.m3u8",
+      "https://crtvg-tvg.flumotion.cloud/playlist.m3u8"
+    ],
+    "youtube_channel_id": "UCz46p3cffUXUSGUtcnw_Ouw",
+    "youtube_handle": "@TVG",
+    "youtube_exclude_keywords": [
+      "radio galega",
+      "rg "
+    ],
+    "web_player": "https://www.agalega.gal/videos/directos",
+    "replay_url": "https://www.agalega.gal/",
+    "works_in_france": false
+  },
+  {
+    "id": "tvg_2_es",
+    "rank": 2,
+    "country": "ES",
+    "required_vpn": "ES",
+    "name": "TVG 2",
+    "short_code": "TVG2",
+    "category": "⭐ Favoris BurraTV",
+    "region": "Galicia · 2e Chaîne Auto-VPN ES",
+    "epg_id": "TVG2.es",
+    "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-2-es.png",
+    "logo_fallbacks": [
+      "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/tvg-es.png"
+    ],
+    "match_keywords": [
+      "tvg 2",
+      "tvg2",
+      "g2",
+      "tv galicia 2",
+      "galicia 2"
+    ],
+    "exclude_keywords": [
+      "europa",
+      "america",
+      "radio"
+    ],
+    "fallback_hls": [
+      "https://crtvg-tvg2.flumotion.cloud/playlist_dvr.m3u8",
+      "https://crtvg-tvg2.flumotion.cloud/playlist.m3u8"
+    ],
+    "youtube_channel_id": null,
+    "youtube_handle": "@TVG",
+    "youtube_exclude_keywords": [
+      "radio galega",
+      "rg "
+    ],
+    "web_player": "https://www.agalega.gal/videos/77550-tv-g2",
+    "replay_url": "https://www.agalega.gal/",
+    "works_in_france": false
   },
   {
     "id": "andalucia_tv",

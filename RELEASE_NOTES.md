@@ -12,7 +12,13 @@
 | **Compatible Dépôt GitHub Privé (PAT)** | | | |
 | **Packs hors ligne (ML Kit + Piper Jessica/Pierre & Kokoro + ASR Whisper)** | | *(exclus)* | |
 
-### Correctifs majeurs v{{VERSION}} (WireGuard Blindé PT/DE/BE · Fix Affichage BurraTube · StreamTest Sport TV)
+### Nouveauté v{{VERSION}} (Cartes séparées TVG Europa · TV Galicia Espagne 1080p · TVG 2)
+- **3 cartes dédiées TV Galicia (`priority_channels.json`, `LiveStreamResolver.kt`, `CatalogRepository.kt`, `BurraViewModel.kt`)** :
+  - **TVG Europa** (`tv_galicia`, sans VPN, fonctionne directement en France).
+  - **TV Galicia Espagne** (`tv_galicia_es`, **Auto-VPN ES**, résolveur temps réel 1080p sur `agalega.gal` / `crtvg.es` + lecteur officiel 1080p).
+  - **TVG 2** (`tvg_2_es`, **Auto-VPN ES**, flux HLS directs `crtvg-tvg2.flumotion.cloud` + résolveur `agalega.gal` + EPG `TVG2.es`).
+
+### Historique v17.3.0 (WireGuard Blindé PT/DE/BE · Fix Affichage BurraTube · StreamTest Sport TV)
 - **WireGuard 100 % fiabilisé (`AutoVpnManager.kt`, `BurraViewModel.kt`, `TripleEnginePlayer.kt`, `BurraApp.kt`)** :
   - Assainissement automatique des `.conf` WireGuard (`sanitizeWireGuardConfig`) : suppression du BOM UTF-8 et de `::/0` IPv6 qui bloquaient sur 4G / Freebox, DNS IPv4 rapide (`1.1.1.1, 8.8.8.8`), `MTU = 1280` et `PersistentKeepalive = 25`.
   - Verrou `Mutex` anti-conflit + pause propre de 420 ms lors de la fermeture du tunnel précédent + attente active de la route système `TRANSPORT_VPN` (jusqu'à 1,6 s) + purge automatique du pool de sockets TCP (`okHttpClient.connectionPool.evictAll()`) pour qu'ExoPlayer bascule immédiatement sur le tunnel WireGuard.
