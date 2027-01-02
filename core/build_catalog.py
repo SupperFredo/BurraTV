@@ -375,12 +375,12 @@ WEB_HARVEST_TARGETS: Dict[str, Tuple[List[str], List[str]]] = {
     "sport_rmcsport_fr": (["rmc sport 1", "rmc sports 1", "rmcsport 1", "rmc sport live 1"], ["radio", "story", "decouverte", "bfm"]),
     "sport_rmcsport_2_fr": (["rmc sport 2", "rmc sports 2", "rmcsport 2", "rmc sport live 2"], ["radio", "story", "decouverte"]),
     "sport_rmcsport_3_fr": (["rmc sport 3", "rmc sports 3", "rmcsport 3", "rmc sport live 3"], ["radio", "story", "decouverte"]),
-    "sport_sporttv_pt": (["sport tv 1", "sporttv 1", "sport tv1"], ["radio", "nba", "golf", "plus", "+"]),
-    "sport_sporttv_2_pt": (["sport tv 2", "sporttv 2", "sport tv2"], ["radio"]),
-    "sport_sporttv_3_pt": (["sport tv 3", "sporttv 3", "sport tv3"], ["radio"]),
-    "sport_sporttv_4_pt": (["sport tv 4", "sporttv 4", "sport tv4"], ["radio"]),
-    "sport_sporttv_5_pt": (["sport tv 5", "sporttv 5", "sport tv5"], ["radio"]),
-    "sport_sporttv_6_pt": (["sport tv 6", "sporttv 6", "sport tv6"], ["radio"]),
+    "sport_sporttv_pt": (["sport tv 1", "sporttv 1", "sport tv1", "sporttv1", "sptv1"], ["radio", "nba", "golf", "plus", "+"]),
+    "sport_sporttv_2_pt": (["sport tv 2", "sporttv 2", "sport tv2", "sporttv2", "sptv2"], ["radio"]),
+    "sport_sporttv_3_pt": (["sport tv 3", "sporttv 3", "sport tv3", "sporttv3", "sptv3"], ["radio"]),
+    "sport_sporttv_4_pt": (["sport tv 4", "sporttv 4", "sport tv4", "sporttv4", "sptv4"], ["radio"]),
+    "sport_sporttv_5_pt": (["sport tv 5", "sporttv 5", "sport tv5", "sporttv5", "sptv5"], ["radio"]),
+    "sport_sporttv_6_pt": (["sport tv 6", "sporttv 6", "sport tv6", "sporttv6", "sptv6"], ["radio"]),
     "sport_sporttv_plus_pt": (["sport tv+", "sport tv +", "sporttv+", "sport tv plus"], ["radio"]),
     "nhl_dazn_free": (["dazn 1", "dazn1", "dazn france", "dazn ligue 1"], ["radio", "de", "it", "es", "jp"]),
     "sport_eurosport_fr": (["eurosport 1", "eurosport1", "eurosport france"], ["ru", "tr", "ar", "pl", "ro"]),
@@ -449,7 +449,7 @@ def scrape_streamtest_logs(pages: int = 4) -> List[Tuple[str, str]]:
                 seen.add(u)
                 ctx_start = max(0, m.start() - 180)
                 ctx_end = min(len(html), m.end() + 120)
-                ctx = normalize(re.sub(r"<[^>]+>", " ", html[ctx_start:ctx_end]))
+                ctx = normalize(re.sub(r"<[^>]+>", " ", html[ctx_start:ctx_end]) + " " + u.replace("/", " ").replace("_", " ").replace("-", " "))
                 pairs.append((ctx, u))
         except Exception:
             continue
@@ -523,7 +523,7 @@ def harvest_web_mirrors_for_channels(final_channels: List[Dict[str, Any]]) -> in
     - Fusionne en source 'Web-Auto' sans jamais écraser les flux officiels/existants (ni Défaut ★ / + Lien côté utilisateur).
     """
     raw_pairs: List[Tuple[str, str]] = []
-    raw_pairs.extend(scrape_streamtest_logs(pages=6))
+    raw_pairs.extend(scrape_streamtest_logs(pages=8))
 
     gh_playlists = discover_github_public_m3u_urls(max_playlists=18)
     for pl_url in gh_playlists:
@@ -1989,7 +1989,7 @@ def build() -> None:
 
     catalog = {
         "app": "BurraTV",
-        "version": "17.2.0",
+        "version": "17.3.0",
         "updated_at": now_iso,
         "epg_url": EPG_URLS["ES"],
         "epg_urls": EPG_URLS,
