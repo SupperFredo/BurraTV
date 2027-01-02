@@ -24,7 +24,7 @@ https://streaming-live.rtp.pt/liverepeater/smil:rtpi.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="RTP1.pt" tvg-name="RTP 1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/rtp-1-pt.png" group-title="🇵🇹 Portugal — Direct FR",RTP 1
 https://streaming-live.rtp.pt/liverepeater/smil:rtp1HD.smil/manifest.mpd
 #EXTINF:-1 tvg-id="RTP2.pt" tvg-name="RTP 2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/rtp-2-pt.png" group-title="🇵🇹 Portugal — Direct FR",RTP 2
-https://streaming-live.rtp.pt/liverepeater/rtpClean2HD.smil/manifest.mpd
+https://streaming-live.rtp.pt/liverepeater/smil:rtp2.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="RTP3.pt" tvg-name="RTP 3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/b/b9/Rtp3.png" group-title="🇵🇹 Portugal — Direct FR",RTP 3
 https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8?DVR=
 #EXTINF:-1 tvg-id="SIC.pt" tvg-name="SIC [VPN PT]" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sic-pt.png" group-title="🇵🇹 Portugal — Direct FR",SIC [VPN PT]
@@ -87,6 +87,8 @@ https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_one_yo
 http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8
 #EXTINF:-1 tvg-id="RealMadridTV.es" tvg-name="Real Madrid TV" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/real-madrid-tv-es.png" group-title="🇪🇸 Foot Espagnol (LaLiga & Copa)",Real Madrid TV
 https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8
+#EXTINF:-1 tvg-id="RaiSport.it" tvg-name="RAI Sport [VPN IT]" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/rai-sport-it.png" group-title="Sport International",RAI Sport [VPN IT]
+https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7&forceUserAgent=rainet/4.0.5
 #EXTINF:-1 tvg-id="DasErste.de" tvg-name="ARD Das Erste [VPN DE]" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/das-erste-de.png" group-title="Sport International",ARD Das Erste [VPN DE]
 https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8
 #EXTINF:-1 tvg-id="ZDF.de" tvg-name="ZDF Sport [VPN DE]" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/zdf-de.png" group-title="🇮🇹🇩🇪 Italie & Allemagne (Serie A / UEL)",ZDF Sport [VPN DE]
@@ -107,8 +109,6 @@ https://sp1564435593.mytvchain.info/live/sp1564435593/index.m3u8
 https://886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-957-WORBLATAMESFAST-WHALETVPLUS/957/whaletvplus/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="+24" tvg-logo="https://pbs.twimg.com/profile_images/1634293543987453954/mb1Rzmso_200x200.jpg" group-title="📍 Eventuales",+24
 https://ztnr.rtve.es/ztnr/6108696.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="+tdp" tvg-logo="https://graph.facebook.com/teledeporteRTVE/picture?width=200&height=200" group-title="📍 Eventuales",+tdp
-https://ztnr.rtve.es/ztnr/6712432.m3u8
 #EXTINF:-1 tvg-id="12tvAlicante.es@SD" tvg-name="12TV Alicante" tvg-logo="https://graph.facebook.com/12tv.es/picture?width=200&height=200" group-title="📍 C. Valenciana",12TV Alicante
 https://stream-us-east-1.getpublica.com/playlist.m3u8?cb=[CACHEBUSTER]&network_id=16126&live=1&avod=0&hls_marker=1&position=preroll&pod_duration=120&app_bundle=com.streamingconnect.viva&ssai_enabled=1&content_channel=12tv&app_domain=mirametv.live&app_category=linear_tv&content_cat=IAB1&content_genre=tv_broadcaster&content_network=streamingconnect&content_rating=TV-G&us_privacy=[US_PRIVACY]&gdpr=[GDPR]&ifa_type=[IFA_TYPE]&min_ad_duration=6&max_ad_duration=120&content_id=mirametv_live
 #EXTINF:-1 tvg-id="24Horas.es@SD" tvg-name="24 Horas" tvg-logo="https://i.ibb.co/21sXZ3GT/24h.png" group-title="📍 News;Public",24 Horas
@@ -273,8 +273,6 @@ https://canalcoin.garjim.es/hls/directo.m3u8
 https://canalcoin.garjim.es/hls/directo.m3u8
 #EXTINF:-1 tvg-id="CanalDiocesano.es@SD" tvg-name="Canal Diocesano" tvg-logo="https://i.imgur.com/uWhVKL3.png" group-title="📍 Religious",Canal Diocesano
 https://nlb2-live.emitstream.com/hls/5i3pxfuz4az356yu22ij/master.m3u8
-#EXTINF:-1 tvg-id="CanalDonana.es@SD" tvg-name="Canal Doñana" tvg-logo="https://graph.facebook.com/donanacomunica/picture?width=200&height=200" group-title="📍 Andalucía",Canal Doñana
-https://secure5.todostreaming.es/live/division-alm.m3u8
 #EXTINF:-1 tvg-id="CanalMalaga.TV" tvg-name="Canal Málaga" tvg-logo="https://graph.facebook.com/CanalMalagaRTVMunicipal/picture?width=200&height=200" group-title="📍 Andalucía",Canal Málaga
 https://canalmalaga-tv-live.flumotion.com/playlist.m3u8
 #EXTINF:-1 tvg-id="CanalMalagaRTV.es@SD" tvg-name="Canal Malaga RTV" tvg-logo="https://i.imgur.com/QSUOxtM.png" group-title="🇪🇸 Espagne — Direct FR",Canal Malaga RTV
@@ -313,6 +311,8 @@ https://cloudvideo.servers10.com:8081/8024/index.m3u8
 https://ztnr.rtve.es/ztnr/16656232.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Cocina Familiar" tvg-logo="https://graph.facebook.com/cocinafamiliarjr/picture?width=200&height=200" group-title="📍 La Rioja",Cocina Familiar
 https://stream-us-east-1.getpublica.com/playlist.m3u8?cb=[CACHEBUSTER]&network_id=16114&live=1&avod=0&hls_marker=1&pod_duration=120&position=preroll&app_bundle=com.streamingconnect.viva&app_category=linear_tv&content_cat=IAB8&content_channel=cocinafamiliar&content_genre=tv_broadcaster&content_network=streamingconnect&content_rating=TV-G&us_privacy=[US_PRIVACY]&gdpr=[GDPR]&ifa_type=[IFA_TYPE]&ssai_enabled=1&content_id=mirametv_live&min_ad_duration=6&max_ad_duration=120&app_domain=mirametv.live
+#EXTINF:-1 tvg-id="ComediaalobestiadePlutoTV.de@ES" tvg-name="Comedia a lo bestia de Pluto TV" tvg-logo="https://images.pluto.tv/channels/68de3db35fc0afe85de0b843/colorLogoPNG_1759402494389.png" group-title="📍 Comedy",Comedia a lo bestia de Pluto TV
+https://jmp2.uk/plu-68de3db35fc0afe85de0b843.m3u8
 #EXTINF:-1 tvg-id="Condavision.TV" tvg-name="Condavisión" tvg-logo="https://graph.facebook.com/condavision/picture?width=200&height=200" group-title="📍 Andalucía",Condavisión
 https://5f71743aa95e4.streamlock.net:1936/Condavision/endirecto/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Congreso de los Diputados" tvg-logo="https://graph.facebook.com/CongresodelosDiputados/picture?width=200&height=200" group-title="📍 Eventuales",Congreso de los Diputados
@@ -330,23 +330,21 @@ https://congresodirecto.akamaized.net/hls/live/2038278/canal5/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Cortes de Castilla y León" tvg-logo="https://graph.facebook.com/cortesdecastillayleon/picture?width=200&height=200" group-title="📍 Castilla y León",Cortes de Castilla y León
 https://directo.ccyl.es/Hemiciclo/smil:Hemiciclo.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | Praia Nova" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="📍 Beachcam",Costa de Caparica | Praia Nova
-https://video-auth1.iol.pt/beachcam/bccaparicanovapraia/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccaparicanovapraia/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | Praia Nova | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="📍 Beachcam",Costa de Caparica | Praia Nova | Estática
-https://video-auth1.iol.pt/beachcam/bcnovapraia/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcnovapraia/manifest.mpd
 #EXTINF:-1 tvg-id="CostaNO.TV" tvg-name="Costa Noroeste TV" tvg-logo="https://graph.facebook.com/Costanoroestetv/picture?width=200&height=200" group-title="📍 Andalucía",Costa Noroeste TV
 https://limited31.todostreaming.es/live/noroestetv-livestream.m3u8
 #EXTINF:-1 tvg-id="CostaNoroesteTVSanlucardeBarrameda.es@SD" tvg-name="Costa Noroeste TV Sanlucar de Barrameda" tvg-logo="https://i.imgur.com/iM9AN6Z.png" group-title="🇪🇸 Espagne — Direct FR",Costa Noroeste TV Sanlucar de Barrameda
 https://limited31.todostreaming.es/live/noroestetv-livestream.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Costa Nova" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="📍 Beachcam",Costa Nova
-https://video-auth1.iol.pt/beachcam/costanova/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/costanova/manifest.mpd
 #EXTINF:-1 tvg-id="RTVE_Cuentame.TV" tvg-name="Cuéntame" tvg-logo="https://graph.facebook.com/rtveplay/picture?width=200&height=200" group-title="📍 Eventuales",Cuéntame
 https://ztnr.rtve.es/ztnr/6909843.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="De Laredu Lin TV" tvg-logo="https://graph.facebook.com/delaredulintv/picture?width=200&height=200" group-title="📍 Cantabria",De Laredu Lin TV
 https://eu1.servers10.com:8081/8034/index.m3u8
 #EXTINF:-1 tvg-id="Dejate.TV" tvg-name="Déjate de Historias TV" tvg-logo="https://graph.facebook.com/DejateDeHistoriasTV/picture?width=200&height=200" group-title="📍 C. de Madrid",Déjate de Historias TV
 https://limited44.todostreaming.es/live/dejatedeh-livestream.m3u8
-#EXTINF:-1 tvg-id="DetectiveConan.us@Spain" tvg-name="Detective Conan" tvg-logo="https://images.pluto.tv/channels/629a066860ef810008267b70/colorLogoPNG.png?w=512" group-title="📍 Animation;Kids",Detective Conan
-https://jmp2.uk/plu-629a066860ef810008267b70.m3u8
 #EXTINF:-1 tvg-id="DW.de@Espanol" tvg-name="Deutsche Welle Español" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Deutsche-Welle.png" group-title="📍 TV",Deutsche Welle Español
 https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8
 #EXTINF:-1 tvg-id="DiezTV_Andujar.TV" tvg-name="Diez TV Andújar" tvg-logo="https://graph.facebook.com/dieztv/picture?width=200&height=200" group-title="📍 Andalucía",Diez TV Andújar
@@ -487,8 +485,6 @@ https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=13696&live=1
 https://51-170-59-73.sslip.io/tv/mixiatv.m3u8
 #EXTINF:-1 tvg-id="MrBeanAnimated.uk@ES" tvg-name="Mr Bean Animated ES" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png" group-title="📍 Animation;Kids",Mr Bean Animated ES
 https://amg00627-amg00627c30-rakuten-es-3990.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanescc-rakutenes/playlist.m3u8
-#EXTINF:-1 tvg-id="MTVEmbarazadaalos16.de@ES" tvg-name="MTV Embarazada a los 16" tvg-logo="https://images.pluto.tv/channels/5f98537a5a4341000733aefe/colorLogoPNG.png" group-title="📍 Entertainment",MTV Embarazada a los 16
-https://jmp2.uk/plu-5f98537a5a4341000733aefe.m3u8
 #EXTINF:-1 tvg-id="MyTimeMovieNetwork.es@SD" tvg-name="MyTime Movie Network" tvg-logo="https://i.imgur.com/pw4NZK1.png" group-title="📍 Movies",MyTime Movie Network
 https://appletree-mytimespain-rakuten.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="NatureTime.ca@ES" tvg-name="NatureTime ES" tvg-logo="https://i.imgur.com/72JmyjM.png" group-title="📍 Documentary",NatureTime ES
@@ -515,8 +511,6 @@ https://cloudtv.provideo.es/live/algecirastv-livestream.m3u8
 https://live.telemadrid.cross-media.es/6389769037112/eu-central-1/6416060453001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiajI5YjgyLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNjA2MDQ1MzAwMSIsImVobiI6ImxpdmUudGVsZW1hZHJpZC5jcm9zcy1tZWRpYS5lcyIsImlzcyI6ImJsaXZlLXBsYXliYWNrLXNvdXJjZS1hcGkiLCJzdWIiOiJwYXRobWFwdG9rZW4iLCJhdWQiOlsiNjQxNjA2MDQ1MzAwMSJdLCJqdGkiOiI2Mzg5NzY5MDM3MTEyIn0.mSEPQICNIKBAWWzolDpDk6cERGe7k93rkqQunSc6cG4/playlist-hls.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Onda Valencia" tvg-logo="https://yt3.googleusercontent.com/aAS5uJNDnPz53xkeUbZ_1NaV8TJv35qhoFcmmE9UgIkpquYpNUOP6bRLwcB5WUcznnQdubdO=s200" group-title="📍 C. Valenciana",Onda Valencia
 https://cloudvideo.servers10.com:8081/8116/index.m3u8
-#EXTINF:-1 tvg-id="ParamountNetwork.es" tvg-name="Paramount Network" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Paramount_Network.svg/500px-Paramount_Network.svg.png" group-title="🇪🇸 Espagne — Direct FR",Paramount Network
-https://jmp2.uk/plu-68d566603d3a9580eb461251.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Parlamento de Andalucía" tvg-logo="https://graph.facebook.com/parlamentodeandalucia.es/picture?width=200&height=200" group-title="📍 Andalucía",Parlamento de Andalucía
 https://stream1.parlamentodeandalucia.es/realizacion1/realizacion1/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Parlamento de Galicia" tvg-logo="https://graph.facebook.com/parlamentodegalicia/picture?width=200&height=200" group-title="📍 Galicia",Parlamento de Galicia
@@ -527,12 +521,10 @@ https://broadcasting.parlamentodenavarra.es/live/canal1/playlist.m3u8?DVR
 https://5d776b1861da1.streamlock.net/piera/smil:piera.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="PlatziTV.es@SD" tvg-name="Platzi TV" tvg-logo="https://i.imgur.com/vEzeqHP.png" group-title="📍 Education",Platzi TV
 https://mdstrm.com/live-stream-playlist/629a63ae8df27c082901f78b.m3u8
-#EXTINF:-1 tvg-id="PlutoTVInvasionAlien.de@ES" tvg-name="Pluto TV Invasion Alien" tvg-logo="https://images.pluto.tv/channels/654a35ce346f420008d5c36e/colorLogoPNG.png" group-title="📍 Movies",Pluto TV Invasion Alien
-https://jmp2.uk/plu-654a35ce346f420008d5c36e.m3u8
 #EXTINF:-1 tvg-id="PlutoTVMotor.de@ES" tvg-name="Pluto TV Motor" tvg-logo="https://images.pluto.tv/channels/6080345ebb49b90007ce0baf/colorLogoPNG.png" group-title="📍 Auto",Pluto TV Motor
 https://jmp2.uk/plu-6080345ebb49b90007ce0baf.m3u8
-#EXTINF:-1 tvg-id="PlutoTVPsycho.de@ES" tvg-name="Pluto TV Psycho" tvg-logo="https://images.pluto.tv/channels/65ce480a78df2200131c597b/colorLogoPNG.png" group-title="📍 Movies",Pluto TV Psycho
-https://jmp2.uk/plu-65ce480a78df2200131c597b.m3u8
+#EXTINF:-1 tvg-id="PlutoTVSeriescriminales.de@ES" tvg-name="Pluto TV Series criminales" tvg-logo="https://images.pluto.tv/channels/65cf6ab58145cb0008129ca8/colorLogoPNG.png" group-title="📍 Series",Pluto TV Series criminales
+https://jmp2.uk/plu-65cf6ab58145cb0008129ca8.m3u8
 #EXTINF:-1 tvg-id="PopularTV_S.TV" tvg-name="Popular TV Cantabria" tvg-logo="https://graph.facebook.com/populartvcantabria/picture?width=200&height=200" group-title="📍 Cantabria",Popular TV Cantabria
 https://limited12.todostreaming.es/live/ptvcantabria-livestream.m3u8
 #EXTINF:-1 tvg-id="PopularMU.TV" tvg-name="Popular TV Murcia" tvg-logo="https://pbs.twimg.com/profile_images/2116849690226380800/JoFN9Vgz_200x200.jpg" group-title="📍 R. de Murcia",Popular TV Murcia
@@ -568,7 +560,7 @@ https://nimble.tuyapro.es/saltv/tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Senado" tvg-logo="https://pbs.twimg.com/profile_images/2117563720138174464/GG24RqEq_200x200.jpg" group-title="📍 Eventuales",Senado
 https://senadolive.akamaized.net/hls/live/2006551/punto1/master.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Senhora da Rocha e Praia Nova" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="📍 Beachcam",Senhora da Rocha e Praia Nova
-https://video-auth1.iol.pt/beachcam/bcigreja/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcigreja/manifest.mpd
 #EXTINF:-1 tvg-id="RTVE_SomosCine.TV" tvg-name="Somos Cine" tvg-logo="https://graph.facebook.com/rtveplay/picture?width=200&height=200" group-title="📍 Eventuales",Somos Cine
 https://ztnr.rtve.es/ztnr/6909845.m3u8
 #EXTINF:-1 tvg-id="Squirrel.TV" tvg-name="Squirrel" tvg-logo="https://pbs.twimg.com/profile_images/1868605710218514432/98bLWAHa_200x200.jpg" group-title="🇪🇸 Espagne — Direct FR",Squirrel
@@ -603,8 +595,6 @@ https://live.emitstream.com/hls/5z6oj7ziwxzfnj78vg2m/master.m3u8
 https://telegranada.es/hls/stream.m3u8
 #EXTINF:-1 tvg-id="Telemino.es@SD" tvg-name="Telemiño" tvg-logo="https://graph.facebook.com/teleminho/picture?width=200&height=200" group-title="📍 Galicia",Telemiño
 https://laregionlive.flumotion.cloud/laregionlive/smil:channel1.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="Telemotril.TV" tvg-name="Telemotril" tvg-logo="https://graph.facebook.com/telemotriltv/picture?width=200&height=200" group-title="📍 Andalucía",Telemotril
-https://video.telemotril.com/telemotril-channel-1/index.m3u8
 #EXTINF:-1 tvg-id="Teleonuba.TV" tvg-name="Teleonuba" tvg-logo="https://graph.facebook.com/Teleonuba/picture?width=200&height=200" group-title="📍 Andalucía",Teleonuba
 https://5f71743aa95e4.streamlock.net:1936/Teleonuba/endirecto/playlist.m3u8
 #EXTINF:-1 tvg-id="TeleVigo.TV" tvg-name="TeleVigo" tvg-logo="https://graph.facebook.com/televigo/picture?width=200&height=200" group-title="📍 Galicia",TeleVigo
@@ -697,8 +687,6 @@ https://cloud.tvomix.com/TVOJESUS/index.m3u8
 https://eu1.servers10.com:8081/8166/index.m3u8
 #EXTINF:-1 tvg-id="UneVinalopo.es@SD" tvg-name="Une Vinalopó" tvg-logo="https://graph.facebook.com/UneVinalopo/picture?width=200&height=200" group-title="📍 C. Valenciana",Une Vinalopó
 https://streamingtvi.gestec-video.com/hls/unesd.m3u8
-#EXTINF:-1 tvg-id="Unidaddeinvestigacion.us@Spain" tvg-name="Unidad de investigacion" tvg-logo="https://i.imgur.com/tc3zenG.png" group-title="🇪🇸 Espagne — Direct FR",Unidad de investigacion
-https://jmp2.uk/plu-61bb2814ac085a00074309a6.m3u8
 #EXTINF:-1 tvg-id="UniversTV.es@SD" tvg-name="Univers TV" tvg-logo="https://graph.facebook.com/UniversValenciaDigital/picture?width=200&height=200" group-title="📍 C. Valenciana",Univers TV
 https://cloud2.streaminglivehd.com:1936/universfaller/universfaller/playlist.m3u8
 #EXTINF:-1 tvg-id="VentdelnordTV.es@SD" tvg-name="Ventdelnord TV" tvg-logo="https://i.imgur.com/6sUkVOd.png" group-title="🇪🇸 Espagne — Direct FR",Ventdelnord TV
@@ -715,6 +703,10 @@ https://ingest2-video.streaming-pro.com/votv/streaming_web/playlist.m3u8
 https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8
 #EXTINF:-1 tvg-id="XaloaTelebista.es@SD" tvg-name="Xaloa Telebista" tvg-logo="https://graph.facebook.com/xaloatb/picture?width=200&height=200" group-title="📍 C. Foral de Navarra",Xaloa Telebista
 https://streaming.mediacast.pro/live/xaloa/playlist.m3u8
+#EXTINF:-1 tvg-id="XPTVUS.es@SD" tvg-name="XPTV US" tvg-logo="https://i.imgur.com/1m7kDmc.png" group-title="📍 Series",XPTV US
+https://janus.xpbroadcasting.com:8443/hls/xptvUS.m3u8
+#EXTINF:-1 tvg-id="XPTV2.es@SD" tvg-name="XPTV2" tvg-logo="https://i.imgur.com/74Z8ATB.png" group-title="📍 Entertainment",XPTV2
+https://janus.xpbroadcasting.com:8443/hls/xptv2.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Xunta de Galicia" tvg-logo="https://graph.facebook.com/xuntadegalicia/picture?width=200&height=200" group-title="📍 Galicia",Xunta de Galicia
 https://xuntalive.akamaized.net/hls/live/2032287/streamxunta/master.m3u8
 #EXTINF:-1 tvg-id="HOLA_Play.TV" tvg-name="¡HOLA! Play" tvg-logo="https://yt3.ggpht.com/ytc/AMLnZu_Hd2WYs49wYCBMAphVpvvpBzd-EJFU8XFQgccPIw=s200" group-title="📍 Eventuales",¡HOLA! Play
@@ -877,8 +869,10 @@ https://streaming-vod.rtp.pt/drm-dash/nas2.share,/h264/512x384/p12607/p12607_1_2
 https://streaming-vod.rtp.pt/drm-dash/nas2.share,/h264/512x384/p12607/p12607_1_20231228161006e003t8102d_lo.mp4,/h264/512x384/p12607/p12607_1_20231228161006e003t8102d.mp4,.urlset/manifest.mpd
 #EXTINF:-1 tvg-id="3CatPlatsbruts.es@SD" tvg-name="3Cat Plats bruts" tvg-logo="https://i.imgur.com/49ZENis.png" group-title="🇵🇹 Portugal — Direct FR",3Cat Plats bruts
 https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8
+#EXTINF:-1 tvg-id="4fun.pl" tvg-name="4Fun.TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/4fun.pl.png" group-title="🇵🇹 Portugal — Direct FR",4Fun.TV
+https://stream.4fun.tv:8888/hd/4fun.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Açores - Ribeira Grande" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Açores - Ribeira Grande
-https://video-auth1.iol.pt/beachcam/bcribeiragrande/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcribeiragrande/manifest.mpd
 #EXTINF:-1 tvg-id="ActivaTV.es@SD" tvg-name="Activa TV" tvg-logo="https://i.imgur.com/VCUZKiw.png" group-title="🇵🇹 Portugal — Direct FR",Activa TV
 https://streamtv.mediasector.es/hls/activatv/index.m3u8
 #EXTINF:-1 tvg-id="ADBTV.pt@SD" tvg-name="ADB TV" tvg-logo="https://i.ibb.co/HGfTJwt/ADBTV.jpg" group-title="🇵🇹 Portugal — Direct FR",ADB TV
@@ -894,25 +888,25 @@ https://castus-vod-dev.s3.amazonaws.com/vod_clients/akaku/live/ch2/video.m3u8
 #EXTINF:-1 tvg-id="Akaku55.us" tvg-name="Akaku 55" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Akaku55.us.png" group-title="🇵🇹 Portugal — Direct FR",Akaku 55
 https://castus-vod-dev.s3.amazonaws.com/vod_clients/akaku/live/ch3/video.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Alagoa | Altura" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Alagoa | Altura
-https://video-auth1.iol.pt/beachcam/bcalagoa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcalagoa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Almograve" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Almograve
-https://video-auth1.iol.pt/beachcam/bcalmograve/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcalmograve/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Alvor" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Alvor
-https://video-auth1.iol.pt/beachcam/alvor/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/alvor/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Alvor Nascente" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Alvor Nascente
-https://video-auth1.iol.pt/beachcam/bcalvornascente/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcalvornascente/manifest.mpd
 #EXTINF:-1 tvg-id="AngelTV.in@Portuguese" tvg-name="Angel TV Portuguese" tvg-logo="https://i.imgur.com/qKLEGU7.png" group-title="🇵🇹 Portugal — Direct FR",Angel TV Portuguese
 https://janya-digimix.akamaized.net/vglive-sk-382409/portuese/ngrp:angelportuguese_all/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Apúlia" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Apúlia
-https://video-auth1.iol.pt/beachcam/bcapulia/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcapulia/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Areia Branca" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Areia Branca
-https://video-auth1.iol.pt/beachcam/bcareiabranca/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcareiabranca/manifest.mpd
 #EXTINF:-1 tvg-id="ArirangTv.kr" tvg-name="Arirang TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/ArirangTv.kr.png" group-title="🇵🇹 Portugal — Direct FR",Arirang TV
 https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Armação de Pêra" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Armação de Pêra
-https://video-auth1.iol.pt/beachcam/armacaodepera/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/armacaodepera/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Arrifana" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Arrifana
-https://video-auth1.iol.pt/beachcam/arrifana/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/arrifana/manifest.mpd
 #EXTINF:-1 tvg-id="AssimePortugal.pt" tvg-name="Assim é Portugal" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/AssimePortugal.pt.png" group-title="🇵🇹 Portugal — Direct FR",Assim é Portugal
 https://video04.logicahost.com.br/assimeportugal/assimeportugal/playlist.m3u8
 #EXTINF:-1 tvg-id="AXNMovies.pt@SD" tvg-name="AXN Movies" tvg-logo="https://i.imgur.com/tJQckal.png" group-title="🇵🇹 Portugal — Direct FR",AXN Movies
@@ -920,13 +914,13 @@ http://50.7.120.34:8080/AXN_BLACK/index.m3u8
 #EXTINF:-1 tvg-id="AztecaInternacional.mx" tvg-name="Azteca Internacional" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/AztecaInternacional.mx.png" group-title="🇵🇹 Portugal — Direct FR",Azteca Internacional
 https://azt-mun.otteravision.com/azt/mun/mun.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Bafureira | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Bafureira | Estática
-https://video-auth1.iol.pt/beachcam/bcbafureirafixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcbafureirafixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Baía de Cascais" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Baía de Cascais
-https://video-auth1.iol.pt/beachcam/praiadospescadores/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiadospescadores/manifest.mpd
 #EXTINF:-1 tvg-id="BBCNews.uk" tvg-name="BBC News" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/BBCNews.uk.png" group-title="🇵🇹 Portugal — Direct FR",BBC News
 https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Boardriders | Skatepark" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Boardriders | Skatepark
-https://video-auth1.iol.pt/beachcam/matadouroskate/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/matadouroskate/manifest.mpd
 #EXTINF:-1 tvg-id="BraziTV.us" tvg-name="BraziTV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/BraziTV.us.png" group-title="🇵🇹 Portugal — Direct FR",BraziTV
 https://live.cbtvnow.com/hls/stream.m3u8
 #EXTINF:-1 tvg-id="CadenaEliteGranada.es@SD" tvg-name="Cadena Elite Granada" tvg-logo="https://i.imgur.com/3yeGDTP.png" group-title="🇵🇹 Portugal — Direct FR",Cadena Elite Granada
@@ -936,23 +930,23 @@ https://cmc-cmctv-cineverse.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="Canal22.mx" tvg-name="Canal 22" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Canal22.mx.png" group-title="🇵🇹 Portugal — Direct FR",Canal 22
 https://5fc584f3f19c9.streamlock.net/canal22/videocanal22/playlist.m3u8
 #EXTINF:-1 tvg-id="CanalMalagaRTV.es" tvg-name="Canal Málaga" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/CanalMalagaRTV.es.png" group-title="🇵🇹 Portugal — Direct FR",Canal Málaga
-http://canalmalaga-tv-live.flumotion.com/playlist.m3u8
+https://canalmalaga-tv-live.flumotion.com/playlist.m3u8
 #EXTINF:-1 tvg-id="savoir.ca" tvg-name="Canal Savoir" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/b/b4/Savoir_media.png" group-title="🇵🇹 Portugal — Direct FR",Canal Savoir
 https://hls.savoir.media/live/stream.m3u8
 #EXTINF:-1 tvg-id="TVCancaoNova.pt" tvg-name="Canção Nova" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVCancaoNova.pt.png" group-title="🇵🇹 Portugal — Direct FR",Canção Nova
 https://5c643ed5107b7.streamlock.net/cancaonova/CancaoNova.stream/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Carcavelos" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Carcavelos
-https://video-auth1.iol.pt/beachcam/carcavelos/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/carcavelos/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Carcavelos | Calhau" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Carcavelos | Calhau
-https://video-auth1.iol.pt/beachcam/carcavelos2/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/carcavelos2/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Carcavelos | Calhau | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Carcavelos | Calhau | Estática
-https://video-auth1.iol.pt/beachcam/bccarcaveloscalhaufixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccarcaveloscalhaufixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Carcavelos | Norte | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Carcavelos | Norte | Estática
-https://video-auth1.iol.pt/beachcam/bccarcavelosnortefixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccarcavelosnortefixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Carvalhal" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Carvalhal
-https://video-auth1.iol.pt/beachcam/bccarvalhalodemira/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccarvalhalodemira/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Carvoeiro" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Carvoeiro
-https://video-auth1.iol.pt/beachcam/carvoeiro/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/carvoeiro/manifest.mpd
 #EXTINF:-1 tvg-id="CBSNews247.us" tvg-name="CBS News" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/CBSNews247.us.png" group-title="🇵🇹 Portugal — Direct FR",CBS News
 https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
 #EXTINF:-1 tvg-id="CNAInternational.sg" tvg-name="CNA International" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/CNAInternational.sg.png" group-title="🇵🇹 Portugal — Direct FR",CNA International
@@ -962,37 +956,37 @@ https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 #EXTINF:-1 tvg-id="CNNBrasil.br" tvg-name="CNN Brasil" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/CNNBrasil.br.png" group-title="🇵🇹 Portugal — Direct FR",CNN Brasil
 https://cdn-aovivo-atualplay.nxtv.com.br/CNN_BRASIL/index.m3u8
 #EXTINF:-1 tvg-id="ColosalTV.cr" tvg-name="Colosal TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/ColosalTV.cr.png" group-title="🇵🇹 Portugal — Direct FR",Colosal TV
-http://tv.ticosmedia.com:1935/COLOSAL/COLOSAL/playlist.m3u8
+http://tv.ticosmedia.com:1935/COLOSAL/COLOSAL/manifest.mpd
 #EXTINF:-1 tvg-id="ConecTVAlgarve.pt" tvg-name="ConecTV Algarve" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/ConecTVAlgarve.pt.png" group-title="🇵🇹 Portugal — Direct FR",ConecTV Algarve
 https://stream01.msolutionbrasil.com.br/hls/conectv/live.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Cordoama" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Cordoama
-https://video-auth1.iol.pt/beachcam/cordoama/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/cordoama/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | CDS NORTE" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | CDS NORTE
-https://video-auth1.iol.pt/beachcam/costacaparicacds/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/costacaparicacds/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | CDS NORTE | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | CDS NORTE | Estática
-https://video-auth1.iol.pt/beachcam/bccaparicanortefixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccaparicanortefixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | CDS SUL" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | CDS SUL
-https://video-auth1.iol.pt/beachcam/costacaparicabernard/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/costacaparicabernard/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | CDS SUL | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | CDS SUL | Estática
-https://video-auth1.iol.pt/beachcam/bcdrbernard/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcdrbernard/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | Praia da Sereia | Morena" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | Praia da Sereia | Morena
-https://video-auth1.iol.pt/beachcam/bcwaikiki/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcwaikiki/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | Praia do Norte" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | Praia do Norte
-https://video-auth1.iol.pt/beachcam/costacaparicasaojoao/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/costacaparicasaojoao/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | Praia Norte | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | Praia Norte | Estática
-https://video-auth1.iol.pt/beachcam/bccostasantoantonio/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccostasantoantonio/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | Riviera" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | Riviera
-https://video-auth1.iol.pt/beachcam/riviera/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/riviera/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | São João | Cova do Vapor" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | São João | Cova do Vapor
-https://video-auth1.iol.pt/beachcam/bccostasaojoao/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccostasaojoao/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | São João | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | São João | Estática
-https://video-auth1.iol.pt/beachcam/bccostasaojoaofixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccostasaojoaofixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Costa de Caparica | Tarquínio" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Costa de Caparica | Tarquínio
-https://video-auth1.iol.pt/beachcam/bctarquinho/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bctarquinho/manifest.mpd
 #EXTINF:-1 tvg-id="DBMTV.fr@SD" tvg-name="DBM TV" tvg-logo="https://i.imgur.com/ab6p2SW.png" group-title="🇵🇹 Portugal — Direct FR",DBM TV
 https://dbmtv.vedge.infomaniak.com/livecast/dbmtv/playlist.m3u8
 #EXTINF:-1 tvg-id="myDeejay.it" tvg-name="DeeJay TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/myDeejay.it.png" group-title="🇵🇹 Portugal — Direct FR",DeeJay TV
-https://streamcdng5-4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8
+https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8
 #EXTINF:-1 tvg-id="DocuBox.pt" tvg-name="DocuBox" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/DocuBox.pt.png" group-title="🇵🇹 Portugal — Direct FR",DocuBox
 https://dash3.antik.sk/live/test_docubox_medium_atk/playlist.m3u8
 #EXTINF:-1 tvg-id="EBS1TV.kr" tvg-name="EBS 1" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/EBS1TV.kr.png" group-title="🇵🇹 Portugal — Direct FR",EBS 1
@@ -1014,21 +1008,21 @@ https://cfvod.kaltura.com/edash/p/4526593/sp/452659300/serveFlavor/entryId/1_yr0
 #EXTINF:-1 tvg-id="" tvg-name="Eixo do Mal S06E272 - 17/12/2026" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Eixo_do_Mal.png" group-title="🇵🇹 Portugal — Direct FR",Eixo do Mal S06E272 - 17/12/2026
 https://cfvod.kaltura.com/edash/p/4526593/sp/452659300/serveFlavor/entryId/1_tks8xsu1/v/1/ev/7/flavorId/1_,yjm5v9g1,pknc2zow,jjxzzmen,zspkc3te,ihjgxq8g,uuc5jvei,/forceproxy/true/name/a.mp4.urlset/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Ericeira | Praia do Sul" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Ericeira | Praia do Sul
-https://video-auth1.iol.pt/beachcam/praiadosulericeira/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiadosulericeira/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Esmoriz" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Esmoriz
-https://video-auth1.iol.pt/beachcam/esmoriz/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/esmoriz/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Espinho | Panorâmica" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Espinho | Panorâmica
-https://video-auth1.iol.pt/beachcam/espinho/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/espinho/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Espinho | Pico do casino | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Espinho | Pico do casino | Estática
-https://video-auth1.iol.pt/beachcam/bcespinhofixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcespinhofixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Espinho | Silvalde" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Espinho | Silvalde
-https://video-auth1.iol.pt/beachcam/bcsilvade/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcsilvade/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Espinho | Silvalde | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Espinho | Silvalde | Estática
-https://video-auth1.iol.pt/beachcam/bcsilvadefixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcsilvadefixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Esposende" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Esposende
-https://video-auth1.iol.pt/beachcam/bcesposende/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcesposende/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Esposende | Foz Do Rio Cávado" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Esposende | Foz Do Rio Cávado
-https://video-auth1.iol.pt/beachcam/bcfarolesposende/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfarolesposende/manifest.mpd
 #EXTINF:-1 tvg-id="EuronewsGerman.fr" tvg-name="Euronews DE" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Euronews.png" group-title="🇵🇹 Portugal — Direct FR",Euronews DE
 https://575b7833.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0RldXRzY2hfSExT/playlist.m3u8
 #EXTINF:-1 tvg-id="EuronewsSpanish.fr" tvg-name="Euronews ES" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Euronews.png" group-title="🇵🇹 Portugal — Direct FR",Euronews ES
@@ -1038,35 +1032,35 @@ https://2f6c5bf4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheH
 #EXTINF:-1 tvg-id="EuronewsItalian.fr" tvg-name="Euronews IT" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Euronews.png" group-title="🇵🇹 Portugal — Direct FR",Euronews IT
 https://acb6ca89.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0l0YWxpYW5vX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Faro | Ilha da Culatra" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Faro | Ilha da Culatra
-https://video-auth1.iol.pt/beachcam/bcfarolfaro/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfarolfaro/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Faro | Praia de Faro Este" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Faro | Praia de Faro Este
-https://video-auth1.iol.pt/beachcam/bcfaro/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfaro/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Faro | Praia de Faro Oeste" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Faro | Praia de Faro Oeste
-https://video-auth1.iol.pt/beachcam/bcfaropraia/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfaropraia/manifest.mpd
 #EXTINF:-1 tvg-id="FashionTVEurope.fr" tvg-name="Fashion TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/FashionTVEurope.fr.png" group-title="🇵🇹 Portugal — Direct FR",Fashion TV
 https://amg01546-amg01546c1-rakuten-gb-9592.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg01546-fashiontv-fashiontv-rakutengb/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Ferragudo | Praia Grande" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Ferragudo | Praia Grande
-https://video-auth1.iol.pt/beachcam/ferragudo/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/ferragudo/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Ferreira do Zêzere | Dornes" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Ferreira do Zêzere | Dornes
-https://video-auth1.iol.pt/beachcam/bcdornes/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcdornes/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Figueira da Foz | Buarcos" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Figueira da Foz | Buarcos
-https://video-auth1.iol.pt/beachcam/bcfigueiradois/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfigueiradois/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Figueira da Foz | Buarcos | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Figueira da Foz | Buarcos | Estática
-https://video-auth1.iol.pt/beachcam/bcbuarcos/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcbuarcos/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Figueira da Foz | Cabedelo" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Figueira da Foz | Cabedelo
-https://video-auth1.iol.pt/beachcam/bcfigueiracabeledo/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfigueiracabeledo/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Figueira da Foz | Panorâmica" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Figueira da Foz | Panorâmica
-https://video-auth1.iol.pt/beachcam/figueiradafoz/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/figueiradafoz/manifest.mpd
 #EXTINF:-1 tvg-id="FMITALIA.it" tvg-name="FM Italia TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/FMITALIA.it.png" group-title="🇵🇹 Portugal — Direct FR",FM Italia TV
 https://stream1.xdevel.com/video0s975817-1182/stream/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Fonte da Telha | Norte" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Fonte da Telha | Norte
-https://video-auth1.iol.pt/beachcam/fontedatelha/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/fontedatelha/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Fonte da Telha | SUL" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Fonte da Telha | SUL
-https://video-auth1.iol.pt/beachcam/bcbambu/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcbambu/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Foz do Arelho" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Foz do Arelho
-https://video-auth1.iol.pt/beachcam/bcfozdoarelho/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfozdoarelho/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Foz do Lizandro" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Foz do Lizandro
-https://video-auth1.iol.pt/beachcam/fozdolizandro/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/fozdolizandro/manifest.mpd
 #EXTINF:-1 tvg-id="FreeSpeechTV.us" tvg-name="Free Speech TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/FreeSpeechTV.us.png" group-title="🇵🇹 Portugal — Direct FR",Free Speech TV
 https://edge.fstv-live-linear-channel.top.comcast.net/Content/HLS_HLSv3/Live/channel(b168a609-19c1-2203-ae1d-6b9726f05e67)/index.m3u8
 #EXTINF:-1 tvg-id="FUELTV.at" tvg-name="Fuel TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/FUELTV.at.png" group-title="🇵🇹 Portugal — Direct FR",Fuel TV
@@ -1214,13 +1208,13 @@ https://w2.manasat.com/kmusic/kmusic.smil/manifest.mpd
 #EXTINF:-1 tvg-id="KuriakosTV.pt" tvg-name="Kuriakos TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/KuriakosTV.pt.png" group-title="🇵🇹 Portugal — Direct FR",Kuriakos TV
 https://w1.manasat.com/ktv/ktv.smil/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Lagoa de Albufeira" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Lagoa de Albufeira
-https://video-auth1.iol.pt/beachcam/bclagoaalbufeira/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bclagoaalbufeira/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Lagoa de Santo André" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Lagoa de Santo André
-https://video-auth1.iol.pt/beachcam/bcsantoandre/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcsantoandre/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Leça da Palmeira" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Leça da Palmeira
-https://video-auth1.iol.pt/beachcam/lecadapalmeira/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/lecadapalmeira/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Leça da Palmeira | Panorâmica | Aterro" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Leça da Palmeira | Panorâmica | Aterro
-https://video-auth1.iol.pt/beachcam/bcfarolleca/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfarolleca/manifest.mpd
 #EXTINF:-1 tvg-id="LiraTV.es@SD" tvg-name="LiraTV" tvg-logo="https://i.imgur.com/hBswXYZ.png" group-title="🇵🇹 Portugal — Direct FR",LiraTV
 https://cloud2.streaminglivehd.com:1936/liratv/liratv/playlist.m3u8
 #EXTINF:-1 tvg-id="Locomotion.ar" tvg-name="Locomotion" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Locomotion.ar.png" group-title="🇵🇹 Portugal — Direct FR",Locomotion
@@ -1230,11 +1224,11 @@ https://pb-ehs1glsha1juy.akamaized.net/Love_Nature_4K.m3u8
 #EXTINF:-1 tvg-id="M6Music.fr@SD" tvg-name="M6 Music" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/6/68/M6music-95cde0867d.svg/revision/latest?cb=20200412210630" group-title="🇵🇹 Portugal — Direct FR",M6 Music
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/m6_music_hits/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Madeira | Ponta Pequena" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Madeira | Ponta Pequena
-https://video-auth1.iol.pt/beachcam/madeirajardimdomar/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/madeirajardimdomar/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Madeira | Praia da Maiata" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Madeira | Praia da Maiata
-https://video-auth1.iol.pt/beachcam/bcmaiata/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcmaiata/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Madeira | Seixal" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Madeira | Seixal
-https://video-auth1.iol.pt/beachcam/bcmadeiraseixal/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcmadeiraseixal/manifest.mpd
 #EXTINF:-1 tvg-id="ManaChurchOnline.pt@SD" tvg-name="Mana Church Online" tvg-logo="https://i.imgur.com/FRDJSim.png" group-title="🇵🇹 Portugal — Direct FR",Mana Church Online
 https://w2.manasat.com/church-online/smil:church-online.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="ManaCirkevOnline.pt@SD" tvg-name="Mana Cirkev Online" tvg-logo="https://i.imgur.com/tYhXeRq.png" group-title="🇵🇹 Portugal — Direct FR",Mana Cirkev Online
@@ -1248,21 +1242,21 @@ https://w1.manasat.com/igrejaonline/smil:igrejaonline.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="ManaTserkovOnlayn.pt@SD" tvg-name="Mana Tserkov' Onlayn" tvg-logo="https://i.imgur.com/PruXLqS.png" group-title="🇵🇹 Portugal — Direct FR",Mana Tserkov' Onlayn
 https://w2.manasat.com/tserkov-online/smil:tserkov-online.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Matadouro" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Matadouro
-https://video-auth1.iol.pt/beachcam/matadouroskatepark/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/matadouroskatepark/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Matosinhos" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Matosinhos
-https://video-auth1.iol.pt/beachcam/matosinhos/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/matosinhos/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Meia Praia" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Meia Praia
-https://video-auth1.iol.pt/beachcam/meiapraia/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/meiapraia/manifest.mpd
 #EXTINF:-1 tvg-id="Melody.fr@SD" tvg-name="Melody" tvg-logo="https://i.imgur.com/9GVyQ6x.png" group-title="🇵🇹 Portugal — Direct FR",Melody
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/melody/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="MolahitsTV.es@SD" tvg-name="Molahits TV" tvg-logo="https://i.imgur.com/FYcLtqT.png" group-title="🇵🇹 Portugal — Direct FR",Molahits TV
 https://ventdelnord.tv:8080/mola/directe.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Monte Clérigo" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Monte Clérigo
-https://video-auth1.iol.pt/beachcam/bcmonteclerigo/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcmonteclerigo/manifest.mpd
 #EXTINF:-1 tvg-id="MovieSphere.us" tvg-name="MovieSphere" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/MovieSphere.us.png" group-title="🇵🇹 Portugal — Direct FR",MovieSphere
 https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Murtinheira" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Murtinheira
-https://video-auth1.iol.pt/beachcam/bcmurtinheira/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcmurtinheira/manifest.mpd
 #EXTINF:-1 tvg-id="MusicTVGranada.es@SD" tvg-name="Music TV Granada" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoBxvKI5aUExkO9mNDloNQ8ADAvcaRNMvPSzD2J81vIdO6oqZ1N7R-yWKK&s=10" group-title="🇵🇹 Portugal — Direct FR",Music TV Granada
 https://cloudvideo.servers10.com:8081/8032/index.m3u8
 #EXTINF:-1 tvg-id="MuzangalaTV.ao" tvg-name="Muzangala TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/MuzangalaTV.ao.png" group-title="🇵🇹 Portugal — Direct FR",Muzangala TV
@@ -1272,21 +1266,21 @@ https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="NauticalChannel.it" tvg-name="Nautical Channel" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/NauticalChannel.it.png" group-title="🇵🇹 Portugal — Direct FR",Nautical Channel
 https://streams2.sofast.tv/vglive-sk-231198/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Nazaré - Praia do Norte" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Nazaré - Praia do Norte
-https://video-auth1.iol.pt/beachcam/canhaonazare/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/canhaonazare/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Nazaré | Forte S. Miguel Arcanjo" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Nazaré | Forte S. Miguel Arcanjo
-https://video-auth1.iol.pt/beachcam/bcarcanjo3/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcarcanjo3/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Nazaré | Forte S. Miguel Arcanjo Panorâmica" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Nazaré | Forte S. Miguel Arcanjo Panorâmica
-https://video-auth1.iol.pt/beachcam/bcarcanjo2/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcarcanjo2/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Nazaré | Forte S. Miguel Arcanjo Panorâmica Norte" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Nazaré | Forte S. Miguel Arcanjo Panorâmica Norte
-https://video-auth1.iol.pt/beachcam/bcarcanjo1/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcarcanjo1/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Nazaré | Forte S. Miguel Arcanjo | Baía" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Nazaré | Forte S. Miguel Arcanjo | Baía
-https://video-auth1.iol.pt/beachcam/bcarcanjopraia/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcarcanjopraia/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Nazaré | Porto de Abrigo" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Nazaré | Porto de Abrigo
-https://video-auth1.iol.pt/beachcam/bcportodeabrigo/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcportodeabrigo/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Nazaré | Praia da Vila" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Nazaré | Praia da Vila
-https://video-auth1.iol.pt/beachcam/nazarepraiadavila/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/nazarepraiadavila/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Nazaré | Praia do Norte Panorâmica" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Nazaré | Praia do Norte Panorâmica
-https://video-auth1.iol.pt/beachcam/nazareparadonorte/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/nazareparadonorte/manifest.mpd
 #EXTINF:-1 tvg-id="NBCNewsNOW.us" tvg-name="NBC News Now" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/NBCNewsNOW.us.png" group-title="🇵🇹 Portugal — Direct FR",NBC News Now
 https://live-oneapp-prd-news.akamaized.net/Content/CMAF_OL2-CTR-4s/Live/channel(nnn)/master.mpd
 #EXTINF:-1 tvg-id="NMTTV.pt" tvg-name="NMT TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/NMTTV.pt.png" group-title="🇵🇹 Portugal — Direct FR",NMT TV
@@ -1296,9 +1290,9 @@ http://tv.nrg91.gr:1935/onweb/live/playlist.m3u8
 #EXTINF:-1 tvg-id="NTDTVEnglish.us" tvg-name="NTD News" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/NTDTVEnglish.us.png" group-title="🇵🇹 Portugal — Direct FR",NTD News
 https://amg17596-amg17596c1-ntdtv-worldwide-3276.playouts.now.amagi.tv/playlist/amg17596-newtangdynastytelevision-ntdtv-ntdtvworldwide/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Odeceixe" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Odeceixe
-https://video-auth1.iol.pt/beachcam/bcodeceixe/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcodeceixe/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Ofir" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Ofir
-https://video-auth1.iol.pt/beachcam/bcofir/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcofir/manifest.mpd
 #EXTINF:-1 tvg-id="ONFM.pt@SD" tvg-name="ON FM" tvg-logo="https://onfmwordpressfiles.ams3.digitaloceanspaces.com/wp-content/uploads/2023/03/17130121/logo-on-fm.png" group-title="🇵🇹 Portugal — Direct FR",ON FM
 https://5ce9406b73c33.streamlock.net/ONFM/livestream/playlist.m3u8
 #EXTINF:-1 tvg-id="ONFM.pt" tvg-name="On FM Portugal" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/ONFM.pt.png" group-title="🇵🇹 Portugal — Direct FR",On FM Portugal
@@ -1308,15 +1302,15 @@ https://cloudvideo.servers10.com:8081/8116/index.m3u8
 #EXTINF:-1 tvg-id="P2MTV.fr@SD" tvg-name="P2M TV" tvg-logo="https://i.imgur.com/TrecSeG.png" group-title="🇵🇹 Portugal — Direct FR",P2M TV
 https://vdo2.pro-fhi.net:3207/stream/play.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Paço de Arcos" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Paço de Arcos
-https://video-auth1.iol.pt/beachcam/parcos/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/parcos/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Paço de Arcos | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Paço de Arcos | Estática
-https://video-auth1.iol.pt/beachcam/pacodearcosfixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/pacodearcosfixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Parede" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Parede
-https://video-auth1.iol.pt/beachcam/parede/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/parede/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Parede | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Parede | Estática
-https://video-auth1.iol.pt/beachcam/bcparedefixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcparedefixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Paredes da Vitória" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Paredes da Vitória
-https://video-auth1.iol.pt/beachcam/bcparedesvitoria/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcparedesvitoria/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="PCNELID S06E254 - 4/12/2026" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/PCNELID.png" group-title="🇵🇹 Portugal — Direct FR",PCNELID S06E254 - 4/12/2026
 https://cfvod.kaltura.com/edash/p/4526593/sp/452659300/serveFlavor/entryId/1_s1wpplv5/v/1/ev/7/flavorId/1_,yraix9a1,ehthfjcu,087eeva2,vtjzggej,mf99rdz3,9a79ftxt,/forceproxy/true/name/a.mp4.urlset/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="PCNELID S06E255 - 11/12/2026" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/PCNELID.png" group-title="🇵🇹 Portugal — Direct FR",PCNELID S06E255 - 11/12/2026
@@ -1324,111 +1318,109 @@ https://cfvod.kaltura.com/edash/p/4526593/sp/452659300/serveFlavor/entryId/1_uvn
 #EXTINF:-1 tvg-id="" tvg-name="PCNELID S06E256 - 18/12/2026" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/PCNELID.png" group-title="🇵🇹 Portugal — Direct FR",PCNELID S06E256 - 18/12/2026
 https://cfvod.kaltura.com/edash/p/4526593/sp/452659300/serveFlavor/entryId/1_3ndgicai/v/1/ev/7/flavorId/1_,43uwnzgt,731o6ee7,fbccve03,7sq2sa9k,pd2g8kz7,jfj67axq,/forceproxy/true/name/a.mp4.urlset/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Pedra do Ouro" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Pedra do Ouro
-https://video-auth1.iol.pt/beachcam/bcpraiaouro/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcpraiaouro/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Peniche | Baleal | Panorâmica" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Peniche | Baleal | Panorâmica
-https://video-auth1.iol.pt/beachcam/bcbalealgeral/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcbalealgeral/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Peniche | Consolação" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Peniche | Consolação
-https://video-auth1.iol.pt/beachcam/bcconsolacao/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcconsolacao/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Peniche | Lagide | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Peniche | Lagide | Estática
-https://video-auth1.iol.pt/beachcam/bclagidefixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bclagidefixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Peniche | Molhe Leste | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Peniche | Molhe Leste | Estática
-https://video-auth1.iol.pt/beachcam/bcmolheleste/playlist.m3u8
-#EXTINF:-1 tvg-id="PlutoTVKidsClassics.de@FR" tvg-name="Pluto TV Kids Classics FR" tvg-logo="https://images.pluto.tv/channels/609e7e423e9173000706a681/colorLogoPNG_1750147033956.png" group-title="🇵🇹 Portugal — Direct FR",Pluto TV Kids Classics FR
-https://jmp2.uk/plu-654a58dbf9cc82000868f0fb.m3u8
+https://video-auth1.iol.pt/beachcam/bcmolheleste/manifest.mpd
 #EXTINF:-1 tvg-id="POPWorldTV.es@SD" tvg-name="POP World TV" tvg-logo="https://i.imgur.com/LQB6G3s.jpg" group-title="🇵🇹 Portugal — Direct FR",POP World TV
 https://janus.xpbroadcasting.com:8443/hls/popworld.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Porto Santo" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Porto Santo
-https://video-auth1.iol.pt/beachcam/bcportosanto/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcportosanto/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia Canide NORTE | SUL" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Canide NORTE | SUL
-https://video-auth1.iol.pt/beachcam/bccanidelo/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccanidelo/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Adraga" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Adraga
-https://video-auth1.iol.pt/beachcam/bcadraga/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcadraga/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Barra" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Barra
-https://video-auth1.iol.pt/beachcam/aveiro/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/aveiro/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Conceição e Duquesa" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Conceição e Duquesa
-https://video-auth1.iol.pt/beachcam/conceicao/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/conceicao/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Cresmina" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Cresmina
-https://video-auth1.iol.pt/beachcam/crismina/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/crismina/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Falésia" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Falésia
-https://video-auth1.iol.pt/beachcam/vilamoura/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/vilamoura/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Galé" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Galé
-https://video-auth1.iol.pt/beachcam/bcgale/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcgale/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Luz" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Luz
-https://video-auth1.iol.pt/beachcam/luz/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/luz/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Rocha Panorâmica" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Rocha Panorâmica
-https://video-auth1.iol.pt/beachcam/praiadarocha/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiadarocha/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Rocha | Marina" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Rocha | Marina
-https://video-auth1.iol.pt/beachcam/bcrochaportimao2/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcrochaportimao2/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Rocha | Miradouro" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Rocha | Miradouro
-https://video-auth1.iol.pt/beachcam/bcmiradourorocha/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcmiradourorocha/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Tocha" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Tocha
-https://video-auth1.iol.pt/beachcam/bctocha/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bctocha/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Torre" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Torre
-https://video-auth1.iol.pt/beachcam/bctorre/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bctorre/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Torreira" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Torreira
-https://video-auth1.iol.pt/beachcam/torreira/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/torreira/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia da Vieira" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia da Vieira
-https://video-auth1.iol.pt/beachcam/bcvieira/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcvieira/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia das Avencas" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia das Avencas
-https://video-auth1.iol.pt/beachcam/praiadasavencas/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiadasavencas/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia das Bicas" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia das Bicas
-https://video-auth1.iol.pt/beachcam/bcpraiadasbicas/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcpraiadasbicas/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia das Maçãs" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia das Maçãs
-https://video-auth1.iol.pt/beachcam/praiadasmacas/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiadasmacas/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia das Moitas | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia das Moitas | Estática
-https://video-auth1.iol.pt/beachcam/bctamarizfixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bctamarizfixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia das Rocas" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia das Rocas
-https://video-auth1.iol.pt/beachcam/praiadasrocas/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiadasrocas/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia de Mira" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia de Mira
-https://video-auth1.iol.pt/beachcam/bcmira/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcmira/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia de Santa Rita" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia de Santa Rita
-https://video-auth1.iol.pt/beachcam/vimeiro/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/vimeiro/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia de São Jacinto | Barra" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia de São Jacinto | Barra
-https://video-auth1.iol.pt/beachcam/bcfarolbarra/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfarolbarra/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Alemão" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Alemão
-https://video-auth1.iol.pt/beachcam/bcalemao/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcalemao/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Amado" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Amado
-https://video-auth1.iol.pt/beachcam/bcamado/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcamado/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Carvalhal" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Carvalhal
-https://video-auth1.iol.pt/beachcam/carvalhal/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/carvalhal/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Guincho | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Guincho | Estática
-https://video-auth1.iol.pt/beachcam/bcguinchofixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcguinchofixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Guincho | Norte" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Guincho | Norte
-https://video-auth1.iol.pt/beachcam/praiaguinchonorte/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiaguinchonorte/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Guincho | Sul" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Guincho | Sul
-https://video-auth1.iol.pt/beachcam/praiaguinchosul/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiaguinchosul/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Magoito" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Magoito
-https://video-auth1.iol.pt/beachcam/bcmagoito/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcmagoito/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Meco" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Meco
-https://video-auth1.iol.pt/beachcam/bcmeco/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcmeco/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Pedrógão" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Pedrógão
-https://video-auth1.iol.pt/beachcam/praiapedrogao/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiapedrogao/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Peneco" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Peneco
-https://video-auth1.iol.pt/beachcam/praiadopeneco/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiadopeneco/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Tamariz" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Tamariz
-https://video-auth1.iol.pt/beachcam/tamariz/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/tamariz/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia do Vau" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia do Vau
-https://video-auth1.iol.pt/beachcam/bcvauportimao/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcvauportimao/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia dos Pescadores" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia dos Pescadores
-https://video-auth1.iol.pt/beachcam/bcpescadores/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcpescadores/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia Fluvial do Cabril" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Fluvial do Cabril
-https://video-auth1.iol.pt/beachcam/bccabril/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccabril/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia Fluvial Lago Azul" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Fluvial Lago Azul
-https://video-auth1.iol.pt/beachcam/bclagoazul/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bclagoazul/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia Grande | Norte" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Grande | Norte
-https://video-auth1.iol.pt/beachcam/praiagrande/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiagrande/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia Grande | Sul" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Grande | Sul
-https://video-auth1.iol.pt/beachcam/praiagrande2/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/praiagrande2/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia Pequena" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Pequena
-https://video-auth1.iol.pt/beachcam/bcpraiapequena/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcpraiapequena/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia Quarteira | Este" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Quarteira | Este
-https://video-auth1.iol.pt/beachcam/bcloule3/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcloule3/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia Quarteira | Oeste" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Quarteira | Oeste
-https://video-auth1.iol.pt/beachcam/bcloule2/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcloule2/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia Sesimbra" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Sesimbra
-https://video-auth1.iol.pt/beachcam/sesimbra/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/sesimbra/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Praia Verde | Castro Marim" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Praia Verde | Castro Marim
-https://video-auth1.iol.pt/beachcam/bcpraiaverde/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcpraiaverde/manifest.mpd
 #EXTINF:-1 tvg-id="PressTV.ir" tvg-name="Press TV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/PressTV.ir.png" group-title="🇵🇹 Portugal — Direct FR",Press TV
 https://live.presstv.co.uk/hls/presstv.m3u8
 #EXTINF:-1 tvg-id="QwestTVJazzBeyond.fr@SD" tvg-name="Qwest TV Jazz & Beyond" tvg-logo="https://i.imgur.com/89yWH5L.png" group-title="🇵🇹 Portugal — Direct FR",Qwest TV Jazz & Beyond
@@ -1448,47 +1440,49 @@ https://redebrasil.nuvemplay.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="RFPtv.pt" tvg-name="RFPtv" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RFPtv.pt.png" group-title="🇵🇹 Portugal — Direct FR",RFPtv
 https://video03.logicahost.com.br/rfptv/rfptv/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Ribeira D´Ilhas" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Ribeira D´Ilhas
-https://video-auth1.iol.pt/beachcam/bcmafraribeira/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcmafraribeira/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Ribeira D´Ilhas | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Ribeira D´Ilhas | Estática
-https://video-auth1.iol.pt/beachcam/bcribeirafixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcribeirafixa/manifest.mpd
 #EXTINF:-1 tvg-id="RTFrance.fr" tvg-name="RT en français" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/RT-France-logo.svg/960px-RT-France-logo.svg.png" group-title="🇵🇹 Portugal — Direct FR",RT en français
 https://rt-fra.rttv.com/dvr/rtfrance/playlist.m3u8
 #EXTINF:-1 tvg-id="RT.ru" tvg-name="RT News" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RT.ru.png" group-title="🇵🇹 Portugal — Direct FR",RT News
 https://rumble.com/live-hls-dvr/K1qPNn6FJUg/playlist.m3u8
 #EXTINF:-1 tvg-id="RTPAfrica.pt" tvg-name="RTP África" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTPAfrica.pt.png" group-title="🇵🇹 Portugal — Direct FR",RTP África
 https://streaming-live.rtp.pt/liverepeater/rtpafrica.smil/manifest.mpd
+#EXTINF:-1 tvg-id="RTPMundo.pt" tvg-name="RTP Mundo" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTPMundo.pt.png" group-title="🇵🇹 Portugal — Direct FR",RTP Mundo
+https://streaming-live.rtp.pt/liverepeater/rtpi.smil/manifest.mpd
 #EXTINF:-1 tvg-id="RTVVida.es@SD" tvg-name="RTV Vida" tvg-logo="https://i.imgur.com/EqUfEAh.png" group-title="🇵🇹 Portugal — Direct FR",RTV Vida
 https://vidartv2.todostreaming.es/live/radiovida-emisiontvhd.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Sagres" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Sagres
-https://video-auth1.iol.pt/beachcam/bcsagres/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcsagres/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Santa Cruz | Navio" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Santa Cruz | Navio
-https://video-auth1.iol.pt/beachcam/santacruz/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/santacruz/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Santa Cruz | Praia Azul" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Santa Cruz | Praia Azul
-https://video-auth1.iol.pt/beachcam/bcpraiaazul/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcpraiaazul/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Santo Amaro" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Santo Amaro
-https://video-auth1.iol.pt/beachcam/santoamaro/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/santoamaro/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Santo Amaro | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Santo Amaro | Estática
-https://video-auth1.iol.pt/beachcam/santoamarofixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/santoamarofixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="São Julião" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",São Julião
-https://video-auth1.iol.pt/beachcam/bcsaojuliao/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcsaojuliao/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="São Martinho do Porto" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",São Martinho do Porto
-https://video-auth1.iol.pt/beachcam/bcsaomartinho/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcsaomartinho/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="São Pedro de Moel" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",São Pedro de Moel
-https://video-auth1.iol.pt/beachcam/bcsaopedromoel/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcsaopedromoel/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="São Pedro do Estoril" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",São Pedro do Estoril
-https://video-auth1.iol.pt/beachcam/saopedroestoria/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/saopedroestoria/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="São Pedro do Estoril | Bico Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",São Pedro do Estoril | Bico Estática
-https://video-auth1.iol.pt/beachcam/bcsaopedrofixa/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcsaopedrofixa/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="São Torpes" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",São Torpes
-https://video-auth1.iol.pt/beachcam/saotorpes/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/saotorpes/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="São Torpes | Estática" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",São Torpes | Estática
-https://video-auth1.iol.pt/beachcam/bcsaotorpes2/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcsaotorpes2/manifest.mpd
 #EXTINF:-1 tvg-id="SICAltaDefinicao.pt" tvg-name="SIC Alta Definição" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/SICAltaDefinicao.pt.png" group-title="🇵🇹 Portugal — Direct FR",SIC Alta Definição
 https://production-fast-sic.content.okast.tv/fa2e8c4385712f9aa54bbe52b1bd9b6b/channels/d9070446-8448-455e-8075-773b1ba12562/cf37a93d-f1fe-472f-b03a-13b53377746b/index.m3u8
 #EXTINF:-1 tvg-id="SICReplay.pt" tvg-name="SIC Replay" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/SICReplay.pt.png" group-title="🇵🇹 Portugal — Direct FR",SIC Replay
 https://production-fast-sic.content.okast.tv/fa2e8c4385712f9a7dce4ff2dcebac2e/channels/d9070446-8448-455e-8075-773b1ba12562/bec73a74-9427-4443-9829-dc5aba354a07/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Ski Clube Quinta Grande" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Ski Clube Quinta Grande
-https://video-auth1.iol.pt/beachcam/bcquintagrande1/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcquintagrande1/manifest.mpd
 #EXTINF:-1 tvg-id="SolMusica.es@SD" tvg-name="Sol Musica" tvg-logo="https://i.imgur.com/rbJrmPw.png" group-title="🇵🇹 Portugal — Direct FR",Sol Musica
 https://d2glyu450vvghm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-21u4g5cjglv02/sm.m3u8
 #EXTINF:-1 tvg-id="SpektraTV.es@SD" tvg-name="SpektraTV" tvg-logo="https://i.imgur.com/0zCt8e4.png" group-title="🇵🇹 Portugal — Direct FR",SpektraTV
@@ -1546,7 +1540,7 @@ https://amg01821-lovetvchannels-lovemagazineuk-samsungse-p1sf1.amagi.tv/playlist
 #EXTINF:-1 tvg-id="Travelxp.in" tvg-name="Travelxp" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Travelxp.in.png" group-title="🇵🇹 Portugal — Direct FR",Travelxp
 https://b3cc72d0160f4e168712e880c78c4dcc.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-pt_TravelXP/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Troia" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Troia
-https://video-auth1.iol.pt/beachcam/bctroia/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bctroia/manifest.mpd
 #EXTINF:-1 tvg-id="TRTWorld.tr" tvg-name="TRT World" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TRTWorld.tr.png" group-title="🇵🇹 Portugal — Direct FR",TRT World
 https://tv-trtworld.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TVBrasil.br" tvg-name="TV Brasil" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvBrasil2023.png/960px-TvBrasil2023.png" group-title="🇵🇹 Portugal — Direct FR",TV Brasil
@@ -1569,6 +1563,8 @@ https://w1.manasat.com/tvmana-brasil/smil:tvmana-brasil.smil/manifest.mpd
 https://w1.manasat.com/tvmana-english/smil:tvmana-english.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="TVManaEspanhol.pt@SD" tvg-name="TV Mana Espanhol" tvg-logo="https://i.imgur.com/sUlrSwP.png" group-title="🇵🇹 Portugal — Direct FR",TV Mana Espanhol
 https://w1.manasat.com/tvmana-espanol/smil:tvmana-espanol.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="TVManaMocambique.mz" tvg-name="TV Maná Moçambique" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVManaMocambique.mz.png" group-title="🇵🇹 Portugal — Direct FR",TV Maná Moçambique
+https://w2.manasat.com/tvmana-mz/smil:tvmana-mz.smil/manifest.mpd
 #EXTINF:-1 tvg-id="TVManaRusskiy.pt@SD" tvg-name="TV Mana Russkiy" tvg-logo="https://i.imgur.com/fACHqmY.png" group-title="🇵🇹 Portugal — Direct FR",TV Mana Russkiy
 https://w1.manasat.com/tvmana-leste/smil:tvmana-leste.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="TVZimbo.ao" tvg-name="TV Zimbo" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/TVZimbo.ao.png" group-title="🇵🇹 Portugal — Direct FR",TV Zimbo
@@ -1586,31 +1582,33 @@ https://cloud.tvomix.com/TVOMIX/index.m3u8
 #EXTINF:-1 tvg-id="VPlusTVI.pt" tvg-name="V+ TVI" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/VPlusTVI.pt.png" group-title="🇵🇹 Portugal — Direct FR",V+ TVI
 https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/Vmais_TVI.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="V.N.Milfontes | Farol" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",V.N.Milfontes | Farol
-https://video-auth1.iol.pt/beachcam/bcfarol/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfarol/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="V.N.Milfontes | Franquia" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",V.N.Milfontes | Franquia
-https://video-auth1.iol.pt/beachcam/bcfranquia/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcfranquia/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="V.N.Milfontes | Furnas Mar" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",V.N.Milfontes | Furnas Mar
-https://video-auth1.iol.pt/beachcam/furnasmar/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/furnasmar/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Vagueira | Casablanca" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Vagueira | Casablanca
-https://video-auth1.iol.pt/beachcam/vagueiracasablanca/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/vagueiracasablanca/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Vagueira | Labrego" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Vagueira | Labrego
-https://video-auth1.iol.pt/beachcam/bclabrego/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bclabrego/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Viana do Castelo | Cabedelo" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Viana do Castelo | Cabedelo
-https://video-auth1.iol.pt/beachcam/bccabedeloviana/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccabedeloviana/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Viana do Castelo | Wake Park" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Viana do Castelo | Wake Park
-https://video-auth1.iol.pt/beachcam/bccabedelocablepark/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccabedelocablepark/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Vila do Conde | Caxinas" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Vila do Conde | Caxinas
-https://video-auth1.iol.pt/beachcam/bccaxinas/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bccaxinas/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Vila Praia de Âncora" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Vila Praia de Âncora
-https://video-auth1.iol.pt/beachcam/bcvilapraiadeancora/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcvilapraiadeancora/manifest.mpd
 #EXTINF:-1 tvg-id="" tvg-name="Vilamoura" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Vilamoura
-https://video-auth1.iol.pt/beachcam/bcloule1/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/bcloule1/manifest.mpd
 #EXTINF:-1 tvg-id="WayTV.pt@SD" tvg-name="Way TV" tvg-logo="https://i.ibb.co/gdpvKpS/cropped-Asset-1.png" group-title="🇵🇹 Portugal — Direct FR",Way TV
 https://wayonecloud.b-cdn.net/waytv/waytv1/playlist.m3u8
 #EXTINF:-1 tvg-id="WorldFashionChannel.ru" tvg-name="World Fashion Channel" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/WorldFashionChannel.ru.png" group-title="🇵🇹 Portugal — Direct FR",World Fashion Channel
 https://cdn.wfc.tv/cdn/stream-eng.m3u8
+#EXTINF:-1 tvg-id="XPTV1.es@SD" tvg-name="XPTV1" tvg-logo="https://i.imgur.com/Ty7GkoN.png" group-title="🇵🇹 Portugal — Direct FR",XPTV1
+https://janus.xpbroadcasting.com:8443/hls/xptv1.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Zambujeira do Mar" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Meo-Beachcam.png" group-title="🇵🇹 Portugal — Direct FR",Zambujeira do Mar
-https://video-auth1.iol.pt/beachcam/zambujeira/playlist.m3u8
+https://video-auth1.iol.pt/beachcam/zambujeira/manifest.mpd
 #EXTINF:-1 tvg-id="ZikaTV.fr@HD" tvg-name="ZikaTV" tvg-logo="https://tv.zikamansle.fr/antenne/habillage-v2/logo.svg" group-title="🇵🇹 Portugal — Direct FR",ZikaTV
 https://tv.zikamansle.fr/flux-direct/live.m3u8
 #EXTINF:-1 tvg-id="SIC.pt" tvg-name="SIC [VPN PT]" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/SIC.pt.png" group-title="🇵🇹 Portugal (Auto-VPN PT)",SIC [VPN PT]
@@ -1643,8 +1641,6 @@ https://streaming-vod.rtp.pt/hls/nas2.share,/pt/h264/512x384/p13613/p13613_1_202
 https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8
 #EXTINF:-1 tvg-id="XITE.nl" tvg-name="XITE" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/XITE.nl.png" group-title="🇵🇹 Portugal — Direct FR",XITE
 https://xite-rakuten.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="FR3600003DS" tvg-name="100% Comedy" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3600003DS_20260127T040232SQUARE.png" group-title="🇫🇷 France — TNT & Infos",100% Comedy
-https://jmp2.uk/stvp-FR3600003DS
 #EXTINF:-1 tvg-id="6ter.fr" tvg-name="6ter" tvg-logo="https://i.imgur.com/2nd5Cox.png" group-title="🇫🇷 France — TNT & Infos",6ter
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/6ter_fr/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="AB1.fr@SD" tvg-name="AB1" tvg-logo="https://i.imgur.com/9C7UsOe.png" group-title="🇫🇷 France — TNT & Infos",AB1
@@ -1653,6 +1649,8 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/ab1/live.livx/playlist.m3u8
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/action/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="ADNTVPlus.fr@SD" tvg-name="ADN TV+" tvg-logo="https://i.imgur.com/HQZQyWt.png" group-title="🇫🇷 France — TNT & Infos",ADN TV+
 https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8
+#EXTINF:-1 tvg-id="Africa24.fr@SD" tvg-name="Africa 24" tvg-logo="https://africa24tv.com/wp-content/uploads/2021/09/logo.png" group-title="🇫🇷 France — TNT & Infos",Africa 24
+https://africa24.vedge.infomaniak.com/livecast/ik:africa24/manifest.m3u8
 #EXTINF:-1 tvg-id="Africa24English.fr@SD" tvg-name="Africa 24 English" tvg-logo="https://africa24tv.com/wp-content/uploads/2023/12/logo-Africa24TVEnglish.png" group-title="🇫🇷 France — TNT & Infos",Africa 24 English
 https://edge20.vedge.infomaniak.com/livecast/ik:africa24english/manifest.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Air Connect TV" tvg-logo="onnectTV.f" group-title="🇫🇷 France — TNT & Infos",Air Connect TV
@@ -1663,6 +1661,8 @@ https://edge13.vedge.infomaniak.com/livecast/ik:adhtv/manifest.m3u8
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/animaux/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="AntenneReunion.fr@SD" tvg-name="Antenne Reunion" tvg-logo="https://i.imgur.com/EPIMMaB.png" group-title="🇫🇷 France — TNT & Infos",Antenne Reunion
 https://live-antenne-reunion.zeop.tv/live/c3eds/antreunihd/hls_fta/antreunihd.m3u8?location=ZEOP01
+#EXTINF:-1 tvg-id="FR3900002FW" tvg-name="Au coeur du danger" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3900002FW_20260310T031715SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Au coeur du danger
+https://jmp2.uk/stvp-FR3900002FW
 #EXTINF:-1 tvg-id="Automotolachaine.fr@SD" tvg-name="Automoto la chaine" tvg-logo="https://i.imgur.com/ebf2uc7.png" group-title="🇫🇷 France — TNT & Infos",Automoto la chaine
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/automoto/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="BBlackAfrica.fr" tvg-name="BBLACK! AFRICA" tvg-logo="https://i.ibb.co/JB18vMW/bblack.png" group-title="🇫🇷 France — TNT & Infos",BBLACK! AFRICA
@@ -1683,14 +1683,10 @@ https://d1ib1gsg71oarf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 https://hls-biptv.archistream.live/hls/master.m3u8
 #EXTINF:-1 tvg-id="Boomerang.fr@HD" tvg-name="Boomerang HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Boomerang_2014_logo.svg/960px-Boomerang_2014_logo.svg.png" group-title="🇫🇷 France — TNT & Infos",Boomerang HD
 http://41.205.93.154/BOOMERANG/index.m3u8
-#EXTINF:-1 tvg-id="FR3700003N4" tvg-name="Box Office Drama" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3700003N4_20250610T011321SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Box Office Drama
-https://jmp2.uk/stvp-FR3700003N4
 #EXTINF:-1 tvg-id="BrionnaisTV.fr@SD" tvg-name="Brionnais TV" tvg-logo="https://i.imgur.com/y94bhqX.jpg" group-title="🇫🇷 France — TNT & Infos",Brionnais TV
 https://stream2.mandarine.media/brionnaistv/brionnaistv/playlist.m3u8
 #EXTINF:-1 tvg-id="CStar.fr@SD" tvg-name="C Star" tvg-logo="https://i.imgur.com/w4kAX1V.png" group-title="🇫🇷 France — TNT & Infos",C Star
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cstar/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="FR34000032F" tvg-name="Ca Chauffe en Cuisine" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR34000032F_20261013T053923SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Ca Chauffe en Cuisine
-https://jmp2.uk/stvp-FR34000032F
 #EXTINF:-1 tvg-id="Caillou.fr@SD" tvg-name="Caillou" tvg-logo="https://i.imgur.com/RgKaoe4.png" group-title="🇫🇷 France — TNT & Infos",Caillou
 https://do7nccdsswstc.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1aso0bc668saa/a5233c83-f772-4a81-959a-45ec7877ef61/5.m3u8
 #EXTINF:-1 tvg-id="Canal32.fr@SD" tvg-name="Canal 32" tvg-logo="https://i.imgur.com/lAsE6kN.png" group-title="🇫🇷 France — TNT & Infos",Canal 32
@@ -1703,8 +1699,6 @@ https://vdo2.pro-fhi.net:3628/live/uppodsfqlive.m3u8
 https://news.cgtn.com/resource/live/french/cgtn-f.m3u8
 #EXTINF:-1 tvg-id="ChassePeche.fr@SD" tvg-name="Chasse & Peche" tvg-logo="https://i.imgur.com/ZIS2ZQ1.png" group-title="🇫🇷 France — TNT & Infos",Chasse & Peche
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/chasse_et_peche/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="CineCatastrophebyPlutoTV.de@FR" tvg-name="Cine Catastrophe by Pluto TV" tvg-logo="https://images.pluto.tv/channels/65a69ef53af63d000825e0ee/colorLogoPNG_1751272916058.png" group-title="🇫🇷 France — TNT & Infos",Cine Catastrophe by Pluto TV
-https://jmp2.uk/plu-65a69ef53af63d000825e0ee.m3u8
 #EXTINF:-1 tvg-id="CineNanar.fr@SD" tvg-name="Cine Nanar" tvg-logo="https://i.imgur.com/YnUZd3W.png" group-title="🇫🇷 France — TNT & Infos",Cine Nanar
 https://zylo-cinenanar-rakuten.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="CineWestern.fr@SD" tvg-name="Cine Western" tvg-logo="https://i.imgur.com/tteOFkL.png" group-title="🇫🇷 France — TNT & Infos",Cine Western
@@ -1713,20 +1707,20 @@ https://amg00711-zylo-amg00711c8-rakuten-uk-2686.playouts.now.amagi.tv/playlist/
 https://amg00711-zylo-amg00711c8-rakuten-uk-2686.playouts.now.amagi.tv/playlist/amg00711-zylofast-cinewestern-rakutenuk/playlist.m3u8
 #EXTINF:-1 tvg-id="ComedyCentral.fr@SD" tvg-name="Comedy Central" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Comedy_Central_2018.svg/960px-Comedy_Central_2018.svg.png" group-title="🇫🇷 France — TNT & Infos",Comedy Central
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/comedy_central/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="FR2500001BS" tvg-name="Cool Summer Channel" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2500001BS_20241015T040238SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Cool Summer Channel
-https://jmp2.uk/stvp-FR2500001BS
 #EXTINF:-1 tvg-id="CrimeDistrict.fr@SD" tvg-name="Crime District" tvg-logo="https://i.imgur.com/WQJ6Lbk.png" group-title="🇫🇷 France — TNT & Infos",Crime District
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/crime_district/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="CStar.fr" tvg-name="CStar" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/c-star-fr.png" group-title="🇫🇷 France — TNT & Infos",CStar
 https://raw.githubusercontent.com/Paradise-91/ParaTV/refs/heads/main/streams/canalplus/cstar-dm.m3u8
-#EXTINF:-1 tvg-id="FRBD19000115C" tvg-name="Degrassi" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD19000115C_20241015T040247SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Degrassi
-https://jmp2.uk/stvp-FRBD19000115C
+#EXTINF:-1 tvg-id="DetectiveConan.us@France" tvg-name="Detective Conan France" tvg-logo="https://images.pluto.tv/channels/62f3e8ad2a8e8000077b013d/colorLogoPNG.png?w=512" group-title="🇫🇷 France — TNT & Infos",Detective Conan France
+https://jmp2.uk/plu-62f3e8ad2a8e8000077b013d.m3u8
 #EXTINF:-1 tvg-id="EmotionL.fr@SD" tvg-name="Emotion L" tvg-logo="https://i.imgur.com/MP34aaj.png" group-title="🇫🇷 France — TNT & Infos",Emotion L
 https://rakutenaa-zylo-emotional-rakuten-r1zkm.amagi.tv/playlist/rakutenAA-zylo-emotional-rakuten/playlist.m3u8
 #EXTINF:-1 tvg-id="FRBB340000115" tvg-name="EMOTION'L" tvg-logo="https://static.wixstatic.com/media/6ba705_5193d9a37da44d3898aed28bb9177835~mv2.png" group-title="🇫🇷 France — TNT & Infos",EMOTION'L
 https://amg00711-zylo-france-zylo-emotional-rakuten-frukp.amagi.tv/hls/amagi_hls_data_rakutenAA-zylo-emotional-rakuten/CDN/master.m3u8
 #EXTINF:-1 tvg-id="enquetes-de-choc-fast-media" tvg-name="ENQUÊTES DE CHOC" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_E02656638_HHSEUK_007310_Flag_A_Overlay_Home_Screen_1_1_Sq_1000x1000px_Template_v02_copie_8aaa923ce1.jpg" group-title="🇫🇷 France — TNT & Infos",ENQUÊTES DE CHOC
 https://fastmedia-enquetesdechoc-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-fastmedia-enquetesdechoc-rakuten/CDN/playlist.m3u8
+#EXTINF:-1 tvg-id="FRBD5100003TP" tvg-name="Epicurieux avec Jamy" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD5100003TP_20261013T053855SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Epicurieux avec Jamy
+https://jmp2.uk/stvp-FRBD5100003TP
 #EXTINF:-1 tvg-id="EuronewsFrench.fr@SD" tvg-name="Euronews French" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="🇫🇷 France — TNT & Infos",Euronews French
 https://2f6c5bf4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0ZyYW5jYWlzX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="Europe1TV.fr@HD" tvg-name="Europe 1 TV" tvg-logo="https://i.ibb.co/rGqB5FcH/Europe1-TV.png" group-title="🇫🇷 France — TNT & Infos",Europe 1 TV
@@ -1737,10 +1731,6 @@ https://evandis.streamakaci.tv/str_evandis_evandis/str_evandis_multi/playlist.m3
 https://edge-fast3.evrideo.tv/bfdbb576-83f7-11f0-9f89-0200170e3e04_1000028043_HLS/manifest.m3u8
 #EXTINF:-1 tvg-id="FashionTVParisLOriginal.fr@SD" tvg-name="FashionTV Paris L'Original" tvg-logo="https://i.imgur.com/GFTAN5Q.png" group-title="🇫🇷 France — TNT & Infos",FashionTV Paris L'Original
 https://edge-fast3.evrideo.tv/bfdbb576-83f7-11f0-9f89-0200170e3e04_1000028043_HLS/manifest.m3u8
-#EXTINF:-1 tvg-id="FR2600002X9" tvg-name="Films d'action - Rakuten TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2600002X9_20260707T051704SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Films d'action - Rakuten TV
-https://jmp2.uk/stvp-FR2600002X9
-#EXTINF:-1 tvg-id="FR2600003OZ" tvg-name="Films Romantiques - Rakuten TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2600003OZ_20250121T012912SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Films Romantiques - Rakuten TV
-https://jmp2.uk/stvp-FR2600003OZ
 #EXTINF:-1 tvg-id="France24.fr@French" tvg-name="France 24" tvg-logo="https://i.imgur.com/u8N6uoj.png" group-title="🇫🇷 France — TNT & Infos",France 24
 https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8
 #EXTINF:-1 tvg-id="France24Arabic.fr" tvg-name="France 24 Arabic" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/France24.fr.png" group-title="🇫🇷 France — TNT & Infos",France 24 Arabic
@@ -1773,20 +1763,18 @@ https://d20oth1416y9a1.cloudfront.net/playlist/amg00711-zylofast-frequencenovela
 https://event.vedge.infomaniak.com/livecast/ik:generation-tv/manifest.m3u8
 #EXTINF:-1 tvg-id="Gong.fr@SD" tvg-name="Gong" tvg-logo="https://i.imgur.com/lA9UFMG.png" group-title="🇫🇷 France — TNT & Infos",Gong
 https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/1080p-vtt/index.m3u8
-#EXTINF:-1 tvg-id="Gulli.fr" tvg-name="Gulli" tvg-logo="https://i.imgur.com/kqYssbW.png" group-title="🇫🇷 France — TNT & Infos",Gulli
-http://99.27.51.147:8080/Gulli/index.m3u8
+#EXTINF:-1 tvg-id="Gulli.fr" tvg-name="Gulli" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Gulli.fr.png" group-title="🇫🇷 France — TNT & Infos",Gulli
+https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/gulli/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="HandicapTV.fr" tvg-name="Handicap TV" tvg-logo="https://i.imgur.com/vXbAeD0.png" group-title="🇫🇷 France — TNT & Infos",Handicap TV
 https://srv.webtvmanager.fr:3697/stream/play.m3u8
 #EXTINF:-1 tvg-id="HistoireTV.fr@SD" tvg-name="Histoire TV" tvg-logo="https://i.imgur.com/hxuJXll.png" group-title="🇫🇷 France — TNT & Infos",Histoire TV
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/histoire/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="ILTV.fr@SD" tvg-name="ILTV" tvg-logo="https://i.imgur.com/fVhrJHK.png" group-title="🇫🇷 France — TNT & Infos",ILTV
-https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="FRBB49000033R" tvg-name="Homicide" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBB49000033R_20260324T034932SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Homicide
+https://jmp2.uk/stvp-FRBB49000033R
 #EXTINF:-1 tvg-id="" tvg-name="INA" tvg-logo="" group-title="🇫🇷 France — TNT & Infos",INA
 https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/ina.m3u8
 #EXTINF:-1 tvg-id="IntoCrime.fr@SD" tvg-name="Into Crime" tvg-logo="https://i.imgur.com/43at4M2.png" group-title="🇫🇷 France — TNT & Infos",Into Crime
 https://amg00711-zylo-amg00711c10-rakuten-fr-6731.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="FR4200001BN" tvg-name="La Maison France 5" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR4200001BN_20260528T055238SQUARE.png" group-title="🇫🇷 France — TNT & Infos",La Maison France 5
-https://jmp2.uk/stvp-FR4200001BN
 #EXTINF:-1 tvg-id="LCI.fr" tvg-name="LCI" tvg-logo="https://i.imgur.com/DED8EXs.png" group-title="🇫🇷 France — TNT & Infos",LCI
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/lci/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="LCP.fr" tvg-name="LCP" tvg-logo="https://i.imgur.com/k7UImOJ.png" group-title="🇫🇷 France — TNT & Infos",LCP
@@ -1831,10 +1819,8 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/nicktoons/live.livx/playlist.m3
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/novo_19/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="ParisPremiere.fr@SD" tvg-name="Paris Premiere" tvg-logo="https://i.imgur.com/ily4bEm.png" group-title="🇫🇷 France — TNT & Infos",Paris Premiere
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/paris_premiere/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="PlutoTVAventure.de@FR" tvg-name="Pluto TV Aventure" tvg-logo="https://images.pluto.tv/channels/611e7811eb9daf000764cbfd/colorLogoPNG.png" group-title="🇫🇷 France — TNT & Infos",Pluto TV Aventure
-https://jmp2.uk/plu-611e7811eb9daf000764cbfd.m3u8
-#EXTINF:-1 tvg-id="PlutoTVCuisine.de@FR" tvg-name="Pluto TV Cuisine" tvg-logo="https://images.pluto.tv/channels/5f8ed48146ba9e00078424b6/colorLogoPNG_1733440509319.png" group-title="🇫🇷 France — TNT & Infos",Pluto TV Cuisine
-https://jmp2.uk/plu-5f8ed48146ba9e00078424b6.m3u8
+#EXTINF:-1 tvg-id="FR1100001V1" tvg-name="Passion Bollywood" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1100001V1_20260407T040143SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Passion Bollywood
+https://jmp2.uk/stvp-FR1100001V1
 #EXTINF:-1 tvg-id="PlutoTVSuperKids.de@FR" tvg-name="Pluto TV Super Kids" tvg-logo="https://images.pluto.tv/channels/652557d93fd33c000802f995/colorLogoPNG_1733440546104.png" group-title="🇫🇷 France — TNT & Infos",Pluto TV Super Kids
 https://jmp2.uk/plu-652557d93fd33c000802f995.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="POPCORN" tvg-logo="https://freebox.cdn.scw.iliad.fr/large_POPCORN_emission_Logo_Reproduction_8ad41ad83b.png" group-title="🇫🇷 France — TNT & Infos",POPCORN
@@ -1857,6 +1843,8 @@ https://d75bm5ggq4k1o.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a
 https://rt-fra.rttv.com/dvr/rtfrance/playlist.m3u8
 #EXTINF:-1 tvg-id="RTL9.lu@SD" tvg-name="RTL9" tvg-logo="https://i.imgur.com/nFqjVNW.png" group-title="🇫🇷 France — TNT & Infos",RTL9
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rtl_9/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="FRBB50000016B" tvg-name="Runtime" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBB50000016B_20241030T154324SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Runtime
+https://jmp2.uk/stvp-FRBB50000016B
 #EXTINF:-1 tvg-id="ScienceVieTV.fr@SD" tvg-name="Science & Vie TV" tvg-logo="https://i.imgur.com/9ELsSMI.png" group-title="🇫🇷 France — TNT & Infos",Science & Vie TV
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/science_et_vie/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="SciFi.fr@HD" tvg-name="SciFi" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d1/SciFi_2026.svg" group-title="🇫🇷 France — TNT & Infos",SciFi
@@ -1867,6 +1855,8 @@ https://zylo-screamin-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-zylo-screami
 https://rakutenaa-zylo-screamin-rakuten-p11ej.amagi.tv/playlist/rakutenAA-zylo-screamin-rakuten/playlist.m3u8
 #EXTINF:-1 tvg-id="SerieClub.fr@SD" tvg-name="Serie Club" tvg-logo="https://i.imgur.com/V8wRRg5.png" group-title="🇫🇷 France — TNT & Infos",Serie Club
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/serie_club/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="FR4000002JN" tvg-name="Shark TV" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR4000002JN_20260721T035919SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Shark TV
+https://jmp2.uk/stvp-FR4000002JN
 #EXTINF:-1 tvg-id="SonyOneBlacklist.fr@HD" tvg-name="Sony One Blacklist" tvg-logo="https://i.imgur.com/uJC8rXr.png" group-title="🇫🇷 France — TNT & Infos",Sony One Blacklist
 https://06cb85ad6ccb4a6b97f561e62d16ad3f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-822-FR-SONYONETHEBLACKLIST-LG_FR/playlist.m3u8
 #EXTINF:-1 tvg-id="SonyOneFavoris.fr@HD" tvg-name="Sony One Favoris" tvg-logo="https://i.imgur.com/RO4AM4b.png" group-title="🇫🇷 France — TNT & Infos",Sony One Favoris
@@ -1891,8 +1881,6 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/teva/live.livx/playlist.m3u8
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tfx/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="TMC.fr" tvg-name="TMC" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tmc-fr.png" group-title="🇫🇷 France — TNT & Infos",TMC
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tmc_fr/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="ToutlemondedetesteChris.de@FR" tvg-name="Tout le monde deteste Chris" tvg-logo="https://images.pluto.tv/channels/67b4b4a21a5ca760802d25fd/colorLogoPNG_1747394750060.png" group-title="🇫🇷 France — TNT & Infos",Tout le monde deteste Chris
-https://jmp2.uk/plu-67b4b4a21a5ca760802d25fd.m3u8
 #EXTINF:-1 tvg-id="ToutelHistoire.fr@SD" tvg-name="Toute l'Histoire" tvg-logo="https://i.imgur.com/xRfyQYn.png" group-title="🇫🇷 France — TNT & Infos",Toute l'Histoire
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/toute_lhistoire/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="TRACE BRASIL" tvg-logo="" group-title="🇫🇷 France — TNT & Infos",TRACE BRASIL
@@ -1915,8 +1903,6 @@ https://tvs.kasumay.international/hls/radiomulhouse.m3u8
 https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/tv5_monde_fbs/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="TV7Colmar.fr@SD" tvg-name="TV7 Colmar" tvg-logo="https://i.imgur.com/kSdGi43.png" group-title="🇫🇷 France — TNT & Infos",TV7 Colmar
 https://tv7.live-kd.com/live/tv7/livestream/playlist.m3u8
-#EXTINF:-1 tvg-id="FR3600001R1" tvg-name="Un si grand soleil" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3600001R1_20260707T051816SQUARE.png" group-title="🇫🇷 France — TNT & Infos",Un si grand soleil
-https://jmp2.uk/stvp-FR3600001R1
 #EXTINF:-1 tvg-id="UshuaiaTV.fr@SD" tvg-name="Ushuaia TV" tvg-logo="https://i.imgur.com/WjjlqbP.png" group-title="🇫🇷 France — TNT & Infos",Ushuaia TV
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/ushuaia/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="ViaMatele.fr@SD" tvg-name="ViaMatele" tvg-logo="https://i.imgur.com/XVCV9rj.png" group-title="🇫🇷 France — TNT & Infos",ViaMatele
@@ -1925,10 +1911,10 @@ https://5dd226f8f01e8.streamlock.net/via-matele-live/matelelive_1080/playlist.m3
 https://srv.webtvmanager.fr:3970/live/viatelepaeselive.m3u8
 #EXTINF:-1 tvg-id="VosgesTV.fr@SD" tvg-name="Vosges TV" tvg-logo="https://i.imgur.com/7y7ancc.png" group-title="🇫🇷 France — TNT & Infos",Vosges TV
 https://vosgestv.live-kd.com/live/vosgestv/vosgestv/playlist.m3u8
-#EXTINF:-1 tvg-id="WalkerTexasRanger.us@France" tvg-name="Walker Texas Ranger" tvg-logo="https://i.imgur.com/0N7EhuD.png" group-title="🇫🇷 France — TNT & Infos",Walker Texas Ranger
-https://jmp2.uk/plu-635659445b4c4700076d2ad1.m3u8
 #EXTINF:-1 tvg-id="Weo.fr" tvg-name="WÉO TV" tvg-logo="https://freebox.cdn.scw.iliad.fr/large_WEO_LA_VOIX_DU_NORD_66b319c9a9.jpg" group-title="🇫🇷 France — TNT & Infos",WÉO TV
 https://lives.digiteka.com/stream/c58028c2-a58b-4526-9ec8-389cad4a71e8/index.m3u8
+#EXTINF:-1 tvg-id="Yaquelaveritequicompte.us@France" tvg-name="Y'a que la verite qui compte" tvg-logo="https://i.imgur.com/MDHN2Vc.png" group-title="🇫🇷 France — TNT & Infos",Y'a que la verite qui compte
+https://jmp2.uk/stvp-FRBC900003KP
 #EXTINF:-1 tvg-id="ZeeOne.uk@French" tvg-name="Zee One French" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/24/Zee_One_Logo_2025.png" group-title="🇫🇷 France — TNT & Infos",Zee One French
 https://7689426c.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1mcl9aZWVNYWdpY19ITFM/playlist.m3u8
 #EXTINF:-1 tvg-id="Zenith.fr@HD" tvg-name="Zenith" tvg-logo="https://znth.tv/images/logo.png" group-title="🇫🇷 France — TNT & Infos",Zenith
@@ -1965,8 +1951,12 @@ https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?start=LIVE&
 https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?end=END&start=LIVE
 #EXTINF:-1 tvg-id="BTLTV.nl@SD" tvg-name="BTL TV" tvg-logo="https://yt3.googleusercontent.com/ytc/APkrFKZYgQTsDhkbaqmPRCPZIf0UgZqF1wa6aG2eo8ti=s176-c-k-c0x00ffffff-no-rj-mo" group-title="🇫🇷 France — TNT & Infos",BTL TV
 https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8
+#EXTINF:-1 tvg-id="ILTV.fr@SD" tvg-name="ILTV" tvg-logo="https://i.imgur.com/fVhrJHK.png" group-title="🇫🇷 France — TNT & Infos",ILTV
+https://live.creacast.com/iltv/smil:iltv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="LEspritSorcier.fr" tvg-name="L'ÉSPRIT SORCIER TV" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_220_Esprit_sorcier_alpha_orange_800x400_8e6009c26d.png" group-title="🇫🇷 France — TNT & Infos",L'ÉSPRIT SORCIER TV
 https://edge17.vedge.infomaniak.com/livecast/ik:bazikafrica/manifest.m3u8
+#EXTINF:-1 tvg-id="MoselleTV.fr@SD" tvg-name="Moselle TV" tvg-logo="https://i.imgur.com/hrm5QnU.png" group-title="🇫🇷 France — TNT & Infos",Moselle TV
+https://live.creacast.com/mirabelletv/smil:mirabelletv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="RMCLife.fr" tvg-name="RMC Life" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Ch%C3%A9rie_25_2015_logo.svg/500px-Ch%C3%A9rie_25_2015_logo.svg.png" group-title="🇫🇷 France — TNT & Infos",RMC Life
 http://145.239.5.177/333/index.m3u8
 #EXTINF:-1 tvg-id="01TV.fr" tvg-name="TECH&CO" tvg-logo="https://freebox.cdn.scw.iliad.fr/medium_logo_TECH_and_Co_fondblanc_freebox_1000x1000_dbcd77195a.png" group-title="🇫🇷 France — TNT & Infos",TECH&CO
@@ -2019,8 +2009,6 @@ https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8
 https://d4whmvwm0rdvi.cloudfront.net/10007/99951318/hls/master.m3u8?ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads._fw_content_category=&ads._fw_content_genre=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_coppa=0&ads._fw_deviceMake=GitHubAction&ads._fw_deviceType=3-Connected_TV&ads._fw_device_model=PythonScript&ads._fw_did=a5090924-15b1-4b7f-b6cd-2f06e2ba51e1&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_vcid2=512116:a5090924-15b1-4b7f-b6cd-2f06e2ba51e1&ads.afid=405342864&ads.appName=XumoPlay&ads.appVersion=1.0.0&ads.asnw=169843&ads.channelId=99951318&ads.csid=xumo_web_NBCUAmericanNinjaWarrior_ssai_cro&ads.sfid=19647852&ads.xumo_channelId=99951318&ads.xumo_contentId=4063&ads.xumo_contentName=NBCUAmericanNinjaWarrior&ads.xumo_providerId=4063&ads.xumo_providerName=NBCUAmericanNinjaWarrior
 #EXTINF:-1 tvg-id="AntenaPlayEvents.ro@SD" tvg-name="AntenaPlay Events" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/8/87/Antena_Play_symbol_white_2022.svg/revision/latest/scale-to-width-down/1000?cb=20251128201145" group-title="⚽ Sport",AntenaPlay Events
 https://live77cdn2.antenaplay.ro/live2_sdi03/live2_sdi03_3000k.m3u8
-#EXTINF:-1 tvg-id="AntenaSport.ro@SD" tvg-name="AntenaSport" tvg-logo="https://cdn.as.ro/wp-content/themes/antenasport/images/icons-as/as.svg" group-title="⚽ Sport",AntenaSport
-https://stream1.antenaplay.ro/as/AS.ro/chunklist.m3u8
 #EXTINF:-1 tvg-id="Arena4.hu@SD" tvg-name="Arena4" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/8/8f/Arena4_2026.svg/revision/latest?cb=20260903130954" group-title="⚽ Sport",Arena4
 http://88.212.7.14/live/arena4/index.m3u8
 #EXTINF:-1 tvg-id="Arryadia.ma@SD" tvg-name="Arryadia" tvg-logo="https://i.imgur.com/XjzK3gZ.png" group-title="⚽ Sport",Arryadia
@@ -2031,8 +2019,8 @@ https://streamtv.as3sport.online:3394/hybrid/play.m3u8
 https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8
 #EXTINF:-1 tvg-id="BahrainSports1.bh@SD" tvg-name="Bahrain Sports 1" tvg-logo="https://i.imgur.com/fBpLsbC.png" group-title="⚽ Sport",Bahrain Sports 1
 https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8
-#EXTINF:-1 tvg-id="BandSports.br@SD" tvg-name="Band Sports" tvg-logo="https://i.imgur.com/EuPvzJe.png" group-title="⚽ Sport",Band Sports
-http://170.83.16.50/BAND_SPORTS/index.m3u8
+#EXTINF:-1 tvg-id="beINSports.qa@MENA" tvg-name="beIN Sports" tvg-logo="https://i.imgur.com/RLrMBlm.png" group-title="⚽ Sport",beIN Sports
+http://tamymo.info/live/tamymobd13qq/passbd13qq/6515348.m3u8
 #EXTINF:-1 tvg-id="beINSPORTSXTRAenEspanol.us" tvg-name="beIN Sports Xtra en Español" tvg-logo="https://i.imgur.com/V562tpO.png" group-title="⚽ Sport",beIN Sports Xtra en Español
 https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8
 #EXTINF:-1 tvg-id="Belarus5.by@SD" tvg-name="Belarus-5" tvg-logo="https://i.imgur.com/NJsRFud.png" group-title="⚽ Sport",Belarus-5
@@ -2073,12 +2061,14 @@ https://edge.livestreaminggroup.info/colimdotvlive/index.m3u8
 https://streams2.sofast.tv/ptnr-yupptv/title-cricketgold/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/b2048bb8-1686-4432-aa50-647245383e0c/manifest.m3u8
 #EXTINF:-1 tvg-id="CRTV.cl@SD" tvg-name="CRTV" tvg-logo="https://i2.paste.pics/bf68b159547597c39574aec9dd7c626a.png" group-title="⚽ Sport",CRTV
 https://stmv2.voxtvhd.com.br/crtvchile/crtvchile/playlist.m3u8
-#EXTINF:-1 tvg-id="CRTVSportsandEntertainment.cm@SD" tvg-name="CRTV Sports and Entertainment SD" tvg-logo="https://i.imgur.com/DiIei9F.png" group-title="⚽ Sport",CRTV Sports and Entertainment SD
-https://live1.acangroup.org:1929/publiclive/crtv_sport/playlist.m3u8
 #EXTINF:-1 tvg-id="CTSport.cz@SD" tvg-name="CT Sport" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/%C4%8CT_sport_logo.png/960px-%C4%8CT_sport_logo.png" group-title="⚽ Sport",CT Sport
 http://88.212.15.50/live/test_ctsport_25p/playlist.m3u8
+#EXTINF:-1 tvg-id="DAZNHeldinnenxPlutoTV.de@DACH" tvg-name="DAZN Heldinnen x Pluto TV" tvg-logo="https://images.pluto.tv/channels/64afe50c5dc16600087f3227/colorLogoPNG.png" group-title="⚽ Sport",DAZN Heldinnen x Pluto TV
+https://jmp2.uk/plu-64afe50c5dc16600087f3227.m3u8
 #EXTINF:-1 tvg-id="DDSports.in@SD" tvg-name="DD Sports" tvg-logo="https://dtil.tmsimg.com/assets/s158255_ld_h15_aa.png?lock=720x540" group-title="⚽ Sport",DD Sports
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8
+#EXTINF:-1 tvg-id="DiemaSport.bg@SD" tvg-name="Diema Sport" tvg-logo="https://i.imgur.com/NFsWTVp.png" group-title="⚽ Sport",Diema Sport
+https://cdn.bulgariatv.workers.dev/diemasport.m3u8
 #EXTINF:-1 tvg-id="DongNaiTV2.vn@SD" tvg-name="Dong Nai TV 2" tvg-logo="https://i.imgur.com/tNKPSkO.png" group-title="⚽ Sport",Dong Nai TV 2
 https://vtvgolive-ott3.vtvdigital.vn/live/dongnai2tv/chunklist_2.m3u8
 #EXTINF:-1 tvg-id="DraftKingsNetwork.us@SD" tvg-name="DraftKings Network" tvg-logo="https://i.imgur.com/SFYhgrt.png" group-title="⚽ Sport",DraftKings Network
@@ -2087,6 +2077,8 @@ https://na.linear.zype.com/e0bd0e23-a958-4e43-8164-4f2fef8876a8/fd3614bd-90bf-45
 http://186.33.57.100:8000/play/a2o3/index.m3u8
 #EXTINF:-1 tvg-id="ElCanaldelFutbol.ec@SD" tvg-name="El Canal del Futbol" tvg-logo="https://i.imgur.com/Wj5ZaJw.png" group-title="⚽ Sport",El Canal del Futbol
 http://186.33.57.100:8000/play/a2bk/index.m3u8
+#EXTINF:-1 tvg-id="ElHeddafTV.dz@SD" tvg-name="El-Heddaf TV" tvg-logo="https://i.imgur.com/cDkIDIA.png" group-title="⚽ Sport",El-Heddaf TV
+https://live.elheddaftv.com:8081/elheddaftvlv/index.fmp4.m3u8
 #EXTINF:-1 tvg-id="Equidia.fr@SD" tvg-name="Equidia" tvg-logo="https://i.imgur.com/QPpbRcZ.png" group-title="⚽ Sport",Equidia
 https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/equidia/live2.m3u8
 #EXTINF:-1 tvg-id="EquidiaRacing1.fr" tvg-name="EQUIDIA RACING 1" tvg-logo="" group-title="⚽ Sport",EQUIDIA RACING 1
@@ -2213,16 +2205,12 @@ https://a-cdn.klowdtv.com/live2/fntsy_720p/playlist.m3u8
 https://6f972d29.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0dsb3J5S2lja2JveGluZ19ITFM/playlist.m3u8
 #EXTINF:-1 tvg-id="GolfChannel.cz@SD" tvg-name="Golf Channel" tvg-logo="https://www.sms.cz/kategorie/televize/bmp/loga/velka/golfchannel.png" group-title="⚽ Sport",Golf Channel
 https://dash4.antik.sk/live/test_golf_channel/playlist.m3u8
-#EXTINF:-1 tvg-id="GolfChannelLatinAmerica.us@SD" tvg-name="Golf Channel Latin America" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Golf_Channel_Logo_2018.png/960px-Golf_Channel_Logo_2018.png" group-title="⚽ Sport",Golf Channel Latin America
-http://15.204.246.24:8080/GolfChannelHD/index.m3u8
 #EXTINF:-1 tvg-id="HBCUGOSports.us@SD" tvg-name="HBCU-GO Sports" tvg-logo="https://i.imgur.com/TY6sx5W.png" group-title="⚽ Sport",HBCU-GO Sports
 https://a-cdn.klowdtv.com/live3/hbcugo_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="HorseTV.it@SD" tvg-name="Horse TV" tvg-logo="https://i.imgur.com/nK4UUX4.png" group-title="⚽ Sport",Horse TV
 https://a-cdn.klowdtv.com/live2/horsetv_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="HTSporTV.tr@SD" tvg-name="HTSpor TV" tvg-logo="https://www.htspor.com/images/manifest/social-share-logo.png" group-title="⚽ Sport",HTSpor TV
 https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web
-#EXTINF:-1 tvg-id="InfosportPlus.fr" tvg-name="INFOSPORT+" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/infosport-plus-fr.png" group-title="⚽ Sport",INFOSPORT+
-http://212.102.60.80/Infosport/index.m3u8
 #EXTINF:-1 tvg-id="InterTV.it@SD" tvg-name="Inter TV" tvg-logo="https://i.imgur.com/FUTqh2L.png" group-title="⚽ Sport",Inter TV
 https://d3k8wzt41aflvx.cloudfront.net/INTERTV/Live.m3u8
 #EXTINF:-1 tvg-id="InTrouble.nl@SD" tvg-name="InTrouble" tvg-logo="https://i.imgur.com/a40chFI.png" group-title="⚽ Sport",InTrouble
@@ -2271,12 +2259,12 @@ https://mts1.iptv-playoutcenter.de/mts/mts-web/playlist.m3u8
 http://186.33.57.100:8000/play/a2m7/index.m3u8
 #EXTINF:-1 tvg-id="MpiraTV.mw@SD" tvg-name="Mpira TV" tvg-logo="https://i.imgur.com/n9RQLIM.jpg" group-title="⚽ Sport",Mpira TV
 https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/93a2b497-526d-4838-8e13-a059766eecb5/0.m3u8
-#EXTINF:-1 tvg-id="MRTVSports.mm@SD" tvg-name="MRTV Sports" tvg-logo="https://i.imgur.com/cFTR4kC.png" group-title="⚽ Sport",MRTV Sports
-https://mrtvott.com/cache/MRTV-SPORT/master.m3u8
 #EXTINF:-1 tvg-id="MUTV.uk@SD" tvg-name="MUTV" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1834.png" group-title="⚽ Sport",MUTV
 https://fastly.live.brightcove.com/6374054671112/eu-west-1/6058004203001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiYXplMnp5LmVncmVzcy55ODN1ZWIiLCJhY2NvdW50X2lkIjoiNjA1ODAwNDIwMzAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU4MDA0MjAzMDAxIl0sImp0aSI6IjYzNzQwNTQ2NzExMTIifQ.3FmuTna3DAmY7xlhK5fk6LMrosrtrR5VsU2QOgYO5y4/playlist-hls.m3u8
 #EXTINF:-1 tvg-id="NauticalChannel.it@SD" tvg-name="Nautical Channel" tvg-logo="https://i.imgur.com/2ByDyzL.png" group-title="⚽ Sport",Nautical Channel
 https://a-cdn.klowdtv.com/live2/nautical_720p/playlist.m3u8
+#EXTINF:-1 tvg-id="NBAAntenaPlay.ro@SD" tvg-name="NBA AntenaPlay" tvg-logo="https://assets.antenaplay.ro/2024/10/25/HmBMStln2f1qwN0tAXpG.png" group-title="⚽ Sport",NBA AntenaPlay
+https://stream1.antenaplay.ro/promo/nba-meci/playlist.m3u8
 #EXTINF:-1 tvg-id="NBATV.us@SD" tvg-name="NBA TV" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/d/d2/NBA_TV.svg/960px-NBA_TV.svg.png" group-title="⚽ Sport",NBA TV
 http://23.237.104.106:8080/USA_NBA/index.m3u8
 #EXTINF:-1 tvg-id="NBCSportsNOW.us@SD" tvg-name="NBC Sports NOW" tvg-logo="https://i.imgur.com/EzNf2Yx.png" group-title="⚽ Sport",NBC Sports NOW
@@ -2301,6 +2289,8 @@ https://pac12-firetv.amagi.tv/playlist.m3u8
 https://fighthls.persiana.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="PGATour.us@SD" tvg-name="PGA Tour" tvg-logo="https://i.imgur.com/J0TY9dG.png" group-title="⚽ Sport",PGA Tour
 https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-id="PlutoTVSnooker900.se@DK" tvg-name="Pluto TV Snooker 900 DK" tvg-logo="https://images.pluto.tv/channels/68ac5543a1ac0c90f2c8943e/colorLogoPNG_1760517341343.png" group-title="⚽ Sport",Pluto TV Snooker 900 DK
+https://jmp2.uk/plu-68ac55bb3efb41cd979a65ec.m3u8
 #EXTINF:-1 tvg-id="PrimaSport1.ro@SD" tvg-name="Prima Sport 1" tvg-logo="https://static.wikia.nocookie.net/tvfanon6528/images/5/52/Prima_Sport_1_%282022-.n.v.%29.png/revision/latest/scale-to-width-down/1000?cb=20240205121905" group-title="⚽ Sport",Prima Sport 1
 http://91.235.165.117:8001/play/a07x/index.m3u8
 #EXTINF:-1 tvg-id="PrimaSport2.ro@SD" tvg-name="Prima Sport 2" tvg-logo="https://i.imgur.com/hROcepe.png" group-title="⚽ Sport",Prima Sport 2
@@ -2333,8 +2323,26 @@ http://23.237.104.106:8080/USA_SEC_NETWORK/index.m3u8
 http://45.195.139.56:8000/playlist.m3u8
 #EXTINF:-1 tvg-id="SetantaSports3.ge@SD" tvg-name="Setanta Sports 3" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/b/bc/Setanta_Sports_3_2023.svg/revision/latest?cb=20230804060013" group-title="⚽ Sport",Setanta Sports 3
 http://85.117.61.84/setanta3/index.m3u8
+#EXTINF:-1 tvg-id="SetantaSportsPlusGeorgia.ge@SD" tvg-name="Setanta Sports+ Georgia" tvg-logo="https://i.imgur.com/ZtoZQUV.png" group-title="⚽ Sport",Setanta Sports+ Georgia
+http://85.117.61.84/setanta2/index.m3u8
 #EXTINF:-1 tvg-id="SkyRacing1.au@SD" tvg-name="Sky Racing 1" tvg-logo="https://i.imgur.com/Hf0EiaW.png" group-title="⚽ Sport",Sky Racing 1
 https://636ffd31f0e12.streamlock.net/RacingStream1/RacingStream1/playlist.m3u8
+#EXTINF:-1 tvg-id="SkySportsCricket.uk@SD" tvg-name="Sky Sports Cricket" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1302.png" group-title="⚽ Sport",Sky Sports Cricket
+http://15.204.22.117/stream/838/index.m3u8
+#EXTINF:-1 tvg-id="SkySportsF1.uk@SD" tvg-name="Sky Sports F1" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1306.png" group-title="⚽ Sport",Sky Sports F1
+http://15.204.22.117/stream/840/index.m3u8
+#EXTINF:-1 tvg-id="SkySportsFootball.uk@SD" tvg-name="Sky Sports Football" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb3838.png" group-title="⚽ Sport",Sky Sports Football
+http://15.204.22.117/stream/837/index.m3u8
+#EXTINF:-1 tvg-id="SkySportsGolf.uk@SD" tvg-name="Sky Sports Golf" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1322.png" group-title="⚽ Sport",Sky Sports Golf
+http://15.204.22.117:80/stream/839/index.m3u8
+#EXTINF:-1 tvg-id="SkySportsNews.uk@SD" tvg-name="Sky Sports News" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1314.png" group-title="⚽ Sport",Sky Sports News
+http://15.204.22.117/stream/1530/index.m3u8
+#EXTINF:-1 tvg-id="SkySportsNFL.uk@SD" tvg-name="Sky Sports NFL" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1333.png" group-title="⚽ Sport",Sky Sports NFL
+http://15.204.22.117/stream/843/index.m3u8
+#EXTINF:-1 tvg-id="SkySportsRacing.uk@UK" tvg-name="Sky Sports Racing" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1354.png" group-title="⚽ Sport",Sky Sports Racing
+http://15.204.22.117/stream/845/index.m3u8
+#EXTINF:-1 tvg-id="SkySportsPlus.uk@HD" tvg-name="Sky Sports+" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb3839.png" group-title="⚽ Sport",Sky Sports+
+http://15.204.22.117/stream/1531/index.m3u8
 #EXTINF:-1 tvg-id="SlopesTV.us@SD" tvg-name="Slopes TV" tvg-logo="https://i.imgur.com/8bzAfgK.png" group-title="⚽ Sport",Slopes TV
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=2241
 #EXTINF:-1 tvg-id="SOSKanalPlus.rs@SD" tvg-name="SOS Kanal Plus" tvg-logo="https://i.imgur.com/9SD40uH.png" group-title="⚽ Sport",SOS Kanal Plus
@@ -2407,6 +2415,12 @@ http://186.33.57.100:8000/play/a1az/index.m3u8
 http://186.33.57.100:8000/play/a2r7/index.m3u8
 #EXTINF:-1 tvg-id="TivibuSpor.tr@SD" tvg-name="Tivibu Spor" tvg-logo="https://i.imgur.com/qvrKQY3.png" group-title="⚽ Sport",Tivibu Spor
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tivibusporhd.m3u8
+#EXTINF:-1 tvg-id="TNTSports1.uk@SD" tvg-name="TNT Sports 1" tvg-logo="https://github.com/tv-logo/tv-logos/blob/main/countries/united-kingdom/tnt-sports-1-uk.png?raw=true" group-title="⚽ Sport",TNT Sports 1
+http://57.128.184.116:80/stream/729/index.m3u8
+#EXTINF:-1 tvg-id="TNTSports3.uk@SD" tvg-name="TNT Sports 3" tvg-logo="https://github.com/tv-logo/tv-logos/blob/main/countries/united-kingdom/tnt-sports-3-uk.png?raw=true" group-title="⚽ Sport",TNT Sports 3
+http://57.128.184.116/stream/731/index.m3u8
+#EXTINF:-1 tvg-id="TNTSports4.uk@SD" tvg-name="TNT Sports 4" tvg-logo="https://github.com/tv-logo/tv-logos/blob/main/countries/united-kingdom/tnt-sports-4-uk.png?raw=true" group-title="⚽ Sport",TNT Sports 4
+http://57.128.184.116/stream/732/index.m3u8
 #EXTINF:-1 tvg-id="TNTSportsPremium.cl@HD" tvg-name="TNT Sports Premium HD" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/TNT_Sports_Premium_%28Argentina%29.png/960px-TNT_Sports_Premium_%28Argentina%29.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail" group-title="⚽ Sport",TNT Sports Premium HD
 https://streaming.onnethn.com/TNT_SPORTS/index.m3u8
 #EXTINF:-1 tvg-id="TRSport.it@SD" tvg-name="TR Sport" tvg-logo="https://i.imgur.com/ELXmaqg.png" group-title="⚽ Sport",TR Sport
@@ -2421,6 +2435,10 @@ https://d3pnbvng3bx2nj.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 https://tvturf4.janus.cl/playlist/stream.m3u8?d=w&id=
 #EXTINF:-1 tvg-id="TurkmenistanSport.tm@SD" tvg-name="Turkmenistan Sport" tvg-logo="https://i.imgur.com/n6vITLu.png" group-title="⚽ Sport",Turkmenistan Sport
 https://alpha.tv.online.tm/hls/ch004.m3u8
+#EXTINF:-1 tvg-id="TV2Sport.dk@SD" tvg-name="TV 2 Sport" tvg-logo="https://i.imgur.com/76Zzs5R.png" group-title="⚽ Sport",TV 2 Sport
+http://57.128.184.116/stream/2586/index.m3u8
+#EXTINF:-1 tvg-id="TVPSport.pl@SD" tvg-name="TVP Sport" tvg-logo="https://i.imgur.com/JUZDOCO.png" group-title="⚽ Sport",TVP Sport
+http://91.226.96.110:5555/tvpsport/index.m3u8
 #EXTINF:-1 tvg-id="TVRSport.ro@SD" tvg-name="TVR Sport" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/TVR_Sport_Logo_2023.svg/960px-TVR_Sport_Logo_2023.svg.png" group-title="⚽ Sport",TVR Sport
 https://tvr-sport.lg.mncdn.com/tvrsport/smil:tvrsport.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="TVSBowlingNetwork.us@SD" tvg-name="TVS Bowling Network" tvg-logo="https://www.watchyour.tv/channels/logo/tvs-bowling-network.jpg" group-title="⚽ Sport",TVS Bowling Network
@@ -2447,6 +2465,8 @@ https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8
 https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
 #EXTINF:-1 tvg-id="VinxTV.es@SD" tvg-name="Vinx TV" tvg-logo="https://i.imgur.com/6EGV2eo.png" group-title="⚽ Sport",Vinx TV
 https://live.enfoque.media:5443/live/streams/vinxtv.m3u8
+#EXTINF:-1 tvg-id="VTVPlus.uy@SD" tvg-name="VTV Plus" tvg-logo="https://i.imgur.com/nlHDv90.png" group-title="⚽ Sport",VTV Plus
+http://186.33.57.100:8000/play/a1st/index.m3u8
 #EXTINF:-1 tvg-id="WSport.za@SD" tvg-name="W-Sport" tvg-logo="https://i.imgur.com/K4GDwMp.png" group-title="⚽ Sport",W-Sport
 http://88.212.7.14/live/wsport_atk/index.m3u8
 #EXTINF:-1 tvg-id="WillowSports.us@SD" tvg-name="Willow Sports" tvg-logo="https://provider-static.plex.tv/epg/cms/production/acf3d1d8-c53e-49ca-86e9-0d9410b106b4/Willow_Sports_dark_Background_1500_1000_color.png" group-title="⚽ Sport",Willow Sports
@@ -2487,8 +2507,6 @@ https://amg27547-amg27547c1-amgplt0022.playout.now3.amagi.tv/playlist.m3u8
 https://qazsporttv-stream.qazcdn.com/qazsporttv/qazsporttv/playlist.m3u8
 #EXTINF:-1 tvg-id="REVNAction.us@SD" tvg-name="REV'N Action" tvg-logo="https://i.imgur.com/xsm8mMd.png" group-title="⚽ Sport",REV'N Action
 https://freecast-lukentvlive.vgcdn.net/out/v1/a4f31f297fc5440f814bd2cffd77e689/index.m3u8
-#EXTINF:-1 tvg-id="Sportitalia24.it@SD" tvg-name="Sportitalia 24" tvg-logo="https://i.imgur.com/RSwnoLn.png" group-title="⚽ Sport",Sportitalia 24
-https://distribution.sportitalialive.it/sportitalia/sihd_abr2/playlist.m3u8
 #EXTINF:-1 tvg-id="TAPSports.ph@SD" tvg-name="TAP Sports" tvg-logo="https://i.imgur.com/4GmuJMD.png" group-title="⚽ Sport",TAP Sports
 https://amg19223-amg19223c2-amgplt0351.playout.now3.amagi.tv/playlist/amg19223-amg19223c2-amgplt0351/playlist.m3u8
 #EXTINF:-1 tvg-id="TRTSporYildiz.tr@SD" tvg-name="TRT Spor Yildiz" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/TRT_Spor_Y%C4%B1ld%C4%B1z_Logo.svg/960px-TRT_Spor_Y%C4%B1ld%C4%B1z_Logo.svg.png" group-title="⚽ Sport",TRT Spor Yildiz
@@ -2525,12 +2543,12 @@ https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn-mux/chunks.m3u8
 https://lilac19.pontiscloud.com/live/gt/ESPN/index.m3u8
 #EXTINF:-1 tvg-id="Esport3.es" tvg-name="Esport3 Ⓖ" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Esport3.svg/1280px-Esport3.svg.png" group-title="⚽ Sport",Esport3 Ⓖ
 https://directes-tv-es.3catdirectes.cat/live-origin/esport3-hls/master.m3u8
+#EXTINF:-1 tvg-id="GolfChannelLatinAmerica.us@SD" tvg-name="Golf Channel Latin America" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Golf_Channel_Logo_2018.png/960px-Golf_Channel_Logo_2018.png" group-title="⚽ Sport",Golf Channel Latin America
+http://15.204.246.24:8080/GolfChannelHD/index.m3u8
 #EXTINF:-1 tvg-id="HardKnocks.ca@SD" tvg-name="Hard Knocks" tvg-logo="https://i.imgur.com/nt9B6jx.png" group-title="⚽ Sport",Hard Knocks
 https://d3uyzhwvmemdyf.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/HardKnocks-SportsTribal/121.m3u8
 #EXTINF:-1 tvg-id="K19.at@SD" tvg-name="K19" tvg-logo="https://i.imgur.com/l4atkvs.png" group-title="⚽ Sport",K19
 https://1853185335.rsc.cdn77.org/K192/tv/playlist.m3u8
-#EXTINF:-1 tvg-id="ONSportsPlus.vn@SD" tvg-name="ON Sports+" tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/On%20Sports%2B.png" group-title="⚽ Sport",ON Sports+
-http://antm.dynu.net:14285/rtp/232.84.1.220:9294
 #EXTINF:-1 tvg-id="PremierSports.ph@SD" tvg-name="Premier Sports" tvg-logo="https://i.imgur.com/BURPHzI.png" group-title="⚽ Sport",Premier Sports
 http://136.239.173.10:6610/001/2/ch00000090990000001135/manifest.mpd?AuthInfo=v87HD9rEhwHiAdYyrP20Tg5pgSMSITY%2FHYvvCWJRp%2BoP1uzasPUQtxzHrrWIYilSytokK1MIobcue1ImXa0ZEA%3D%3D&version=v1.0&BreakPoint=0&virtualDomain=001.live_hls.zte.com&programid=ch00000000000000001282&contentid=ch00000000000000001282&videoid=ch00000090990000001135&recommendtype=0&userid=1603895214902&boid=001&stbid=02%3A00%3A00%3A00%3A00%3A00&terminalflag=1&profilecode=&usersessionid=ZGWMVRUB2AQXXX&NeedJITP=1&JITPMediaType=DASH&JITPDRMType=NO
 #EXTINF:-1 tvg-id="SkySportF1.de@SD" tvg-name="Sky Sport F1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Sky_Sport_F1_-_Logo_2020.svg/960px-Sky_Sport_F1_-_Logo_2020.svg.png" group-title="⚽ Sport",Sky Sport F1
@@ -2547,10 +2565,6 @@ http://94.130.48.67:8042/stream/55/index.m3u8
 http://94.130.48.67:8042/stream/50/index.m3u8
 #EXTINF:-1 tvg-id="Sport.kg@SD" tvg-name="Sport" tvg-logo="https://i.imgur.com/ORCu0w0.png" group-title="⚽ Sport",Sport
 https://st2.mediabay.tv/KG_KTRK-Sport/index.m3u8
-#EXTINF:-1 tvg-id="SporTV2.br@SD" tvg-name="SporTV 2" tvg-logo="https://i.imgur.com/pBiUnb2.png" group-title="⚽ Sport",SporTV 2
-http://195.178.110.110/sportv2/index.m3u8
-#EXTINF:-1 tvg-id="SporTV3.br@SD" tvg-name="SporTV 3" tvg-logo="https://i.imgur.com/mWOR8pi.png" group-title="⚽ Sport",SporTV 3
-http://195.178.110.110/sportv3/index.m3u8
 #EXTINF:-1 tvg-id="StartTriumf.ru@SD" tvg-name="Start Triumf" tvg-logo="https://i.imgur.com/L9jTieL.png" group-title="⚽ Sport",Start Triumf
 https://bl.webcaster.pro/media/playlist/free_fe8dc1b768a84b8b0333db826471f17e_hd/33_85479982/1080p/8666c3e935faf6ef47ffd601e8e48868/4821408969.m3u8
 #EXTINF:-1 tvg-id="SuperTennis.it@SD" tvg-name="SuperTennis" tvg-logo="https://upload.wikimedia.org/wikipedia/it/thumb/6/6a/SuperTennis_-_Logo_2016.svg/960px-SuperTennis_-_Logo_2016.svg.png" group-title="⚽ Sport",SuperTennis
@@ -2563,16 +2577,12 @@ https://tjktv-live.tjk.org/tjktv2/tjktv2.m3u8
 http://205.235.6.29:8000/play/a0xa/index.m3u8
 #EXTINF:-1 tvg-id="TVCuatro43.mx@SD" tvg-name="TV Cuatro 4.3" tvg-logo="https://i.imgur.com/Of044Jx.png" group-title="⚽ Sport",TV Cuatro 4.3
 https://5ca3e84a76d30.streamlock.net/tv43gto/tv43gto.smil/.m3u8
-#EXTINF:-1 tvg-id="TVPSport.pl@SD" tvg-name="TVP Sport" tvg-logo="https://i.imgur.com/JUZDOCO.png" group-title="⚽ Sport",TVP Sport
-https://tvpi.bartek.lol/tvpsport.m3u8
 #EXTINF:-1 tvg-id="WAPATV42.pr@HD" tvg-name="WAPA-TV 4.2" tvg-logo="https://i.imgur.com/5WNBFmp.png" group-title="⚽ Sport",WAPA-TV 4.2
 https://wapa.hostless.app/WAPA-TV-4-2.m3u8
 #EXTINF:-1 tvg-id="CBCSport.az@HD" tvg-name="CBC Sport" tvg-logo="https://i.imgur.com/3mEdjuq.png" group-title="⚽ Sport",CBC Sport
 https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8
 #EXTINF:-1 tvg-id="E3.TV" tvg-name="Esport3 [VPN ES]" tvg-logo="https://graph.facebook.com/Esport3/picture?width=200&height=200" group-title="⚽ Sport",Esport3 [VPN ES]
 https://directes-tv-cat.3catdirectes.cat/live-origin/esport3-hls/master.m3u8
-#EXTINF:-1 tvg-id="LRTPlius.lt@SD" tvg-name="LRT Plius" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/LRT_Plius_Logo_2022.svg/960px-LRT_Plius_Logo_2022.svg.png" group-title="⚽ Sport",LRT Plius
-https://stream-live.lrt.lt/plius/master.m3u8
 #EXTINF:-1 tvg-id="OlympicChannel.es@SD" tvg-name="Olympic Channel [VPN ES]" tvg-logo="https://i.imgur.com/wPQVVtj.png" group-title="⚽ Sport",Olympic Channel [VPN ES]
 https://ocshls-2-olympicchannel.akamaized.net/ocshls/OCTV_1.m3u8
 #EXTINF:-1 tvg-id="SharjahSports.ae@SD" tvg-name="Sharjah Sports" tvg-logo="https://i.imgur.com/CsEElsJ.png" group-title="⚽ Sport",Sharjah Sports
