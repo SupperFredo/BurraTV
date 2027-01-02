@@ -12,7 +12,11 @@
 | **Compatible Dépôt GitHub Privé (PAT)** | | | |
 | **Packs hors ligne (ML Kit + Piper Jessica/Pierre & Kokoro + ASR Whisper)** | | *(exclus)* | |
 
-### Nouveauté v{{VERSION}} (Cartes séparées TVG Europa · TV Galicia Espagne 1080p · TVG 2)
+### Correctif WireGuard DNS / DoH v{{VERSION}} (Fix BackendException 9s sur BE / DE / ES)
+- **Résolveur DNS-over-HTTPS (Cloudflare `1.1.1.1` + Google `dns.google`) avant `GoBackend.setState(UP)` (`AutoVpnManager.kt`)** : pré-résout le nom d'hôte `Endpoint` des profils WireGuard (ex. FastestVPN) en IPv4 avant de le passer au tunnel, contournant le timeout `DNS_RESOLUTION_FAILURE` de 9 s des opérateurs 4G/Freebox et signalant instantanément si un nom de serveur `.conf` a expiré.
+- **Décodage précis de `BackendException`** : affiche désormais `err.reason` + l'hôte concerné (au lieu du générique `BackendException`), ajoute automatiquement `1.1.1.1` en DNS de secours derrière un DNS privé `10.8.8.8`, et liste les endpoints (sans clé privée) dans le Dump Diagnostic.
+
+### Historique v17.3.1 (Cartes séparées TVG Europa · TV Galicia Espagne 1080p · TVG 2)
 - **3 cartes dédiées TV Galicia (`priority_channels.json`, `LiveStreamResolver.kt`, `CatalogRepository.kt`, `BurraViewModel.kt`)** :
   - **TVG Europa** (`tv_galicia`, sans VPN, fonctionne directement en France).
   - **TV Galicia Espagne** (`tv_galicia_es`, **Auto-VPN ES**, résolveur temps réel 1080p sur `agalega.gal` / `crtvg.es` + lecteur officiel 1080p).
