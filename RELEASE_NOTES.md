@@ -12,7 +12,13 @@
 | **Compatible Dépôt GitHub Privé (PAT)** | | | |
 | **Packs hors ligne (ML Kit + Piper Jessica/Pierre & Kokoro + ASR Whisper)** | | *(exclus)* | |
 
-### Correctifs ciblés v{{VERSION}} (Fix VPN Espagne Multi-IP · Apparition immédiate TVG Europa / TV Galicia Espagne / TVG 2)
+### Correctif WireGuard ES v{{VERSION}} (DNS 10.8.8.8 préservé · Sonde AWS · Repli RX actif · Fix « VPN null »)
+- **Préservation du DNS interne FastestVPN (`10.8.8.8, 8.8.8.8, 1.1.1.1`)** : ne supprime plus `10.8.8.8` sur les serveurs comme `es-01.jumptoserver.com` qui filtrent les requêtes DNS externes.
+- **Sonde hors Cloudflare (`checkip.amazonaws.com`) + diagnostic `probeError` exact** : affiche désormais la cause précise si une sonde échoue (`aws:...`, `cf:...`, `ipapi:...`).
+- **Maintien intelligent d'un tunnel à handshake actif (`RX >= 2 Ko`)** : si `es-01.jumptoserver.com` répond au handshake (`RX > 2 Ko`) alors que les autres serveurs Espagne sont OpenVPN-only (`RX = 0 o`), le tunnel est conservé actif au lieu d'être coupé.
+- **Correction visuelle `VPN null (WIREGUARD)`** : affiche immédiatement le bon code pays pendant la connexion.
+
+### Historique v17.4.1 (Fix VPN Espagne Multi-IP · Apparition immédiate TVG Europa / TV Galicia Espagne / TVG 2)
 - **Fix VPN Espagne (`AutoVpnManager.kt`)** :
   - Correction du faux positif `ok = httpOk || rx > 0L` qui validait le nœud cassé `es-01.jumptoserver.com` (`45.154.206.101`, `RX=6 Ko` mais `IP=""` / `loc=""`) et empêchait le basculement sur les autres serveurs Espagne.
   - Ajout de **`es-stream.jumptoserver.com`**, **`es-dbl.jumptoserver.com`** et **`es-02.jumptoserver.com`** en priorité devant `es-01`, dépliage de **toutes les adresses IPv4** par nom d'hôte (multi-A-records), blacklist de session des IP sans sortie Internet, 3e sonde HTTP (`ip-api.com`), et repli automatique vers OpenVPN / Proxy Gratuit si tous les serveurs WireGuard d'un pays sont HS.
