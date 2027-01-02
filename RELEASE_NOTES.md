@@ -12,7 +12,14 @@
 | **Compatible Dépôt GitHub Privé (PAT)** | | | |
 | **Packs hors ligne (ML Kit + Piper Jessica/Pierre & Kokoro + ASR Whisper)** | | *(exclus)* | |
 
-### Correctif WireGuard Anti-Trou-Noir v{{VERSION}} (Vérification IP/RX Réelle · DNS 1.1.1.1 Prioritaire)
+### Nouveautés majeures v{{VERSION}} (Auto-Réparation WireGuard FastestVPN 8 Pays · Failover Multi-Serveurs · Purge Sockets)
+- **Réparation automatique des serveurs FastestVPN (`AutoVpnManager.kt`)** :
+  - Remplace automatiquement les anciens noms d'hôtes obsolètes (`be.jumptoserver.com`, `de-fr.jumptoserver.com`, `es.jumptoserver.com`) par les serveurs actifs officiels (`bel-01`/`bel-02`/`bel-stream`, `de-01`/`de-02`/`de-dus1`, `es-01`/`es-02`/`es-dbl`, `ch-01`, `uk-01`/`uk-02`, `ir`, `it-01`/`it-stream`, `pt`), complétés dynamiquement depuis `https://support.fastestvpn.com/vpn-servers/`.
+  - **Failover multi-serveurs avec preuve RX/IP** : teste jusqu'à 4 serveurs du pays en résolvant chaque hôte via DoH Cloudflare/Google, vérifie le handshake réel (`totalRx() > 0` + `1.1.1.1/cdn-cgi/trace`) et sauvegarde automatiquement le serveur gagnant.
+  - **Bouton 1-clic `Auto-Réparer & Générer les 8 pays (FastestVPN)`** dans **VPN → WireGuard** : clone automatiquement la clé/IP d'un profil FastestVPN qui marche (ex. `PT`) pour réparer `BE`, `DE`, `ES` et activer `CH`, `UK`, `IE` et `IT` en 1 clic !
+- **Purge complète des sockets au changement de VPN (`LiveStreamResolver.kt`, `TripleEnginePlayer.kt`, `BurraViewModel.kt`)** : vide aussi le pool TCP et le cache du résolveur temps réel dès que le pays VPN change, afin que RTVE/Teledeporte, TV Galicia Espagne, ZDF et RTBF utilisent immédiatement l'IP du tunnel.
+
+### Historique v17.3.3 (Vérification IP/RX Réelle · DNS 1.1.1.1 Prioritaire)
 - **Test réel de handshake & d'IP publique après connexion WireGuard (`AutoVpnManager.kt`)** : interroge `https://1.1.1.1/cdn-cgi/trace` (IP brute sans dépendance DNS) et lit `GoBackend.getStatistics()` (`totalRx()` / `totalTx()`).
   - Si le tunnel répond : affiche l'IP publique et le pays réel détecté (ex. `WireGuard ES OK · IP 185.x.x.x (ES)`).
   - Si le tunnel est muet (`RX = 0 o` malgré `UP`, typique d'une clé expirée, d'un serveur FastestVPN HS ou d'un port UDP bloqué) : **coupe automatiquement le tunnel mort** pour ne pas bloquer l'accès internet et affiche la cause exacte (`RX=0 o / TX=... o · endpoint`).
