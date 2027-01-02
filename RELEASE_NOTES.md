@@ -12,7 +12,13 @@
 | **Compatible Dépôt GitHub Privé (PAT)** | | | |
 | **Packs hors ligne (ML Kit + Piper Jessica/Pierre & Kokoro + ASR Whisper)** | | *(exclus)* | |
 
-### Nouveautés majeures v{{VERSION}} (Auto-Réparation WireGuard FastestVPN 8 Pays · Failover Multi-Serveurs · Purge Sockets)
+### Correctifs ciblés v{{VERSION}} (Fix VPN Espagne Multi-IP · Apparition immédiate TVG Europa / TV Galicia Espagne / TVG 2)
+- **Fix VPN Espagne (`AutoVpnManager.kt`)** :
+  - Correction du faux positif `ok = httpOk || rx > 0L` qui validait le nœud cassé `es-01.jumptoserver.com` (`45.154.206.101`, `RX=6 Ko` mais `IP=""` / `loc=""`) et empêchait le basculement sur les autres serveurs Espagne.
+  - Ajout de **`es-stream.jumptoserver.com`**, **`es-dbl.jumptoserver.com`** et **`es-02.jumptoserver.com`** en priorité devant `es-01`, dépliage de **toutes les adresses IPv4** par nom d'hôte (multi-A-records), blacklist de session des IP sans sortie Internet, 3e sonde HTTP (`ip-api.com`), et repli automatique vers OpenVPN / Proxy Gratuit si tous les serveurs WireGuard d'un pays sont HS.
+- **Apparition immédiate des 3 cartes TV Galicia (`CatalogRepository.kt`)** : `loadCatalog()` fusionne désormais les nouvelles fiches prioritaires embarquées dans l'APK (**TVG Europa**, **TV Galicia Espagne 1080p Auto-VPN ES**, **TVG 2 Auto-VPN ES**) directement dans le catalogue distant/en cache sans attendre le cycle serveur 6 h.
+
+### Historique v17.4.0 (Auto-Réparation WireGuard FastestVPN 8 Pays · Failover Multi-Serveurs · Purge Sockets)
 - **Réparation automatique des serveurs FastestVPN (`AutoVpnManager.kt`)** :
   - Remplace automatiquement les anciens noms d'hôtes obsolètes (`be.jumptoserver.com`, `de-fr.jumptoserver.com`, `es.jumptoserver.com`) par les serveurs actifs officiels (`bel-01`/`bel-02`/`bel-stream`, `de-01`/`de-02`/`de-dus1`, `es-01`/`es-02`/`es-dbl`, `ch-01`, `uk-01`/`uk-02`, `ir`, `it-01`/`it-stream`, `pt`), complétés dynamiquement depuis `https://support.fastestvpn.com/vpn-servers/`.
   - **Failover multi-serveurs avec preuve RX/IP** : teste jusqu'à 4 serveurs du pays en résolvant chaque hôte via DoH Cloudflare/Google, vérifie le handshake réel (`totalRx() > 0` + `1.1.1.1/cdn-cgi/trace`) et sauvegarde automatiquement le serveur gagnant.
