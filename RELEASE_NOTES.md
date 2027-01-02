@@ -12,7 +12,14 @@
 | **Compatible Dépôt GitHub Privé (PAT)** | | | |
 | **Packs hors ligne (ML Kit + Piper Jessica/Pierre & Kokoro + ASR Whisper)** | | *(exclus)* | |
 
-### Correctif WireGuard DNS / DoH v{{VERSION}} (Fix BackendException 9s sur BE / DE / ES)
+### Correctif WireGuard Anti-Trou-Noir v{{VERSION}} (Vérification IP/RX Réelle · DNS 1.1.1.1 Prioritaire)
+- **Test réel de handshake & d'IP publique après connexion WireGuard (`AutoVpnManager.kt`)** : interroge `https://1.1.1.1/cdn-cgi/trace` (IP brute sans dépendance DNS) et lit `GoBackend.getStatistics()` (`totalRx()` / `totalTx()`).
+  - Si le tunnel répond : affiche l'IP publique et le pays réel détecté (ex. `WireGuard ES OK · IP 185.x.x.x (ES)`).
+  - Si le tunnel est muet (`RX = 0 o` malgré `UP`, typique d'une clé expirée, d'un serveur FastestVPN HS ou d'un port UDP bloqué) : **coupe automatiquement le tunnel mort** pour ne pas bloquer l'accès internet et affiche la cause exacte (`RX=0 o / TX=... o · endpoint`).
+- **DNS rapide `1.1.1.1, 8.8.8.8` prioritaire** : remplace automatiquement un DNS privé seul (`10.8.8.8`) qui bloquait la résolution des flux vidéo dans le tunnel.
+- **Filtrage des flux cassés à macros** (`stream.ads.ottera.tv` / `[LM`) dans `BurraViewModel.kt` et `LiveStreamResolver.kt`.
+
+### Historique v17.3.2 (Fix BackendException 9s sur BE / DE / ES)
 - **Résolveur DNS-over-HTTPS (Cloudflare `1.1.1.1` + Google `dns.google`) avant `GoBackend.setState(UP)` (`AutoVpnManager.kt`)** : pré-résout le nom d'hôte `Endpoint` des profils WireGuard (ex. FastestVPN) en IPv4 avant de le passer au tunnel, contournant le timeout `DNS_RESOLUTION_FAILURE` de 9 s des opérateurs 4G/Freebox et signalant instantanément si un nom de serveur `.conf` a expiré.
 - **Décodage précis de `BackendException`** : affiche désormais `err.reason` + l'hôte concerné (au lieu du générique `BackendException`), ajoute automatiquement `1.1.1.1` en DNS de secours derrière un DNS privé `10.8.8.8`, et liste les endpoints (sans clé privée) dans le Dump Diagnostic.
 
